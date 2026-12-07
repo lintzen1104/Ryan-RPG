@@ -40,21 +40,21 @@ function fbStep(dt){const b=O3.fb;if(!b||b.end)return;const w=b.w,f=w.f,m=G.mons
   b.pr=b.pr.filter(q=>!q.dead);
   // 野生攻擊（高頻率、多樣）
   const busy=O3.ball&&O3.ball.w==w;
-  if(!busy){b.fcd-=dt*(f.hp<mh(f)*.5?1.3:1);if(!b.dash&&b.fcd<=0&&ds<9)fbFoeAtk(b,ds);}
+  if(!busy){b.fcd-=dt*(f.hp<mh(f)*.5?1.3:1);if(!b.dash&&b.fcd<=0&&ds<13)fbFoeAtk(b,ds);}
   for(const T of b.tl){T.t+=dt;if(!T.fired&&T.t>=T.dur){T.fired=1;T.done=1;b.fx.push({x:T.x,y:o3G(T.x,T.y)+.2,z:T.y,ty:T.mv[1],t:0,d:.9,k:"hit",big:1,foe:1});for(let k=0;k<16;k++)o3Pt(T.x,o3G(T.x,T.y)+.3,T.y,TC[T.mv[1]],4);
-    if(b.inv<=0&&Math.hypot(p.x-T.x,p.y-T.y)<T.r){const dmg=Math.max(1,Math.round(owDmg({m:f},{m,dm:o3Dm(m)},T.mv)*.7));if(fbHurt(b,dmg,p.x,p.y))return}else if(Math.hypot(p.x-T.x,p.y-T.y)<T.r+1.6)b.fl.push({x:p.x,y:o3G(p.x,p.y)+1.1,z:p.y,t:0,txt:"回避！",c:"#9fe"})}}
+    if(b.inv<=0&&Math.hypot(p.x-T.x,p.y-T.y)<T.r){const dmg=Math.max(1,Math.round(owDmg({m:f},{m,dm:o3Dm(m)},T.mv)*1.15));if(fbHurt(b,dmg,p.x,p.y))return}else if(Math.hypot(p.x-T.x,p.y-T.y)<T.r+1.6)b.fl.push({x:p.x,y:o3G(p.x,p.y)+1.1,z:p.y,t:0,txt:"回避！",c:"#9fe"})}}
   b.tl=b.tl.filter(T=>!T.done);b.tel=b.tl.length?b.tl[0]:null;
   // 敵方投射物
   for(const q of b.ep){q.x+=q.vx*dt;q.z+=q.vz*dt;q.y=o3G(q.x,q.z)+.9;q.life-=dt;q.h.push([q.x,q.y,q.z]);if(q.h.length>10)q.h.shift();if(Math.random()<.6)o3Pt(q.x,q.y,q.z,TC[q.ty],2);
-    if(Math.hypot(q.x-p.x,q.z-p.y)<.95&&b.inv<=0){q.life=0;b.fx.push({x:p.x,y:q.y,z:p.y,ty:q.ty,t:0,d:.7,k:"hit",foe:1});const dmg=Math.max(1,Math.round(owDmg({m:f},{m,dm:o3Dm(m)},q.mv)*.55));if(fbHurt(b,dmg,p.x,p.y))return}}
+    if(Math.hypot(q.x-p.x,q.z-p.y)<1.3&&b.inv<=0){q.life=0;b.fx.push({x:p.x,y:q.y,z:p.y,ty:q.ty,t:0,d:.7,k:"hit",foe:1});const dmg=Math.max(1,Math.round(owDmg({m:f},{m,dm:o3Dm(m)},q.mv)*.95));if(fbHurt(b,dmg,p.x,p.y))return}}
   b.ep=b.ep.filter(q=>q.life>0);
   // 衝撞
-  const D=b.dash;if(D){D.t+=dt;if(D.s==1&&D.t>=.7){D.s=2;D.t=0}else if(D.s==2){if(!D.hit&&Math.hypot(p.x-w.x,p.y-w.y)<1.25&&b.inv<=0){D.hit=1;b.fx.push({x:p.x,y:o3G(p.x,p.y)+.8,z:p.y,ty:D.mv[1],t:0,d:.8,k:"hit",foe:1,big:1});const dmg=Math.max(1,Math.round(owDmg({m:f},{m,dm:o3Dm(m)},D.mv)*.8));if(fbHurt(b,dmg,p.x,p.y))return}if(D.t>=.4){b.dash=null;b.fcd=.6+Math.random()*.7}}}
+  const D=b.dash;if(D){D.t+=dt;if(D.s==1&&D.t>=.7){D.s=2;D.t=0}else if(D.s==2){if(!D.hit&&Math.hypot(p.x-w.x,p.y-w.y)<1.7&&b.inv<=0){D.hit=1;b.fx.push({x:p.x,y:o3G(p.x,p.y)+.8,z:p.y,ty:D.mv[1],t:0,d:.8,k:"hit",foe:1,big:1});const dmg=Math.max(1,Math.round(owDmg({m:f},{m,dm:o3Dm(m)},D.mv)*1.3));if(fbHurt(b,dmg,p.x,p.y))return}if(D.t>=.4){b.dash=null;b.fcd=.6+Math.random()*.7}}}
   for(const x of b.fx)x.t+=dt;b.fx=b.fx.filter(x=>x.t<x.d);
   for(const q of b.fl)q.t+=dt;b.fl=b.fl.filter(q=>q.t<1.1)}
-function fbFoeAtk(b,ds){const w=b.w,f=w.f,p=O3.cp,fm=mvs(f).filter(x=>x[2]>0),mv=fm.length?fm[Math.floor(Math.random()*Math.min(4,fm.length))]:["撞擊",0,40],r=Math.random();b.fcd=.7+Math.random()*.9;
-  if(r<.38){b.tl.push({x:p.x,y:p.y,t:0,dur:.75+mv[2]/260,mv,r:1.8})}
-  else if(r<.62){const n=1+Math.floor(Math.random()*3),dx=p.x-w.x,dz=p.y-w.y,L=Math.hypot(dx,dz)||1;for(let k=0;k<n;k++){const a=(k-(n-1)/2)*.22,c=Math.cos(a),s=Math.sin(a),vx=(dx*c-dz*s)/L*8.5,vz=(dx*s+dz*c)/L*8.5;b.ep.push({x:w.x,y:o3G(w.x,w.y)+.9,z:w.y,vx,vz,ty:mv[1],mv,life:2.4,h:[],big:mv[2]>=80})}b.fx.push({x:w.x,y:o3G(w.x,w.y)+.9,z:w.y,ty:mv[1],t:0,d:.4,k:"cast"})}
+function fbFoeAtk(b,ds){const w=b.w,f=w.f,p=O3.cp,fm=mvs(f).filter(x=>x[2]>0),mv=fm.length?fm[Math.floor(Math.random()*Math.min(4,fm.length))]:["撞擊",0,40],r=Math.random();b.fcd=.35+Math.random()*.5;
+  if(r<.38){b.tl.push({x:p.x,y:p.y,t:0,dur:.6+mv[2]/340,mv,r:2.5})}
+  else if(r<.62){const n=2+Math.floor(Math.random()*3),dx=p.x-w.x,dz=p.y-w.y,L=Math.hypot(dx,dz)||1;for(let k=0;k<n;k++){const a=(k-(n-1)/2)*.22,c=Math.cos(a),s=Math.sin(a),vx=(dx*c-dz*s)/L*10.5,vz=(dx*s+dz*c)/L*10.5;b.ep.push({x:w.x,y:o3G(w.x,w.y)+.9,z:w.y,vx,vz,ty:mv[1],mv,life:2.4,h:[],big:mv[2]>=80})}b.fx.push({x:w.x,y:o3G(w.x,w.y)+.9,z:w.y,ty:mv[1],t:0,d:.4,k:"cast"})}
   else if(r<.8&&ds<8){const dx=p.x-w.x,dz=p.y-w.y,L=Math.hypot(dx,dz)||1;b.dash={s:1,t:0,ux:dx/L,uy:dz/L,mv,hit:0,x0:w.x,y0:w.y}}
   else{for(let k=0;k<3;k++){const a=Math.random()*6.283,rr=k?2.2:0;b.tl.push({x:p.x+Math.cos(a)*rr,y:p.y+Math.sin(a)*rr,t:-k*.3,dur:.8,mv,r:1.6})}}
   o3Toast(`${N[f.id-1]} 使出 ${mv[0]}！`)}

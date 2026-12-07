@@ -25,3 +25,8 @@
 - 難度調整集中在 `layer_easy.js`。
 - 沒有網路套件安裝；測試用 Playwright + Chromium（雲端環境已預裝）。
 - 手機與電腦都可能下指令：開工前先 `git pull`，收工一定 push。
+
+## v126 新增
+- `layer_looks_data.js`（由 `src/tools/genlook.py` 產生的 60 套「人物＋服裝」整圖）、`layer_v126.js`（造型頁／抽獎／祈願碎片 `G.ow.wf`／擬王種／選單 ☰ 與底部 dock／`world()` 覆寫、開機直接進地圖）。
+- 舊服裝資料（oe/oa/ex/os/xs）已由 `mig()` 清空；`layer_outfit2.js` 不再列入 build.sh。
+- 祈願：競技場通關 +0.2 碎片、擬王種 +0.5；一抽 = 1 碎片 + $100000，必中 SSR。

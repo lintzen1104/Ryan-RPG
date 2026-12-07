@@ -98,13 +98,42 @@ function o3Face(fx,fy){const sy=Math.sin(O3.yaw),cy=Math.cos(O3.yaw),a=fx*(-sy)+
 function o3Sprite(c,spr,x,y,z,h,flip,al){const o={};o3P(x,y,z,o);if(o.z<0)return;const w=h*.76,k=o.k;c.imageSmoothingEnabled=false;c.globalAlpha=al==null?1:al;
   if(flip){c.save();c.translate(o.x,0);c.scale(-1,1);c.drawImage(spr,-w*k/2,o.y-h*k,w*k,h*k);c.restore()}else c.drawImage(spr,o.x-w*k/2,o.y-h*k,w*k,h*k);c.globalAlpha=1}
 function o3Shadow(c,x,z,r,a){const o={};o3P(x,o3G(x,z)+.02,z,o);if(o.z<0)return;c.fillStyle="rgba(0,0,0,"+(a||.3)+")";c.beginPath();c.ellipse(o.x,o.y,r*o.k,r*o.k*.38,0,0,6.283);c.fill()}
+function o3CloudLayer(c,x,y,w,h,t,night,seed){
+  const drift=Math.sin(t*.055+seed*2.7)*w*.035,breath=1+Math.sin(t*.22+seed)*.018;
+  x+=drift;w*=breath;
+  c.save();
+  // soft atmospheric shadow beneath the cloud
+  let g=c.createRadialGradient(x,y+h*.42,2,x,y+h*.42,w*.72);
+  g.addColorStop(0,`rgba(35,55,88,${.12*(1-night*.45)})`);g.addColorStop(1,'rgba(35,55,88,0)');
+  c.fillStyle=g;c.beginPath();c.ellipse(x,y+h*.42,w*.78,h*.5,0,0,6.283);c.fill();
+  const lobes=[[-.48,.08,.34,.46],[-.22,-.12,.34,.65],[.08,-.2,.42,.78],[.38,-.04,.34,.58],[.58,.12,.25,.4]];
+  for(let i=0;i<lobes.length;i++){
+    const [dx,dy,rx,ry]=lobes[i],cx=x+dx*w,cy=y+dy*h,rr=w*rx,hh=h*ry;
+    const gg=c.createRadialGradient(cx-rr*.22,cy-hh*.32,1,cx,cy,Math.max(rr,hh)*1.2);
+    gg.addColorStop(0,`rgba(${night?190:255},${night?205:255},${night?238:255},${night?.18:.78})`);
+    gg.addColorStop(.48,`rgba(${night?128:242},${night?151:248},${night?190:255},${night?.16:.66})`);
+    gg.addColorStop(1,`rgba(${night?64:170},${night?82:198},${night?125:230},0)`);
+    c.fillStyle=gg;c.beginPath();c.ellipse(cx,cy,rr,hh,0,0,6.283);c.fill();
+  }
+  // luminous upper rim, kept subtle so it does not look like outlined bubbles
+  c.globalAlpha=night?.16:.24;c.strokeStyle=night?'#b8c9ff':'#ffffff';c.lineWidth=1.1;
+  c.beginPath();c.ellipse(x-w*.12,y-h*.08,w*.47,h*.38,0,Math.PI*1.08,Math.PI*1.92);c.stroke();
+  c.restore();
+}
 function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=Math.min(.05,t-(O3.lt||t));O3.lt=t;O3.t=t;OW.dk=Math.max(0,Math.sin(Date.now()/1000/300*6.2832)-.2)*.55;if(O3.fixdk!=null)OW.dk=O3.fixdk;
   const dk=OW.dk,night=o3cl(dk/.55,0,1),sky=o3Sky(),px=OW.px,py=OW.py;o3Cam();O3.fs=O3.dist+3.5;O3.fe=O3.dist+O3R*.95;const cam=O3.cam,hor=W*.56-O3F*Math.tan(O3.pit)*.98;
   // 天空
   let g=c.createLinearGradient(0,0,0,Math.max(40,hor+30));g.addColorStop(0,o3Rgb(sky.top,1));g.addColorStop(1,o3Rgb(sky.hor,1));c.fillStyle=g;c.fillRect(0,0,W,W);
   const sa=O3.yaw;if(night<.6){const sx=((-sa*160+W*.8)%(W*3)+W*3)%(W*3)-W;c.globalAlpha=.9*(1-night);g=c.createRadialGradient(sx,hor-50,0,sx,hor-50,90);g.addColorStop(0,"rgba(255,250,220,1)");g.addColorStop(.12,"rgba(255,240,170,.95)");g.addColorStop(.14,"rgba(255,235,160,.35)");g.addColorStop(1,"rgba(255,235,160,0)");c.fillStyle=g;c.fillRect(0,0,W,W);c.globalAlpha=1}
   if(night>.2){c.fillStyle="#fff";for(let i=0;i<50;i++){const x=((owh(i,1,5)*W*3-sa*160)%(W*3)+W*3)%(W*3)-W*.5,y=owh(i,2,5)*Math.max(30,hor-20);c.globalAlpha=night*(.4+.5*Math.sin(t*2+i));c.fillRect(x,y,1.5,1.5)}c.globalAlpha=1}
-  c.fillStyle="rgba(255,255,255,"+(.55*(1-night*.8))+")";for(let i=0;i<7;i++){const x=((owh(i,3,6)*W*3+t*6-sa*160)%(W*3)+W*3)%(W*3)-W*.8,y=owh(i,4,6)*Math.max(20,hor*.6)+8,w=50+owh(i,5,6)*70;c.beginPath();c.ellipse(x,y,w,w*.2,0,0,6.283);c.ellipse(x+w*.4,y-w*.08,w*.55,w*.16,0,0,6.283);c.fill()}
+  // layered volumetric clouds: near/far layers move at different speeds for parallax
+  for(let layer=0;layer<2;layer++)for(let i=0;i<(layer?5:7);i++){
+    const seed=i+layer*13,span=W*3,drift=t*(layer?2.2:5.2)-sa*(layer?105:165);
+    const x=((owh(seed,3,6)*span+drift)%(span)+span)%(span)-W*.72;
+    const y=owh(seed,4,6)*Math.max(24,hor*(layer?.48:.64))+8+layer*10;
+    const w=(38+owh(seed,5,6)*(layer?65:100))*(layer?.72:1),h=w*(.17+owh(seed,6,6)*.045);
+    c.globalAlpha=(layer?.34:.78)*(1-night*.72);o3CloudLayer(c,x,y,w,h,t,night,seed);
+  }c.globalAlpha=1;
   // 遠山剪影
   for(let L=0;L<2;L++){c.fillStyle=o3Rgb(o3Mix(sky.hor,[70,100,150],.35+L*.25),1-night*.55);c.beginPath();c.moveTo(0,hor+4);for(let x=0;x<=W;x+=8){const a=(x-W/2)/O3F+sa*(1+L*.3),h=(Math.sin(a*3.1+L*2)+Math.sin(a*7.3+L)*.5+Math.sin(a*1.3)*.7+1.4)*(10+L*8);c.lineTo(x,hor+4-h)}c.lineTo(W,hor+20);c.lineTo(0,hor+20);c.fill()}
   g=c.createLinearGradient(0,hor-4,0,W);g.addColorStop(0,o3Rgb(sky.fog,1));g.addColorStop(.4,o3Rgb(sky.fog,.92));g.addColorStop(1,o3Rgb(sky.fog,.7));c.fillStyle=g;c.fillRect(0,hor+3,W,W-hor);
@@ -198,9 +227,9 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==9){const e=a,gy=o3G(e.x,e.y),b=Math.sin(t*3+e.id)*.1;o3Shadow(c,e.x,e.y,.35,.25);
     if(e.ch){o3P(e.x,gy+.45+b,e.y,o);if(o.z<0)return;const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,.9*o.k);g.addColorStop(0,"rgba(255,224,138,.55)");g.addColorStop(1,"rgba(255,224,138,0)");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,.9*o.k,0,6.283);c.fill();const w=.5*o.k,h=.36*o.k;c.fillStyle="#8a5a2a";c.fillRect(o.x-w,o.y-h,w*2,h);c.fillStyle="#ffd34a";c.fillRect(o.x-w,o.y-h,w*2,h*.32);c.fillRect(o.x-w*.12,o.y-h*.7,w*.24,h*.5)}
     else{o3P(e.x,gy+.55+b,e.y,o);if(o.z<0)return;const r=.24*o.k,g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,r*2.4);g.addColorStop(0,"rgba(255,224,138,.6)");g.addColorStop(1,"rgba(255,224,138,0)");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,r*2.4,0,6.283);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(o.x,o.y,r,0,6.283);c.fill();c.fillStyle="#e33";c.beginPath();c.arc(o.x,o.y,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(o.x-r,o.y-r*.12,r*2,r*.24);c.fillStyle="#fff";c.beginPath();c.arc(o.x,o.y,r*.28,0,6.283);c.fill()}}
-  else if(k==6){const w=a,f=w.f,lg=LG.includes(f.id),im=owIm(f.id,f.s?1:0),gy=o3G(w.x,w.y),mv=(w.vx||w.vy),bob=mv?Math.abs(Math.sin(t*9+w.x))*.12:Math.sin(t*2+w.x)*.03,sz=lg?1.7:1.15,fl=(w.vx||0)<0;
+  else if(k==6){const w=a,f=w.f,lg=LG.includes(f.id),im=owIm(f.id,f.s?1:0),gy=o3G(w.x,w.y),mv=(w.vx||w.vy),bob=mv?Math.abs(Math.sin(t*9+w.x))*.12:Math.sin(t*2+w.x)*.03,sz=(lg?1.7:1.15)*(w.king?5:1),fl=(w.vx||0)<0;
     o3Shadow(c,w.x,w.y,sz*.4,.32);o3P(w.x,gy+.4,w.y,o);if(o.z<0)return;
-    if(lg||f.s){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,sz*.9*o.k);g.addColorStop(0,lg?"rgba(255,220,90,.5)":"rgba(160,230,255,.45)");g.addColorStop(1,"rgba(255,220,90,0)");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,sz*.9*o.k,0,6.283);c.fill()}
+    if(lg||f.s||w.king){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,sz*.9*o.k);g.addColorStop(0,w.king?"rgba(255,70,120,.55)":lg?"rgba(255,220,90,.5)":"rgba(160,230,255,.45)");g.addColorStop(1,"rgba(255,220,90,0)");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,sz*.9*o.k,0,6.283);c.fill()}
     o3P(w.x,gy+bob,w.y,o);if(im.complete&&im.naturalWidth){c.imageSmoothingEnabled=true;const W2=sz*o.k;if(fl){c.save();c.translate(o.x,0);c.scale(-1,1);c.drawImage(im,-W2/2,o.y-W2,W2,W2);c.restore()}else c.drawImage(im,o.x-W2/2,o.y-W2,W2,W2)}else{c.fillStyle="#f55";c.beginPath();c.arc(o.x,o.y-.4*o.k,.3*o.k,0,6.283);c.fill()}
     o3P(w.x,gy+sz+.15,w.y,o2);if(o2.z>0){c.font="bold "+Math.max(8,.3*o2.k)+"px sans-serif";c.textAlign="center";c.lineWidth=2.5;c.strokeStyle="#000";const tx="Lv"+f.L+(f.s?"✨":"")+(w.al?" ❗":"");c.strokeText(tx,o2.x,o2.y);c.fillStyle=w.al?"#ffb0a0":"#fff";c.fillText(tx,o2.x,o2.y)}}
   else if(k==7)o3Player(c,t);
@@ -226,7 +255,7 @@ function o3Fx(c,dt,t,night){const o={},px=OW.px,py=OW.py,W=O3W;
     const sp=d?14:Math.min(8,Math.hypot(tx-p.x,ty-p.y)*3);const dx=tx-p.x,dy=ty-p.y,L=Math.hypot(dx,dy);p.mv=L>.25;if(L>.12){p.x+=dx/L*Math.min(L,sp*dt);p.y+=dy/L*Math.min(L,sp*dt);p.fl=dx<0}
     if(L>14){p.x=px;p.y=py}}
   const b=O3.ball;if(b){b.t+=dt;
-    if(b.st==0){const p=b.pos,v=b.v;v[1]-=5*dt;p[0]+=v[0]*dt;p[1]+=v[1]*dt;p[2]+=v[2]*dt;let hit=null;for(const w of OW.W){const dx=p[0]-w.x,dz=p[2]-w.y,gyw=o3G(w.x,w.y);if(Math.hypot(dx,dz)<(LG.includes(w.f.id)?1.3:1.05)&&p[1]>gyw-.2&&p[1]<gyw+2.1){hit=w;break}}
+    if(b.st==0){const p=b.pos,v=b.v;v[1]-=5*dt;p[0]+=v[0]*dt;p[1]+=v[1]*dt;p[2]+=v[2]*dt;let hit=null;for(const w of OW.W){const dx=p[0]-w.x,dz=p[2]-w.y,gyw=o3G(w.x,w.y);if(Math.hypot(dx,dz)<(LG.includes(w.f.id)?1.3:1.05)*(w.king?4.5:1)&&p[1]>gyw-.2&&p[1]<gyw+(w.king?9:2.1)){hit=w;break}}
       if(hit){b.w=hit;b.ok=o3Roll(hit,b.k);b.wob=b.ok?3:1+Math.floor(Math.random()*2);b.st=1;b.t=0;b.sh=1;hit.vx=hit.vy=0;hit.t=3000;O3.tg=hit}
       else if(p[1]<o3G(p[0],p[2])+.1||b.t>3){owMsg("沒有投中… 精靈球滾走了");for(const w of OW.W)if(Math.hypot(w.x-p[0],w.y-p[2])<3.5){w.al=1}for(let k=0;k<8;k++)o3Pt(p[0],p[1],p[2],"#fff",2);O3.ball=null}}
     else{const w=b.w,gx=w.x,gz=w.y;w.vx=w.vy=0;w.t=3000;
@@ -247,7 +276,7 @@ function o3Hud(c,t){const W=O3W,px=OW.px,py=OW.py;
   c.fillStyle="#fff";c.beginPath();c.arc(mx,my,2.5,0,6.283);c.fill();c.strokeStyle="#ff0";c.lineWidth=1.2;c.beginPath();c.moveTo(mx,my);c.lineTo(mx-Math.sin(O3.yaw)*9,my-Math.cos(O3.yaw)*9);c.stroke();
   // 鎖定目標
   const w=O3.tg;if(w&&OW.W.includes(w)){const o={};o3P(w.x,o3G(w.x,w.y)+.5,w.y,o);if(o.z>0){const r=.7*o.k,a=t*2;c.strokeStyle=w.al?"#ff5a5a":"#7df";c.lineWidth=2;for(let i=0;i<4;i++){const s=a+i*1.5708;c.beginPath();c.arc(o.x,o.y,r,s,s+.7);c.stroke()}c.fillStyle=w.al?"#ff5a5a":"#7df";c.beginPath();c.moveTo(o.x,o.y-r-12);c.lineTo(o.x-5,o.y-r-20);c.lineTo(o.x+5,o.y-r-20);c.closePath();c.fill()}
-    const d=Math.hypot(w.x-px,w.y-py),f=w.f;c.fillStyle="rgba(10,16,34,.78)";c.fillRect(6,46,128,34);c.strokeStyle=w.al?"#ff7a6a":"#5ad";c.strokeRect(6,46,128,34);c.font="bold 11px sans-serif";c.textAlign="left";c.fillStyle="#fff";c.fillText((N[f.id-1]||"?")+(f.s?" ✨":"")+"  Lv"+f.L,12,60);c.font="9px sans-serif";c.fillStyle=w.al?"#ffb0a0":"#9fd";c.fillText((w.al?"警戒中！":"尚未發現你")+"　距離 "+d.toFixed(1),12,73)}
+    const d=Math.hypot(w.x-px,w.y-py),f=w.f;c.fillStyle="rgba(10,16,34,.78)";c.fillRect(6,46,128,34);c.strokeStyle=w.al?"#ff7a6a":"#5ad";c.strokeRect(6,46,128,34);c.font="bold 11px sans-serif";c.textAlign="left";c.fillStyle="#fff";c.fillText((w.king?"👑擬王種・":"")+(N[f.id-1]||"?")+(f.s?" ✨":"")+"  Lv"+f.L,12,60);c.font="9px sans-serif";c.fillStyle=w.al?"#ffb0a0":"#9fd";c.fillText((w.al?"警戒中！":"尚未發現你")+"　距離 "+d.toFixed(1),12,73)}
   const A=O3.aim;if(A){const V=o3Vel(A.x,A.y);let p=V.st.slice(),v=V.v;c.fillStyle="rgba(255,255,255,.85)";for(let i=0;i<34;i++){v[1]-=5*.05;p[0]+=v[0]*.05;p[1]+=v[1]*.05;p[2]+=v[2]*.05;if(p[1]<o3G(p[0],p[2]))break;const q={};o3P(p[0],p[1],p[2],q);if(q.z>0&&i%2==0){c.beginPath();c.arc(q.x,q.y,Math.max(1,2.2-i*.04),0,6.283);c.fill()}}
     c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.arc(A.x,A.y,16,0,6.283);c.moveTo(A.x-24,A.y);c.lineTo(A.x-8,A.y);c.moveTo(A.x+8,A.y);c.lineTo(A.x+24,A.y);c.moveTo(A.x,A.y-24);c.lineTo(A.x,A.y-8);c.moveTo(A.x,A.y+8);c.lineTo(A.x,A.y+24);c.stroke();c.font="bold 10px sans-serif";c.textAlign="center";c.fillStyle="#fff";c.fillText("拖曳瞄準・放開丟出（電腦：移動滑鼠點擊／空白鍵）",176,300)}
   // 按鈕
