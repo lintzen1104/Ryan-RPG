@@ -10,7 +10,7 @@ const BYI={};           // OWCS 索引 → 造型
 const baseIdx={};OWCS.forEach((c,i)=>{if(c.k0&&PK.includes(c.k0)&&baseIdx[c.k0]==null)baseIdx[c.k0]=i});
 PK.forEach(k=>{const bi=baseIdx[k];if(bi==null)return;const bc=OWCS[bi],pn=String(bc[0]).split("·")[0];
   ST.forEach(s=>{const st=s[0];let i,key;
-    if(st=="base"){i=bi;key=k;bc[1]="N";const ba=(window.LOOKART||{}).base&&LOOKART.base[k];if(ba){OWIMG["bf_"+k]=ba[0];OWQ["bq_"+k]=ba[1];OWQ["bw_"+k]=ba[2]}}
+    if(st=="base"){i=bi;key=k;bc[1]="N";const ba=(window.LOOKART||{}).base&&LOOKART.base[k];if(ba){OWIMG["bf_"+k]=ba[0];OWQ["bq_"+k]=ba[1];delete OWQ["bw_"+k]}}
     else{key=k+"_"+st;const art=(window.LOOKART||{})[st]&&LOOKART[st][k];if(!art)return;
       OWIMG["bf_"+key]=art[0];OWQ["bq_"+key]=art[1];if(st=="beach"||st=="kimono")OWQ["bw_"+key]=art[1];
       const p=bc[2].slice();p[6]="q:bq_"+key;const e=[pn+"·"+s[1],s[2],p,bc[3]||0,"bf_"+key];e.k0=key;e.pk=k;e.st=st;i=OWCS.push(e)-1}
