@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=128;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=129;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -5912,7 +5912,7 @@ owCos=function(){const o=G.ow=G.ow||{};mig();const cur=OWCS[o.o]||OWCS[0],cl=loo
   const starter=!o.starter?`<div class=card style="border-color:#ffd34a"><b>🎁 免費選擇初始角色（限一次）</b><div class=lkg>${PK.filter(k=>baseIdx[k]!=null).map(k=>{const i=baseIdx[k];return`<div class=lkc><img src="${OWIMG["bf_"+k]}" style="height:92px"><div class=lkn>${String(OWCS[i][0]).split("·")[0]}</div>${bt("選擇",`owStarter('${k}')`)}</div>`}).join("")}</div></div>`:"";
   const tabs=[["all","全部"],...ST.map(s=>[s[0],s[3]+s[1]])].map(t=>`<button class="tb${TAB==t[0]?" on":""}" onclick="owTab('${t[0]}')">${t[1]}</button>`).join("");
   const list=LK.filter(l=>TAB=="all"||l.st==TAB);
-  const cards=list.map(l=>{const own=have.has(l.i),on=o.o==l.i;return`<div class="lkc${own?"":" lk0"}" style="border-color:${RC[l.r]};${l.r=="SSR"?"box-shadow:0 0 10px #ffd34a88;":""}"><div class=lki><img src="${OWIMG["bf_"+l.key]}" style="${own?"":"filter:brightness(0);opacity:.28"}"></div><div class=lkn>${own?l.name:"？？？"}</div><div style="font-size:10px;font-weight:700;color:${RC[l.r]}">${l.r}</div>${own?(on?`<div class=lkon>使用中</div>`:bt("出戰",`owWear(${l.i})`)):"<small style=color:#789>未獲得</small>"}</div>`}).join("");
+  const cards=list.map(l=>{const own=have.has(l.i),on=o.o==l.i;return`<div class="lkc${own?"":" lk0"}" style="border-color:${RC[l.r]};${l.r=="SSR"?"box-shadow:0 0 10px #ffd34a88;":""}"><div class=lki><img src="${OWIMG["bf_"+l.key]}" style="${own?"":"filter:brightness(0);opacity:.28"}"></div><div class=lkn>${own?l.name:"？？？"}</div><div style="font-size:10px;font-weight:700;color:${RC[l.r]}">${l.r}</div>${own?(on?`<div class=lkon>使用中</div>`:bt("出戰",`owWear(${l.i})`)):"<small style=color:#789>未獲得</small>"}${own&&l.st=="base"?bt(owAltOn(l.key)?"🔄 改用泳裝版":"🔄 改用原版","owAlt('"+l.key+"')"):""}</div>`}).join("");
   const nown=LK.filter(l=>have.has(l.i)).length;
   return`<h3>👗 角色與造型</h3>${bt("🗺️ 回到地圖","go('world')")}${bt("🏇 騎乘抽獎（解鎖衝浪／飛行）","go('owride')")}<div class=card style="display:flex;gap:10px;align-items:flex-end;justify-content:center;background:linear-gradient(#2a2650,#1a1838)"><div style="text-align:center"><img src="${OWIMG[cur[4]]||""}" style="height:230px;background:none"><div style="font-size:12px">${cur[0]}${cl?`　<b style="color:${RC[cl.r]}">${cl.r}</b>`:""}</div></div><div style="text-align:center"><canvas id=owmap width=72 height=96 style="width:72px;height:96px;background:none"></canvas><div style="font-size:11px">地圖小人</div></div></div>`
   +starter
@@ -6065,6 +6065,14 @@ window.a3Co=function(){A3.co=!A3.co;draw()};
 const _fs=fbStep;fbStep=function(dt){const b=O3.fb;if(b&&b.w&&b.w.f&&b.w.f.hb==null){const f=b.w.f;f.hb=HB;if(f.hp>0)f.hp=Math.round(f.hp*HB)}return _fs.call(this,dt)};
 const _fh=fbHurt;fbHurt=function(b,dmg,x,y){return _fh.call(this,b,Math.max(1,Math.round(dmg/HB)),x,y)};
 }
+
+// ===== v129：初始角色「泳裝版／原版」兩套圖可自由切換（取得一個角色即擁有兩種外觀）=====
+const OWNEW={};
+["m1","m2","m3","m4","m5","f1","f2","f3","f4","f5"].forEach(k=>{OWNEW[k]=[OWIMG["bf_"+k],OWQ["bq_"+k],OWQ["bw_"+k]]});
+function owAltOn(k){return !!((G.ow||{}).alt||{})[k]}
+function owAltApply(){const al=(G.ow&&G.ow.alt)||{};for(const k in OWNEW){const o=al[k]?[OWB0["bf_"+k],OWB0["bq_"+k],OWB0["bw_"+k]]:OWNEW[k];OWIMG["bf_"+k]=o[0];OWQ["bq_"+k]=o[1];OWQ["bw_"+k]=o[2]}try{OW.sc={}}catch(e){}}
+function owAlt(k){const o=G.ow;o.alt=o.alt||{};o.alt[k]=o.alt[k]?0:1;owAltApply();save();draw()}
+{const _d=draw;let sig="";draw=function(){try{const g=JSON.stringify((G&&G.ow&&G.ow.alt)||{});if(g!=sig){sig=g;owAltApply()}}catch(e){}return _d.apply(this,arguments)}}
 
 draw();
 </script></body></html>

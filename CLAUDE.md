@@ -37,3 +37,6 @@
 ## v128
 - 初始泳裝改用新圖：`layer_looks_base.js`（`src/tools/fb.py`/`qb.py`/`genbase.py` 產生，LOOKART.base[k]=[全身,站立Q版,走路Q版]）。
 - `layer_v128.js`：野外對戰敵我血量 ×1.6（敵 `f.hb`、我方受傷÷1.6）；`layer_fb2.js` 敵方出手計時 ×1.5。
+
+## v129
+- `layer_alt.js`：初始角色泳裝版／原版（舊圖 OWB0）自由切換，`G.ow.alt[k]`；造型頁初始角色卡片上有切換鈕。
