@@ -33,3 +33,7 @@
 
 ## v127
 - `layer_coop.js`：3D 競技場雙人共鬥（`A3.co`，P2=`r.p2`，用 `hero()` 暫時換 `r.p/SL/a/types` 重用原邏輯）。魔物 HP×2／出怪×2／傷害×1.3，守護者 HP×3／傷害×1.5。
+
+## v128
+- 初始泳裝改用新圖：`layer_looks_base.js`（`src/tools/fb.py`/`qb.py`/`genbase.py` 產生，LOOKART.base[k]=[全身,站立Q版,走路Q版]）。
+- `layer_v128.js`：野外對戰敵我血量 ×1.6（敵 `f.hb`、我方受傷÷1.6）；`layer_fb2.js` 敵方出手計時 ×1.5。

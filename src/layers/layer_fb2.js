@@ -40,7 +40,7 @@ function fbStep(dt){const b=O3.fb;if(!b||b.end)return;const w=b.w,f=w.f,m=G.mons
   b.pr=b.pr.filter(q=>!q.dead);
   // 野生攻擊（高頻率、多樣）
   const busy=O3.ball&&O3.ball.w==w;
-  if(!busy){b.fcd-=dt*(f.hp<mh(f)*.5?1.3:1);if(!b.dash&&b.fcd<=0&&ds<13)fbFoeAtk(b,ds);}
+  if(!busy){b.fcd-=dt*1.5*(f.hp<mh(f)*.5?1.3:1);if(!b.dash&&b.fcd<=0&&ds<13)fbFoeAtk(b,ds);}
   for(const T of b.tl){T.t+=dt;if(!T.fired&&T.t>=T.dur){T.fired=1;T.done=1;b.fx.push({x:T.x,y:o3G(T.x,T.y)+.2,z:T.y,ty:T.mv[1],t:0,d:.9,k:"hit",big:1,foe:1});for(let k=0;k<16;k++)o3Pt(T.x,o3G(T.x,T.y)+.3,T.y,TC[T.mv[1]],4);
     if(b.inv<=0&&Math.hypot(p.x-T.x,p.y-T.y)<T.r){const dmg=Math.max(1,Math.round(owDmg({m:f},{m,dm:o3Dm(m)},T.mv)*1.15));if(fbHurt(b,dmg,p.x,p.y))return}else if(Math.hypot(p.x-T.x,p.y-T.y)<T.r+1.6)b.fl.push({x:p.x,y:o3G(p.x,p.y)+1.1,z:p.y,t:0,txt:"回避！",c:"#9fe"})}}
   b.tl=b.tl.filter(T=>!T.done);b.tel=b.tl.length?b.tl[0]:null;
