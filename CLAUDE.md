@@ -30,3 +30,6 @@
 - `layer_looks_data.js`（由 `src/tools/genlook.py` 產生的 60 套「人物＋服裝」整圖）、`layer_v126.js`（造型頁／抽獎／祈願碎片 `G.ow.wf`／擬王種／選單 ☰ 與底部 dock／`world()` 覆寫、開機直接進地圖）。
 - 舊服裝資料（oe/oa/ex/os/xs）已由 `mig()` 清空；`layer_outfit2.js` 不再列入 build.sh。
 - 祈願：競技場通關 +0.2 碎片、擬王種 +0.5；一抽 = 1 碎片 + $100000，必中 SSR。
+
+## v127
+- `layer_coop.js`：3D 競技場雙人共鬥（`A3.co`，P2=`r.p2`，用 `hero()` 暫時換 `r.p/SL/a/types` 重用原邏輯）。魔物 HP×2／出怪×2／傷害×1.3，守護者 HP×3／傷害×1.5。

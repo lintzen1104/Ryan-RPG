@@ -400,7 +400,7 @@ function a3Render(){
     else if(k==5){a3P(e.x,e.y,e.z,q);a3DrawPt(c,e,q,1-e.l/e.m,u)}
     else if(k==6){a3P(e.x,a3H(e.x,e.z),e.z,q);const h=4*q.k,w=.7*q.k;c.fillStyle="rgba(255,225,130,.9)";c.fillRect(q.x-w/2,q.y-h,w,h);const gr=c.createRadialGradient(q.x,q.y-h,0,q.x,q.y-h,h*.6);gr.addColorStop(0,"rgba(255,240,170,.9)");gr.addColorStop(1,"rgba(255,220,120,0)");c.fillStyle=gr;c.beginPath();c.arc(q.x,q.y-h,h*.6,0,6.283);c.fill()}
     else{a3Shadow(c,p.x,p.z,1.0,.4);const al=p.inv>0&&Math.floor(r.t*20)%2?.45:1;if(r.ultT>0){a3P(p.x,p.y+1,p.z,q);c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.arc(q.x,q.y,2.4*q.k,0,6.283);c.fill()}
-      a3Sprite(c,r.id,r.s,p.x,p.y,p.z,2.5,p.face<0,al,"#4af",p.hurt>0);if(p.sh>0){a3P(p.x,p.y+1.1,p.z,q);c.strokeStyle="rgba(120,200,255,.85)";c.lineWidth=2*u;c.beginPath();c.arc(q.x,q.y,1.5*q.k,0,6.283);c.stroke()}}}
+      a3Sprite(c,r.id,r.s,p.x,p.y,p.z,2.5,p.face<0,al,"#4af",p.hurt>0);if(p.sh>0){a3P(p.x,p.y+1.1,p.z,q);c.strokeStyle="rgba(120,200,255,.85)";c.lineWidth=2*u;c.beginPath();c.arc(q.x,q.y,1.5*q.k,0,6.283);c.stroke()}if(r.p2&&window.coDraw)coDraw(c,r,u,q)}}
   for(const f of r.FX)if(f.k=="bolt"){const o1={},o2={};a3P(f.x,f.y,f.z,o1);a3P(f.x2,f.y2,f.z2,o2);if(o1.z<0||o2.z<0)continue;c.strokeStyle="#fff";c.lineWidth=3*u;c.globalAlpha=1-f.t/f.m;c.beginPath();c.moveTo(o1.x,o1.y);const n=6;for(let i=1;i<n;i++){const t=i/n;c.lineTo(o1.x+(o2.x-o1.x)*t+(Math.random()-.5)*14*u,o1.y+(o2.y-o1.y)*t+(Math.random()-.5)*14*u)}c.lineTo(o2.x,o2.y);c.stroke();c.strokeStyle=f.c;c.lineWidth=1.5*u;c.stroke();c.globalAlpha=1}
   for(const f of r.FX)if(f.k!="bolt"&&f.k!="ring"&&f.k!="arc"&&f.k!="crack")a3FxLate(c,f,u,r);
   for(const g of r.TG)if(g.fall||(g.side=="e"&&!g.dig))a3FallDraw(c,g,u,r);
