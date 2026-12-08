@@ -1,10 +1,13 @@
-// ===== v131：寶可夢合體頁（酋雷姆 + 捷克羅姆／萊希拉姆；可分離）=====
-function fuseUi(){const cr=G.cr||0,ks=Object.values(G.mons).filter(m=>m.id==646).sort((a,b)=>b.L-a.L);
-  const head=`<h3>🧬 寶可夢合體</h3><div class=card><b>結合晶體 ×${cr}</b><br><small>酋雷姆＋捷克羅姆＝暗黑酋雷姆；酋雷姆＋萊希拉姆＝焰白酋雷姆。<br>合體消耗 1 個結合晶體與 1 隻夥伴（夥伴不可在出戰隊伍／道館放置中）；合體後可隨時「分離」，夥伴與晶體都會歸還。<br>取得晶體：擊敗 Boss（捷克羅姆／萊希拉姆／酋雷姆），或在大世界擊敗擬王種（30%）。</small></div>`;
+// ===== 寶可夢合體頁（酋雷姆 + 捷克羅姆／萊希拉姆；可分離）。條件只看等級：酋雷姆 Lv150 以上，不需要結合晶體 =====
+const FUSE_LV=150;
+{const _e=evoForm;evoForm=function(u,i){const m=G.mons[u],f=FM[i],c0=G.cr||0;if(f&&f.k=="u"){if(!m||m.L<FUSE_LV)return;G.cr=c0+1;try{_e.call(this,u,i)}finally{G.cr=c0}}else _e.apply(this,arguments)}}
+{const _b=fmBtns;fmBtns=function(m){const c0=G.cr||0;G.cr=c0+1;try{return _b.call(this,m)}finally{G.cr=c0}}}
+{const _d=draw;draw=function(){G.cr=0;return _d.apply(this,arguments)}}
+function fuseUi(){const ks=Object.values(G.mons).filter(m=>m.id==646).sort((a,b)=>b.L-a.L);
+  const head=`<h3>🧬 寶可夢合體</h3><div class=card><small>酋雷姆＋捷克羅姆＝暗黑酋雷姆；酋雷姆＋萊希拉姆＝焰白酋雷姆。<br>條件只看等級：酋雷姆 Lv${FUSE_LV} 以上，並提供 1 隻夥伴（不可在出戰隊伍／道館放置中）。合體後可隨時「分離」，夥伴會回到寄放區。</small></div>`;
   if(!ks.length)return head+`<div class=card><small>你還沒有酋雷姆。</small></div>`+bt("返回","go('home')");
-  const rows=ks.map(m=>{if(m.fm&&FM[m.fm-1]&&FM[m.fm-1].k=="u"){const f=FM[m.fm-1];return card(m,`<div class=btns><small>目前形態：${f.n}</small>`+bt("🔓 分離（歸還"+N[f.p-1]+"與結合晶體）",`owSplit(${m.u})`)+`</div>`)}
+  const rows=ks.map(m=>{if(m.fm&&FM[m.fm-1]&&FM[m.fm-1].k=="u"){const f=FM[m.fm-1];return card(m,`<div class=btns><small>目前形態：${f.n}</small>`+bt("🔓 分離（歸還"+N[f.p-1]+"）",`owSplit(${m.u})`)+`</div>`)}
     if(m.fm)return card(m,`<small>已是其他形態</small>`);
-    return card(m,`<div class=btns>`+FM.map((f,i)=>{if(f.id!=646||f.k!="u")return"";const q=fuseP(m.u,f.p);return bt(`${f.n}（＋${N[f.p-1]}${q?" Lv"+q.L:"：缺"}）`,`evoForm(${m.u},${i})`,!cr||!q,"pri")}).join("")+`</div>`)}).join("");
+    return card(m,`<div class=btns>`+(m.L<FUSE_LV?`<small>需要 Lv${FUSE_LV}（目前 Lv${m.L}）</small>`:"")+FM.map((f,i)=>{if(f.id!=646||f.k!="u")return"";const q=fuseP(m.u,f.p);return bt(`${f.n}（＋${N[f.p-1]}${q?" Lv"+q.L:"：缺"}）`,`evoForm(${m.u},${i})`,m.L<FUSE_LV||!q,"pri")}).join("")+`</div>`)}).join("");
   return head+rows+bt("返回","go('home')")}
-function owSplit(u){const m=G.mons[u],f=m&&m.fm&&FM[m.fm-1];if(!f||f.k!="u")return;const o=mh(m);m.fm=0;m.hp=Math.min(m.hp,mh(m));newMon(f.p,m.L);G.cr=(G.cr||0)+1;M=`${f.n}分離了！${N[f.p-1]}回到寄放區，並取回結合晶體。`;draw()}
-{const _w=fbWin;fbWin=function(b){const k=b&&b.w&&b.w.king;_w.apply(this,arguments);if(k&&Math.random()<.3){G.cr=(G.cr||0)+1;try{owMsg("💎 獲得結合晶體！（可到 ☰→隊伍與補給→寶可夢合體 使用）")}catch(e){}}}}
+function owSplit(u){const m=G.mons[u],f=m&&m.fm&&FM[m.fm-1];if(!f||f.k!="u")return;m.fm=0;m.hp=Math.min(m.hp,mh(m));newMon(f.p,m.L);M=`${f.n}分離了！${N[f.p-1]}回到寄放區。`;draw()}
