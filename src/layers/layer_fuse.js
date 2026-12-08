@@ -11,3 +11,5 @@ function fuseUi(){const ks=Object.values(G.mons).filter(m=>m.id==646).sort((a,b)
     return card(m,`<div class=btns>`+(m.L<FUSE_LV?`<small>需要 Lv${FUSE_LV}（目前 Lv${m.L}）</small>`:"")+FM.map((f,i)=>{if(f.id!=646||f.k!="u")return"";const q=fuseP(m.u,f.p);return bt(`${f.n}（＋${N[f.p-1]}${q?" Lv"+q.L:"：缺"}）`,`evoForm(${m.u},${i})`,m.L<FUSE_LV||!q,"pri")}).join("")+`</div>`)}).join("");
   return head+rows+bt("返回","go('home')")}
 function owSplit(u){const m=G.mons[u],f=m&&m.fm&&FM[m.fm-1];if(!f||f.k!="u")return;m.fm=0;m.hp=Math.min(m.hp,mh(m));newMon(f.p,m.L);M=`${f.n}分離了！${N[f.p-1]}回到寄放區。`;draw()}
+// 暗黑／焰白酋雷姆：附帶「交錯閃電」(電)與「交錯火焰」(火)
+{const _m=mvs;mvs=function(m){const r=_m.apply(this,arguments);if(m&&m.fm&&FM[m.fm-1]&&FM[m.fm-1].k=="u"&&m.id==646){r.push(["交錯閃電",4,120,null,1]);r.push(["交錯火焰",1,120,null,1])}return r}}
