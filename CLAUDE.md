@@ -125,3 +125,7 @@
   - 每日研究 3 題（依日期種子），事件 `ssEv(k)`：catch/ctype/win/walk/gim/arena/raid；全完成 +1 通行證、連續 7 天 → 突破相遇（捕捉率 30%、8 顆）。
   - 通行證 30 級（每級 800 經驗），`ssRw(t)` 決定獎勵。傳說團體戰 `ssRaid()`（B.ssRaid、B.gmode=-1 禁丟球，HP×4）→ 勝利後 `ssCatchUi` 5 顆優質球 18%。
   - 注意 `G.mons` 是物件（用 Object.keys 計數）；`gainMon` 已擁有同進化線時會換成道具。
+
+## v154
+- `layer_isle.js`：天空浮島 7 座（`ISL`，位置以 OWN/2 為中心環狀排列，高度 4.2–5.8），kind 22 繪製（倒錐岩體、瀑布、草頂、樹、遺跡、天之印光柱）。騎飛行坐騎（`G.ow.m==2`）到島下方 4 格內，✋ 觸發 #isleGo → `islOpen`。玩法：boss（3 連戰）、chest（三選一寶箱）、gaunt（屬性連戰，古龍巢穴最後是烈空坐）、simon（星座 6 層記憶）、quiz（5 題）、final（集滿 6 印後 4 隻傳說連戰）。存檔 `G.ow.isl[id]=1`；`B.isle`+`B.gmode=-2` 禁丟球。`islSeal()` 發獎勵。
+- HUD 調整：「今日活動」移到左上（y=90），右側賽季那行改成「研究 n/3・天之印 n/7」（y=140），藏寶方向從 y=102 開始。

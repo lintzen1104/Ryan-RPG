@@ -1,5 +1,5 @@
 // ===== 互動鈕 ✋：統一觸發附近的機關／地標（取代畫面中央會擋路的浮動按鈕），附近沒東西時指出最近的機關 =====
-{const st=document.createElement("style");st.textContent=`#gimGo,#gim2Go,#gim3Go,#lmGo{display:none!important}
+{const st=document.createElement("style");st.textContent=`#gimGo,#gim2Go,#gim3Go,#lmGo,#isleGo{display:none!important}
 #actW{position:fixed;z-index:61;display:flex;align-items:center;gap:6px;pointer-events:none}
 #actB{pointer-events:auto;width:58px;height:58px;border-radius:50%;margin:0;padding:0;font-size:26px;border:3px solid #ffe27a;background:radial-gradient(circle at 40% 35%,#ffcf5a,#c27a12);box-shadow:0 4px 14px rgba(0,0,0,.5),0 0 0 0 rgba(255,226,122,.7);color:#3a2200}
 #actB.hot{animation:actP 1s infinite}@keyframes actP{50%{box-shadow:0 4px 14px rgba(0,0,0,.5),0 0 0 10px rgba(255,226,122,0)}}
@@ -7,7 +7,7 @@
 #actL{max-width:200px;padding:5px 10px;border-radius:10px;background:rgba(8,12,28,.82);color:#fff;font-size:12px;font-weight:bold;border:1px solid #ffe27a66;line-height:1.35}
 #actL:empty{display:none}`;document.head.appendChild(st)}
 const ACT_HINT={plate:"依石碑上的符號順序（▲●◆■）踩上四塊踏板",lamps:"14 秒內走過去點亮四盞燈籠",orb:"啟動後 25 秒內碰到 8 顆光球",warp:"站上傳送石就會傳送到成對的另一顆"};
-function actCur(){for(const id of["lmGo","gim3Go","gim2Go","gimGo"]){const b=document.getElementById(id);if(b&&b.isConnected)return b}return null}
+function actCur(){for(const id of["isleGo","lmGo","gim3Go","gim2Go","gimGo"]){const b=document.getElementById(id);if(b&&b.isConnected)return b}return null}
 function actNearG(r){let b=null,bd=r;for(const g of(typeof GM!="undefined"?GM:[])){if(gmDone(g.i)&&g.k!="well")continue;const d=Math.hypot(g.x-OW.px,g.y-OW.py);if(d<bd){bd=d;b=g}}return b?{g:b,d:bd}:null}
 const actArrow=(dx,dy)=>"→↘↓↙←↖↑↗"[(Math.round(Math.atan2(dy,dx)/.7854)+8)%8];
 function actDo(){const b=actCur();if(b&&b.onclick){b.onclick();return}

@@ -37,4 +37,4 @@ window.devOn=k=>devToday().k==k;
 {const _gv=gmGive;gmGive=function(g,m){m=(m||1)*(devOn("gim")?1.5:1)*(devOn("gold")?1.4:1);return _gv.call(this,g,m)}}
 {const _x=addXp;addXp=function(m,n,L){if(devOn("xp")&&B&&B.kind=="wild")n*=2;return _x.call(this,m,n,L)}}
 {const _wf=wildFoe;wildFoe=function(i){const f=_wf.apply(this,arguments);if(devOn("shiny")&&!f.s&&Math.random()<.02)f.s=1;return f}}
-{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world")return;try{const e=devToday();c.save();c.font="bold 9px sans-serif";c.textAlign="right";c.lineWidth=2.5;c.strokeStyle="#000";const tx="今日活動 "+e.n;c.strokeText(tx,347,140);c.fillStyle="#ffd27a";c.fillText(tx,347,140);c.restore()}catch(x){}}}
+{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world")return;try{const e=devToday();c.save();c.font="bold 9px sans-serif";c.textAlign="left";c.lineWidth=2.5;c.strokeStyle="#000";const tx="今日活動 "+e.n+"・"+e.d;c.strokeText(tx,10,90);c.fillStyle="#ffd27a";c.fillText(tx,10,90);c.restore()}catch(x){}}}
