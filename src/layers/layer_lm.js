@@ -6,7 +6,7 @@ let lmFor=0;
 const lmPL=()=>typeof PL=="function"?PL():1;
 function lmFind(){if(!OW||!OW.T||lmFor==OWN)return;lmFor=OWN;const N=OWN,cx=N/2,cy=N/2,T=OW.T,ok=(x,y)=>{for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const t=T[(y+j)*N+x+i];if(t==null||OWB(t)||(t>=12&&t<=17))return false;if(Math.abs(i)<=2&&Math.abs(j)<=2){const h=o3G(x+i+.5,y+j+.5);if(!(h>O3WL+.35))return false}}return true};
   // 只保留一個洞窟（tile 18）：選離目標最近的，其他恢復成草地
-  const L=LMS[0],tx=Math.round(cx+L.off[0]),ty=Math.round(cy+L.off[1]);let best=null,bd=1e9;const dens=[];for(let i=0;i<N*N;i++)if(T[i]==18){const x=i%N,y=Math.floor(i/N);dens.push(i);const d=Math.hypot(x-tx,y-ty);if(d<bd){bd=d;best=i}}
+  const L=LMS[0],tx=Math.round(cx+L.off[0]),ty=Math.round(cy+L.off[1]);let best=null,bd=1e9;const dens=[];for(let i=0;i<N*N;i++)if(T[i]==18){const x=i%N,y=Math.floor(i/N);dens.push(i);const d=Math.hypot(x-tx,y-ty);if(d<bd&&d<40&&ok(x,y)){bd=d;best=i}}
   if(best==null){/* 沒有洞窟：自己找一塊平地放 */ const sp=lmSpot(tx,ty,ok,N);if(sp){T[sp[1]*N+sp[0]]=18;best=sp[1]*N+sp[0];dens.push(best)}}
   for(const i of dens)if(i!=best)T[i]=0;
   if(best!=null){L.x=best%N;L.y=Math.floor(best/N)}

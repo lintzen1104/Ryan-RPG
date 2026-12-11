@@ -112,3 +112,6 @@
 
 ## v150
 - `layer_wide.js`：橫拿手機時大世界畫面變寬。canvas 寬 = 704×比例（≤2.4），全域 `O3X`＝正方形區左右的延伸量；o3Draw 前 `setTransform(2,0,0,2,2*O3X,0)`，3D 場景往兩側延伸、HUD 仍畫在中間 352 正方形。layer_o3d.js 的 `0,0,W,W` 填色與 o.x 裁切已改成含 O3X；`o3Pos` 回傳值扣掉 O3X（用 r.height 換算）。其他用 #wc 位置的地方（教學 cvRect/cvBtn、互動鈕、☰）都要加 O3X。
+
+## v151
+- `layer_dacave.js`：極巨大冒險洞窟的地圖洞口（kind 20，o3SitePush 推入，畫在 tile 18 後方 1.2 格）：岩山、發光洞口＋能量漩渦（未解鎖時是封印線＋🔒）、水晶、火把、粒子、名稱。`layer_lm.js` 選洞窟時只選陸地（ok()），避免落在海上。
