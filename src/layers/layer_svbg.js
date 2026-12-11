@@ -50,3 +50,19 @@ function svBgUrl(bio,night){const key=bio+"_"+(night?1:0);if(SVBG[key])return SV
 {const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||h.indexOf("svS")<0)return h;
   try{const u=svBgUrl(B.svb||0,(OW.dk||0)>.08);const i=h.indexOf("<div class=sky"),j=h.indexOf("<div class=sh ");if(i<0||j<0)return h;
    return h.slice(0,i)+`<div style="position:absolute;inset:0;background:url(${u}) center/100% 100% no-repeat;image-rendering:pixelated"></div>`+h.slice(j)}catch(e){console.error(e);return h}}}
+// ===== 進場轉場＋丟球動畫 =====
+{const st=document.createElement("style");st.textContent=`
+#svTr{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
+#svTr i{position:absolute;left:0;right:0;height:12.5%;background:#05070f;transform:scaleX(0);animation:svTrI .45s ease-in forwards,svTrO .35s .75s ease-out forwards}
+#svTr i:nth-child(odd){transform-origin:left}#svTr i:nth-child(even){transform-origin:right}
+@keyframes svTrI{to{transform:scaleX(1)}}@keyframes svTrO{to{transform:scaleX(0)}}
+#svTr b{position:absolute;inset:0;background:#fff;opacity:0;animation:svTrF .5s forwards}@keyframes svTrF{0%,60%{opacity:0}10%,30%{opacity:.9}20%,40%{opacity:0}}
+.svS .tball{position:absolute;width:6%;aspect-ratio:1;border-radius:50%;border:2px solid #111;z-index:8;left:22%;top:66%;animation:svTB .7s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes svTB{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(260%,-620%) rotate(540deg)}100%{left:72%;top:42%;transform:rotate(1080deg)}}
+.svS .tball.shk{left:72%;top:42%;animation:svTS .5s 3 ease-in-out}
+@keyframes svTS{25%{transform:rotate(-25deg)}75%{transform:rotate(25deg)}}`;document.head.appendChild(st)}
+function svTrans(){const d=document.createElement("div");d.id="svTr";d.innerHTML="<b></b>"+Array.from({length:8},(_,k)=>`<i style="top:${k*12.5}%;animation-delay:${k*.03}s,${.75+k*.03}s"></i>`).join("");document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}
+{const _fs=fbStart;fbStart=function(w){const before=S;const r=_fs.apply(this,arguments);if(before=="world"&&S=="battle"&&B&&B.sv)svTrans();return r}}
+const SVBC={b:"linear-gradient(#e33 46%,#111 46% 54%,#fff 54%)",g:"linear-gradient(#36f 46%,#111 46% 54%,#fff 54%)",u:"linear-gradient(#222 46%,#111 46% 54%,#fff 54%)",m:"linear-gradient(#a3f 46%,#111 46% 54%,#fff 54%)"};
+{const _bl=ball;ball=function(k){if(B&&B.sv&&B.gmode==null&&G.balls[k]>0&&!B.svBusy){B.svBusy=1;const st=document.querySelector(".svS");if(st){const e=document.createElement("div");e.className="tball";e.style.background=SVBC[k]||SVBC.b;st.appendChild(e);const fs=st.querySelector(".spr:not(.pxm.me)");setTimeout(()=>{if(fs)fs.style.transition="transform .25s,opacity .25s",fs.style.transform="scale(.1)",fs.style.opacity="0";e.classList.add("shk")},700);
+      setTimeout(()=>{B.svBusy=0;_bl.call(this,k)},2200);return}B.svBusy=0}return _bl.apply(this,arguments)}}
