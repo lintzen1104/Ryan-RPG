@@ -152,3 +152,8 @@
 ## v160
 - `layer_raidx.js`：戰鬥 AUTO／×2（#btAux，設定存 localStorage `btaux`）。AUTO：橫向對戰從 `.mvgrid` 依文字「威力 N」×相剋（絕佳×2／不佳×0.5／沒有效果 0）挑最高；團體戰 `R.ph` cmd→先極巨化（.swdx）→mv 挑 `.swm`，捕捉階段交給玩家。×2：戰鬥中包裝 `window.setTimeout` 延遲減半。團體戰（.rd/.swp）橫拿全螢幕、指令面板浮在右下。
 - 特效素材：patch-gg/pixelfx（MIT，Leira PixelFX 的來源）已下載到雲端暫存檢視，但執行它的算繪工具被安全檢查擋下，尚未接入。
+
+## v161
+- `layer_colossus.js`：神域巨像（S=="colossus"，`colUi`；☰「對戰」第一項）。10 隻使用者提供設計圖的融合巨像 `CZ`（主圖 `col/<k>.webp`、招式插圖 `col/<k>_m<i>.webp`，由 /tmp 裁切腳本從設計圖切出）。每隻每週開放 3 天（`z.days`，依 getDay），每天 2 次（`G.ow.cz={d,t,w}`）。敵方 L=topL+30、hb=10、40% 連續行動；出招時全螢幕招式插圖切入 `czCut`。勝利 → 3 顆神域球各 15% 收服（`newMon` + `m.fm`/`m.cz`）。
+- 巨像以 FM 形態實作：`FM.push({id:0,k:"z",img})`，build.py 的 R 改 `spr` 讓有 `img` 的形態直接用該圖；`ie` 包裝讓地圖／競技場也用；載入時依 `m.cz` 校正 `m.fm` 索引。玩家收服的巨像招式威力上限 150。
+- `col/bg_{purple,gold,blue,crimson}.webp`：Blender（bpy，EEVEE）算繪的神域競技場背景（/tmp/col/bg.py＋bloom.py 後製）。sw.js 也快取 /col/。
