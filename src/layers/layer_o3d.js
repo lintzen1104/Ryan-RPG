@@ -20,7 +20,7 @@ function o3VH(i,j){const V=O3.V;i=o3cl(i,0,V-1);j=o3cl(j,0,V-1);return O3.hv[j*V
 function o3H(x,y){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,h=o3VH(i,j)*(1-a)*(1-b)+o3VH(i+1,j)*a*(1-b)+o3VH(i,j+1)*(1-a)*b+o3VH(i+1,j+1)*a*b;return h}
 function o3G(x,y){return Math.max(o3H(x,y),O3WL)}
 // ---------- 相機／投影 ----------
-function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6:0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
+function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6+(O3.alt||0):0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
   let cx=px+Math.sin(O3.yaw)*cp*d,cz=py+Math.cos(O3.yaw)*cp*d,cy=gy+sp*d;cy=Math.max(cy,o3G(cx,cz)+.7);
   let fx=px-cx,fy=gy-cy,fz=py-cz;const l=Math.hypot(fx,fy,fz);fx/=l;fy/=l;fz/=l;let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz);rx/=rl;rz/=rl;
   O3.cam={x:cx,y:cy,z:cz,fx,fy,fz,rx,rz,ux:-rz*fy,uy:rz*fx-rx*fz,uz:rx*fy}}
@@ -41,7 +41,7 @@ function o3Throw(){if(!G.team.length||O3.ball)return;if((G.balls[O3.bt]||0)<1){o
 function o3Roll(w,k){const f=w.f,id=f.id,cr=id==808?.6:LG.includes(id)?.03:EV[id]?.55:EV[id-1]&&!EV[id]?.25:.4,mult={b:1,g:1.6,u:2.2}[k]||1,unaware=!w.al;
   const p=k=="m"?1:Math.min(.95,cr*mult*(1.15+(unaware&&O3.sneak?.5:unaware?.2:0))*(1.2-.5*(f.hp/mh(f)))*(w.al?.8:1));return Math.random()<p}
 function o3Dir(sx,sy){const c=O3.cam,xx=(sx-O3W/2)/O3F,yy=(O3W*.56-sy)/O3F;let dx=c.fx+xx*c.rx+yy*c.ux,dy=c.fy+yy*c.uy,dz=c.fz+xx*c.rz+yy*c.uz;const l=Math.hypot(dx,dy,dz);return[dx/l,dy/l,dz/l]}
-function o3Vel(sx,sy){const d=o3Dir(sx,sy),c=O3.cam,px=OW.px,py=OW.py,st=[px,o3G(px,py)+1.3+(G.ow.m==2?1.6:0),py];let tp=null,bt=1.6;
+function o3Vel(sx,sy){const d=o3Dir(sx,sy),c=O3.cam,px=OW.px,py=OW.py,st=[px,o3G(px,py)+1.3+(G.ow.m==2?1.6+(O3.alt||0):0),py];let tp=null,bt=1.6;
   for(const w of OW.W){const wx=w.x-c.x,wy=o3G(w.x,w.y)+.6-c.y,wz=w.y-c.z,t=wx*d[0]+wy*d[1]+wz*d[2];if(t<1||t>O3.dist+16)continue;const dx=wx-d[0]*t,dy=wy-d[1]*t,dz=wz-d[2]*t,m=Math.hypot(dx,dy,dz);if(m<bt){bt=m;tp=[w.x,o3G(w.x,w.y)+.6,w.y]}}
   if(!tp)tp=[c.x+d[0]*16,c.y+d[1]*16,c.z+d[2]*16];
   let vx=tp[0]-st[0],vy=tp[1]-st[1],vz=tp[2]-st[2];const L=Math.hypot(vx,vy,vz)||1,sp=20,T=L/sp;return{st,v:[vx/L*sp,vy/L*sp+.5*5*T,vz/L*sp]}}
@@ -245,7 +245,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==17)o3Glint(c,a,t,night,fog);
   else if(k==11){const b=a,bp=b.pos,col=o3Ball(b.k)[0];o3P(bp[0],bp[1],bp[2],o);if(o.z<0)return;const r=Math.max(3,.2*o.k);c.save();c.translate(o.x,o.y);c.rotate(b.t*14);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(-r,-r*.1,r*2,r*.2);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.3,0,6.283);c.fill();c.restore();if(b.sh>0){c.fillStyle="rgba(255,255,255,"+b.sh+")";c.beginPath();c.arc(o.x,o.y,r*3,0,6.283);c.fill()}}}
 function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving&&!(G.ow.m),an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);
-  let lift=rd==2?1.5+Math.sin(t*3)*.12:0,rideH=0;
+  let lift=rd==2?1.5+(O3.alt||0)+Math.sin(t*3)*.12:0,rideH=0;
   if(rd==2)o3Shadow(c,px,py,.55,.28);else o3Shadow(c,px,py,.45,.3);
   if(rd==1){const q=(t*1.5)%1;o3P(px,gy,py,o);if(o.z>0){c.strokeStyle="rgba(255,255,255,"+(.7-q*.6)+")";c.lineWidth=1.5;c.beginPath();c.ellipse(o.x,o.y,(.7+q*.8)*o.k,(.7+q*.8)*o.k*.38,0,0,6.283);c.stroke()}}
   if(cs[3]){o3P(px,gy+lift+.7,py,o);if(o.z>0){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,.9*o.k);g.addColorStop(0,cs[3]+"88");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,.9*o.k,0,6.283);c.fill()}}

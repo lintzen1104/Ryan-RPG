@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=161;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=162;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -4925,7 +4925,7 @@ function o3VH(i,j){const V=O3.V;i=o3cl(i,0,V-1);j=o3cl(j,0,V-1);return O3.hv[j*V
 function o3H(x,y){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,h=o3VH(i,j)*(1-a)*(1-b)+o3VH(i+1,j)*a*(1-b)+o3VH(i,j+1)*(1-a)*b+o3VH(i+1,j+1)*a*b;return h}
 function o3G(x,y){return Math.max(o3H(x,y),O3WL)}
 // ---------- 相機／投影 ----------
-function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6:0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
+function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6+(O3.alt||0):0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
   let cx=px+Math.sin(O3.yaw)*cp*d,cz=py+Math.cos(O3.yaw)*cp*d,cy=gy+sp*d;cy=Math.max(cy,o3G(cx,cz)+.7);
   let fx=px-cx,fy=gy-cy,fz=py-cz;const l=Math.hypot(fx,fy,fz);fx/=l;fy/=l;fz/=l;let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz);rx/=rl;rz/=rl;
   O3.cam={x:cx,y:cy,z:cz,fx,fy,fz,rx,rz,ux:-rz*fy,uy:rz*fx-rx*fz,uz:rx*fy}}
@@ -4946,7 +4946,7 @@ function o3Throw(){if(!G.team.length||O3.ball)return;if((G.balls[O3.bt]||0)<1){o
 function o3Roll(w,k){const f=w.f,id=f.id,cr=id==808?.6:LG.includes(id)?.03:EV[id]?.55:EV[id-1]&&!EV[id]?.25:.4,mult={b:1,g:1.6,u:2.2}[k]||1,unaware=!w.al;
   const p=k=="m"?1:Math.min(.95,cr*mult*(1.15+(unaware&&O3.sneak?.5:unaware?.2:0))*(1.2-.5*(f.hp/mh(f)))*(w.al?.8:1));return Math.random()<p}
 function o3Dir(sx,sy){const c=O3.cam,xx=(sx-O3W/2)/O3F,yy=(O3W*.56-sy)/O3F;let dx=c.fx+xx*c.rx+yy*c.ux,dy=c.fy+yy*c.uy,dz=c.fz+xx*c.rz+yy*c.uz;const l=Math.hypot(dx,dy,dz);return[dx/l,dy/l,dz/l]}
-function o3Vel(sx,sy){const d=o3Dir(sx,sy),c=O3.cam,px=OW.px,py=OW.py,st=[px,o3G(px,py)+1.3+(G.ow.m==2?1.6:0),py];let tp=null,bt=1.6;
+function o3Vel(sx,sy){const d=o3Dir(sx,sy),c=O3.cam,px=OW.px,py=OW.py,st=[px,o3G(px,py)+1.3+(G.ow.m==2?1.6+(O3.alt||0):0),py];let tp=null,bt=1.6;
   for(const w of OW.W){const wx=w.x-c.x,wy=o3G(w.x,w.y)+.6-c.y,wz=w.y-c.z,t=wx*d[0]+wy*d[1]+wz*d[2];if(t<1||t>O3.dist+16)continue;const dx=wx-d[0]*t,dy=wy-d[1]*t,dz=wz-d[2]*t,m=Math.hypot(dx,dy,dz);if(m<bt){bt=m;tp=[w.x,o3G(w.x,w.y)+.6,w.y]}}
   if(!tp)tp=[c.x+d[0]*16,c.y+d[1]*16,c.z+d[2]*16];
   let vx=tp[0]-st[0],vy=tp[1]-st[1],vz=tp[2]-st[2];const L=Math.hypot(vx,vy,vz)||1,sp=20,T=L/sp;return{st,v:[vx/L*sp,vy/L*sp+.5*5*T,vz/L*sp]}}
@@ -5150,7 +5150,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==17)o3Glint(c,a,t,night,fog);
   else if(k==11){const b=a,bp=b.pos,col=o3Ball(b.k)[0];o3P(bp[0],bp[1],bp[2],o);if(o.z<0)return;const r=Math.max(3,.2*o.k);c.save();c.translate(o.x,o.y);c.rotate(b.t*14);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(-r,-r*.1,r*2,r*.2);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.3,0,6.283);c.fill();c.restore();if(b.sh>0){c.fillStyle="rgba(255,255,255,"+b.sh+")";c.beginPath();c.arc(o.x,o.y,r*3,0,6.283);c.fill()}}}
 function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving&&!(G.ow.m),an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);
-  let lift=rd==2?1.5+Math.sin(t*3)*.12:0,rideH=0;
+  let lift=rd==2?1.5+(O3.alt||0)+Math.sin(t*3)*.12:0,rideH=0;
   if(rd==2)o3Shadow(c,px,py,.55,.28);else o3Shadow(c,px,py,.45,.3);
   if(rd==1){const q=(t*1.5)%1;o3P(px,gy,py,o);if(o.z>0){c.strokeStyle="rgba(255,255,255,"+(.7-q*.6)+")";c.lineWidth=1.5;c.beginPath();c.ellipse(o.x,o.y,(.7+q*.8)*o.k,(.7+q*.8)*o.k*.38,0,0,6.283);c.stroke()}}
   if(cs[3]){o3P(px,gy+lift+.7,py,o);if(o.z>0){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,.9*o.k);g.addColorStop(0,cs[3]+"88");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,.9*o.k,0,6.283);c.fill()}}
@@ -7190,6 +7190,50 @@ setTimeout(function chk(){try{if(!G||!G.mons)return setTimeout(chk,800);if(mgNee
 setInterval(()=>{try{if(!G||!G.ow||G.ow.g3m||!G.team||!G.team.length)return;const o=typeof owMo=="function"?owMo():G.ow;o.mt=o.mt||[];o.pk=o.pk||{};const add=[];
   for(const [id,k] of[[77,0],[130,1],[142,2]]){if(!o.mt.includes(id)){o.mt.push(id);add.push(N[id-1])}if(o.pk[k]==null)o.pk[k]=id}o.rf=1;o.gf=1;o.g3m=1;save();
   if(add.length)try{owMsg("🎁 獲得坐騎："+add.join("、")+"（陸／水／空各一隻，底部「騎乘切換」）")}catch(e){}}catch(e){}},1500);
+
+// ===== v162：Blender 野外對戰場景、飛行高度（浮島要飛高才能降落）、神域巨像進度系統 =====
+// ---------- 1. 橫向對戰：Blender 3D 場景（bio/<kind>.webp），夜晚用濾鏡 ----------
+const BIOK=["grass","autumn","desert","snow","volcano","swamp","sakura","crystal","beach"],BIOB=location.pathname.replace(/[^/]*$/,"")+"bio/";
+{const st=document.createElement("style");st.textContent=`.svS .b3d{position:absolute;inset:0;background:center/cover no-repeat;z-index:0}
+.svS.has3d>div[style*="pixelated"]{display:none}
+.svS.has3d>div[style*="z-index:5"]{display:none}
+.svS.has3d .spr img.px{filter:drop-shadow(0 4px 2px rgba(0,0,0,.35)) drop-shadow(0 0 1px rgba(0,0,0,.6))}`;document.head.appendChild(st)}
+{const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||B.cz||h.indexOf("svS")<0)return h;try{const k=BIOK[B.svb||0]||"grass",n=(OW.dk||0)>.08;let i=h.indexOf('<div class="svS');if(i<0)i=h.indexOf("<div class=svS");if(i<0)return h;const j=h.indexOf(">",i);
+  const open=h.slice(i,j).replace("svS","svS has3d");return h.slice(0,i)+open+`><div class=b3d style="background-image:url(${BIOB}${k}.webp);${n?"filter:brightness(.6) saturate(.75)":""}"></div>${n?`<div class=b3d style="background:linear-gradient(rgba(10,20,70,.45),rgba(10,20,60,.25));mix-blend-mode:multiply"></div>`:""}`+h.slice(j+1)}catch(e){return h}}}
+// ---------- 2. 飛行高度 ----------
+O3.alt=0;let altV=0;
+{const st=document.createElement("style");st.textContent=`#altW{position:fixed;z-index:61;display:flex;flex-direction:column;gap:6px;align-items:center}
+#altW button{width:46px;height:46px;border-radius:50%;margin:0;padding:0;font-size:20px;border:2px solid #9ae8ff;background:radial-gradient(circle at 40% 35%,#6ad0ff,#1a5a9a);color:#fff;box-shadow:0 3px 10px #0008}
+#altW b{font:bold 11px sans-serif;color:#fff;text-shadow:0 1px 2px #000;background:#0008;border-radius:8px;padding:2px 6px}`;document.head.appendChild(st)}
+let altW=null;const ALT_MAX=7;
+setInterval(()=>{try{const fly=S=="world"&&G.ow&&G.ow.m==2&&!document.querySelector(".mnp")&&!document.getElementById("gimOv");if(!(G.ow&&G.ow.m==2))O3.alt=Math.max(0,(O3.alt||0)-.4);
+  if(!fly){if(altW){altW.remove();altW=null}return}
+  if(!altW){altW=document.createElement("div");altW.id="altW";altW.innerHTML='<button id=altU>⬆</button><b id=altT></b><button id=altD>⬇</button>';document.body.appendChild(altW);
+   const hold=(id,v)=>{const b=altW.querySelector(id);b.addEventListener("pointerdown",e=>{e.preventDefault();altV=v});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>altV=0))};hold("#altU",1);hold("#altD",-1)}
+  O3.alt=Math.max(0,Math.min(ALT_MAX,(O3.alt||0)+altV*.35));const c=document.getElementById("wc");if(c){const r=c.getBoundingClientRect();altW.style.left=(r.left+(O3X/352+.04)*r.height)+"px";altW.style.top=(r.top+r.height*.36)+"px"}
+  altW.querySelector("#altT").textContent="高度 "+Math.round(O3.alt*10)+"m"}catch(e){}},50);
+addEventListener("keydown",e=>{if(S=="world"&&G.ow&&G.ow.m==2){if(e.key=="r"||e.key=="R")altV=1;if(e.key=="f"||e.key=="F")altV=-1}});addEventListener("keyup",e=>{if("rRfF".includes(e.key))altV=0});
+// 高空雲層
+{const _h=owHud;owHud=function(c,tm){try{const a=O3.alt||0;if(S=="world"&&a>2.5){const t=performance.now()/1000,k=Math.min(1,(a-2.5)/3);c.save();for(let i=0;i<7;i++){const x=((i*97+t*22)%(420))-40-O3X,y=40+((i*53)%260);c.fillStyle=`rgba(255,255,255,${.18*k})`;c.beginPath();c.ellipse(x,y,60,14,0,0,6.283);c.fill()}c.restore()}}catch(e){}_h.apply(this,arguments)}}
+// 浮島：高度要夠才能降落
+{const need=s=>Math.max(1.5,s.h-2.6);let tk=0;setInterval(()=>{try{const b=document.getElementById("isleGo");if(!b||typeof ISL=="undefined")return;const s=ISL.find(q=>q.x!=null&&Math.hypot(q.x-OW.px,q.y-OW.py)<4);if(!s||G.ow.m!=2||PL()<s.lv)return;
+  if((O3.alt||0)<need(s)){b.textContent=`☁️ ${s.n} 在上空——按 ⬆ 爬升到 ${Math.round(need(s)*10)}m 才能降落（目前 ${Math.round((O3.alt||0)*10)}m）`;b.style.opacity=.6;b.onclick=()=>owMsg(`☁️ 再飛高一點！需要 ${Math.round(need(s)*10)}m`)}}catch(e){}},120)}
+// ---------- 3. 神域巨像：最佳戰績、傷害里程碑、神域之證（保底收服） ----------
+const CZMS=[[.25,"星之砂 ×3000",()=>{if(G.ss)G.ss.sd+=3000}],[.5,"祈願碎片 +0.5、神域之證 +1",()=>{G.ow.wf=Math.round(((G.ow.wf||0)+.5)*10)/10;G.ow.czp=(G.ow.czp||0)+1}],[.75,"$1,000,000、神域之證 +2",()=>{G.money+=1e6;G.ow.czp=(G.ow.czp||0)+2}]],CZP_NEED=10;
+function czRec(k,f){try{const pct=Math.max(0,Math.min(1,1-Math.max(0,f.hp)/mh(f))),o=G.ow;o.czb=o.czb||{};o.czm=o.czm||{};const prev=o.czb[k]||0;if(pct>prev)o.czb[k]=pct;const got=o.czm[k]=o.czm[k]||[],msg=[];
+  CZMS.forEach(([p,n,fn],i)=>{if(pct>=p&&!got.includes(i)){got.push(i);fn();msg.push(`${Math.round(p*100)}%：${n}`)}});save();
+  const t=`📊 本次對巨像造成 ${Math.round(pct*100)}% 傷害（最佳 ${Math.round(o.czb[k]*100)}%）`+(msg.length?`　🎖️ 里程碑獎勵：${msg.join("；")}`:"");if(B&&B.log)B.log.push(t)}catch(e){}}
+{const _l=lose;lose=function(){if(B&&B.cz&&!B.czr){B.czr=1;czRec(B.cz,B.foes[0])}return _l.apply(this,arguments)}}
+{const _r=run;run=function(){if(B&&B.cz&&!B.czr){B.czr=1;czRec(B.cz,B.foes[0])}return _r.apply(this,arguments)}}
+{const _w=win;win=function(){if(B&&B.cz&&!B.czr){B.czr=1;const f=B.foes[0];f.hp=0;czRec(B.cz,f);G.ow.czp=(G.ow.czp||0)+3}return _w.apply(this,arguments)}}
+function czPity(k){const z=czBy(k),o=G.ow;if((o.czp||0)<CZP_NEED){M=`神域之證不足（需要 ${CZP_NEED}，目前 ${o.czp||0}）`;return draw()}if(!((czG().w||{})[k]>0)&&!(o.czb&&o.czb[k]>=1)){M="必須至少擊敗過這隻巨像一次";return draw()}
+  o.czp-=CZP_NEED;const mm=newMon(z.id,Math.min(LM,Math.max(60,topL())));mm.fm=z.fm;mm.cz=z.k;mm.hp=mh(mm);save();M=`🌌 以神域之證締結契約：${z.n} 成為你的夥伴！`;draw()}
+{const _u=colUi;colUi=function(){let h=_u.apply(this,arguments);try{const o=G.ow;o.czb=o.czb||{};const head=`<div class=card style="border-color:#ffd34a"><b>🎖️ 神域之證 ${o.czp||0}／${CZP_NEED}</b><br><small>打倒巨像 +3；單場傷害達 50%／75% 里程碑各給 1／2 枚（每隻各一次）。集滿 ${CZP_NEED} 枚可以和「曾擊敗過」的巨像締結契約，必定收服。<br>每隻巨像的傷害里程碑：25% 星之砂 3000・50% 祈願碎片 +0.5・75% $1,000,000。</small></div>`;
+  h=h.replace('</small></div>',"</small></div>"+head);
+  for(const z of CZ){const b=o.czb[z.k]||0,won=(czG().w||{})[z.k]>0||b>=1,i=h.indexOf(`<b style="color:${z.c};font-size:16px">${z.n}</b>`);if(i<0)continue;const j=h.indexOf("<div class=czdays>",i);if(j<0)continue;
+   h=h.slice(0,j)+`<div style="margin:4px 0"><div style="height:6px;border-radius:3px;background:#0008;overflow:hidden"><i style="display:block;height:100%;width:${b*100}%;background:linear-gradient(90deg,${z.c},#fff)"></i></div><small>最佳戰績 ${Math.round(b*100)}%${won?" ・🏆 已擊敗":""}</small>${won&&(o.czp||0)>=CZP_NEED?bt("📜 締結契約（神域之證 ×"+CZP_NEED+"）",`czPity('${z.k}')`,0,"pri"):""}</div>`+h.slice(j)}}catch(e){}return h}}
+// 擊敗紀錄要永久保存（czG 每日重設的 w 改存到 G.ow.czw）
+{const _w=win;win=function(){const k=B&&B.cz;const r=_w.apply(this,arguments);if(k){G.ow.czw=G.ow.czw||{};G.ow.czw[k]=(G.ow.czw[k]||0)+1;G.ow.czb=G.ow.czb||{};G.ow.czb[k]=1}return r}}
 
 // ===== 橫拿手機：大世界畫面變寬（3D 場景左右延伸，HUD 留在中間的正方形區） =====
 {const st=document.createElement("style");st.textContent=`@media (orientation:landscape) and (max-height:600px){

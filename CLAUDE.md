@@ -157,3 +157,10 @@
 - `layer_colossus.js`：神域巨像（S=="colossus"，`colUi`；☰「對戰」第一項）。10 隻使用者提供設計圖的融合巨像 `CZ`（主圖 `col/<k>.webp`、招式插圖 `col/<k>_m<i>.webp`，由 /tmp 裁切腳本從設計圖切出）。每隻每週開放 3 天（`z.days`，依 getDay），每天 2 次（`G.ow.cz={d,t,w}`）。敵方 L=topL+30、hb=10、40% 連續行動；出招時全螢幕招式插圖切入 `czCut`。勝利 → 3 顆神域球各 15% 收服（`newMon` + `m.fm`/`m.cz`）。
 - 巨像以 FM 形態實作：`FM.push({id:0,k:"z",img})`，build.py 的 R 改 `spr` 讓有 `img` 的形態直接用該圖；`ie` 包裝讓地圖／競技場也用；載入時依 `m.cz` 校正 `m.fm` 索引。玩家收服的巨像招式威力上限 150。
 - `col/bg_{purple,gold,blue,crimson}.webp`：Blender（bpy，EEVEE）算繪的神域競技場背景（/tmp/col/bg.py＋bloom.py 後製）。sw.js 也快取 /col/。
+
+## v162
+- `layer_v162.js`：
+  - 野外橫向對戰改用 Blender 算繪的 3D 生態區場景 `bio/<kind>.webp`（`BIOK` 對應 `B.svb` 0–8：grass autumn desert snow volcano swamp sakura crystal beach；腳本 src/tools/biome/）；夜晚用濾鏡＋藍色 multiply 疊層；隱藏像素背景與 svFrame 框景。巨像戰（B.cz）不套用。
+  - 飛行高度 `O3.alt`（0–7，⬆⬇ 鈕 #altW 或 R/F 鍵），layer_o3d.js 的相機／玩家高度加上 O3.alt；高空時 HUD 雲層。浮島降落需要高度 ≥ `s.h-2.6`（覆寫 #isleGo 文字與 onclick）。
+  - 神域巨像進度：每場（勝／敗／逃跑）記錄傷害比例 `G.ow.czb[k]`，傷害里程碑 25/50/75%（`G.ow.czm[k]`，每隻各一次），神域之證 `G.ow.czp`（擊敗 +3、50%/75% 里程碑 +1/+2），集滿 10 枚可對「擊敗過」的巨像締結契約必定收服（`czPity`）。永久擊敗紀錄 `G.ow.czw`。
+- sw.js 也快取 /bio/。
