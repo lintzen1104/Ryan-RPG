@@ -90,7 +90,7 @@ const css=document.createElement("style");css.textContent=`
 .lkc button{margin:3px 0 0;padding:6px 14px;font-size:13px}
 `;document.head.appendChild(css);
 const MENU=[
- ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌋 極巨大冒險","go('da')"],["🌐 3D 競技場","go('a3')"],["🌀 傳送門","go('gate')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
+ ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌀 傳送門","go('gate')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
  ["⚔️","對戰",[["訓練家對戰","trainer()"],["道館","go('gym')"],["連線對戰","go('lk')"]]],
  ["🎒","隊伍與補給",[["隊伍／寄放","go('box')"],["背包","go('bag')"],["商店","go('shop')"],["抽寶可夢","go('gacha')"],["⚡ 極巨化","go('owdx')"],["🧬 寶可夢合體","go('fuse')"],["🏠 隊伍總覽","mHome()"]]],
  ["👗","造型",[["角色／造型抽獎","go('owcos')"],["🏇 騎乘抽獎","go('owride')"]]],
@@ -105,7 +105,7 @@ const mBadge=(g)=>g==4?(typeof qBadge=="function"?qBadge():""):"";
 const menuHtml=()=>MENU.map((g,i)=>`<div class="mng${MG===i?" open":""}"><button class=mnh onclick="mGrp(${i})"><span class=ic>${g[0]}</span>${g[1]}<span class=ch>▶</span></button><div class=mns>${g[2].filter(b=>!b[2]||b[2]()).map(b=>`<button onclick="mGo(${JSON.stringify(b[1]).replace(/"/g,"&quot;")})">${b[0]}</button>`).join("")}</div></div>`).join("");
 world=function(){G.ow=G.ow||{};mig();const[l,x,n]=owPg();
  return`<div class=wv><canvas id=wc width=704 height=704 style="width:100%;display:block;touch-action:none"></canvas><button class="mnb${MN?" on":""}" onclick="mOpen()" aria-label="選單">${MN?"✕":"☰"}</button>${MN?`<div class=mnp>${menuHtml()}</div>`:""}</div>`
- +`<div class=log id=wm style="margin-top:6px;min-height:22px">按住螢幕拖曳搖桿移動。碰到野生寶可夢開戰；🌋紫紅光柱是極巨洞窟；偶爾會出現體型 5 倍的 👑擬王種，打贏可得祈願碎片。</div>`
+ +`<div class=log id=wm style="margin-top:6px;min-height:22px">用下方搖桿移動。左上角列出了「極巨大冒險洞窟」與「3D 競技場」的座標（部分要等級才開放），自己去找吧！碰到野生寶可夢開戰；偶爾會出現體型 5 倍的 👑擬王種，打贏可得祈願碎片。</div>`
  +`<div class=chips style="margin:6px 0 0"><span class="chip gold" id=wi>💰 $${G.money}</span><span class=chip>🎖️ Lv${l}（${x}/${n}）</span><span class=chip>🌟 ${(G.ow.wf||0).toFixed(1)}</span><span class=chip>${stTxt()}</span></div>`
  +`<div class=dock><button onclick="owRide()"><span class=ic>🚶</span>騎乘切換</button><button class=hl onclick="heal()"><span class=ic>🏥</span>寶可夢中心</button><button class=gd onclick="go('owdx')"><span class=ic>⚡</span>極巨化</button>${G.xk&&G.xk.k4?`<button onclick="OW.ret=1;tower()"><span class=ic>🗼</span>試煉之塔</button>`:""}<button onclick="G.ow.x=G.ow.y=OWN/2+.5;draw()"><span class=ic>🏠</span>傳回城鎮</button></div>`};
 // 返回主畫面一律回到地圖（除非明確要看隊伍總覽）

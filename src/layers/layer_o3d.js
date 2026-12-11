@@ -237,6 +237,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==14)o3Site(c,a,t,night,fog);
   else if(k==15)o3Decor(c,a,t,night,fog);
   else if(k==16)o3DenFar(c,a,t,night,fog);
+  else if(k==17)o3LmFar(c,a,t,night,fog);
   else if(k==17)o3Glint(c,a,t,night,fog);
   else if(k==11){const b=a,bp=b.pos,col=o3Ball(b.k)[0];o3P(bp[0],bp[1],bp[2],o);if(o.z<0)return;const r=Math.max(3,.2*o.k);c.save();c.translate(o.x,o.y);c.rotate(b.t*14);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(-r,-r*.1,r*2,r*.2);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.3,0,6.283);c.fill();c.restore();if(b.sh>0){c.fillStyle="rgba(255,255,255,"+b.sh+")";c.beginPath();c.arc(o.x,o.y,r*3,0,6.283);c.fill()}}}
 function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving&&!(G.ow.m),an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);

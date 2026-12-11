@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=138;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=139;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -5131,6 +5131,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==14)o3Site(c,a,t,night,fog);
   else if(k==15)o3Decor(c,a,t,night,fog);
   else if(k==16)o3DenFar(c,a,t,night,fog);
+  else if(k==17)o3LmFar(c,a,t,night,fog);
   else if(k==17)o3Glint(c,a,t,night,fog);
   else if(k==11){const b=a,bp=b.pos,col=o3Ball(b.k)[0];o3P(bp[0],bp[1],bp[2],o);if(o.z<0)return;const r=Math.max(3,.2*o.k);c.save();c.translate(o.x,o.y);c.rotate(b.t*14);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(-r,-r*.1,r*2,r*.2);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.3,0,6.283);c.fill();c.restore();if(b.sh>0){c.fillStyle="rgba(255,255,255,"+b.sh+")";c.beginPath();c.arc(o.x,o.y,r*3,0,6.283);c.fill()}}}
 function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving&&!(G.ow.m),an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);
@@ -5531,7 +5532,7 @@ function o3Dm(m){return m&&m.dx>Date.now()?1:0}
 {const _i=o3Init;o3Init=function(){const had=!!O3.hv;_i();if(had)return;const N=OWN,L=[];for(let i=0;i<N*N;i++)if(OW.T[i]==18)L.push({x:i%N+.5,y:Math.floor(i/N)+.5});O3.dens=L}}
 {const _p=o3SitePush;o3SitePush=function(push,o,px,py){_p(push,o,px,py);const L=O3.dens;if(!L)return;for(const d of L){const r=Math.hypot(d.x-px,d.y-py);if(r<=O3R*.9||r>48)continue;o3P(d.x,o3G(d.x,d.y),d.y,o);if(o.z>0)push(o.z,16,d)}}}
 function o3DenFar(c,d,t,night,fog){const o={},o2={},gy=o3G(d.x,d.y);o3P(d.x,gy,d.y,o);o3P(d.x,gy+26,d.y,o2);if(o.z<0||o2.z<0)return;const dd=o3Fd(o.z),w=.6*o.k,p=.7+.3*Math.sin(t*2.4+d.x),g=c.createLinearGradient(0,o2.y,0,o.y);g.addColorStop(0,"rgba(255,70,190,0)");g.addColorStop(1,"rgba(255,90,200,"+(.55*p)+")");c.fillStyle=g;c.fillRect(o.x-w,o2.y,w*2,o.y-o2.y);c.fillStyle="rgba(255,210,245,"+(.35*p)+")";c.fillRect(o.x-w*.3,o2.y,w*.6,o.y-o2.y)}
-{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!O3.dens)return;try{c.save();c.fillStyle="#ff5ac8";c.strokeStyle="#000";c.lineWidth=.6;for(const d of O3.dens){c.beginPath();c.arc(248+d.x*96/OWN,8+d.y*96/OWN,1.6,0,6.283);c.fill()}c.font="bold 9px sans-serif";c.textAlign="right";c.lineWidth=2.5;c.strokeStyle="#000";c.strokeText("🌋 極巨洞窟 "+O3.dens.length+"（粉紅光柱）",347,128);c.fillStyle="#ffb0e8";c.fillText("🌋 極巨洞窟 "+O3.dens.length+"（粉紅光柱）",347,128);c.restore()}catch(e){}}}
+{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!O3.dens)return;try{c.save();c.fillStyle="#ff5ac8";c.strokeStyle="#000";c.lineWidth=.6;for(const d of O3.dens){c.beginPath();c.arc(248+d.x*96/OWN,8+d.y*96/OWN,1.6,0,6.283);c.fill()}c.restore()}catch(e){}}}
 // 戰鬥中一鍵極巨化（需有極巨能量與具極巨資格的寶可夢）
 {const _t=o3FbTap;o3FbTap=function(x,y){const b=O3.fb;if(b){const m=G.mons[b.u];if(m&&m.da&&!o3Dm(m)&&(G.items.mx||0)>0&&x>=138&&x<=162&&y>=120&&y<=146){G.items.mx--;m.dx=Date.now()+36e5;m.hp=mh(m);const mv=o3Mv({m,dm:1});b.mv=mv;b.cd=mv.map(_=>0);b.mx=mv.map(q=>1.3+q[2]/75);for(let k=0;k<40;k++)o3Pt(O3.cp.x,o3G(O3.cp.x,O3.cp.y)+1,O3.cp.y,"#ff5a8a",4);owMsg(`⚡ <b>${nm(m)}</b> 極巨化了！（1 小時）`);return 1}}return _t(x,y)}}
 {const _h=o3Hud;o3Hud=function(c,t){_h(c,t);try{const b=O3.fb;if(!b)return;const m=G.mons[b.u];if(m&&m.da&&!o3Dm(m)&&(G.items.mx||0)>0){c.fillStyle="rgba(255,60,110,.85)";c.fillRect(138,120,24,26);c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(138,120,24,26);c.font="14px sans-serif";c.textAlign="center";c.fillStyle="#fff";c.fillText("⚡",150,138);c.font="7px sans-serif";c.fillText("極巨化",150,145)}}catch(e){}}}
@@ -5959,7 +5960,7 @@ const css=document.createElement("style");css.textContent=`
 .lkc button{margin:3px 0 0;padding:6px 14px;font-size:13px}
 `;document.head.appendChild(css);
 const MENU=[
- ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌋 極巨大冒險","go('da')"],["🌐 3D 競技場","go('a3')"],["🌀 傳送門","go('gate')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
+ ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌀 傳送門","go('gate')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
  ["⚔️","對戰",[["訓練家對戰","trainer()"],["道館","go('gym')"],["連線對戰","go('lk')"]]],
  ["🎒","隊伍與補給",[["隊伍／寄放","go('box')"],["背包","go('bag')"],["商店","go('shop')"],["抽寶可夢","go('gacha')"],["⚡ 極巨化","go('owdx')"],["🧬 寶可夢合體","go('fuse')"],["🏠 隊伍總覽","mHome()"]]],
  ["👗","造型",[["角色／造型抽獎","go('owcos')"],["🏇 騎乘抽獎","go('owride')"]]],
@@ -5974,7 +5975,7 @@ const mBadge=(g)=>g==4?(typeof qBadge=="function"?qBadge():""):"";
 const menuHtml=()=>MENU.map((g,i)=>`<div class="mng${MG===i?" open":""}"><button class=mnh onclick="mGrp(${i})"><span class=ic>${g[0]}</span>${g[1]}<span class=ch>▶</span></button><div class=mns>${g[2].filter(b=>!b[2]||b[2]()).map(b=>`<button onclick="mGo(${JSON.stringify(b[1]).replace(/"/g,"&quot;")})">${b[0]}</button>`).join("")}</div></div>`).join("");
 world=function(){G.ow=G.ow||{};mig();const[l,x,n]=owPg();
  return`<div class=wv><canvas id=wc width=704 height=704 style="width:100%;display:block;touch-action:none"></canvas><button class="mnb${MN?" on":""}" onclick="mOpen()" aria-label="選單">${MN?"✕":"☰"}</button>${MN?`<div class=mnp>${menuHtml()}</div>`:""}</div>`
- +`<div class=log id=wm style="margin-top:6px;min-height:22px">按住螢幕拖曳搖桿移動。碰到野生寶可夢開戰；🌋紫紅光柱是極巨洞窟；偶爾會出現體型 5 倍的 👑擬王種，打贏可得祈願碎片。</div>`
+ +`<div class=log id=wm style="margin-top:6px;min-height:22px">用下方搖桿移動。左上角列出了「極巨大冒險洞窟」與「3D 競技場」的座標（部分要等級才開放），自己去找吧！碰到野生寶可夢開戰；偶爾會出現體型 5 倍的 👑擬王種，打贏可得祈願碎片。</div>`
  +`<div class=chips style="margin:6px 0 0"><span class="chip gold" id=wi>💰 $${G.money}</span><span class=chip>🎖️ Lv${l}（${x}/${n}）</span><span class=chip>🌟 ${(G.ow.wf||0).toFixed(1)}</span><span class=chip>${stTxt()}</span></div>`
  +`<div class=dock><button onclick="owRide()"><span class=ic>🚶</span>騎乘切換</button><button class=hl onclick="heal()"><span class=ic>🏥</span>寶可夢中心</button><button class=gd onclick="go('owdx')"><span class=ic>⚡</span>極巨化</button>${G.xk&&G.xk.k4?`<button onclick="OW.ret=1;tower()"><span class=ic>🗼</span>試煉之塔</button>`:""}<button onclick="G.ow.x=G.ow.y=OWN/2+.5;draw()"><span class=ic>🏠</span>傳回城鎮</button></div>`};
 // 返回主畫面一律回到地圖（除非明確要看隊伍總覽）
@@ -6186,6 +6187,35 @@ function gateUi(){const g=gateOwn(),o=G.ow,lv=typeof PL=="function"?PL():1,ok=lv
 function gateSet(i){const g=gateOwn(),o=G.ow;if(!gateOpen())return;const s=g.s[i];if(s){if(G.money<GATE_RESET){M="金錢不足";return draw()}G.money-=GATE_RESET}let nm="";try{nm=(typeof owPg=="function"?"":"")}catch(e){}g.s[i]=[Math.round(o.x),Math.round(o.y),new Date().toLocaleDateString()];M=`📍 傳送門 ${"①②③④⑤"[i]} 已設定在 (${g.s[i][0]}, ${g.s[i][1]})`;draw()}
 function gateGo(i){const g=gateOwn(),s=g.s[i];if(!s||!gateOpen())return;G.ow.x=s[0]+.5;G.ow.y=s[1]+.5;try{if(typeof owReloc=="function")owReloc()}catch(e){}go("world");try{owMsg("🌀 傳送完成！")}catch(e){}}
 function gateBuy(i){const g=gateOwn();if(i<GATE_FREE||g.b>=i-GATE_FREE+1||(i>GATE_FREE&&g.b<i-GATE_FREE)||G.money<GATE_BUY[i])return;G.money-=GATE_BUY[i];g.b=i-GATE_FREE+1;M=`🌀 購買了傳送門 ${"①②③④⑤"[i]}`;draw()}
+
+// ===== 地圖地標：極巨大冒險洞窟（地圖唯一一處）、3D 競技場。玩家要自己到地圖上找；座標顯示在畫面上方，部分要等級才開放 =====
+const LMS=[
+ {id:"da",n:"極巨大冒險洞窟",ic:"🌋",c:[255,90,200],hex:"#ff6ad0",lv:25,off:[78,-62]},
+ {id:"a3",n:"3D 競技場",ic:"🏟️",c:[90,200,255],hex:"#6ad0ff",lv:8,off:[-72,70]}];
+let lmFor=0;
+const lmPL=()=>typeof PL=="function"?PL():1;
+function lmFind(){if(!OW||!OW.T||lmFor==OWN)return;lmFor=OWN;const N=OWN,cx=N/2,cy=N/2,T=OW.T,ok=(x,y)=>{for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const t=T[(y+j)*N+x+i];if(t==null||OWB(t)||(t>=12&&t<=17))return false;if(Math.abs(i)<=2&&Math.abs(j)<=2){const h=o3G(x+i+.5,y+j+.5);if(!(h>O3WL+.35))return false}}return true};
+  // 只保留一個洞窟（tile 18）：選離目標最近的，其他恢復成草地
+  const L=LMS[0],tx=Math.round(cx+L.off[0]),ty=Math.round(cy+L.off[1]);let best=null,bd=1e9;const dens=[];for(let i=0;i<N*N;i++)if(T[i]==18){const x=i%N,y=Math.floor(i/N);dens.push(i);const d=Math.hypot(x-tx,y-ty);if(d<bd){bd=d;best=i}}
+  if(best==null){/* 沒有洞窟：自己找一塊平地放 */ const sp=lmSpot(tx,ty,ok,N);if(sp){T[sp[1]*N+sp[0]]=18;best=sp[1]*N+sp[0];dens.push(best)}}
+  for(const i of dens)if(i!=best)T[i]=0;
+  if(best!=null){L.x=best%N;L.y=Math.floor(best/N)}
+  const A=LMS[1],sp2=lmSpot(Math.round(cx+A.off[0]),Math.round(cy+A.off[1]),ok,N);if(sp2){A.x=sp2[0];A.y=sp2[1]}
+  O3.dens=best!=null?[{x:L.x+.5,y:L.y+.5}]:[];O3.lm=LMS.filter(l=>l.x!=null)}
+function lmSpot(tx,ty,ok,N){for(let r=0;r<60;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!=r)continue;const x=tx+i,y=ty+j;if(x>2&&y>2&&x<N-3&&y<N-3&&ok(x,y))return[x,y]}return null}
+{const _i=o3Init;o3Init=function(){_i.apply(this,arguments);try{lmFind()}catch(e){console.error(e)}}}
+{const _p=o3SitePush;o3SitePush=function(push,o,px,py){_p.apply(this,arguments);const L=O3.lm;if(!L)return;for(const l of L){if(l.id=="da")continue;const r=Math.hypot(l.x+.5-px,l.y+.5-py);if(r>60)continue;o3P(l.x+.5,o3G(l.x+.5,l.y+.5),l.y+.5,o);if(o.z>0)push(o.z,17,l)}}}
+function o3LmFar(c,l,t,night,fog){const x=l.x+.5,y=l.y+.5,o={},o2={},gy=o3G(x,y),on=lmPL()>=l.lv;o3P(x,gy,y,o);o3P(x,gy+(on?30:12),y,o2);if(o.z<0||o2.z<0)return;const w=(on?.7:.4)*o.k,p=.7+.3*Math.sin(t*2.2+x),[r,g,b]=on?l.c:[150,150,160],gr=c.createLinearGradient(0,o2.y,0,o.y);gr.addColorStop(0,`rgba(${r},${g},${b},0)`);gr.addColorStop(1,`rgba(${r},${g},${b},${.6*p})`);c.fillStyle=gr;c.fillRect(o.x-w,o2.y,w*2,o.y-o2.y);c.fillStyle=`rgba(255,255,255,${.3*p})`;c.fillRect(o.x-w*.3,o2.y,w*.6,o.y-o2.y);
+  c.strokeStyle=`rgba(${r},${g},${b},${.8*p})`;c.lineWidth=2;c.beginPath();c.ellipse(o.x,o.y,w*2.2,w*.8,0,0,6.283);c.stroke();c.font=Math.max(12,.9*o.k)+"px serif";c.textAlign="center";c.fillText(on?l.ic:"🔒",o.x,o2.y+(o.y-o2.y)*.25)}
+// 洞窟進入：等級不足被擋回；足夠才進入極巨大冒險
+{const _d=owDen;owDen=function(){const L=LMS[0];if(lmPL()<L.lv){OW.py+=1.3;OW.j=null;OW.js=null;try{owMsg(`🔒 洞窟被巨大的能量封住了……需要玩家等級 Lv${L.lv}（目前 Lv${lmPL()}）`)}catch(e){}return}try{owMsg("🌋 你踏入了極巨大冒險洞窟……")}catch(e){}OW.py+=1.3;OW.j=null;OW.js=null;go("da")}}
+// HUD：座標與距離
+{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!O3.lm)return;try{c.save();c.textAlign="left";c.font="bold 9px sans-serif";c.lineWidth=2.5;c.strokeStyle="#000";let y=58;for(const l of O3.lm){const d=Math.round(Math.hypot(l.x-OW.px,l.y-OW.py)),on=lmPL()>=l.lv,tx=`${on?l.ic:"🔒"} ${l.n} (${l.x}, ${l.y})　${d} 格${on?"":"　Lv"+l.lv+" 解鎖"}`;c.strokeText(tx,10,y);c.fillStyle=on?l.hex:"#aab";c.fillText(tx,10,y);y+=11}c.restore()}catch(e){}}}
+// 競技場入口：走近出現按鈕
+{let bt=null;setInterval(()=>{try{const A=LMS[1];const near=S=="world"&&O3&&A.x!=null&&Math.hypot(A.x+.5-OW.px,A.y+.5-OW.py)<3;
+  if(!near){if(bt){bt.remove();bt=null}return}
+  const on=lmPL()>=A.lv;if(!bt){bt=document.createElement("button");bt.id="lmGo";bt.style.cssText="position:fixed;left:50%;top:170px;transform:translateX(-50%);z-index:60;padding:12px 22px;font-size:16px;font-weight:bold;border-radius:14px;border:2px solid #6ad0ff;background:linear-gradient(#2a5f9a,#173b66);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.5)";document.body.appendChild(bt)}
+  bt.textContent=on?"🏟️ 進入 3D 競技場":`🔒 3D 競技場（需要 Lv${A.lv}，目前 Lv${lmPL()}）`;bt.onclick=on?()=>{bt.remove();bt=null;go("a3")}:null;bt.style.opacity=on?1:.7}catch(e){}},300)}
 
 draw();
 </script></body></html>
