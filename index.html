@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=159;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=160;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -6565,6 +6565,35 @@ function svFrame(bio,night){const key=bio+"_"+(night?1:0);if(SVFR[key]!==undefin
 {const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||h.indexOf("svS")<0)return h;try{const u=svFrame(B.svb||0,(OW.dk||0)>.08);if(!u)return h;const i=h.indexOf("<div class=sh ");if(i<0)return h;return h.slice(0,i)+`<div style="position:absolute;inset:0;background:url(${u}) center/100% 100% no-repeat;image-rendering:pixelated;z-index:5;pointer-events:none"></div>`+h.slice(i)}catch(e){return h}}}
 // 漂浮粒子
 {const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||h.indexOf("svS")<0)return h;try{const i=h.indexOf("<div class=lg>");if(i<0)return h;const col=[["#fff","#cfe"],["#ffb060","#fff0c0"],["#fff4c0","#fff"],["#fff","#dff"],["#ff8a3a","#ffd040"],["#c8e8a0","#fff"],["#ffc0d8","#fff"],["#a8f0ff","#e0d0ff"],["#58c8f8","#fff"]][B.svb||0]||["#fff","#fff"];let p="";for(let k=0;k<10;k++)p+=`<i class=pt style="left:${(k*37)%100}%;top:${40+(k*23)%50}%;background:${col[k%2]};animation-duration:${4+(k%5)}s;animation-delay:-${k*.7}s"></i>`;return h.slice(0,i)+p+h.slice(i)}catch(e){return h}}}
+
+// ===== 戰鬥 AUTO／×2（橫向對戰＋極巨團體戰）、團體戰橫拿版面 =====
+{const st=document.createElement("style");st.textContent=`
+#btAux{position:fixed;z-index:85;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#btAux button{pointer-events:auto;margin:0;padding:3px 10px;min-width:50px;font:bold 12px "DotGothic16",sans-serif;border-radius:10px;border:2px solid #cfe8ff;background:linear-gradient(#5ab8ff,#2a78d8);color:#fff;text-shadow:1px 1px 0 #024;box-shadow:0 2px 0 #0006}
+#btAux button.off{background:linear-gradient(#5a6a88,#3a4660);border-color:#8aa}
+@media (orientation:landscape) and (max-height:600px){
+ .rd{position:fixed!important;inset:0!important;z-index:70;height:100vh!important;border-radius:0!important;margin:0!important}
+ .swp{position:fixed!important;right:8px;bottom:8px;width:min(42vw,340px);z-index:78;background:rgba(14,8,30,.82);border:1px solid #ff8ae855;border-radius:14px;padding:8px!important}
+ .swp .swdx{width:62px!important;height:62px!important}
+}
+.rdal2 img{filter:drop-shadow(0 4px 3px #0008)}`;document.head.appendChild(st)}
+let BTA={auto:0,x2:0};try{BTA=Object.assign(BTA,JSON.parse(localStorage.getItem("btaux")||"{}"))}catch(e){}
+const btaSave=()=>{try{localStorage.setItem("btaux",JSON.stringify(BTA))}catch(e){}};
+function btaInBattle(){return (S=="battle"&&B&&B.sv)||(S=="raid"&&typeof R!="undefined"&&R)}
+// ×2：戰鬥中的動畫計時減半
+{const _st=window.setTimeout;window.setTimeout=function(f,d,...a){if(BTA.x2&&d>40&&btaInBattle())d=d/2;return _st.call(window,f,d,...a)}}
+function btaScore(t){const m=/威力\s*(\d+)/.exec(t);let p=m?+m[1]:1;if(/沒有效果|無效/.test(t))p=0;else if(/效果絕佳|拔群/.test(t))p*=2;else if(/效果不佳/.test(t))p*=.5;return p}
+function btaPick(sel){let best=null,bs=-1;document.querySelectorAll(sel).forEach(b=>{if(b.disabled)return;const s=btaScore(b.textContent);if(s>bs){bs=s;best=b}});return best}
+let btaT=0;
+setInterval(()=>{try{const on=btaInBattle();let w=document.getElementById("btAux");
+  if(!on){if(w)w.remove();return}
+  if(!w){w=document.createElement("div");w.id="btAux";w.innerHTML='<button id=btAuto>AUTO</button><button id=btX2>×2</button>';document.body.appendChild(w);
+   w.querySelector("#btAuto").onclick=()=>{BTA.auto=!BTA.auto;btaSave()};w.querySelector("#btX2").onclick=()=>{BTA.x2=!BTA.x2;btaSave()}}
+  w.querySelector("#btAuto").className=BTA.auto?"":"off";w.querySelector("#btX2").className=BTA.x2?"":"off";
+  const sc=document.querySelector(S=="raid"?".rd":".svS");if(sc){const r=sc.getBoundingClientRect();w.style.left=(r.left+6)+"px";w.style.top=(r.top+r.height*(S=="raid"?.2:.34))+"px"}
+  if(!BTA.auto||document.getElementById("gimOv")||document.getElementById("migOv"))return;const now=performance.now();if(now-btaT<(BTA.x2?450:900))return;
+  if(S=="battle"){const b=btaPick(".mvgrid button");if(b){btaT=now;b.click()}}
+  else if(S=="raid"){const r=R;if(r.busy)return;if(r.ph=="cmd"){const dx=document.querySelector(".swdx");if(dx&&!dx.disabled){btaT=now;dx.click();return}btaT=now;r.ph="mv";draw()}else if(r.ph=="mv"){const b=btaPick(".swm");if(b){btaT=now;b.click()}}else if(r.ph=="catch"){/* 捕捉交給玩家 */}}}catch(e){}},250);
 
 // ===== 地圖機關：每種都有自己的玩法。大型機關稀疏、小型機關較密。完成後在小地圖與畫面上留下標記 =====
 const GT=[
