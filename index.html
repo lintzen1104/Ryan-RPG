@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=140;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=141;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -2893,7 +2893,7 @@ let owPut=(c,s,x,y,fl)=>{c.imageSmoothingEnabled=false;if(fl){c.save();c.transla
 const OWCS=[...OWOF.map((p,i)=>[["見習訓練家","藍帽旅人","森林少年","紫羅蘭","夜行者","海風少年"][i],i<4?"N":"R",p,0]),["森林旅人","R",["#2f7d4a","#c8e6a0","#4a3b2a","#a0522d","#f2c9a0"],0],["烈焰勇者","SR",["#ff6a2a","#2a2a2a","#5a1a1a","#ffcf3c","#f2c9a0"],"#ff7a30"],["冰雪貴族","SR",["#cfefff","#4a78c8","#2a3a66","#e8f4ff","#f6e0d0"],"#7fd8ff"],["雷電王者","SSR",["#ffe23c","#1a1a2e","#3a3a5a","#fff6a0","#e8c8a0"],"#fff04a"],["暗影君主","SSR",["#3a1a5a","#14102a","#1c1830","#b070ff","#d8c0e0"],"#b070ff"],["星穹冠軍","SSR",["#ffffff","#ffd34a","#5a3a9a","#ff9ad0","#f6dcc0"],"#ffd34a"]],
 OWRC={N:"#9aa7b8",R:"#6cf",SR:"#f6c",SSR:"#fc3"},OWGP=12000,OWMS=[["kt",20,7,"擊敗20名訓練家"],["kt",80,11,"擊敗80名訓練家"],["ic",30,8,"收集30個道具球"],["ic",100,10,"收集100個道具球"]],
 OWA={0:0,1:0,3:1,4:1,5:1,6:3,8:2,9:4,17:3},OWIM={},owTown=(x,y)=>Math.abs(x-OWN/2)<10&&Math.abs(y-OWN/2)<9,
-owFree=(x,y)=>[[-.28,-.2],[.28,-.2],[-.28,.25],[.28,.25]].every(([a,b])=>{const t=owT(Math.floor(x+a),Math.floor(y+b)),r=G.ow.m||0;return r==2||!OWB(t)||(r==1&&t==3)});
+owFree=(x,y)=>[[-.28,-.2],[.28,-.2],[-.28,.25],[.28,.25]].every(([a,b])=>{const t=owT(Math.floor(x+a),Math.floor(y+b)),r=G.ow.m||0;return r==2||!OWB(t)||(r==1&&t==3)||(r==3&&t==7)});
 function owIm(id,s){const k=id+"_"+s;if(!OWIM[k]){const im=new Image();im.onerror=()=>ie(im,id,0,s);ie(im,id,0,s);OWIM[k]=im}return OWIM[k]}
 function owLos(x,y,a,b){const n=Math.ceil(Math.hypot(a-x,b-y)/.4);for(let i=1;i<n;i++)if(OWB(owT(Math.floor(x+(a-x)*i/n),Math.floor(y+(b-y)*i/n))))return false;return true}
 function owGive(i){const o=G.ow;if(o.cs.includes(i))return false;o.cs.push(i);return true}
@@ -6306,6 +6306,17 @@ function o3GimDraw(c,g,t,night,fog){const D=gmDone(g.i),o={},o2={},gy=o3G(g.x,g.
 // ---- HUD：計數＋小地圖標記 ----
 {const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!GM.length)return;try{c.save();c.font="bold 9px sans-serif";c.textAlign="right";c.lineWidth=2.5;c.strokeStyle="#000";const n=GM.filter(g=>gmDone(g.i)).length,tx="🧩 機關 "+n+"/"+GM.length;c.strokeText(tx,347,128);c.fillStyle="#9dffe6";c.fillText(tx,347,128);
   for(const g of GM){if(!gmDone(g.i))continue;const x=248+g.x*96/OWN,y=8+g.y*96/OWN;c.fillStyle="#7affd8";c.strokeStyle="#043";c.lineWidth=.8;c.beginPath();c.moveTo(x,y-3);c.lineTo(x+2.6,y);c.lineTo(x,y+3);c.lineTo(x-2.6,y);c.closePath();c.fill();c.stroke()}c.restore()}catch(e){}}}
+
+// v141：起始城鎮四個方向開出石板路，穿過外圍山脈通向外面（不用坐騎也走得出去）
+{const _i=o3Init;o3Init=function(){if(!O3.hv)try{townRoads()}catch(e){console.error(e)}return _i.apply(this,arguments)}}
+function townRoads(){const N=OWN,c=Math.floor(N/2),T=OW.T,set=(x,y)=>{if(x<1||y<1||x>=N-1||y>=N-1)return;const i=y*N+x,t=T[i];if(t==7||t==2||t==17||t==3&&false)T[i]=10;else if(t==3)T[i]=10};
+  const dirs=[[0,-1,11],[0,1,10],[-1,0,12],[1,0,12]];
+  for(let d=0;d<4;d++){const [dx,dy,st]=dirs[d];let calm=0,ph=d*1.7;
+    for(let s=st;s<110;s++){const w=Math.round(Math.sin(s/7+ph)*2.4),cx=c+dx*s+(dy?w:0),cy=c+dy*s+(dx?w:0);let hit=0;
+      for(let k=-1;k<=1;k++){const x=cx+(dy?k:0),y=cy+(dx?k:0),t=T[y*N+x];if(t==7||t==17||t==2)hit=1;set(x,y)}
+      // 路徑上的相鄰格也一起拓寬，避免斜向被山卡住
+      for(let k=-2;k<=2;k+=4){const x=cx+(dy?k:0),y=cy+(dx?k:0);if(T[y*N+x]==7)set(x,y)}
+      if(s>st+4){if(!hit)calm++;else calm=0;if(calm>=5)break}}}}
 
 draw();
 </script></body></html>

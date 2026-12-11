@@ -75,3 +75,6 @@
 ## v140
 - `layer_gim.js`：地圖機關（約 50 個，`GM`/`O3.gm`，存檔 `G.ow.gm[i]=1`）。六種玩法：符文踏板(plate，依石碑順序踩)、限時光球(orb 25 秒 8 顆)、記憶石柱(simon 疊層 UI #gimOv)、可疑土堆(dig 5 下)、許願泉(well)、傳送石(warp 成對)。完成後小地圖出現青綠菱形、HUD「機關 n/m」。遠景 kind 18。
 - 修正 v139：遠景光柱 kind 改為 19（17 被 o3Glint 佔用）。
+
+## v141
+- 陸行坐騎（`G.ow.m==3`）可穿越山（tile 7）：base.html owFree 以 build.py R 修改。`layer_town.js`：起始城鎮四方向開路（o3Init 前改 OW.T，tile 10）穿出外圍山脈，步行可走出城（BFS 驗證可達全圖）。
