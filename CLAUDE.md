@@ -94,3 +94,9 @@
 
 ## v146
 - `layer_sv.js` 舞台改版：Showdown 風格構圖（我方背面大圖左下、敵方右上、HP/EXP 名牌、隊伍球、底部文字框），生態區背景＋emoji 場景裝飾、雲／太陽動畫；用 `FXQ.get(mon)` 取得被打方特效（須在呼叫原 battle() 前先複製），`mfx(fx)` 放進 `.fxw`（scale 2.2）重用遊戲原有招式特效引擎；攻擊衝刺／受擊閃白／暴擊字卡／倒下動畫。
+
+## v147
+- `layer_arena2.js`：競技場閃避判定（DODGED／PERFECT DODGE → 3 次必暴擊 `r.pcr`）、格擋鈕「擋」/F 鍵（`p.parry` 0.22 秒窗口，反擊 3 倍傷害＋暈眩）、技能冷卻圈 HUD、大招字卡 `r.uc`。
+- `layer_modes.js`：機關第三批（GT3）：連戰石陣(gaunt 5 連戰)、王者祭壇(altar Lv+30 血×3)、夜行者營地(night 夜晚限定 `OW.dk>.08`)；`B.gmode` 標記，挑戰中禁止丟球。每日活動 `DEV`/`devToday()`（依日期輪替：色違／經驗／黃金／糖果／王者／機關／長夜）。注意：頁面中 `B0` 被 basedata.js 覆蓋成圖片表，不能拿來算種族值。
+- 移除下方固定搖桿（使用者覺得礙眼），回到畫面左半邊拖曳。
+- `docs/BLENDER_TODO.md`：等使用者裝好 Blender 後要做的項目清單。

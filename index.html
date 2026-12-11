@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=146;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=147;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -5987,7 +5987,7 @@ const mBadge=(g)=>g==4?(typeof qBadge=="function"?qBadge():""):"";
 const menuHtml=()=>MENU.map((g,i)=>`<div class="mng${MG===i?" open":""}"><button class=mnh onclick="mGrp(${i})"><span class=ic>${g[0]}</span>${g[1]}<span class=ch>▶</span></button><div class=mns>${g[2].filter(b=>!b[2]||b[2]()).map(b=>`<button onclick="mGo(${JSON.stringify(b[1]).replace(/"/g,"&quot;")})">${b[0]}</button>`).join("")}</div></div>`).join("");
 world=function(){G.ow=G.ow||{};mig();const[l,x,n]=owPg();
  return`<div class=wv><canvas id=wc width=704 height=704 style="width:100%;display:block;touch-action:none"></canvas><button class="mnb${MN?" on":""}" onclick="mOpen()" aria-label="選單">${MN?"✕":"☰"}</button>${MN?`<div class=mnp>${menuHtml()}</div>`:""}</div>`
- +`<div class=log id=wm style="margin-top:6px;min-height:22px">用下方搖桿移動。左上角列出了「極巨大冒險洞窟」與「3D 競技場」的座標（部分要等級才開放），自己去找吧！碰到野生寶可夢開戰；偶爾會出現體型 5 倍的 👑擬王種，打贏可得祈願碎片。</div>`
+ +`<div class=log id=wm style="margin-top:6px;min-height:22px">左半邊畫面拖曳移動。左上角列出了「極巨大冒險洞窟」與「3D 競技場」的座標（部分要等級才開放），自己去找吧！碰到野生寶可夢開戰；偶爾會出現體型 5 倍的 👑擬王種，打贏可得祈願碎片。</div>`
  +`<div class=chips style="margin:6px 0 0"><span class="chip gold" id=wi>💰 $${G.money}</span><span class=chip>🎖️ Lv${l}（${x}/${n}）</span><span class=chip>🌟 ${(G.ow.wf||0).toFixed(1)}</span><span class=chip>${stTxt()}</span></div>`
  +`<div class=dock><button onclick="owRide()"><span class=ic>🚶</span>騎乘切換</button><button class=hl onclick="heal()"><span class=ic>🏥</span>寶可夢中心</button><button class=gd onclick="go('owdx')"><span class=ic>⚡</span>極巨化</button>${G.xk&&G.xk.k4?`<button onclick="OW.ret=1;tower()"><span class=ic>🗼</span>試煉之塔</button>`:""}<button onclick="G.ow.x=G.ow.y=OWN/2+.5;draw()"><span class=ic>🏠</span>傳回城鎮</button></div>`};
 // 返回主畫面一律回到地圖（除非明確要看隊伍總覽）
@@ -6125,7 +6125,7 @@ a3Img=function(id,s){try{const r=A3&&A3.run,fm=r&&r.id==id?(r.fm||0):(r&&r.pid==
  #jpad{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:30;padding:0}
  #jbase{width:132px;height:132px;opacity:.88}#jknob{width:54px;height:54px;margin:-27px 0 0 -27px}
 }`;document.head.appendChild(st)}
-{const _w=world;world=function(){return _w.apply(this,arguments).replace('<div class=log id=wm','<div id=jpad><div id=jbase><div id=jknob></div></div></div><div class=log id=wm')}}
+// v147：使用者覺得下方搖桿礙眼，已移除（回到畫面內拖曳移動）
 let JP=null;
 function jMove(e){const r=JP.b.getBoundingClientRect(),R=r.width/2;let dx=(e.clientX-(r.left+R))/R,dy=(e.clientY-(r.top+R))/R;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
  if(m<.12){dx=dy=0}O3.joy={x:dx,y:dy};const k=JP.b.firstChild;if(k)k.style.transform=`translate(${dx*R*.62}px,${dy*R*.62}px)`}
@@ -6153,7 +6153,7 @@ const el=sel=>()=>{const e=document.querySelector(sel);if(!e)return null;const r
 const MO=()=>!!document.querySelector(".mnp"),W=()=>S=="world"&&!MO();
 const TU=[
  {id:"gift",when:()=>S=="world"&&G.team.length>0,t:"🦖 歡迎來到冒險！",x:"我送你一隻「化石翼龍」當飛行工具！牠會幫你越過山、水和森林。接下來我會一步一步帶你認識操作，隨時可以按「跳過」。",btn:"開始教學",act:()=>{owGiftFly()}},
- {id:"move",when:W,t:"🕹️ 移動",x:"用下方的搖桿移動角色：按住圓盤、往想去的方向拖曳。（電腦可用 WASD；右半邊拖曳畫面可轉視角。）",tg:el("#jbase"),done:()=>O3.joy&&Math.hypot(O3.joy.x,O3.joy.y)>.4},
+ {id:"move",when:W,t:"🕹️ 移動",x:"在畫面左半邊按住並拖曳就能移動角色。（電腦可用 WASD；右半邊拖曳畫面可轉視角。）",tg:cvRect(0,120,176,200),done:()=>!!OW.j},
  {id:"menu",when:W,t:"☰ 功能選單",x:"所有功能都收在左上角這顆按鈕：隊伍、背包、商店、任務、造型抽獎、合體……點一下打開看看。",tg:el(".mnb"),done:()=>MO()},
  {id:"menu2",when:()=>S=="world"&&MO(),t:"📂 分組展開",x:"點分組名稱會展開子功能。再點一次 ✕ 關閉選單。",tg:el(".mnp"),btn:"知道了"},
  {id:"ride",when:W,t:"🦖 騎乘",x:"按「騎乘切換」騎上化石翼龍：飛行時可以越過山、水和樹木。再按一次下來。",tg:el(".dock button"),done:()=>G.ow&&G.ow.m},
@@ -6238,6 +6238,40 @@ try{if("serviceWorker"in navigator&&location.protocol.startsWith("http")){let b=
 // ===== 打擊手感：競技場暴擊／擊殺／Boss 的瞬間停頓（hit-stop）與小震動 =====
 {const _h=a3Hit;a3Hit=function(e,d,t,o){const r=A3&&A3.run,hp0=e&&e.hp,res=_h.apply(this,arguments);try{if(r&&e){const big=e.boss||e.role=="B"||e.role=="z";if(e.dead&&!e.hsDone){e.hsDone=1;r.hs=Math.max(r.hs||0,big?.14:.035);r.shake=Math.max(r.shake||0,big?.35:.08)}else if(hp0!=null&&hp0-e.hp>e.mx*.12){r.hs=Math.max(r.hs||0,.045);r.shake=Math.max(r.shake||0,.1)}}}catch(x){}return res}}
 {const _s=a3Step;a3Step=function(dt){const r=A3&&A3.run;if(r&&r.hs>0){r.hs-=dt;r.shake=Math.max(r.shake||0,.04);dt*=.06}return _s.call(this,dt)}}
+
+// ===== 競技場動作化：閃避判定(DODGED/PERFECT)、格擋反擊(PARRY)、技能冷卻圈、大招字卡 =====
+{const st=document.createElement("style");st.textContent=`.a3bt #a3g{background:radial-gradient(circle at 40% 35%,#ffe9a0,#c88a1a);color:#3a2200;font-weight:900}`;document.head.appendChild(st)}
+function a3Pop(r,t,c,big){r.pops=r.pops||[];r.pops.push({t,c,l:0,big:!!big})}
+function a3Parry(){const r=A3&&A3.run;if(!r||r.pause||r.over)return;const p=r.p;if((p.pcd||0)>0)return;p.parry=.22;p.pcd=1.1;a3Part(p.x,p.y+1,p.z,8,"#ffe27a",3,.3,0)}
+{const _h=a3Hurt;a3Hurt=function(d,t,from){const r=A3.run,p=r&&r.p;if(!r||r.over)return _h.apply(this,arguments);
+  if(p.parry>0&&!(r.ultT>0)){p.parry=0;p.pcd=.25;p.inv=.35;r.hs=Math.max(r.hs||0,.16);r.shake=Math.max(r.shake||0,.3);r.flash=.25;
+    const e=(from&&from.hp!=null&&!from.dead)?from:a3Near(p.x,p.z,9);if(e){const dm=Math.max(d*3,e.mx*(e.boss?.04:.25));a3Hit(e,dm,r.types[0],{cb:1});if(!e.boss)e.stun=Math.max(e.stun||0,1.2);a3Impact(e.x,e.y+1,e.z,r.types[0],2.2,1)}
+    r.ult=Math.min(100,(r.ult||0)+8);a3Pop(r,"PARRY!","#ffd84a",1);a3Part(p.x,p.y+1.2,p.z,24,"#ffe27a",7,.5,0);return}
+  if(p.dash>0&&!(p.inv>0)&&!p.dgd){p.dgd=1;const perfect=p.dash>.13;a3Pop(r,perfect?"PERFECT DODGE":"DODGED",perfect?"#8affff":"#cfe",perfect);if(perfect){r.hs=Math.max(r.hs||0,.22);r.pcr=(r.pcr||0)+3;r.ult=Math.min(100,(r.ult||0)+4)}}
+  return _h.apply(this,arguments)}}
+// 完美閃避後的 3 次攻擊必定暴擊
+{const _x=a3Hit;a3Hit=function(e,d,t,o){const r=A3.run;if(r&&r.pcr>0&&!(o&&o.cb)){o=Object.assign({},o||{},{cb:1});r.pcr--}return _x.call(this,e,d,t,o)}}
+{const _p=a3Player;a3Player=function(dt){const r=A3.run,p=r.p;if(p.parry>0)p.parry-=dt;if(p.pcd>0)p.pcd-=dt;if(!(p.dash>0))p.dgd=0;if(A3.k&&A3.k.f&&!A3.fh){A3.fh=1;a3Parry()}if(A3.k&&!A3.k.f)A3.fh=0;
+  for(const q of r.pops||[])q.l+=dt;if(r.pops)r.pops=r.pops.filter(q=>q.l<1.1);if(r.uc)r.uc.l+=dt;return _p.call(this,dt)}}
+addEventListener("keydown",e=>{if(S=="a3"&&A3&&A3.k&&e.key.toLowerCase()=="f")A3.k.f=1});addEventListener("keyup",e=>{if(A3&&A3.k&&e.key.toLowerCase()=="f")A3.k.f=0});
+{const _b=a3Build;a3Build=function(){const had=A3.root;_b.apply(this,arguments);if(had||!A3.root)return;const bt=A3.root.querySelector(".a3bt");if(!bt)return;const g=document.createElement("button");g.id="a3g";g.textContent="擋";bt.insertBefore(g,bt.firstChild);g.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();a3Parry()})}}
+// 大招字卡
+{const _u=a3Ult;a3Ult=function(){const r=A3.run;const ok=r&&!r.pause&&!r.over&&r.ult>=100;_u.apply(this,arguments);if(ok){const s=(r.SL||[]).slice().sort((a,b)=>b.pw-a.pw)[0];r.uc={n:(s&&s.n)||"終極爆發",ty:(s&&s.ty)||r.types[0],l:0}}}}
+{const _H=a3HUD;a3HUD=function(c,r,W,Hh,u,Z){_H.apply(this,arguments);try{const p=r.p;c.save();
+  // 技能冷卻圈（威力最高兩招＋閃避＋格擋）
+  const SL=(r.SL||[]).slice().sort((a,b)=>b.pw-a.pw).slice(0,2),items=SL.map(s=>({n:s.n,k:Math.max(0,s.cd)/Math.max(.01,a3Cool(s)),col:TC[s.ty]})).concat([{n:"閃避",k:Math.max(0,p.dcd||0)/(p.dcdM||1),col:"#cfe"},{n:"格擋",k:Math.max(0,p.pcd||0)/1.1,col:"#ffd84a"}]);
+  const R=15*u,gap=44*u,x0=W/2-gap*(items.length-1)/2,y=Hh-66*u;
+  items.forEach((it,i)=>{const x=x0+i*gap;c.fillStyle="rgba(10,14,30,.8)";c.beginPath();c.arc(x,y,R,0,6.283);c.fill();c.strokeStyle=it.k>0?"#556":it.col;c.lineWidth=2.5*u;c.stroke();
+    if(it.k>0){c.fillStyle="rgba(0,0,0,.55)";c.beginPath();c.moveTo(x,y);c.arc(x,y,R,-1.5708,-1.5708+6.283*Math.min(1,it.k));c.closePath();c.fill()}
+    c.fillStyle=it.k>0?"#99a":"#fff";c.font="bold "+8*u+"px sans-serif";c.textAlign="center";c.fillText(it.n.slice(0,4),x,y+R+10*u);c.font="bold "+11*u+"px sans-serif";c.fillText(it.k>0?"…":"✓",x,y+3*u)});
+  if(p.parry>0){c.strokeStyle="rgba(255,216,74,.9)";c.lineWidth=4*u;c.beginPath();c.arc(W/2,Hh*.55,40*u,0,6.283);c.stroke()}
+  if(r.pcr>0){c.fillStyle="#8affff";c.font="bold "+10*u+"px sans-serif";c.textAlign="center";c.fillText("必定暴擊 ×"+r.pcr,W/2,Hh-96*u)}
+  // 浮字
+  (r.pops||[]).forEach((q,i)=>{const a=q.l<.15?q.l/.15:Math.max(0,1-(q.l-.6)/.5),sc=q.l<.12?2-q.l/.12:1;c.globalAlpha=a;c.font="900 "+(q.big?26:18)*u*sc+"px sans-serif";c.textAlign="center";c.lineWidth=5*u;c.strokeStyle="#000";const yy=Hh*.5-q.l*18*u-i*24*u;c.strokeText(q.t,W/2,yy);c.fillStyle=q.c;c.fillText(q.t,W/2,yy)});c.globalAlpha=1;
+  // 大招字卡
+  const uc=r.uc;if(uc&&uc.l<1.6){const k=uc.l,a=k<.15?k/.15:k>1.2?Math.max(0,1-(k-1.2)/.4):1,sl=k<.15?(1-k/.15)*W:0;c.globalAlpha=a;const bh=46*u,by=Hh*.2;c.fillStyle="rgba(0,0,0,.72)";c.fillRect(0,by-bh/2,W,bh);c.fillStyle=TC[uc.ty];c.fillRect(0,by-bh/2,W,3*u);c.fillRect(0,by+bh/2-3*u,W,3*u);
+    c.font="900 "+28*u+"px serif";c.textAlign="center";c.lineWidth=6*u;c.strokeStyle="#000";c.strokeText(uc.n,W/2+sl,by+10*u);const g=c.createLinearGradient(0,by-14*u,0,by+12*u);g.addColorStop(0,"#fff");g.addColorStop(1,TC[uc.ty]);c.fillStyle=g;c.fillText(uc.n,W/2+sl,by+10*u);c.globalAlpha=1}
+  c.restore()}catch(e){}}}
 
 // ===== 橫向對戰：野外撞見野生寶可夢 → 切到橫向舞台的回合制戰鬥（直拿＝縮小框，橫拿＝全螢幕） =====
 const SV={on:()=>{try{return !sessionStorage.getItem("svoff")}catch(e){return true}}};window.svOff=()=>{try{sessionStorage.setItem("svoff",1)}catch(e){}try{owMsg("下次遇到野生寶可夢改用即時戰鬥（重新開啟遊戲後會恢復橫向對戰）")}catch(e){}draw()};
@@ -6495,6 +6529,47 @@ function gm2Quiz(g){if(document.getElementById("gimOv"))return;const qs=[...QZ].
 // HUD：藏寶方向
 {const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!GM.length)return;try{const T=G.ow.gmt||{};let y=92;c.save();c.font="bold 9px sans-serif";c.textAlign="left";c.lineWidth=2.5;c.strokeStyle="#000";
   for(const g of GM){if(g.k!="treasure"||!T[g.i]||gmDone(g.i))continue;const t=T[g.i],dx=t.x-OW.px,dy=t.y-OW.py,d=Math.round(Math.hypot(dx,dy));const ar="→↘↓↙←↖↑↗"[(Math.round(Math.atan2(dy,dx)/.7854)+8)%8],tx=`🗺️ 寶藏 ${ar} ${d} 格`;c.strokeText(tx,10,y);c.fillStyle="#ffe27a";c.fillText(tx,10,y);y+=11}c.restore()}catch(e){}}}
+
+// ===== 新戰鬥模式（地圖機關第三批）＋每日活動 =====
+// 連戰石陣：5 連戰、等級逐場上升（橫向對戰）。王者祭壇：一隻 Lv+30、血量 ×3 的王者。夜行者營地：只在夜晚出現的幽靈／惡系 3 連戰。
+const GT3=[{k:"gaunt",n:"連戰石陣",ic:"⚔️",lv:15,big:1,rw:3},{k:"altar",n:"王者祭壇",ic:"👑",lv:35,big:1,rw:4},{k:"night",n:"夜行者營地",ic:"🌙",lv:20,big:1,rw:3}];
+const G3K=GT3.map(t=>t.k);
+function gm3Find(){if(!O3||!OW||!OW.T||OW.gm3For==OWN||!GM.length||OW.gm2For!=OWN)return;OW.gm3For=OWN;const N=OWN,c=N/2,T=OW.T;
+  const clear=(x,y)=>{const t=T[y*N+x];return t!=null&&!OWB(t)&&t!=18&&!(t>=12&&t<=17)&&o3G(x+.5,y+.5)>O3WL+.3};
+  const ok=(x,y)=>{if(Math.hypot(x-c,y-c)<40)return false;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if(!clear(x+i,y+j))return false;return true};
+  const far=(x,y)=>{for(const g of GM)if(Math.hypot(g.x-x,g.y-y)<(g.big?24:8))return false;for(const l of(O3.lm||[]))if(Math.hypot(l.x-x,l.y-y)<24)return false;return true};
+  const per=[4,3,3];GT3.forEach((g,ty)=>{let made=0;for(let n=0;n<4000&&made<per[ty];n++){const x=14+Math.floor(owh(n*17+ty*5,401+ty,5)*(N-28)),y=14+Math.floor(owh(n*17+ty*5,402+ty,5)*(N-28));if(!ok(x,y)||!far(x,y))continue;GM.push({i:GM.length,ty:200+ty,k:g.k,n:g.n,ic:g.ic,lv:g.lv,big:1,x:x+.5,y:y+.5,rw:g.rw,st:{}});made++}});O3.gm=GM}
+setInterval(()=>{try{gm3Find()}catch(e){}},500);
+const g3s=g=>G3K.includes(g.k);
+const isNight=()=>{try{return (OW.dk||0)>.08}catch(e){return false}};
+function gm3Fight(g){if(O3.fb||S!="world")return;if(!G.team.some(u=>G.mons[u].hp>0)){owMsg("隊伍都倒下了，先回寶可夢中心吧。");return}
+  const L0=Math.max(5,avgL()),mk2=(id,L,hm)=>{const f=mk(id,Math.min(LM,L));bst(f,1);f.bm=(f.bm||1)*(hm||1);f.hp=mh(f);return f};let foes=[];
+  if(g.k=="gaunt"){for(let i=0;i<5;i++){const f=wildFoe(Math.min(AR.length-1,i));foes.push(mk2(f.id,L0+i*3,1+i*.15))}}
+  else if(g.k=="altar"){const okT=i=>{try{return ty(i).length>0}catch(e){return false}},pool=ALL.filter(i=>!LG.includes(i)&&okT(i)&&!EV[i]&&EV[i-1]);foes=[mk2(pool[Math.floor(Math.random()*pool.length)],L0+30,3)];foes[0].s=Math.random()<.15?1:0}
+  else if(g.k=="night"){if(!(devOn("night")||isNight())){owMsg("🌙 營地空無一人……夜晚再來看看吧。");return}const pool=ALL.filter(i=>{try{return ty(i).some(t=>t==13||t==15)&&!LG.includes(i)}catch(e){return false}});for(let i=0;i<3;i++)foes.push(mk2(pool[Math.floor(Math.random()*pool.length)],L0+6+i*4,1.3))}
+  STX={ow:1};start("wild",foes,"");if(B){B.gmode=g.i;B.log.push(`${g.ic} ${g.n}挑戰開始！共 ${foes.length} 場，無法捕捉。`)}}
+{const _w=win;win=function(){const gi=B&&B.gmode;const r=_w.apply(this,arguments);if(gi!=null){const g=GM[gi];if(g&&!gmDone(g.i)){const t=gmGive(g,2.5)+(g.k=="altar"?"、祈願碎片 +0.3":"");if(g.k=="altar")G.ow.wf=Math.round(((G.ow.wf||0)+.3)*10)/10;gmMark(g);try{B.log.push(`🏆 ${g.n}制霸！獲得 ${t}`);draw()}catch(e){}}}return r}}
+// 挑戰模式中不能丟球
+{const _b=ball;ball=function(k){if(B&&B.gmode!=null){B.log.push("這是挑戰模式，無法捕捉！");return draw()}return _b.apply(this,arguments)}}
+let g3B=null;
+setInterval(()=>{try{let g=null;if(S=="world"&&OW&&GM.length&&!document.querySelector(".mnp")&&!document.getElementById("gimOv")){for(const q of GM)if(g3s(q)&&!gmDone(q.i)&&Math.hypot(q.x-OW.px,q.y-OW.py)<3){g=q;break}}
+  if(!g){if(g3B){g3B.remove();g3B=null}return}
+  if(!g3B){g3B=document.createElement("button");g3B.style.cssText="position:fixed;left:50%;top:170px;transform:translateX(-50%);z-index:60;padding:12px 22px;font-size:16px;font-weight:bold;border-radius:14px;border:2px solid #ff8a8a;background:linear-gradient(#8a1f2a,#4a0f16);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.5)";document.body.appendChild(g3B)}
+  const lock=gmPL()<g.lv;g3B.textContent=lock?`🔒 ${g.n}（需要 Lv${g.lv}）`:g.k=="night"&&!(devOn("night")||isNight())?"🌙 夜行者營地（只在夜晚開放）":`${g.ic} 挑戰 ${g.n}`;g3B.style.opacity=lock?.6:1;g3B.onclick=lock?null:()=>gm3Fight(g)}catch(e){}},300);
+{const _d=o3GimDraw;o3GimDraw=function(c,g,t,night,fog){if(!g3s(g))return _d.apply(this,arguments);const D=gmDone(g.i),o={},gy=o3G(g.x,g.y),lock=gmPL()<g.lv,pulse=.6+.4*Math.sin(t*2+g.i);o3P(g.x,gy,g.y,o);if(o.z<0)return;const k=o.k,col=D?"122,255,216":lock?"150,150,160":g.k=="altar"?"255,210,80":g.k=="night"?"170,120,255":"255,110,110";
+  o3Shadow(c,g.x,g.y,2,.25);const pil=(x,z,hh,w,cl)=>{const p={},q={};o3P(x,o3G(x,z),z,p);o3P(x,o3G(x,z)+hh,z,q);if(p.z<0)return;c.fillStyle=cl;c.beginPath();c.moveTo(p.x-w*p.k,p.y);c.lineTo(p.x+w*p.k,p.y);c.lineTo(q.x+w*.8*p.k,q.y);c.lineTo(q.x-w*.8*p.k,q.y);c.closePath();c.fill()};
+  const n=g.k=="gaunt"?5:g.k=="altar"?4:3;for(let i=0;i<n;i++){const a=i/n*6.283+.3;pil(g.x+Math.cos(a)*1.8,g.y+Math.sin(a)*1.8,g.k=="altar"?2.4:1.7,.28,g.k=="night"?"#3a3050":"#6e6a72")}
+  const p={};o3P(g.x,gy+1.4,g.y,p);if(p.z>0){const q=c.createRadialGradient(p.x,p.y,0,p.x,p.y,1.6*p.k);q.addColorStop(0,"rgba("+col+","+.8*pulse+")");q.addColorStop(1,"rgba("+col+",0)");c.fillStyle=q;c.beginPath();c.arc(p.x,p.y,1.6*p.k,0,6.283);c.fill()}
+  const gr=c.createLinearGradient(0,o.y-14*k,0,o.y);gr.addColorStop(0,"rgba("+col+",0)");gr.addColorStop(1,"rgba("+col+","+.3*pulse+")");c.fillStyle=gr;c.fillRect(o.x-.25*k,o.y-14*k,.5*k,14*k);
+  if(Math.hypot(g.x-OW.px,g.y-OW.py)<16){const o2={};o3P(g.x,gy+3.6,g.y,o2);if(o2.z>0){c.font="bold "+Math.max(9,.36*k)+"px sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";const tx=(D?"✔ ":lock?"🔒 ":"")+g.ic+" "+g.n;c.strokeText(tx,o2.x,o2.y);c.fillStyle=D?"#7affd8":lock?"#aab":"#ffd0d0";c.fillText(tx,o2.x,o2.y)}}}}
+// ---------- 每日活動（依日期輪替，人人相同） ----------
+const DEV=[{n:"🌟 色違日",d:"野生寶可夢色違機率 ×3",k:"shiny"},{n:"📈 經驗日",d:"野外戰鬥經驗 ×2",k:"xp"},{n:"💰 黃金日",d:"機關與戰鬥金錢 ×2",k:"gold"},{n:"🍬 糖果日",d:"捕捉額外獲得糖果",k:"candy"},{n:"👑 王者日",d:"擬王種出現率 ×2",k:"king"},{n:"🧩 機關日",d:"機關獎勵 ×1.5",k:"gim"},{n:"🌙 長夜",d:"夜行者營地全天開放",k:"night"}];
+const devToday=()=>{const d=new Date(),n=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);return DEV[n%DEV.length]};
+window.devOn=k=>devToday().k==k;
+{const _gv=gmGive;gmGive=function(g,m){m=(m||1)*(devOn("gim")?1.5:1)*(devOn("gold")?1.4:1);return _gv.call(this,g,m)}}
+{const _x=addXp;addXp=function(m,n,L){if(devOn("xp")&&B&&B.kind=="wild")n*=2;return _x.call(this,m,n,L)}}
+{const _wf=wildFoe;wildFoe=function(i){const f=_wf.apply(this,arguments);if(devOn("shiny")&&!f.s&&Math.random()<.02)f.s=1;return f}}
+{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world")return;try{const e=devToday();c.save();c.font="bold 9px sans-serif";c.textAlign="right";c.lineWidth=2.5;c.strokeStyle="#000";const tx="今日活動 "+e.n;c.strokeText(tx,347,140);c.fillStyle="#ffd27a";c.fillText(tx,347,140);c.restore()}catch(x){}}}
 
 // v141：起始城鎮四個方向開出石板路，穿過外圍山脈通向外面（不用坐騎也走得出去）
 {const _i=o3Init;o3Init=function(){if(!O3.hv)try{townRoads()}catch(e){console.error(e)}return _i.apply(this,arguments)}}

@@ -11,7 +11,7 @@
  #jpad{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:30;padding:0}
  #jbase{width:132px;height:132px;opacity:.88}#jknob{width:54px;height:54px;margin:-27px 0 0 -27px}
 }`;document.head.appendChild(st)}
-{const _w=world;world=function(){return _w.apply(this,arguments).replace('<div class=log id=wm','<div id=jpad><div id=jbase><div id=jknob></div></div></div><div class=log id=wm')}}
+// v147：使用者覺得下方搖桿礙眼，已移除（回到畫面內拖曳移動）
 let JP=null;
 function jMove(e){const r=JP.b.getBoundingClientRect(),R=r.width/2;let dx=(e.clientX-(r.left+R))/R,dy=(e.clientY-(r.top+R))/R;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}
  if(m<.12){dx=dy=0}O3.joy={x:dx,y:dy};const k=JP.b.firstChild;if(k)k.style.transform=`translate(${dx*R*.62}px,${dy*R*.62}px)`}

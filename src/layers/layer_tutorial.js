@@ -17,7 +17,7 @@ const el=sel=>()=>{const e=document.querySelector(sel);if(!e)return null;const r
 const MO=()=>!!document.querySelector(".mnp"),W=()=>S=="world"&&!MO();
 const TU=[
  {id:"gift",when:()=>S=="world"&&G.team.length>0,t:"🦖 歡迎來到冒險！",x:"我送你一隻「化石翼龍」當飛行工具！牠會幫你越過山、水和森林。接下來我會一步一步帶你認識操作，隨時可以按「跳過」。",btn:"開始教學",act:()=>{owGiftFly()}},
- {id:"move",when:W,t:"🕹️ 移動",x:"用下方的搖桿移動角色：按住圓盤、往想去的方向拖曳。（電腦可用 WASD；右半邊拖曳畫面可轉視角。）",tg:el("#jbase"),done:()=>O3.joy&&Math.hypot(O3.joy.x,O3.joy.y)>.4},
+ {id:"move",when:W,t:"🕹️ 移動",x:"在畫面左半邊按住並拖曳就能移動角色。（電腦可用 WASD；右半邊拖曳畫面可轉視角。）",tg:cvRect(0,120,176,200),done:()=>!!OW.j},
  {id:"menu",when:W,t:"☰ 功能選單",x:"所有功能都收在左上角這顆按鈕：隊伍、背包、商店、任務、造型抽獎、合體……點一下打開看看。",tg:el(".mnb"),done:()=>MO()},
  {id:"menu2",when:()=>S=="world"&&MO(),t:"📂 分組展開",x:"點分組名稱會展開子功能。再點一次 ✕ 關閉選單。",tg:el(".mnp"),btn:"知道了"},
  {id:"ride",when:W,t:"🦖 騎乘",x:"按「騎乘切換」騎上化石翼龍：飛行時可以越過山、水和樹木。再按一次下來。",tg:el(".dock button"),done:()=>G.ow&&G.ow.m},
