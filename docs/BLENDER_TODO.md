@@ -1,4 +1,8 @@
-# 等使用者裝好 Blender 後要做的事
+# Blender 相關待辦
+
+> **2026-12-11 更新**：Claude 的雲端環境可以 `pip install --break-system-packages bpy`（Blender 5.3 Python 模組），用腳本建模＋EEVEE 算繪已實測成功（256px 一張約 1 分鐘）。程式能生成的東西（場景、建築、浮島、特效、卡面插圖）Claude 自己做，不需要使用者安裝。
+> 真正需要使用者的只有：**寶可夢本身的 3D 模型**（有版權，Claude 不從網路抓拆包模型；使用者若有可用的模型檔 .glb/.fbx/.blend 可以上傳），以及實機手感測試。
+
 
 這些項目沒有 3D 建模工具做不到（目前環境沒有 Blender、沒有 3D 模型）。使用者回去後，由 Claude 一步一步教 Blender 操作，再把產出接進遊戲。
 
