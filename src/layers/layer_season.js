@@ -3,7 +3,7 @@ const SS_EP=Date.UTC(2026,0,5),SS_LEN=28,SS_TIER=800,SS_MAX=30;
 const SS_TH=[["炎之季",[1]],["潮汐季",[2]],["雷鳴季",[4]],["森羅季",[3]],["霜華季",[5]],["鬥魂季",[6]],["幽冥季",[13]],["龍脈季",[14]],["暗夜季",[15]],["鋼鐵季",[16]],["妖精季",[17]],["天穹季",[9]],["大地季",[8]]];
 const ssDay=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 function ssCur(){const id=Math.floor((Date.now()-SS_EP)/864e5/SS_LEN),th=SS_TH[((id%SS_TH.length)+SS_TH.length)%SS_TH.length],lg=LG[((id*7)%LG.length+LG.length)%LG.length],end=SS_EP+(id+1)*SS_LEN*864e5;return{id,n:`第 ${id+1} 季「${th[0]}」`,ty:th[1],lg,left:Math.max(0,Math.ceil((end-Date.now())/864e5))}}
-function ssG(){const s=G.ss=G.ss||{};s.sd=s.sd||0;s.rp=s.rp||0;s.st=s.st||0;s.bt=s.bt||0;const c=ssCur();if(!s.s||s.s.id!=c.id)s.s={id:c.id,xp:0,cl:[]};const d=ssDay();if(s.rpd!=d){s.rpd=d;s.rp=Math.min(3,s.rp+1)}if(!s.dq||s.dq.d!=d)ssNewDay(s,d);return s}
+function ssG(){const s=G.ss=G.ss||{};s.sd=s.sd||0;s.rp=s.rp||0;s.st=s.st||0;s.bt=s.bt||0;const c=ssCur();if(!s.s||s.s.id!=c.id)s.s={id:c.id,xp:0,cl:[]};const d=ssDay();if(s.rpd!=d){s.rpd=d;if(s.rp<3)s.rp++}if(!s.dq||s.dq.d!=d)ssNewDay(s,d);return s}
 // ---------- 每日研究 ----------
 const DQ_POOL=[{k:"catch",n:"捕捉 {g} 隻寶可夢",g:[3,5,8]},{k:"win",n:"在野外打贏 {g} 場對戰",g:[4,6,10]},{k:"walk",n:"在大世界移動 {g} 格",g:[300,500,800]},{k:"gim",n:"完成 {g} 個地圖機關",g:[1,2]},{k:"ctype",n:"捕捉 {g} 隻本季主打屬性寶可夢",g:[1,2,3]},{k:"arena",n:"通關 3D 競技場 {g} 次",g:[1]},{k:"raid",n:"挑戰 {g} 次傳說團體戰",g:[1]}];
 function ssNewDay(s,d){const prev=s.dq;if(!(prev&&prev.all&&prev.d==d-1))s.st=0;

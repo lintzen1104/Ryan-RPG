@@ -133,3 +133,7 @@
 ## v155
 - `layer_saga.js`：主線「天裂紀元」。序章 `SG_PRO`（第一次進大世界自動播放，`G.ow.sg.p0`）＋七章 `SG`（各有劇情 x、目標 g/ok/p、獎勵 rw/f），依序解鎖，`sgClaim(i)` 領獎、`G.ow.sg.c[i]=1`。頁面 `sagaUi`（S=="saga"，☰「任務劇情」第一項）。HUD 左上 y=101 顯示目前章節目標。`sgStory(lines,title)` 全螢幕逐段劇情（用 #gimOv）。
 - 教學（layer_tutorial）在 #gimOv 疊層存在或序章還沒看完時暫停，不再和劇情重疊。
+
+## v156
+- `layer_migrate.js`：新紀元遷移。`G.mgv` 未設定且（寶可夢 ≥8 或圖鑑 ≥20）→ 全螢幕 #migOv（z 300）強制流程：說明＋補償預覽 → 選 5 隻寶可夢 → 選 3 個資源包（money 30%／balls／items／wish／mount／star）→ 確認 `mgDo()`。新存檔 = `fresh()`＋選中的寶可夢（保留 uid、等級、色違）＋資源包＋補償（星之砂、團體戰通行證、$500k、傳說相遇、祈願卷、稱號），`G.ow` 保留造型類欄位（去掉 DROP 進度欄位），`G.mgv=1`、`G.era=2`、`G.mgFrom`，然後 reload（會播序章）。舊存檔備份在 localStorage `pkrpg2_era1_backup`。新玩家直接設 `G.mgv=1`。
+- `layer_season.js`：每日免費通行證改成「少於 3 張才補 1 張」，不再把超過 3 張的庫存砍掉。
