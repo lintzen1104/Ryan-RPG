@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=137;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=138;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -530,7 +530,7 @@ return`<div class="card${cc}"><div class=row><span style="position:relative;disp
 let PEND=[];
 function bnr(t,c){const d=document.createElement("div");d.className="bnr "+(c||"");d.textContent=t;const n=document.querySelectorAll(".bnr").length;d.style.top=(34+n*8)+"%";document.body.appendChild(d);setTimeout(()=>d.remove(),1350)}
 let GR=[];let go=s=>{if(OW.ret&&(S=="shop"||S=="gym"||S=="battle")&&s=="home")s="world";if(s=="home"||s=="world")OW.ret=0;S=s;BX.cf=0;if(s!="gacha")GR=[];draw()};
-function draw(){{const cd=cdn();for(const k in cd)if(cd[k]>100)cd[k]=100;if(G.items.c>100)G.items.c=100}G.dex=G.dex||{};G.mf=G.mf||{};G.jn=G.jn||[];G.bd=G.bd||{};G.dc=G.dc||0;G.items.r=G.items.r||0;G.items.sd=G.items.sd||0;G.items.tk=G.items.tk||0;G.items.pc=G.items.pc||0;G.items.fw=G.items.fw||0;G.items.gt=G.items.gt||0;G.items.me=G.items.me||0;G.x=G.x||{};G.xk=G.xk||{};hia();stm();if(S!="battle"&&S!="pvp")for(const u in G.mons){const x=G.mons[u];x.st=x.sl=x.ak=x.df=x.sp=x.cf=x.fc=x.rc=x.fl=x.hc=x.fsU=x.rsU=0;if(!x.iv){x.iv=rIV(LG.includes(x.id));x.hp=Math.min(x.hp,mh(x))}if(LG.includes(x.id)&&x.iv)while(ivS(x)<62){x.iv[x.iv.indexOf(Math.min(...x.iv))]++}}const sc={home,areas,box,shop,gacha,gym,battle,starter,dex,sv,lk,tr,pvp,boss,quests,stories,story,main:mainS,jn:jnS,skills,bag,world,owcos:owCos,fuse:fuseUi,owdx:owDx,raid:owRaidUi,da:daS,owride:owRide2,a3:a3S}[S];$("app").innerHTML=(M?`<div class=card>${M}</div>`:"")+sc();M="";fxRun();if(S=="da")lairStart();if(DA&&DA.net&&DA.net.host)daSync();save();if(S=="world")owInit();if(S=="owcos")owPrev()}
+function draw(){{const cd=cdn();for(const k in cd)if(cd[k]>100)cd[k]=100;if(G.items.c>100)G.items.c=100}G.dex=G.dex||{};G.mf=G.mf||{};G.jn=G.jn||[];G.bd=G.bd||{};G.dc=G.dc||0;G.items.r=G.items.r||0;G.items.sd=G.items.sd||0;G.items.tk=G.items.tk||0;G.items.pc=G.items.pc||0;G.items.fw=G.items.fw||0;G.items.gt=G.items.gt||0;G.items.me=G.items.me||0;G.x=G.x||{};G.xk=G.xk||{};hia();stm();if(S!="battle"&&S!="pvp")for(const u in G.mons){const x=G.mons[u];x.st=x.sl=x.ak=x.df=x.sp=x.cf=x.fc=x.rc=x.fl=x.hc=x.fsU=x.rsU=0;if(!x.iv){x.iv=rIV(LG.includes(x.id));x.hp=Math.min(x.hp,mh(x))}if(LG.includes(x.id)&&x.iv)while(ivS(x)<62){x.iv[x.iv.indexOf(Math.min(...x.iv))]++}}const sc={home,areas,box,shop,gacha,gym,battle,starter,dex,sv,lk,tr,pvp,boss,quests,stories,story,main:mainS,jn:jnS,skills,bag,world,owcos:owCos,fuse:fuseUi,gate:gateUi,owdx:owDx,raid:owRaidUi,da:daS,owride:owRide2,a3:a3S}[S];$("app").innerHTML=(M?`<div class=card>${M}</div>`:"")+sc();M="";fxRun();if(S=="da")lairStart();if(DA&&DA.net&&DA.net.host)daSync();save();if(S=="world")owInit();if(S=="owcos")owPrev()}
 function addXp(m,x,L){x=Math.round(x*(hld(m,"xe")?1.3:1));const o=mh(m);m.xp+=x;while(m.L<LM&&m.xp>=need(m.L)){m.xp-=need(m.L);m.L++;L.push(`${nm(m)}升到 Lv${m.L}！`),SQ.push("lvup")}if(m.L>=LM)m.xp=0;if(m.hp>0)m.hp+=mh(m)-o}
 // ---------- 畫面 ----------
 function starter(){return`<h3>選擇你的第一隻寶可夢</h3>`+[1,4,7,25].map(i=>bt(N[i-1],`pickStarter(${i})`)).join("")}
@@ -5959,7 +5959,7 @@ const css=document.createElement("style");css.textContent=`
 .lkc button{margin:3px 0 0;padding:6px 14px;font-size:13px}
 `;document.head.appendChild(css);
 const MENU=[
- ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌋 極巨大冒險","go('da')"],["🌐 3D 競技場","go('a3')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
+ ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌋 極巨大冒險","go('da')"],["🌐 3D 競技場","go('a3')"],["🌀 傳送門","go('gate')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
  ["⚔️","對戰",[["訓練家對戰","trainer()"],["道館","go('gym')"],["連線對戰","go('lk')"]]],
  ["🎒","隊伍與補給",[["隊伍／寄放","go('box')"],["背包","go('bag')"],["商店","go('shop')"],["抽寶可夢","go('gacha')"],["⚡ 極巨化","go('owdx')"],["🧬 寶可夢合體","go('fuse')"],["🏠 隊伍總覽","mHome()"]]],
  ["👗","造型",[["角色／造型抽獎","go('owcos')"],["🏇 騎乘抽獎","go('owride')"]]],
@@ -6172,6 +6172,20 @@ setInterval(()=>{try{if(!G||!G.team||!G.team.length||(G.tu&&G.tu.off)){if(cur)hi
 window.addEventListener("resize",()=>{try{place()}catch(e){}});
 
 }
+
+// ===== 傳送門：玩家等級 250 解鎖 3 個，可自己指定地點；重設要巨額金幣；第 4、5 個可用鉅額金幣購買 =====
+const GATE_LV=250,GATE_RESET=2000000,GATE_BUY=[0,0,0,10000000,30000000],GATE_FREE=3;
+function gateOwn(){const o=G.ow=G.ow||{};o.gt=o.gt||{n:GATE_FREE,s:[null,null,null,null,null],b:0};if(!o.gt.s)o.gt.s=[null,null,null,null,null];return o.gt}
+function gateOpen(){return (typeof PL=="function"?PL():1)>=GATE_LV}
+function gateUi(){const g=gateOwn(),o=G.ow,lv=typeof PL=="function"?PL():1,ok=lv>=GATE_LV;
+  const nm=i=>"傳送門 "+"①②③④⑤"[i];
+  const slots=[0,1,2,3,4].map(i=>{const own=i<GATE_FREE?ok:(g.b>=i-GATE_FREE+1),s=g.s[i];
+    if(!own){const prev=i==GATE_FREE?ok:(g.b>=i-GATE_FREE);return`<div class=card style="opacity:${prev?1:.55}"><b>${nm(i)}</b>　<small>未開通</small><br>${bt("購買 $"+GATE_BUY[i].toLocaleString(),`gateBuy(${i})`,!prev||G.money<GATE_BUY[i])}</div>`}
+    return`<div class=card style="border-color:${s?"#6cf":"#445"}"><b>${nm(i)}</b>　<small>${s?`已設定：(${s[0]}, ${s[1]})　${s[2]||""}`:"尚未設定地點"}</small><br>`+(s?bt("🌀 傳送過去",`gateGo(${i})`)+bt("重設為目前位置（$"+GATE_RESET.toLocaleString()+"）",`gateSet(${i})`,G.money<GATE_RESET):bt("📍 設為目前位置（免費）",`gateSet(${i})`))+`</div>`}).join("");
+  return`<h3>🌀 傳送門</h3><div class=card><small>玩家等級達 Lv${GATE_LV} 解鎖 3 個傳送門，可以自己指定地點（在大世界站到想要的位置再回來設定）。重設已設定的地點需要 $${GATE_RESET.toLocaleString()}；第 4、5 個傳送門可用鉅額金幣購買。<br>目前玩家等級：Lv${lv}${ok?"　✅ 已解鎖":"　🔒 尚未解鎖"}　　目前位置：(${Math.round(o.x)}, ${Math.round(o.y)})</small></div>`+(ok?slots:`<div class=card><small>🔒 到達 Lv${GATE_LV} 後才能使用傳送門。</small></div>`)+bt("🗺️ 回到地圖","go('world')")}
+function gateSet(i){const g=gateOwn(),o=G.ow;if(!gateOpen())return;const s=g.s[i];if(s){if(G.money<GATE_RESET){M="金錢不足";return draw()}G.money-=GATE_RESET}let nm="";try{nm=(typeof owPg=="function"?"":"")}catch(e){}g.s[i]=[Math.round(o.x),Math.round(o.y),new Date().toLocaleDateString()];M=`📍 傳送門 ${"①②③④⑤"[i]} 已設定在 (${g.s[i][0]}, ${g.s[i][1]})`;draw()}
+function gateGo(i){const g=gateOwn(),s=g.s[i];if(!s||!gateOpen())return;G.ow.x=s[0]+.5;G.ow.y=s[1]+.5;try{if(typeof owReloc=="function")owReloc()}catch(e){}go("world");try{owMsg("🌀 傳送完成！")}catch(e){}}
+function gateBuy(i){const g=gateOwn();if(i<GATE_FREE||g.b>=i-GATE_FREE+1||(i>GATE_FREE&&g.b<i-GATE_FREE)||G.money<GATE_BUY[i])return;G.money-=GATE_BUY[i];g.b=i-GATE_FREE+1;M=`🌀 購買了傳送門 ${"①②③④⑤"[i]}`;draw()}
 
 draw();
 </script></body></html>

@@ -65,3 +65,6 @@
 
 ## v137
 - `layer_tutorial.js`：畫面上標示操作的教學引導（步驟表 TU，`G.tu[id]`），開局送化石翼龍（owGiftFly）。注意：v126 的 MN 在 IIFE 內，其他 layer 用 document.querySelector('.mnp') 判斷選單是否打開。
+
+## v138
+- `layer_gate.js`：傳送門頁 `gateUi`（S=="gate"）。玩家等級 PL()≥250 解鎖 3 個、可自設地點；重設 $2,000,000；第 4／5 個 $10M／$30M 購買。存於 `G.ow.gt`。
