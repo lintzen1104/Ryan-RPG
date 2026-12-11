@@ -18,7 +18,7 @@ function gm3Fight(g){if(O3.fb||S!="world")return;if(!G.team.some(u=>G.mons[u].hp
   STX={ow:1};start("wild",foes,"");if(B){B.gmode=g.i;B.log.push(`${g.ic} ${g.n}挑戰開始！共 ${foes.length} 場，無法捕捉。`)}}
 {const _w=win;win=function(){const gi=B&&B.gmode;const r=_w.apply(this,arguments);if(gi!=null){const g=GM[gi];if(g&&!gmDone(g.i)){const t=gmGive(g,2.5)+(g.k=="altar"?"、祈願碎片 +0.3":"");if(g.k=="altar")G.ow.wf=Math.round(((G.ow.wf||0)+.3)*10)/10;gmMark(g);try{B.log.push(`🏆 ${g.n}制霸！獲得 ${t}`);draw()}catch(e){}}}return r}}
 // 挑戰模式中不能丟球
-{const _b=ball;ball=function(k){if(B&&B.gmode!=null){B.log.push("這是挑戰模式，無法捕捉！");return draw()}return _b.apply(this,arguments)}}
+{const _b=ball;ball=function(k){if(B&&B.gmode!=null){B.log.push(B.ssRaid?"先打倒傳說寶可夢，之後會進入捕捉階段！":"這是挑戰模式，無法捕捉！");return draw()}return _b.apply(this,arguments)}}
 let g3B=null;
 setInterval(()=>{try{let g=null;if(S=="world"&&OW&&GM.length&&!document.querySelector(".mnp")&&!document.getElementById("gimOv")){for(const q of GM)if(g3s(q)&&!gmDone(q.i)&&Math.hypot(q.x-OW.px,q.y-OW.py)<3){g=q;break}}
   if(!g){if(g3B){g3B.remove();g3B=null}return}
