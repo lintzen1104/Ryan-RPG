@@ -18,6 +18,8 @@
 .svS .tag{font-family:inherit}
 .svS .pt{position:absolute;width:4px;height:4px;pointer-events:none;z-index:6;animation:svPt linear infinite}
 @keyframes svPt{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120px) translateX(20px);opacity:0}}
+.svS .spr .im img.gif{object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
+@media (orientation:portrait){.svS{aspect-ratio:3/3.25!important}}
 .svS .spr .im img.px{filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 .svS .sh{background:radial-gradient(ellipse,rgba(40,30,20,.45),rgba(0,0,0,0) 68%)!important}
 `;document.head.appendChild(st)}

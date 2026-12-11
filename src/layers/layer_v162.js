@@ -17,7 +17,7 @@ setInterval(()=>{try{const fly=S=="world"&&G.ow&&G.ow.m==2&&!document.querySelec
   if(!fly){if(altW){altW.remove();altW=null}return}
   if(!altW){altW=document.createElement("div");altW.id="altW";altW.innerHTML='<button id=altU>⬆</button><b id=altT></b><button id=altD>⬇</button>';document.body.appendChild(altW);
    const hold=(id,v)=>{const b=altW.querySelector(id);b.addEventListener("pointerdown",e=>{e.preventDefault();altV=v});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>altV=0))};hold("#altU",1);hold("#altD",-1)}
-  O3.alt=Math.max(0,Math.min(ALT_MAX,(O3.alt||0)+altV*.35));const c=document.getElementById("wc");if(c){const r=c.getBoundingClientRect();altW.style.left=(r.left+(O3X/352+.04)*r.height)+"px";altW.style.top=(r.top+r.height*.36)+"px"}
+  O3.alt=Math.max(0,Math.min(ALT_MAX,(O3.alt||0)+altV*.35));const q=o3Scr(14,118);if(q){altW.style.left=q.x+"px";altW.style.top=q.y+"px"}
   altW.querySelector("#altT").textContent="高度 "+Math.round(O3.alt*10)+"m"}catch(e){}},50);
 addEventListener("keydown",e=>{if(S=="world"&&G.ow&&G.ow.m==2){if(e.key=="r"||e.key=="R")altV=1;if(e.key=="f"||e.key=="F")altV=-1}});addEventListener("keyup",e=>{if("rRfF".includes(e.key))altV=0});
 // 高空雲層

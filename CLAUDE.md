@@ -173,3 +173,7 @@
   - 神域巨像 `czFight` 改走動作戰（今日次數、里程碑、神域之證、勝利後收服 `czCatch` 沿用），巨像出招會疊招式插圖。新增第 11 隻巨像「終焉黑龍」（無極汰那×捷克羅姆，col/kokuryu*.webp）。
   - ☰「對戰」入口改名「⚔️ 魔王對決・神域巨像」（同一頁 colUi，上方是今日魔王）。
 - sw.js 也快取 /duel/。
+
+## v164
+- 大世界畫面放大（`layer_wide.js` 重寫＋`layer_wide2.js` 最後載入）：直拿時 #wc 高度 = 100dvh−152px，canvas 往上下延伸 `O3Y`（橫拿仍是 O3X）；o3Draw transform 加 2*O3Y，layer_o3d.js 填色／裁切含 O3Y。HUD 在直拿時先畫到暫存畫布 `o3HudC`（o3HudX；之後 owHud 等也透過暫時替換 OW.cx 畫上去），最後在 layer_wide2 的 owDraw 包裝裡切成上下兩段貼回（分界 `O3S=152`，上段貼頂、下段貼底）。`o3Pos` 依分界換算；DOM 疊層一律用 `o3Scr(x,y)` 取得螢幕座標（互動鈕、高度鈕、教學框、☰）。底部 dock 直拿時固定在畫面最下方、單行縮小；訊息列與資訊 chips 壓縮成一行。
+- 橫向對戰角色改用 Showdown 動態 GIF（PokeAPI sprites repo 的 other/showdown，經 jsdelivr；我方 back/），失敗或離線時退回打包的靜態像素圖（`svGifFail`）。直拿時舞台比例 3/3.25。

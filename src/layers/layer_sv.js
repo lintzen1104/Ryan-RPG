@@ -59,7 +59,10 @@ const SVB=[["#6ec3ff","#d6f1ff","#3b9bd9","#e8d9a0","#c9b46a","🌴",".7"],["#e9
 let svPrev={},svSeen=null,svTag=null;
 function svPlate(m,foe){const H=mh(m),pct=Math.max(0,Math.min(100,m.hp/H*100)),col=pct>50?"#3ddc5a":pct>25?"#f0c93a":"#e84a4a";
   return`<div class=nm><span>${nm(m)}</span><small>Lv${m.dl||m.L}${m.s?" ✨":""}</small></div><div class=hr><b>HP</b><div class=hb><i style="width:${pct}%;background:${col}"></i></div></div>${foe?"":`<div class=hn>${Math.max(0,m.hp)} / ${H}</div><div class=xb><i style="width:${Math.min(100,(m.xp||0)/need(m.L)*100)}%"></i></div>`}`}
-function svSprite(m,cls,pos,fx,back){const u=!m.fm&&typeof pxURL=="function"?pxURL(m.id,back,m.s):null;const img=u?`<img class=px src="${u}">`:igx(m,"");return`<div class="spr ${cls}${u?" pxm":""}" style="${pos}"><div class=im>${img}${fx&&fx.mv?`<div class=fxw>${mfx(fx)}</div>`:""}</div></div>`}
+const SDG="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/showdown/",SDBAD={};
+function svGifFail(e,id,back,s){SDBAD[(back?"b":"f")+(s?"s":"")+id]=1;e.onerror=null;e.classList.remove("gif");const u=typeof pxURL=="function"?pxURL(id,back,s):null;if(u)e.src=u;else{e.onerror=()=>{e.onerror=null;e.src=spx(id,0)};e.src=spr(id,0,s)}}
+function svSprite(m,cls,pos,fx,back){const anim=!m.fm&&m.id<=1009&&navigator.onLine!==false&&!SDBAD[(back?"b":"f")+(m.s?"s":"")+m.id];const u=!m.fm&&typeof pxURL=="function"?pxURL(m.id,back,m.s):null;
+  const img=anim?`<img class="px gif" src="${SDG+(back?"back/":"")+(m.s?"shiny/":"")+m.id}.gif" onerror="svGifFail(this,${m.id},${back?1:0},${m.s?1:0})">`:u?`<img class=px src="${u}">`:igx(m,"");return`<div class="spr ${cls}${u||anim?" pxm":""}" style="${pos}"><div class=im>${img}${fx&&fx.mv?`<div class=fxw>${mfx(fx)}</div>`:""}</div></div>`}
 {const _b=battle;battle=function(){let fxF=null,fxM=null;if(B&&B.sv){try{const f0=B.foes[B.fi],m0=G.mons[B.act];fxF=FXQ.get(f0)||null;fxM=FXQ.get(m0)||null;if(fxF)fxF=Object.assign({},fxF);if(fxM)fxM=Object.assign({},fxM)}catch(e){}}
   const h=_b.apply(this,arguments);if(!B||!B.sv||(B.kind!="wild"&&B.kind!="trainer"))return h;
   try{const f=B.foes[B.fi],me=G.mons[B.act],bi=SVB[B.svb||0]||SVB[0],i=h.indexOf("<div class=log>");if(i<0)return h;
