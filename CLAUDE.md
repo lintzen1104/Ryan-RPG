@@ -88,3 +88,6 @@
 
 ## v144
 - `layer_feel.js`：競技場打擊停頓（暴擊／擊殺／Boss：`r.hs` 讓 a3Step 的 dt×0.06）。`layer_tutorial.js` 新增 lm（座標）與 gim（機關）教學步驟。
+
+## v145
+- `layer_sv.js`：橫向對戰。野外接觸野生寶可夢（`STX.ow`）時不再進即時戰，改走原回合制 `start('wild')`（暫時把 S 設成 "svx" 繞過 layer_fb3 的即時戰包裝），`B.sv=1`；`battle()` 包裝成橫向舞台（背景依生態區 `B.svb`、受傷震動＋傷害數字靠 `svPrev` 比對血量）。橫拿手機＝全螢幕（`.svw.full` 在 landscape 媒體查詢），直拿＝框內縮小。關閉用 `svOff()`（sessionStorage，下次開遊戲恢復）。訓練家／劇情對戰仍用原即時戰。
