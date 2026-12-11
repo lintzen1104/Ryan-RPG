@@ -78,3 +78,6 @@
 
 ## v141
 - 陸行坐騎（`G.ow.m==3`）可穿越山（tile 7）：base.html owFree 以 build.py R 修改。`layer_town.js`：起始城鎮四方向開路（o3Init 前改 OW.T，tile 10）穿出外圍山脈，步行可走出城（BFS 驗證可達全圖）。
+
+## v142
+- `layer_gen9.js`（build.sh 第一個 layer）：圖鑑擴充到 1025（899–1025，含洗翠與第九世代；名稱為暫譯、可能與官方中文不同），寫入 N/TS/EV/LG/ALL。能力值由 id 推算（B0），不需另建種族值。圖鑑頁用 `ALL.length`。
