@@ -91,3 +91,6 @@
 
 ## v145
 - `layer_sv.js`：橫向對戰。野外接觸野生寶可夢（`STX.ow`）時不再進即時戰，改走原回合制 `start('wild')`（暫時把 S 設成 "svx" 繞過 layer_fb3 的即時戰包裝），`B.sv=1`；`battle()` 包裝成橫向舞台（背景依生態區 `B.svb`、受傷震動＋傷害數字靠 `svPrev` 比對血量）。橫拿手機＝全螢幕（`.svw.full` 在 landscape 媒體查詢），直拿＝框內縮小。關閉用 `svOff()`（sessionStorage，下次開遊戲恢復）。訓練家／劇情對戰仍用原即時戰。
+
+## v146
+- `layer_sv.js` 舞台改版：Showdown 風格構圖（我方背面大圖左下、敵方右上、HP/EXP 名牌、隊伍球、底部文字框），生態區背景＋emoji 場景裝飾、雲／太陽動畫；用 `FXQ.get(mon)` 取得被打方特效（須在呼叫原 battle() 前先複製），`mfx(fx)` 放進 `.fxw`（scale 2.2）重用遊戲原有招式特效引擎；攻擊衝刺／受擊閃白／暴擊字卡／倒下動畫。
