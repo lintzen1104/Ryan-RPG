@@ -109,3 +109,6 @@
 
 ## v149
 - `layer_svbg.js`：橫向對戰進場轉場（`svTrans()` 黑條＋閃光）、丟球動畫（`ball()` 包裝：球拋物線→敵方縮進球→搖三下，2.2 秒後才呼叫原 ball 結算；挑戰模式不攔截）。
+
+## v150
+- `layer_wide.js`：橫拿手機時大世界畫面變寬。canvas 寬 = 704×比例（≤2.4），全域 `O3X`＝正方形區左右的延伸量；o3Draw 前 `setTransform(2,0,0,2,2*O3X,0)`，3D 場景往兩側延伸、HUD 仍畫在中間 352 正方形。layer_o3d.js 的 `0,0,W,W` 填色與 o.x 裁切已改成含 O3X；`o3Pos` 回傳值扣掉 O3X（用 r.height 換算）。其他用 #wc 位置的地方（教學 cvRect/cvBtn、互動鈕、☰）都要加 O3X。

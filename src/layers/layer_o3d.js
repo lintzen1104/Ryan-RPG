@@ -2,7 +2,7 @@
 // 保留 2D 世界的全部邏輯（NPC／騎乘／能量／洞窟／商店…），只替換繪圖與操作。
 var O3=window.O3={yaw:.55,pit:.5,dist:9.5,fx:0,fy:1,tg:null,bt:"b",sneak:0,out:0,ball:null,toast:null,t:0,hv:null,cp:{x:0,y:0,on:0},pt:[],jy:0,dash:null,lt:0,msg:0};
 var O3OC=OWC.map(h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
-var O3WL=-.42,O3R=((navigator.hardwareConcurrency||8)<=4?13:16),O3F=300,O3W=352,O3SUN=(()=>{const a=[-.45,.8,-.4],l=Math.hypot(...a);return a.map(v=>v/l)})();
+var O3X=0,O3WL=-.42,O3R=((navigator.hardwareConcurrency||8)<=4?13:16),O3F=300,O3W=352,O3SUN=(()=>{const a=[-.45,.8,-.4],l=Math.hypot(...a);return a.map(v=>v/l)})();
 const o3cl=(v,a,b)=>v<a?a:v>b?b:v;
 // ---------- 地形高度 ----------
 function o3Init(){if(O3.hv)return;const N=OWN,V=N+1,tb=new Float32Array(N*N),hv=new Float32Array(V*V),wat=new Uint8Array(V*V),c=N/2;
@@ -61,7 +61,7 @@ function o3Sneak(){O3.sneak=O3.sneak?0:1;o3Toast(O3.sneak?"🧎 潛行中（不�
 function o3Pt(x,y,z,c,s){if(O3.pt.length>420)return;O3.pt.push({x,y,z,vx:(Math.random()-.5)*3,vy:Math.random()*3+1,vz:(Math.random()-.5)*3,l:0,m:.7+Math.random()*.5,c,s:s||2})}
 // ---------- 輸入 ----------
 function o3Ground(x,y){const c=O3.cam;return 0}
-function o3Pos(e){const cv=OW.cv,r=cv.getBoundingClientRect(),k=O3W/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]}
+function o3Pos(e){const cv=OW.cv,r=cv.getBoundingClientRect(),k=O3W/r.height;return[(e.clientX-r.left)*k-O3X,(e.clientY-r.top)*k]}
 var O3BT=[{k:"throw",x:312,y:300,r:27,l:"🎯",f:o3Throw},{k:"cyc",x:312,y:254,r:15,l:"",f:o3Cyc},{k:"fight",x:262,y:318,r:21,l:"⚔️",f:()=>o3Fight()},{k:"out",x:266,y:268,r:19,l:"🐾",f:()=>o3Out()},{k:"sn",x:220,y:326,r:16,l:"🧎",f:o3Sneak},{k:"ride",x:312,y:208,r:19,l:"🏇",f:()=>{if(O3.fb){o3Toast("連結對戰中無法騎乘");return}owRide()}}];
 function o3Setup(){const cv=OW.cv;if(!cv)return;O3.joy=null;OW.j=OW.js=null;
   cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const[x,y]=o3Pos(e);e.preventDefault();if(o3PlDn(x,y,e))return;if(O3.aim&&O3.aim.id==null&&e.pointerType=="mouse"&&!O3BT.some(b=>Math.hypot(x-b.x,y-b.y)<b.r+4)){o3Launch(x,y);return}
@@ -123,8 +123,8 @@ function o3CloudLayer(c,x,y,w,h,t,night,seed){
 function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=Math.min(.05,t-(O3.lt||t));O3.lt=t;O3.t=t;OW.dk=Math.max(0,Math.sin(Date.now()/1000/300*6.2832)-.2)*.55;if(O3.fixdk!=null)OW.dk=O3.fixdk;
   const dk=OW.dk,night=o3cl(dk/.55,0,1),sky=o3Sky(),px=OW.px,py=OW.py;o3Cam();O3.fs=O3.dist+3.5;O3.fe=O3.dist+O3R*.95;const cam=O3.cam,hor=W*.56-O3F*Math.tan(O3.pit)*.98;
   // 天空
-  let g=c.createLinearGradient(0,0,0,Math.max(40,hor+30));g.addColorStop(0,o3Rgb(sky.top,1));g.addColorStop(1,o3Rgb(sky.hor,1));c.fillStyle=g;c.fillRect(0,0,W,W);
-  const sa=O3.yaw;if(night<.6){const sx=((-sa*160+W*.8)%(W*3)+W*3)%(W*3)-W;c.globalAlpha=.9*(1-night);g=c.createRadialGradient(sx,hor-50,0,sx,hor-50,90);g.addColorStop(0,"rgba(255,250,220,1)");g.addColorStop(.12,"rgba(255,240,170,.95)");g.addColorStop(.14,"rgba(255,235,160,.35)");g.addColorStop(1,"rgba(255,235,160,0)");c.fillStyle=g;c.fillRect(0,0,W,W);c.globalAlpha=1}
+  let g=c.createLinearGradient(0,0,0,Math.max(40,hor+30));g.addColorStop(0,o3Rgb(sky.top,1));g.addColorStop(1,o3Rgb(sky.hor,1));c.fillStyle=g;c.fillRect(-O3X,0,W+2*O3X,W);
+  const sa=O3.yaw;if(night<.6){const sx=((-sa*160+W*.8)%(W*3)+W*3)%(W*3)-W;c.globalAlpha=.9*(1-night);g=c.createRadialGradient(sx,hor-50,0,sx,hor-50,90);g.addColorStop(0,"rgba(255,250,220,1)");g.addColorStop(.12,"rgba(255,240,170,.95)");g.addColorStop(.14,"rgba(255,235,160,.35)");g.addColorStop(1,"rgba(255,235,160,0)");c.fillStyle=g;c.fillRect(-O3X,0,W+2*O3X,W);c.globalAlpha=1}
   if(night>.2){c.fillStyle="#fff";for(let i=0;i<50;i++){const x=((owh(i,1,5)*W*3-sa*160)%(W*3)+W*3)%(W*3)-W*.5,y=owh(i,2,5)*Math.max(30,hor-20);c.globalAlpha=night*(.4+.5*Math.sin(t*2+i));c.fillRect(x,y,1.5,1.5)}c.globalAlpha=1}
   // layered volumetric clouds: near/far layers move at different speeds for parallax
   for(let layer=0;layer<2;layer++)for(let i=0;i<(layer?5:7);i++){
@@ -148,7 +148,7 @@ function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=
   // 物件
   const tr=Math.floor(R*.92);for(let j=-tr;j<=tr;j++)for(let i=-tr;i<=tr;i++){const tx=ix+i,ty=iy+j;if(tx<0||ty<0||tx>=OWN||ty>=OWN)continue;if(i*i+j*j>tr*tr)continue;const tt=OW.T[ty*OWN+tx],h1=owh(tx,ty,41);let kind=0;
     if(tt==2)kind=1;else if((tt==0||tt==1)&&(h1<(tt==1?.42:.2)||h1>.975))kind=2;else if(tt>=11&&tt<=16&&tt%2==1||tt==19)kind=3;else if(tt==12||tt==14||tt==16)kind=4;else if(tt==18)kind=10;else if((tt==6||tt==8)&&h1<.16)kind=12;else if(tt==9&&h1<.3)kind=13;else if(tt==17&&h1<.12)kind=1;else if(tt==5&&h1<.05)kind=12;else if((tt==0||tt==1||tt==6||tt==8||tt==17||tt==5)&&h1>.5&&h1<.63&&window.o3BioId&&!kind)kind=15;else if(tt==7&&h1<.09)kind=12;else if(tt==10&&owTown(tx,ty)&&h1<.04)kind=2;
-    if(!kind)continue;const wx=tx+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,42)-.5)*.6),wy=ty+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,43)-.5)*.6);o3P(wx,o3G(wx,wy),wy,o);if(o.z<0)continue;if(o.x<-60||o.x>W+60)continue;push(o.z-(kind==3?.45:.0),kind,tx|(ty<<10))}
+    if(!kind)continue;const wx=tx+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,42)-.5)*.6),wy=ty+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,43)-.5)*.6);o3P(wx,o3G(wx,wy),wy,o);if(o.z<0)continue;if(o.x<-60-O3X||o.x>W+60+O3X)continue;push(o.z-(kind==3?.45:.0),kind,tx|(ty<<10))}
   if(window.o3SitePush)o3SitePush(push,o,px,py);
   // 實體
   const E=OW.E;for(const e of E){if(owGone(e))continue;const dx=e.x-px,dy=e.y-py;if(dx*dx+dy*dy>R*R*.8)continue;o3P(e.x,o3G(e.x,e.y),e.y,o);if(o.z>0)push(o.z,e.it?9:5,e)}
@@ -184,9 +184,9 @@ function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=
   // 粒子、特效
   o3Fx(c,dt,t,night);
   // 天氣
-  if(O3.rain!==0&&owh(Math.floor(Date.now()/150000),0,5)<.25){c.fillStyle="rgba(20,30,60,.22)";c.fillRect(0,0,W,W);c.strokeStyle="rgba(200,225,255,.5)";c.lineWidth=1;c.beginPath();for(let i=0;i<70;i++){const x=(i*53+t*190)%W,y=(i*97+t*700)%W;c.moveTo(x,y);c.lineTo(x-2,y+10)}c.stroke()}
-  if(night>0){const gg=c.createRadialGradient(W/2,W*.55,40,W/2,W*.55,W*.75);gg.addColorStop(0,"rgba(6,12,40,"+night*.05+")");gg.addColorStop(1,"rgba(6,12,40,"+Math.min(.7,night*.9)+")");c.fillStyle=gg;c.fillRect(0,0,W,W)}
-  const vg=c.createRadialGradient(W/2,W/2,W*.38,W/2,W/2,W*.78);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.45)");c.fillStyle=vg;c.fillRect(0,0,W,W);
+  if(O3.rain!==0&&owh(Math.floor(Date.now()/150000),0,5)<.25){c.fillStyle="rgba(20,30,60,.22)";c.fillRect(-O3X,0,W+2*O3X,W);c.strokeStyle="rgba(200,225,255,.5)";c.lineWidth=1;c.beginPath();for(let i=0;i<70;i++){const x=(i*53+t*190)%W,y=(i*97+t*700)%W;c.moveTo(x,y);c.lineTo(x-2,y+10)}c.stroke()}
+  if(night>0){const gg=c.createRadialGradient(W/2,W*.55,40,W/2,W*.55,W*.75);gg.addColorStop(0,"rgba(6,12,40,"+night*.05+")");gg.addColorStop(1,"rgba(6,12,40,"+Math.min(.7,night*.9)+")");c.fillStyle=gg;c.fillRect(-O3X,0,W+2*O3X,W)}
+  const vg=c.createRadialGradient(W/2,W/2,W*.38,W/2,W/2,W*.78);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.45)");c.fillStyle=vg;c.fillRect(-O3X,0,W+2*O3X,W);
   o3Hud(c,t)}
 // 物件繪製
 function o3Tree(c,x,z,t,night,fog,sc,kind,h1){const o={},o2={},gy=o3G(x,z);o3P(x,gy,z,o);if(o.z<0)return;const k=o.k,sw=Math.sin(t*1.3+x*.7)*.06;

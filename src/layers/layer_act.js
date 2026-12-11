@@ -17,6 +17,6 @@ let actW=null;
 setInterval(()=>{try{const c=document.getElementById("wc");const show=S=="world"&&c&&!document.querySelector(".mnp")&&!document.getElementById("gimOv");
   if(!show){if(actW){actW.remove();actW=null}return}
   if(!actW){actW=document.createElement("div");actW.id="actW";actW.innerHTML='<button id=actB>✋</button><div id=actL></div>';document.body.appendChild(actW);actW.querySelector("#actB").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();actDo()})}
-  const r=c.getBoundingClientRect();actW.style.left=(r.left+r.width*.03)+"px";actW.style.top=(r.top+r.height*.66)+"px";
+  const r=c.getBoundingClientRect();actW.style.left=(r.left+(O3X/352+.03)*r.height)+"px";actW.style.top=(r.top+r.height*.66)+"px";
   const b=actCur(),n=b?null:actNearG(9),B2=actW.querySelector("#actB"),L=actW.querySelector("#actL");
   if(b){L.textContent=b.textContent;B2.className=b.style.opacity&&+b.style.opacity<1?"dim":"hot"}else if(n&&ACT_HINT[n.g.k]){L.textContent=`${n.g.ic} ${n.g.n}・點 ✋ 看提示`;B2.className=""}else{L.textContent="";B2.className=""}}catch(e){}},250);

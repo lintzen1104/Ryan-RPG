@@ -11,8 +11,8 @@
 #tuA{position:fixed;z-index:9001;font-size:28px;pointer-events:none;animation:tuA .7s ease-in-out infinite alternate}
 @keyframes tuA{to{transform:translateY(8px)}}`;document.head.appendChild(st)}
 {
-const cvBtn=k=>()=>{const c=document.getElementById("wc"),b=O3BT.find(x=>x.k==k);if(!c||!b)return null;const r=c.getBoundingClientRect(),s=r.width/704;return{left:r.left+(b.x-b.r)*s,top:r.top+(b.y-b.r)*s,width:b.r*2*s,height:b.r*2*s}};
-const cvRect=(x,y,w,h)=>()=>{const c=document.getElementById("wc");if(!c)return null;const r=c.getBoundingClientRect(),k=r.width/352;return{left:r.left+x*k,top:r.top+y*k,width:w*k,height:h*k}};
+const cvBtn=k=>()=>{const c=document.getElementById("wc"),b=O3BT.find(x=>x.k==k);if(!c||!b)return null;const r=c.getBoundingClientRect(),s=r.height/704;return{left:r.left+(b.x-b.r+2*O3X)*s,top:r.top+(b.y-b.r)*s,width:b.r*2*s,height:b.r*2*s}};
+const cvRect=(x,y,w,h)=>()=>{const c=document.getElementById("wc");if(!c)return null;const r=c.getBoundingClientRect(),k=r.height/352;return{left:r.left+(x+O3X)*k,top:r.top+y*k,width:w*k,height:h*k}};
 const el=sel=>()=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width?{left:r.left,top:r.top,width:r.width,height:r.height}:null};
 const MO=()=>!!document.querySelector(".mnp"),W=()=>S=="world"&&!MO();
 const TU=[
