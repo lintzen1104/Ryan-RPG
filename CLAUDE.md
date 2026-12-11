@@ -140,3 +140,6 @@
 
 ## v157
 - `layer_sv2.js`：橫向對戰精緻化。DotGothic16 像素字型（Google Fonts，離線時退回等寬字）、Showdown 風名牌（描邊名字、黃色 Lv、深色斜角 HP 條、EXP 藍條）、方格紋文字框＋紅色上緣、海灘場景 svb=8（`start` 包裝：周圍有水 tile 2/3 時切換）、上緣框景 `svFrame(bio,night)`（棕櫚葉／樹冠／楓葉／櫻花／藤蔓／雪松，獨立透明疊層 z5）、漂浮粒子 `.pt`。
+
+## v158
+- `layer_arena3.js`：PokéBorne 系統骨架。開場與每次守護者倒下後「起始寶珠」三選一（`A3ORB` 8 種地區被動，存 `r.orbs`，效果掛在 a3Hit／a3Cool／a3Step／a3Parry／a3Hurt 包裝）；Boss 登場卡（偵測 `r.boss` 變化，`r.cardT` 期間 a3Step 暫停）；每場隨機天氣 `r.wx`（雨／雪／沙暴／妖月，對應屬性 +15%，a3HUD 前畫粒子）。精緻動畫待 Blender（docs/BLENDER_TODO.md 第 5 節）。
