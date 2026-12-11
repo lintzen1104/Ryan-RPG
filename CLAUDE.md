@@ -62,3 +62,6 @@
 
 ## v136
 - `layer_v136.js`：大世界下方固定式搖桿 #jpad（寫入 O3.joy），橫向模式縮放畫面＋搖桿固定左下。
+
+## v137
+- `layer_tutorial.js`：畫面上標示操作的教學引導（步驟表 TU，`G.tu[id]`），開局送化石翼龍（owGiftFly）。注意：v126 的 MN 在 IIFE 內，其他 layer 用 document.querySelector('.mnp') 判斷選單是否打開。
