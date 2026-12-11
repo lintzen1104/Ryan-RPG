@@ -137,3 +137,6 @@
 ## v156
 - `layer_migrate.js`：新紀元遷移。`G.mgv` 未設定且（寶可夢 ≥8 或圖鑑 ≥20）→ 全螢幕 #migOv（z 300）強制流程：說明＋補償預覽 → 選 5 隻寶可夢 → 選 3 個資源包（money 30%／balls／items／wish／mount／star）→ 確認 `mgDo()`。新存檔 = `fresh()`＋選中的寶可夢（保留 uid、等級、色違）＋資源包＋補償（星之砂、團體戰通行證、$500k、傳說相遇、祈願卷、稱號），`G.ow` 保留造型類欄位（去掉 DROP 進度欄位），`G.mgv=1`、`G.era=2`、`G.mgFrom`，然後 reload（會播序章）。舊存檔備份在 localStorage `pkrpg2_era1_backup`。新玩家直接設 `G.mgv=1`。
 - `layer_season.js`：每日免費通行證改成「少於 3 張才補 1 張」，不再把超過 3 張的庫存砍掉。
+
+## v157
+- `layer_sv2.js`：橫向對戰精緻化。DotGothic16 像素字型（Google Fonts，離線時退回等寬字）、Showdown 風名牌（描邊名字、黃色 Lv、深色斜角 HP 條、EXP 藍條）、方格紋文字框＋紅色上緣、海灘場景 svb=8（`start` 包裝：周圍有水 tile 2/3 時切換）、上緣框景 `svFrame(bio,night)`（棕櫚葉／樹冠／楓葉／櫻花／藤蔓／雪松，獨立透明疊層 z5）、漂浮粒子 `.pt`。
