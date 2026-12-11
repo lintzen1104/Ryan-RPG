@@ -31,7 +31,7 @@ function svBgUrl(bio,night){const key=bio+"_"+(night?1:0);if(SVBG[key])return SV
  x.fillStyle=ac;for(let i=0;i<90;i++)x.fillRect(Math.floor(R()*W),gy+2+Math.floor(R()*(H-gy)),1,1);
  // 台座（敵方右上、我方左下）
  const pad=(cx,cy,rx,ry)=>{x.fillStyle="rgba(0,0,0,.28)";x.beginPath();x.ellipse(cx,cy+2,rx,ry,0,0,6.283);x.fill();x.fillStyle=g2;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,6.283);x.fill();x.fillStyle=g1;x.beginPath();x.ellipse(cx,cy-1,rx-3,ry-2,0,0,6.283);x.fill();x.fillStyle="rgba(255,255,255,.18)";x.beginPath();x.ellipse(cx-rx*.2,cy-ry*.3,rx*.5,ry*.35,0,0,6.283);x.fill()};
- pad(W*.75,H*.53,40,9);pad(W*.27,H*.80,62,13);
+ pad(W*.75,H*.47,40,9);pad(W*.27,H*.80,62,13);
  // 前景裝飾
  const tree=(tx,ty,s)=>{if(kind=="desert"){x.fillStyle="#3f8a3a";x.fillRect(tx,ty-22*s,6*s,22*s);x.fillRect(tx-6*s,ty-16*s,5*s,4*s);x.fillRect(tx-6*s,ty-22*s,4*s,8*s);x.fillRect(tx+7*s,ty-13*s,5*s,4*s);x.fillRect(tx+8*s,ty-19*s,4*s,8*s);x.fillStyle="#5fae4a";x.fillRect(tx+1*s,ty-21*s,2*s,20*s);return}
    if(kind=="crystal"){for(let k=0;k<3;k++){const h=(12+k*6)*s,w=4*s;x.fillStyle=k%2?"#8ae0ff":"#c8a8ff";x.beginPath();x.moveTo(tx+k*5*s,ty);x.lineTo(tx+k*5*s+w/2,ty-h);x.lineTo(tx+k*5*s+w,ty);x.fill();x.fillStyle="rgba(255,255,255,.6)";x.fillRect(tx+k*5*s+1,ty-h*.7,1,h*.5)}return}

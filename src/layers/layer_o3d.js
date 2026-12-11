@@ -291,7 +291,7 @@ function o3Hud(c,t){const W=O3W,px=OW.px,py=OW.py;
   const rd=G.ow.m||0;if(rd){c.font="bold 9px sans-serif";c.textAlign="center";c.fillStyle="#fc3";c.fillText(rd==2?"飛行中":rd==1?"衝浪中":"騎乘中",312,232)}
   // 搖桿
   const j=O3.js;if(j){c.strokeStyle="rgba(255,255,255,.4)";c.lineWidth=3;c.beginPath();c.arc(j.ox,j.oy,44,0,6.283);c.stroke();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.arc(j.x,j.y,20,0,6.283);c.fill()}
-  else{c.fillStyle="rgba(255,255,255,.55)";c.font="10px sans-serif";c.textAlign="center";c.fillText("左半拖曳移動・右半拖曳轉視角・點選寶可夢鎖定",176,346)}
+  else{c.fillStyle="rgba(255,255,255,.55)";c.font="10px sans-serif";c.textAlign="center";if(!(O3.toast&&performance.now()-O3.toast.u<3200)){c.font="9px sans-serif";c.fillText("左半移動・右半轉視角",120,346)}}
   const T=O3.toast;if(T&&performance.now()-T.u<3200){/* v148：提示移到畫面下緣、最多兩行，不擋路 */c.font="bold 9px sans-serif";const maxW=128,ln=[];let cur="";for(const ch of T.t){if(c.measureText(cur+ch).width>maxW){ln.push(cur);cur=ch;if(ln.length==2)break}else cur+=ch}if(ln.length<2&&cur)ln.push(cur);else if(ln.length==2&&cur)ln[1]=ln[1].slice(0,-1)+"…";
     const wd=Math.max(...ln.map(t=>c.measureText(t).width))+14,hh=ln.length*11+6,x0=136-wd/2,y0=349-hh,al=Math.min(1,(3200-(performance.now()-T.u))/400);c.globalAlpha=al;c.fillStyle="rgba(10,16,34,.92)";c.beginPath();c.roundRect(x0,y0,wd,hh,6);c.fill();c.fillStyle="#fff";c.textAlign="center";ln.forEach((t,k)=>c.fillText(t,136,y0+12+k*11));c.globalAlpha=1}}
 

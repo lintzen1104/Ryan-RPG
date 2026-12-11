@@ -33,7 +33,7 @@
  x.fillStyle="#f0f8f8";for(let i=0;i<W;i+=2){const y=92+Math.round(Math.sin(i*.12)*1.5);x.fillRect(i,y,2,2)}x.fillStyle="#b8e8e8";for(let i=0;i<W;i+=2)x.fillRect(i,95+Math.round(Math.sin(i*.12+1)*1.5),2,1);
  band(96,H,["#f0e0b0","#f0d8a8","#e8d0a0","#f0dcb0","#f8e8c0","#f8e4b8"]);for(let i=0;i<700;i++){x.fillStyle=["#e0c890","#f8f0d0","#d8c088"][i%3];x.fillRect((R()*W)|0,(98+R()*(H-98))|0,1,1)}
  const pad=(cx,cy,rx,ry)=>{x.fillStyle="rgba(120,90,50,.28)";x.beginPath();x.ellipse(cx,cy+2,rx,ry,0,0,6.283);x.fill();x.fillStyle="#e8d098";x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,6.283);x.fill();x.fillStyle="#f4e0b0";x.beginPath();x.ellipse(cx,cy-1,rx-4,ry-2,0,0,6.283);x.fill()};
- pad(W*.75,H*.53,40,9);pad(W*.27,H*.8,62,13);
+ pad(W*.75,H*.47,40,9);pad(W*.27,H*.8,62,13);
  for(let i=0;i<14;i++){const gx=(R()*W)|0,gy=100+((R()*60)|0);if(Math.abs(gx-W*.27)<50&&gy>125)continue;x.fillStyle="#58a838";x.fillRect(gx,gy-5,1,5);x.fillRect(gx+2,gy-7,1,7);x.fillRect(gx+4,gy-4,1,4);x.fillStyle="#88c858";x.fillRect(gx+2,gy-7,1,2)}
  // 棕櫚樹幹（左）
  x.fillStyle="#8a5a30";for(let y=0;y<92;y+=3){const xx=14+Math.round(Math.sin(y*.05)*4);x.fillRect(xx,y,6,3);x.fillStyle=y%6?"#8a5a30":"#6a4020"}x.fillStyle="#8a5a30";for(let y=0;y<92;y+=3){const xx=28+Math.round(Math.sin(y*.05+1)*3);x.fillRect(xx,y,5,3)}

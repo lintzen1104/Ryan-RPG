@@ -447,8 +447,8 @@ function a3HUD(c,r,W,Hh,u,Z){const p=r.p,m=Math.floor(r.t/60),s=Math.floor(r.t%6
   bar(10*u,36*u,170*u,5*u,r.xp/r.need,"#58d8ff");
   for(let i=0;i<p.sh;i++){c.fillText("🛡️",10*u+i*16*u,56*u)}
   c.textAlign="center";c.font="bold "+16*u+"px sans-serif";c.fillStyle="#fff";c.strokeStyle="rgba(0,0,0,.7)";c.lineWidth=3*u;c.strokeText(m+":"+String(s).padStart(2,"0"),W/2,20*u);c.fillText(m+":"+String(s).padStart(2,"0"),W/2,20*u);
-  c.font=11*u+"px sans-serif";c.fillText(Z.n+(r.mode=="s"?"（第"+(r.loop+1)+"輪）":"")+"　"+A3W[r.wi].ic+A3W[r.wi].n,W/2,35*u);
-  const sf=a3Surf(r,p.x,p.z);c.fillText("地形："+sf[0]+(p.y-a3H(p.x,p.z)>.9?"・高處+15%":""),W/2,48*u);
+  c.font=10*u+"px sans-serif";c.fillText(Z.n+(r.mode=="s"?"（第"+(r.loop+1)+"輪）":"")+"　"+A3W[r.wi].ic+A3W[r.wi].n,W*.67,35*u);
+  const sf=a3Surf(r,p.x,p.z);c.fillText("地形："+sf[0]+(p.y-a3H(p.x,p.z)>.9?"・高處+15%":""),W*.67,48*u);
   c.textAlign="right";c.font=12*u+"px sans-serif";c.fillText("擊倒 "+r.kills,W-10*u,16*u);c.fillText("🪙 "+r.coins,W-10*u,32*u);c.fillText("敵 "+r.E.length,W-10*u,48*u);
   // 招式欄
   c.textAlign="center";r.SL.forEach((s,i)=>{const x=10*u+i*40*u,y=Hh-52*u,w=36*u;c.fillStyle="rgba(10,14,30,.75)";c.fillRect(x,y,w,w);c.fillStyle=TC[s.ty];c.fillRect(x,y,w,4*u);

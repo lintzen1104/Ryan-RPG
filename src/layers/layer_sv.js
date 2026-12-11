@@ -1,7 +1,7 @@
 // ===== 橫向對戰：野外撞見野生寶可夢 → 切到橫向舞台的回合制戰鬥（直拿＝縮小框，橫拿＝全螢幕） =====
 const SV={on:()=>{try{return !sessionStorage.getItem("svoff")}catch(e){return true}}};window.svOff=()=>{try{sessionStorage.setItem("svoff",1)}catch(e){}try{owMsg("下次遇到野生寶可夢改用即時戰鬥（重新開啟遊戲後會恢復橫向對戰）")}catch(e){}draw()};
 {const _s=start;start=function(k,f,meta){
-  if(k=="wild"&&STX&&STX.ow&&S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0)){const s0=S;S="svx";try{return _s.call(this,k,f,meta)}finally{if(S=="svx")S=s0}}
+  if((k=="wild"||k=="trainer")&&S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0)){const s0=S;S="svx";try{return _s.call(this,k,f,meta)}finally{if(S=="svx")S=s0}}
   return _s.apply(this,arguments)}}
 {const st=document.createElement("style");st.textContent=`
 .svw{position:relative;border-radius:14px;overflow:hidden;border:2px solid #1d2b4a;background:#06101e;box-shadow:0 6px 22px rgba(0,0,0,.55);font-family:ui-monospace,Menlo,"Courier New",monospace}
@@ -60,8 +60,8 @@ let svPrev={},svSeen=null,svTag=null;
 function svPlate(m,foe){const H=mh(m),pct=Math.max(0,Math.min(100,m.hp/H*100)),col=pct>50?"#3ddc5a":pct>25?"#f0c93a":"#e84a4a";
   return`<div class=nm><span>${nm(m)}</span><small>Lv${m.dl||m.L}${m.s?" ✨":""}</small></div><div class=hr><b>HP</b><div class=hb><i style="width:${pct}%;background:${col}"></i></div></div>${foe?"":`<div class=hn>${Math.max(0,m.hp)} / ${H}</div><div class=xb><i style="width:${Math.min(100,(m.xp||0)/need(m.L)*100)}%"></i></div>`}`}
 function svSprite(m,cls,pos,fx,back){const u=!m.fm&&typeof pxURL=="function"?pxURL(m.id,back,m.s):null;const img=u?`<img class=px src="${u}">`:igx(m,"");return`<div class="spr ${cls}${u?" pxm":""}" style="${pos}"><div class=im>${img}${fx&&fx.mv?`<div class=fxw>${mfx(fx)}</div>`:""}</div></div>`}
-{const _b=battle;battle=function(){let fxF=null,fxM=null;if(B&&B.sv&&B.kind=="wild"){try{const f0=B.foes[B.fi],m0=G.mons[B.act];fxF=FXQ.get(f0)||null;fxM=FXQ.get(m0)||null;if(fxF)fxF=Object.assign({},fxF);if(fxM)fxM=Object.assign({},fxM)}catch(e){}}
-  const h=_b.apply(this,arguments);if(!B||!B.sv||B.kind!="wild")return h;
+{const _b=battle;battle=function(){let fxF=null,fxM=null;if(B&&B.sv){try{const f0=B.foes[B.fi],m0=G.mons[B.act];fxF=FXQ.get(f0)||null;fxM=FXQ.get(m0)||null;if(fxF)fxF=Object.assign({},fxF);if(fxM)fxM=Object.assign({},fxM)}catch(e){}}
+  const h=_b.apply(this,arguments);if(!B||!B.sv||(B.kind!="wild"&&B.kind!="trainer"))return h;
   try{const f=B.foes[B.fi],me=G.mons[B.act],bi=SVB[B.svb||0]||SVB[0],i=h.indexOf("<div class=log>");if(i<0)return h;
    const pf=svPrev["f"+B.fi],pm=svPrev["m"+B.act];svPrev["f"+B.fi]=f.hp;svPrev["m"+B.act]=me.hp;
    const hurtF=pf!=null&&f.hp<pf,hurtM=pm!=null&&me.hp<pm,first=!B.svn;B.svn=1;
@@ -77,17 +77,22 @@ function svSprite(m,cls,pos,fx,back){const u=!m.fm&&typeof pxURL=="function"?pxU
    const stage=`<div class="svS${hurtF||hurtM?" shk":""}"><div class=sky style="background:linear-gradient(${bi[0]},${bi[1]})"></div><div class=sun style="background:radial-gradient(circle,${bi[6]=="1"||bi[6]==".7"?"#fffbe0":bi[6]},rgba(255,255,255,0) 70%)"></div><div class=cl style="top:9%"></div><div class=cl style="top:19%;animation-delay:-18s;transform:scale(.7)"></div>
     <div class=hz style="background:linear-gradient(${bi[2]}cc,${bi[2]})"></div><div class=gr style="background:linear-gradient(${bi[3]},${bi[4]})"></div>
     <div class=dec style="left:-2%;top:12%">${bi[5]}</div><div class=dec style="right:-1%;top:8%;font-size:min(12vw,70px)">${bi[5]}</div>
-    <div class=sh style="right:6%;top:52%;width:34%;height:8%"></div><div class=sh style="left:1%;bottom:21%;width:48%;height:10%"></div>
-    ${svSprite(f,clsF+" "+atkF,"right:9%;top:17%;width:32%;height:36%",fxFoe)}
+    <div class=sh style="right:6%;top:45%;width:34%;height:8%"></div><div class=sh style="left:1%;bottom:21%;width:48%;height:10%"></div>
+    ${svSprite(f,clsF+" "+atkF,"right:9%;top:11%;width:32%;height:36%",fxFoe)}
     ${svSprite(me,clsM+" "+atkM,"left:2%;bottom:18%;width:50%;height:52%",fxMon,1)}
     <div class=plate style="left:0;top:5%;min-width:42%;border-radius:0 16px 6px 0">${svPlate(f,1)}</div>
     <div class=balls style="right:3%;top:2%">${Array.from({length:tot},(_,k)=>`<i class="${k<alive?"":"x"}"></i>`).join("")}</div>
     <div class=plate style="right:0;bottom:22%;min-width:46%;border-radius:16px 0 0 6px">${svPlate(me,0)}</div>
     ${dmF}${dmM}${crit}<div class=lg>${lg}</div>
-    <button onclick="svOff()" style="position:absolute;right:6px;top:calc(3% + 20px);margin:0;padding:2px 7px;font-size:10px;background:#0007;border:1px solid #fff3;border-radius:7px;color:#fff;z-index:9">⚡ 改即時戰</button></div>`;
+    </div>`;
    return`<div class="svw full">${stage}<div class=svP>${h.slice(i)}</div></div>`}catch(e){console.error(e);return h}}}
-{const _s=start;start=function(k,f,meta){const w=k=="wild"&&STX&&STX.ow&&S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0);let bio=0;try{bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};const r=_s.apply(this,arguments);if(w&&B&&S=="battle"){B.sv=1;B.svb=bio;draw()}return r}}
+{const _s=start;start=function(k,f,meta){const w=(k=="wild"||k=="trainer")&&S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0);let bio=0;try{bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};const r=_s.apply(this,arguments);if(w&&B&&S=="battle"){B.sv=1;B.svb=bio;draw()}return r}}
 // v148：所有野生遭遇（碰撞、警戒追擊、派出寶可夢、⚔️）都改走橫向對戰；訓練家維持即時戰
 {const _fs=fbStart;fbStart=function(w){try{if(SV.on()&&S=="world"&&w&&!w.tr&&!O3.fb&&OW.W.includes(w)&&G.team.some(u=>G.mons[u].hp>0)){stm();if(G.sta<1){owMsg("⚡體力不足，野生寶可夢不想理你（每10分鐘恢復1點）");OW.cd=5;return}
    const i=OW.W.indexOf(w);OW.W.splice(i,1);STX={ow:1};start("wild",[w.f],"");if(B){B.svw={king:!!w.king,f:w.f};if(w.king)B.log.push("👑 擬王種！血量是一般的 10 倍，打贏可得祈願碎片 +0.5");try{if(AR[w.a]&&AR[w.a][2])B.hid=1}catch(e){}draw()}return}}catch(e){console.error(e)}return _fs.apply(this,arguments)}}
 {const _w=win;win=function(){const v=B&&B.svw;const r=_w.apply(this,arguments);if(v){try{if(v.king){G.ow.kq=(G.ow.kq||0)+1;G.ow.wf=Math.round(((G.ow.wf||0)+.5)*10)/10;B.log.push(`👑 擊敗擬王種！🌟 祈願碎片 +0.5（累計 ${G.ow.wf.toFixed(1)}）`)}if(typeof gm2Won=="function")gm2Won(v.f);draw()}catch(e){console.error(e)}}return r}}
+
+// v159：野外訓練家也走橫向對戰（原本 layer_fb3 會攔成即時戰）
+{const _t=trainer;trainer=function(){if(S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0)&&!O3.fb){let bio=0;try{bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};S="svx";STX={ow:1};try{_t.apply(this,arguments)}finally{if(S=="svx")S="world"}if(B&&S=="battle"){B.sv=1;B.svb=bio;try{svTrans()}catch(e){}draw()}return}return _t.apply(this,arguments)}}
+// 舊版本按過「改即時戰」的人：清掉設定
+try{sessionStorage.removeItem("svoff")}catch(e){}

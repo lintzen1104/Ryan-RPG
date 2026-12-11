@@ -19,12 +19,12 @@ addEventListener("keydown",e=>{if(S=="a3"&&A3&&A3.k&&e.key.toLowerCase()=="f")A3
 {const _H=a3HUD;a3HUD=function(c,r,W,Hh,u,Z){_H.apply(this,arguments);try{const p=r.p;c.save();
   // 技能冷卻圈（威力最高兩招＋閃避＋格擋）
   const SL=(r.SL||[]).slice().sort((a,b)=>b.pw-a.pw).slice(0,2),items=SL.map(s=>({n:s.n,k:Math.max(0,s.cd)/Math.max(.01,a3Cool(s)),col:TC[s.ty]})).concat([{n:"閃避",k:Math.max(0,p.dcd||0)/(p.dcdM||1),col:"#cfe"},{n:"格擋",k:Math.max(0,p.pcd||0)/1.1,col:"#ffd84a"}]);
-  const R=15*u,gap=44*u,x0=W/2-gap*(items.length-1)/2,y=Hh-66*u;
+  const R=15*u,gap=44*u,x0=W/2-gap*(items.length-1)/2,y=Hh-82*u;
   items.forEach((it,i)=>{const x=x0+i*gap;c.fillStyle="rgba(10,14,30,.8)";c.beginPath();c.arc(x,y,R,0,6.283);c.fill();c.strokeStyle=it.k>0?"#556":it.col;c.lineWidth=2.5*u;c.stroke();
     if(it.k>0){c.fillStyle="rgba(0,0,0,.55)";c.beginPath();c.moveTo(x,y);c.arc(x,y,R,-1.5708,-1.5708+6.283*Math.min(1,it.k));c.closePath();c.fill()}
     c.fillStyle=it.k>0?"#99a":"#fff";c.font="bold "+8*u+"px sans-serif";c.textAlign="center";c.fillText(it.n.slice(0,4),x,y+R+10*u);c.font="bold "+11*u+"px sans-serif";c.fillText(it.k>0?"…":"✓",x,y+3*u)});
   if(p.parry>0){c.strokeStyle="rgba(255,216,74,.9)";c.lineWidth=4*u;c.beginPath();c.arc(W/2,Hh*.55,40*u,0,6.283);c.stroke()}
-  if(r.pcr>0){c.fillStyle="#8affff";c.font="bold "+10*u+"px sans-serif";c.textAlign="center";c.fillText("必定暴擊 ×"+r.pcr,W/2,Hh-96*u)}
+  if(r.pcr>0){c.fillStyle="#8affff";c.font="bold "+10*u+"px sans-serif";c.textAlign="center";c.fillText("必定暴擊 ×"+r.pcr,W/2,Hh-112*u)}
   // 浮字
   (r.pops||[]).forEach((q,i)=>{const a=q.l<.15?q.l/.15:Math.max(0,1-(q.l-.6)/.5),sc=q.l<.12?2-q.l/.12:1;c.globalAlpha=a;c.font="900 "+(q.big?26:18)*u*sc+"px sans-serif";c.textAlign="center";c.lineWidth=5*u;c.strokeStyle="#000";const yy=Hh*.5-q.l*18*u-i*24*u;c.strokeText(q.t,W/2,yy);c.fillStyle=q.c;c.fillText(q.t,W/2,yy)});c.globalAlpha=1;
   // 大招字卡
