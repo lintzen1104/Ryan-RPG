@@ -68,7 +68,7 @@ let MN=0,MG=null;
 const css=document.createElement("style");css.textContent=`
 .wv{position:relative}
 .wv canvas{border-radius:16px;box-shadow:0 6px 24px #0008,0 0 0 1px #6c8cff55}
-.mnb{position:absolute;left:10px;top:10px;z-index:5;width:46px;height:46px;border-radius:50%;padding:0;margin:0;font-size:22px;line-height:46px;background:radial-gradient(circle at 30% 25%,#7b93ff,#3b4fb8 70%);border:2px solid #cfd8ff;box-shadow:0 0 0 3px #1b2a6a66,0 4px 14px #0009,0 0 18px #6c8cff88;color:#fff;transition:transform .15s}
+.mnb{position:absolute;left:8px;top:8px;z-index:5;width:38px;height:38px;border-radius:50%;padding:0;margin:0;font-size:18px;line-height:38px;background:radial-gradient(circle at 30% 25%,#7b93ff,#3b4fb8 70%);border:2px solid #cfd8ff;box-shadow:0 0 0 3px #1b2a6a66,0 4px 14px #0009,0 0 18px #6c8cff88;color:#fff;transition:transform .15s}
 .mnb:active{transform:scale(.92)}.mnb.on{transform:rotate(90deg);background:radial-gradient(circle at 30% 25%,#ffb36b,#c4571f 70%);box-shadow:0 0 0 3px #6a2a1a66,0 4px 14px #0009,0 0 18px #ff9a5088}
 .mnp{position:absolute;left:8px;top:62px;z-index:5;width:min(290px,86%);max-height:calc(100% - 74px);overflow:auto;padding:8px;border-radius:16px;background:linear-gradient(160deg,rgba(26,34,66,.96),rgba(14,18,38,.96));border:1px solid #7a92ff88;box-shadow:0 10px 30px #000a,inset 0 0 0 1px #ffffff12;animation:mnin .18s ease-out}
 @keyframes mnin{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
@@ -90,7 +90,7 @@ const css=document.createElement("style");css.textContent=`
 .lkc button{margin:3px 0 0;padding:6px 14px;font-size:13px}
 `;document.head.appendChild(css);
 const MENU=[
- ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌀 傳送門","go('gate')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
+ ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌐 3D 競技場","lmArena()"],["🌀 傳送門","go('gate')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
  ["⚔️","對戰",[["訓練家對戰","trainer()"],["道館","go('gym')"],["連線對戰","go('lk')"]]],
  ["🎒","隊伍與補給",[["隊伍／寄放","go('box')"],["背包","go('bag')"],["商店","go('shop')"],["抽寶可夢","go('gacha')"],["⚡ 極巨化","go('owdx')"],["🧬 寶可夢合體","go('fuse')"],["🏠 隊伍總覽","mHome()"]]],
  ["👗","造型",[["角色／造型抽獎","go('owcos')"],["🏇 騎乘抽獎","go('owride')"]]],

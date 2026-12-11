@@ -18,6 +18,7 @@ const SV={on:()=>{try{return !sessionStorage.getItem("svoff")}catch(e){return tr
 .svS .spr .im{width:100%;height:100%;position:relative}
 .svS .spr img{width:100%;height:100%;object-fit:contain;background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;filter:drop-shadow(0 5px 3px rgba(0,0,0,.4))}
 .svS .me img{transform:scaleX(-1)}
+.svS img.px{image-rendering:pixelated;image-rendering:crisp-edges;object-position:50% 100%}.svS .pxm.me img{transform:none}
 .svS .fxw{position:absolute;left:50%;top:48%;width:64px;height:64px;transform:scale(2.2);pointer-events:none;z-index:7}
 .svS .fxw .vfx{left:-64px;top:-64px}
 .svS .hurt .im{animation:svH .5s}@keyframes svH{0%,100%{transform:translateX(0);filter:none}12%{filter:brightness(3) saturate(0);transform:translateX(-10px)}30%{transform:translateX(9px)}50%{transform:translateX(-6px)}70%{transform:translateX(3px)}}
@@ -58,7 +59,7 @@ const SVB=[["#6ec3ff","#d6f1ff","#3b9bd9","#e8d9a0","#c9b46a","🌴",".7"],["#e9
 let svPrev={},svSeen=null,svTag=null;
 function svPlate(m,foe){const H=mh(m),pct=Math.max(0,Math.min(100,m.hp/H*100)),col=pct>50?"#3ddc5a":pct>25?"#f0c93a":"#e84a4a";
   return`<div class=nm><span>${nm(m)}</span><small>Lv${m.dl||m.L}${m.s?" ✨":""}</small></div><div class=hr><b>HP</b><div class=hb><i style="width:${pct}%;background:${col}"></i></div></div>${foe?"":`<div class=hn>${Math.max(0,m.hp)} / ${H}</div><div class=xb><i style="width:${Math.min(100,(m.xp||0)/need(m.L)*100)}%"></i></div>`}`}
-function svSprite(m,cls,pos,fx){return`<div class="spr ${cls}" style="${pos}"><div class=im>${igx(m,"")}${fx&&fx.mv?`<div class=fxw>${mfx(fx)}</div>`:""}</div></div>`}
+function svSprite(m,cls,pos,fx,back){const u=!m.fm&&typeof pxURL=="function"?pxURL(m.id,back,m.s):null;const img=u?`<img class=px src="${u}">`:igx(m,"");return`<div class="spr ${cls}${u?" pxm":""}" style="${pos}"><div class=im>${img}${fx&&fx.mv?`<div class=fxw>${mfx(fx)}</div>`:""}</div></div>`}
 {const _b=battle;battle=function(){let fxF=null,fxM=null;if(B&&B.sv&&B.kind=="wild"){try{const f0=B.foes[B.fi],m0=G.mons[B.act];fxF=FXQ.get(f0)||null;fxM=FXQ.get(m0)||null;if(fxF)fxF=Object.assign({},fxF);if(fxM)fxM=Object.assign({},fxM)}catch(e){}}
   const h=_b.apply(this,arguments);if(!B||!B.sv||B.kind!="wild")return h;
   try{const f=B.foes[B.fi],me=G.mons[B.act],bi=SVB[B.svb||0]||SVB[0],i=h.indexOf("<div class=log>");if(i<0)return h;
@@ -77,8 +78,8 @@ function svSprite(m,cls,pos,fx){return`<div class="spr ${cls}" style="${pos}"><d
     <div class=hz style="background:linear-gradient(${bi[2]}cc,${bi[2]})"></div><div class=gr style="background:linear-gradient(${bi[3]},${bi[4]})"></div>
     <div class=dec style="left:-2%;top:12%">${bi[5]}</div><div class=dec style="right:-1%;top:8%;font-size:min(12vw,70px)">${bi[5]}</div>
     <div class=sh style="right:6%;top:52%;width:34%;height:8%"></div><div class=sh style="left:1%;bottom:21%;width:48%;height:10%"></div>
-    ${svSprite(f,clsF+" "+atkF,"right:9%;top:21%;width:32%;height:30%",fxFoe)}
-    ${svSprite(me,clsM+" "+atkM,"left:0;bottom:19%;width:54%;height:50%",fxMon)}
+    ${svSprite(f,clsF+" "+atkF,"right:9%;top:17%;width:32%;height:36%",fxFoe)}
+    ${svSprite(me,clsM+" "+atkM,"left:2%;bottom:18%;width:50%;height:52%",fxMon,1)}
     <div class=plate style="left:0;top:5%;min-width:42%;border-radius:0 16px 6px 0">${svPlate(f,1)}</div>
     <div class=balls style="right:3%;top:2%">${Array.from({length:tot},(_,k)=>`<i class="${k<alive?"":"x"}"></i>`).join("")}</div>
     <div class=plate style="right:0;bottom:22%;min-width:46%;border-radius:16px 0 0 6px">${svPlate(me,0)}</div>
@@ -86,3 +87,7 @@ function svSprite(m,cls,pos,fx){return`<div class="spr ${cls}" style="${pos}"><d
     <button onclick="svOff()" style="position:absolute;right:6px;top:calc(3% + 20px);margin:0;padding:2px 7px;font-size:10px;background:#0007;border:1px solid #fff3;border-radius:7px;color:#fff;z-index:9">⚡ 改即時戰</button></div>`;
    return`<div class="svw full">${stage}<div class=svP>${h.slice(i)}</div></div>`}catch(e){console.error(e);return h}}}
 {const _s=start;start=function(k,f,meta){const w=k=="wild"&&STX&&STX.ow&&S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0);let bio=0;try{bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};const r=_s.apply(this,arguments);if(w&&B&&S=="battle"){B.sv=1;B.svb=bio;draw()}return r}}
+// v148：所有野生遭遇（碰撞、警戒追擊、派出寶可夢、⚔️）都改走橫向對戰；訓練家維持即時戰
+{const _fs=fbStart;fbStart=function(w){try{if(SV.on()&&S=="world"&&w&&!w.tr&&!O3.fb&&OW.W.includes(w)&&G.team.some(u=>G.mons[u].hp>0)){stm();if(G.sta<1){owMsg("⚡體力不足，野生寶可夢不想理你（每10分鐘恢復1點）");OW.cd=5;return}
+   const i=OW.W.indexOf(w);OW.W.splice(i,1);STX={ow:1};start("wild",[w.f],"");if(B){B.svw={king:!!w.king,f:w.f};if(w.king)B.log.push("👑 擬王種！血量是一般的 10 倍，打贏可得祈願碎片 +0.5");try{if(AR[w.a]&&AR[w.a][2])B.hid=1}catch(e){}draw()}return}}catch(e){console.error(e)}return _fs.apply(this,arguments)}}
+{const _w=win;win=function(){const v=B&&B.svw;const r=_w.apply(this,arguments);if(v){try{if(v.king){G.ow.kq=(G.ow.kq||0)+1;G.ow.wf=Math.round(((G.ow.wf||0)+.5)*10)/10;B.log.push(`👑 擊敗擬王種！🌟 祈願碎片 +0.5（累計 ${G.ow.wf.toFixed(1)}）`)}if(typeof gm2Won=="function")gm2Won(v.f);draw()}catch(e){console.error(e)}}return r}}

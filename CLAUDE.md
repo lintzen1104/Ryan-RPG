@@ -100,3 +100,9 @@
 - `layer_modes.js`：機關第三批（GT3）：連戰石陣(gaunt 5 連戰)、王者祭壇(altar Lv+30 血×3)、夜行者營地(night 夜晚限定 `OW.dk>.08`)；`B.gmode` 標記，挑戰中禁止丟球。每日活動 `DEV`/`devToday()`（依日期輪替：色違／經驗／黃金／糖果／王者／機關／長夜）。注意：頁面中 `B0` 被 basedata.js 覆蓋成圖片表，不能拿來算種族值。
 - 移除下方固定搖桿（使用者覺得礙眼），回到畫面左半邊拖曳。
 - `docs/BLENDER_TODO.md`：等使用者裝好 Blender 後要做的項目清單。
+
+## v148
+- `spr/front|back|sfront|sback.webp`：PokeAPI 像素精靈圖打包（32 欄 × 96px，id 1–1025；不在 assets/ 以免被 build.py 清掉）。`layer_pix.js`：`pxURL(id,back,shiny)` 裁切後 dataURL；`ie()` 官方圖全失敗時先用像素圖、再退到 spx。sw.js 也快取 /spr/。
+- 橫向對戰：所有野生遭遇（`fbStart` 包裝，訓練家除外）都進橫向對戰；擬王種獎勵與試煉守護者完成在 `win` 包裝裡處理（`B.svw`）。舞台用像素圖（我方背面），`layer_svbg.js` 程式繪製 8 種生態區像素背景＋台座。
+- `layer_act.js`：互動鈕 ✋（畫面左側），統一觸發附近機關／地標按鈕（原浮動按鈕 #gimGo/#gim2Go/#gim3Go/#lmGo 全部隱藏），走路型機關給提示（符文踏板指出下一塊方向），附近沒東西時指出最近的機關。
+- 系統提示 toast 移到畫面最底部（最多兩行）；☰ 縮成 38px，座標列下移到 y=68，不再互相遮擋。☰ 選單「探索」加回「🌐 3D 競技場」（`lmArena()`，Lv8 前提示座標）。

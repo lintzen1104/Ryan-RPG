@@ -20,9 +20,12 @@ function o3LmFar(c,l,t,night,fog){const x=l.x+.5,y=l.y+.5,o={},o2={},gy=o3G(x,y)
 // 洞窟進入：等級不足被擋回；足夠才進入極巨大冒險
 {const _d=owDen;owDen=function(){const L=LMS[0];if(lmPL()<L.lv){OW.py+=1.3;OW.j=null;OW.js=null;try{owMsg(`🔒 洞窟被巨大的能量封住了……需要玩家等級 Lv${L.lv}（目前 Lv${lmPL()}）`)}catch(e){}return}try{owMsg("🌋 你踏入了極巨大冒險洞窟……")}catch(e){}OW.py+=1.3;OW.j=null;OW.js=null;go("da")}}
 // HUD：座標與距離
-{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!O3.lm)return;try{c.save();c.textAlign="left";c.font="bold 9px sans-serif";c.lineWidth=2.5;c.strokeStyle="#000";let y=58;for(const l of O3.lm){const d=Math.round(Math.hypot(l.x-OW.px,l.y-OW.py)),on=lmPL()>=l.lv,tx=`${on?l.ic:"🔒"} ${l.n} (${l.x}, ${l.y})　${d} 格${on?"":"　Lv"+l.lv+" 解鎖"}`;c.strokeText(tx,10,y);c.fillStyle=on?l.hex:"#aab";c.fillText(tx,10,y);y+=11}c.restore()}catch(e){}}}
+{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!O3.lm)return;try{c.save();c.textAlign="left";c.font="bold 9px sans-serif";c.lineWidth=2.5;c.strokeStyle="#000";let y=68;for(const l of O3.lm){const d=Math.round(Math.hypot(l.x-OW.px,l.y-OW.py)),on=lmPL()>=l.lv,tx=`${on?l.ic:"🔒"} ${l.n} (${l.x}, ${l.y})　${d} 格${on?"":"　Lv"+l.lv+" 解鎖"}`;c.strokeText(tx,10,y);c.fillStyle=on?l.hex:"#aab";c.fillText(tx,10,y);y+=11}c.restore()}catch(e){}}}
 // 競技場入口：走近出現按鈕
 {let bt=null;setInterval(()=>{try{const A=LMS[1];const near=S=="world"&&O3&&A.x!=null&&Math.hypot(A.x+.5-OW.px,A.y+.5-OW.py)<3;
   if(!near){if(bt){bt.remove();bt=null}return}
   const on=lmPL()>=A.lv;if(!bt){bt=document.createElement("button");bt.id="lmGo";bt.style.cssText="position:fixed;left:50%;top:170px;transform:translateX(-50%);z-index:60;padding:12px 22px;font-size:16px;font-weight:bold;border-radius:14px;border:2px solid #6ad0ff;background:linear-gradient(#2a5f9a,#173b66);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.5)";document.body.appendChild(bt)}
   bt.textContent=on?"🏟️ 進入 3D 競技場":`🔒 3D 競技場（需要 Lv${A.lv}，目前 Lv${lmPL()}）`;bt.onclick=on?()=>{bt.remove();bt=null;go("a3")}:null;bt.style.opacity=on?1:.7}catch(e){}},300)}
+
+// 選單入口（v148 加回）：等級夠直接進入，不夠則提示座標
+window.lmArena=function(){const A=LMS[1];if(lmPL()<A.lv){try{owMsg(`🔒 3D 競技場需要玩家等級 Lv${A.lv}（目前 Lv${lmPL()}）。位置在 (${A.x}, ${A.y})`)}catch(e){}return}go("a3")};

@@ -33,7 +33,7 @@ function gm2Tick(){if(S!="world"||!OW||!GM.length)return;const now=performance.n
       for(const a of[0,.8,-.8,1.6,-1.6]){const c2=Math.cos(a),s2=Math.sin(a),tx=w.x+(ux*c2-uy*s2)/m*sp,ty=w.y+(ux*s2+uy*c2)/m*sp;if(!OWB(owT(Math.floor(tx),Math.floor(ty)))&&o3G(tx,ty)>O3WL+.1){w.x=tx;w.y=ty;break}}}
     if(Math.random()<.4)o3Pt(w.x,o3G(w.x,w.y)+1,w.y,"#cfa8ff",2)}
   if(g.k=="treasure"){const T=(G.ow.gmt=G.ow.gmt||{})[g.i];if(T&&Math.hypot(T.x-OW.px,T.y-OW.py)<6&&Math.random()<.2)o3Pt(T.x+(Math.random()-.5),o3G(T.x,T.y)+.4+Math.random(),T.y+(Math.random()-.5),"#ffe27a",2)}
-  if(g.k=="guard"&&s.fx){const f=s.fx;if(!OW.W.some(w=>w.f===f.f)&&!f.f.dead&&f.f.hp>0){/* 逃離或消失：可重來 */s.fx=null;owMsg("🛡️ 守護者退下了……再靠近一次可以重新挑戰。")}}
+  if(g.k=="guard"&&s.fx){const f=s.fx;if(!OW.W.some(w=>w.f===f.f)&&!(B&&B.svw&&B.svw.f===f.f)&&!f.f.dead&&f.f.hp>0){/* 逃離或消失：可重來 */s.fx=null;owMsg("🛡️ 守護者退下了……再靠近一次可以重新挑戰。")}}
  }
  gm2Btn()}
 setInterval(()=>{try{gm2Tick()}catch(e){console.error(e)}},60);
@@ -74,5 +74,5 @@ function gm2Quiz(g){if(document.getElementById("gimOv"))return;const qs=[...QZ].
   if(g.big||!D){const hh=g.big?12:5,gr=c.createLinearGradient(0,o.y-hh*k,0,o.y);gr.addColorStop(0,"rgba("+col+",0)");gr.addColorStop(1,"rgba("+col+","+(.28*pulse)+")");c.fillStyle=gr;c.fillRect(o.x-.2*k,o.y-hh*k,.4*k,hh*k)}
   if(Math.hypot(g.x-OW.px,g.y-OW.py)<14){const o2={};c.font="bold "+Math.max(9,.34*k)+"px sans-serif";c.textAlign="center";c.lineWidth=3;c.strokeStyle="#000";const tx=(D?"✔ ":lock?"🔒 ":"")+g.ic+" "+g.n;o3P(g.x,gy+3.4,g.y,o2);if(o2.z>0){c.strokeText(tx,o2.x,o2.y);c.fillStyle=D?"#7affd8":lock?"#aab":"#ffe9a0";c.fillText(tx,o2.x,o2.y)}}}}
 // HUD：藏寶方向
-{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!GM.length)return;try{const T=G.ow.gmt||{};let y=92;c.save();c.font="bold 9px sans-serif";c.textAlign="left";c.lineWidth=2.5;c.strokeStyle="#000";
+{const _h=owHud;owHud=function(c,tm){_h.apply(this,arguments);if(S!="world"||!GM.length)return;try{const T=G.ow.gmt||{};let y=96;c.save();c.font="bold 9px sans-serif";c.textAlign="left";c.lineWidth=2.5;c.strokeStyle="#000";
   for(const g of GM){if(g.k!="treasure"||!T[g.i]||gmDone(g.i))continue;const t=T[g.i],dx=t.x-OW.px,dy=t.y-OW.py,d=Math.round(Math.hypot(dx,dy));const ar="→↘↓↙←↖↑↗"[(Math.round(Math.atan2(dy,dx)/.7854)+8)%8],tx=`🗺️ 寶藏 ${ar} ${d} 格`;c.strokeText(tx,10,y);c.fillStyle="#ffe27a";c.fillText(tx,10,y);y+=11}c.restore()}catch(e){}}}

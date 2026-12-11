@@ -289,7 +289,8 @@ function o3Hud(c,t){const W=O3W,px=OW.px,py=OW.py;
   // 搖桿
   const j=O3.js;if(j){c.strokeStyle="rgba(255,255,255,.4)";c.lineWidth=3;c.beginPath();c.arc(j.ox,j.oy,44,0,6.283);c.stroke();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.arc(j.x,j.y,20,0,6.283);c.fill()}
   else{c.fillStyle="rgba(255,255,255,.55)";c.font="10px sans-serif";c.textAlign="center";c.fillText("左半拖曳移動・右半拖曳轉視角・點選寶可夢鎖定",176,346)}
-  const T=O3.toast;if(T&&performance.now()-T.u<3200){c.font="bold 11px sans-serif";const wd=Math.min(300,c.measureText(T.t).width+20);c.fillStyle="rgba(10,16,34,.82)";c.fillRect(176-wd/2,100,wd,22);c.fillStyle="#fff";c.textAlign="center";c.fillText(T.t.length>40?T.t.slice(0,40)+"…":T.t,176,115)}}
+  const T=O3.toast;if(T&&performance.now()-T.u<3200){/* v148：提示移到畫面下緣、最多兩行，不擋路 */c.font="bold 9px sans-serif";const maxW=128,ln=[];let cur="";for(const ch of T.t){if(c.measureText(cur+ch).width>maxW){ln.push(cur);cur=ch;if(ln.length==2)break}else cur+=ch}if(ln.length<2&&cur)ln.push(cur);else if(ln.length==2&&cur)ln[1]=ln[1].slice(0,-1)+"…";
+    const wd=Math.max(...ln.map(t=>c.measureText(t).width))+14,hh=ln.length*11+6,x0=136-wd/2,y0=349-hh,al=Math.min(1,(3200-(performance.now()-T.u))/400);c.globalAlpha=al;c.fillStyle="rgba(10,16,34,.92)";c.beginPath();c.roundRect(x0,y0,wd,hh,6);c.fill();c.fillStyle="#fff";c.textAlign="center";ln.forEach((t,k)=>c.fillText(t,136,y0+12+k*11));c.globalAlpha=1}}
 
 function o3Npc(e,walk){const ks=["m1","m2","m3","m4","m5","f1","f2","f3","f4","f5"],k=ks[Math.floor(owh(e.id,7,3)*10)],key=(walk?"dw_":"dq_")+k,src=OWB0[key];if(!src)return null;O3.ni=O3.ni||{};if(!O3.ni[key]){const im=new Image();im.src=src;O3.ni[key]=im}return O3.ni[key]}
 
