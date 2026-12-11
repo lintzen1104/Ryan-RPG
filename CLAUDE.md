@@ -81,3 +81,7 @@
 
 ## v142
 - `layer_gen9.js`（build.sh 第一個 layer）：圖鑑擴充到 1025（899–1025，含洗翠與第九世代；名稱為暫譯、可能與官方中文不同），寫入 N/TS/EV/LG/ALL。能力值由 id 推算（B0），不需另建種族值。圖鑑頁用 `ALL.length`。
+
+## v143
+- `layer_gim2.js`：機關第二批（GT2）：四盞燈籠(lamps 14 秒內全亮)、屬性石碑(quiz 3 題全對)、逃跑的光靈(chase 30 秒追逐)、藏寶圖(treasure，座標存 `G.ow.gmt[i]`，HUD 顯示方向距離)、試煉守護者(guard，擊敗強化野生怪)。沿用 `GM`/`G.ow.gm`，繪製包裝 `o3GimDraw`。
+- `sw.js` + `layer_sw.js`：圖片快取 Service Worker（官方圖看過一次後離線也有；找不到才用 spx 程式生成像素圖）。
