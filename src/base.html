@@ -181,7 +181,7 @@ const LG=[144,145,146,150,151,243,244,245,249,250,251,...Array(10).fill(0).map((
 const AR=[["草原",[0,3,11,9]],["水邊",[2,5]],["洞窟",[8,12,13,7,6]],["高山",[4,14,16,10,1,17,15]],["神祕之地",null]];
 const TN=["新手訓練家","短褲小子","登山男","遊客","老手訓練家","超級訓練家"];
 let RR=null;const RN=()=>RR?RR():Math.random();
-const K="pkrpg2",SC={},LM=400;let G,B,S="home",M="",BX={s:"new",t:-1,q:"",n:30,cf:0},BS=null,STX=null;
+const K="pkrpg2",SC={},LM=9999;let G,B,S="home",M="",BX={s:"new",t:-1,q:"",n:30,cf:0},BS=null,STX=null;
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const ty=id=>TS[id-1].split("").map(c=>parseInt(c,36)),nm=m=>(m.dx>Date.now()||m.rb?"⚡極巨・":"")+(m.foe?"敵方":m.al?"【"+(m.on||"夥伴")+"】":"")+(m.fm?FM[m.fm-1].n:N[m.id-1])+(m.s?"（色違）":"")+(m.sh?"（暗影化）":"");
 const wt=id=>LG.includes(id)?.05:EV[id-1]?1.2:4;

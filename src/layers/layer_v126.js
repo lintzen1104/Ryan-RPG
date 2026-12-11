@@ -32,8 +32,9 @@ const result=(pulls,tag)=>{const o=G.ow;let im="",t="";pulls.forEach(l=>{const i
 owRoll=function(n){const o=G.ow;mig();const c=GP*n;if(G.money<c){M="金錢不足";return draw()}G.money-=c;let sk="";
   const P=[];for(let i=0;i<n;i++){const z=Math.random();if(z<.05&&!o.rs){o.rs=1;sk+="<br>🌊 <b>解鎖技能：衝浪</b>"}else if(z<.08&&!o.rf){o.rf=1;sk+="<br>🐉 <b>解鎖技能：飛行</b>"}P.push(pickLook(rar(),0))}
   result(P,"🎰 抽獎結果");M+=sk;G.sx=G.sx||{};G.sx.owroll=(G.sx.owroll||0)+n;draw()};
-owWish=function(){const o=G.ow;mig();if((o.wf||0)<1){M="祈願碎片不足（需要 1.0）";return draw()}if(G.money<WISH_MONEY){M="金錢不足（需要 $"+WISH_MONEY.toLocaleString()+"）";return draw()}
-  o.wf=Math.round((o.wf-1)*10)/10;G.money-=WISH_MONEY;result([pickLook("SSR",1)],"🌟 祈願成功（必中 SSR・優先未擁有）");G.sx=G.sx||{};G.sx.owroll=(G.sx.owroll||0)+1;draw()};
+owSynth=function(){const o=G.ow;mig();if((o.wf||0)<1-1e-9){M="祈願碎片不足（需要 1.0）";return draw()}o.wf=Math.max(0,Math.round((o.wf-1)*10)/10);o.wt=(o.wt||0)+1;M="🎫 合成了 1 張祈願卷！";draw()};
+owWish=function(){const o=G.ow;mig();if((o.wt||0)<1){M="祈願卷不足（請先用 1.0 碎片合成）";return draw()}if(G.money<WISH_MONEY){M="金錢不足（需要 $"+WISH_MONEY.toLocaleString()+"）";return draw()}
+  o.wt--;G.money-=WISH_MONEY;result([pickLook("SSR",1)],"🌟 祈願成功（必中 SSR・優先未擁有）");G.sx=G.sx||{};G.sx.owroll=(G.sx.owroll||0)+1;draw()};
 owWear=function(i){const o=G.ow;if(!o.cs.includes(i))return;o.o=i;o.oe=o.oa=o.ex=null;OW.sc={};draw()};
 // ---------- 造型頁 ----------
 let TAB="all";
@@ -47,8 +48,8 @@ owCos=function(){const o=G.ow=G.ow||{};mig();const cur=OWCS[o.o]||OWCS[0],cl=loo
   const nown=LK.filter(l=>have.has(l.i)).length;
   return`<h3>👗 角色與造型</h3>${bt("🗺️ 回到地圖","go('world')")}${bt("🏇 騎乘抽獎（解鎖衝浪／飛行）","go('owride')")}<div class=card style="display:flex;gap:10px;align-items:flex-end;justify-content:center;background:linear-gradient(#2a2650,#1a1838)"><div style="text-align:center"><img src="${OWIMG[cur[4]]||""}" style="height:230px;background:none"><div style="font-size:12px">${cur[0]}${cl?`　<b style="color:${RC[cl.r]}">${cl.r}</b>`:""}</div></div><div style="text-align:center"><canvas id=owmap width=72 height=96 style="width:72px;height:96px;background:none"></canvas><div style="font-size:11px">地圖小人</div></div></div>`
   +starter
-  +`<div class=card><div class=chips><span class="chip gold">💰 $${G.money}</span><span class=chip>已收集 ${nown}/${LK.length}</span><span class=chip style="${tick?"border-color:#ffd34a;color:#ffd34a":""}">🌟 祈願碎片 ${wf.toFixed(1)}</span></div><small>造型＝人物＋服裝完整一張，抽到就是整套。每抽 $${GP}（SSR 2%／SR 8%／R 25%／N 65%），重複退還 30%。</small><div>${bt("抽一次 $"+GP,"owRoll(1)")}${bt("十連抽 $"+GP*10,"owRoll(10)")}</div></div>`
-  +`<div class=card style="border-color:${tick?"#ffd34a":"#445"};background:linear-gradient(135deg,#2c2540,#1e2338)"><b>🌟 祈願（必中 SSR）</b><br><small>消耗 1 祈願碎片＋$${WISH_MONEY.toLocaleString()}，必得 SSR，優先給你還沒有的。<br>取得碎片：完整通關 3D 競技場一次 +${A3_FRAG}（5 次湊滿 1.0）、打倒大世界的「擬王種」+${KING_FRAG}。（已通關競技場 ${o.a3c||0} 次・擊敗擬王種 ${o.kq||0} 隻）</small><div>${bt(tick?"🌟 祈願一次":"碎片不足（"+wf.toFixed(1)+"／1.0）","owWish()",!tick||G.money<WISH_MONEY,"pri")}</div></div>`
+  +`<div class=card><div class=chips><span class="chip gold">💰 $${G.money}</span><span class=chip>已收集 ${nown}/${LK.length}</span><span class=chip style="${tick?"border-color:#ffd34a;color:#ffd34a":""}">🌟 祈願碎片 ${wf.toFixed(1)}</span></div><small>造型＝人物＋服裝完整一張，抽到就是整套。只能用「祈願卷＋巨額金錢」抽取，光有金錢不行。</small></div>`
+  +`<div class=card style="border-color:${tick?"#ffd34a":"#445"};background:linear-gradient(135deg,#2c2540,#1e2338)"><b>🌟 祈願（必中 SSR）</b><br><small>消耗 1 張祈願卷＋$${WISH_MONEY.toLocaleString()}，必得 SSR，優先給你還沒有的。<br>碎片與卷分開：1.0 碎片可合成 1 張祈願卷。<br>取得碎片：完整通關 3D 競技場一次 +${A3_FRAG}（5 次湊滿 1.0）、打倒大世界的「擬王種」+${KING_FRAG}。（已通關競技場 ${o.a3c||0} 次・擊敗擬王種 ${o.kq||0} 隻）</small><div><span class=chip>🎫 祈願卷 ${o.wt||0}</span>${bt(tick?"🔧 合成祈願卷（碎片 1.0 → 卷 1）":"碎片不足（"+wf.toFixed(1)+"／1.0）","owSynth()",!tick)}${bt("🌟 祈願一次","owWish()",!(o.wt>0)||G.money<WISH_MONEY,"pri")}</div></div>`
   +`<div class=lkt>${tabs}</div><div class=lkg>${cards}</div>`};
 // 圖鑑頁等若仍引用舊 owDoll，給它簡化版
 owDoll=function(ci,oe,oa,H){const c=OWCS[ci];return c&&c[4]&&OWIMG[c[4]]?`<img src="${OWIMG[c[4]]}" style="height:${H||200}px;background:none">`:""};
