@@ -12,6 +12,7 @@
 @keyframes tuA{to{transform:translateY(8px)}}`;document.head.appendChild(st)}
 {
 const cvBtn=k=>()=>{const c=document.getElementById("wc"),b=O3BT.find(x=>x.k==k);if(!c||!b)return null;const r=c.getBoundingClientRect(),s=r.width/704;return{left:r.left+(b.x-b.r)*s,top:r.top+(b.y-b.r)*s,width:b.r*2*s,height:b.r*2*s}};
+const cvRect=(x,y,w,h)=>()=>{const c=document.getElementById("wc");if(!c)return null;const r=c.getBoundingClientRect(),k=r.width/352;return{left:r.left+x*k,top:r.top+y*k,width:w*k,height:h*k}};
 const el=sel=>()=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width?{left:r.left,top:r.top,width:r.width,height:r.height}:null};
 const MO=()=>!!document.querySelector(".mnp"),W=()=>S=="world"&&!MO();
 const TU=[
@@ -25,7 +26,9 @@ const TU=[
  {id:"wish",when:()=>S=="owcos",t:"🌟 造型與祈願",x:"這裡可以換角色造型。抽造型只能用「祈願卷＋巨額金錢」：通關 3D 競技場、打倒擬王種會得到碎片，1.0 碎片可以合成 1 張卷。",btn:"知道了"},
  {id:"arena",when:()=>S=="a3",t:"🏟️ 3D 競技場",x:"生存挑戰：移動躲避、自動攻擊，吃經驗點升級選強化。可以開「雙人共鬥」（難度 ×2，守護者 ×3）。通關能拿祈願碎片！",btn:"知道了"},
  {id:"da",when:()=>S=="da",t:"🌋 極巨大冒險",x:"連續挑戰極巨洞窟，每關可以選擇獎勵。血量只有一次機會，量力而為。",btn:"知道了"},
- {id:"fuse",when:()=>S=="fuse",t:"🧬 合體",x:"酋雷姆 Lv150 以上，加上一隻捷克羅姆或萊希拉姆，就能合體成暗黑／焰白酋雷姆；隨時可以分離。",btn:"知道了"}
+ {id:"fuse",when:()=>S=="fuse",t:"🧬 合體",x:"酋雷姆 Lv150 以上，加上一隻捷克羅姆或萊希拉姆，就能合體成暗黑／焰白酋雷姆；隨時可以分離。",btn:"知道了"},
+ {id:"lm",when:()=>W()&&G.tu&&G.tu.heal,t:"📍 地標與座標",x:"左上角列出了「極巨大冒險洞窟」和「3D 競技場」的座標與距離，要等級夠才開放（🔒 表示等級不足）。自己走過去找找看，光柱在遠處也看得到！",tg:cvRect(8,52,260,36),btn:"知道了"},
+ {id:"gim",when:()=>W()&&G.tu&&G.tu.lm&&typeof GM!="undefined"&&GM.some(g=>Math.hypot(g.x-OW.px,g.y-OW.py)<12),t:"🧩 地圖機關",x:"野外散落著各種機關：踩符文、限時光球、記憶石柱、挖土堆、許願泉、傳送石、點燈、追光靈、屬性問答、藏寶圖、守護者……名稱前有 🔒 代表要更高等級。完成後會在小地圖留下青綠色菱形標記。",btn:"知道了"}
 ];
 window.owGiftFly=function(){const o=owMo?owMo():(G.ow=G.ow||{});o.mt=o.mt||[];if(!o.mt.includes(142))o.mt.push(142);o.rf=1;o.pk=o.pk||{};if(!o.pk[2])o.pk[2]=142;o.gf=1;try{owMsg("🦖 獲得飛行坐騎：化石翼龍！")}catch(e){}};
 let cur=null,TR=null,TB=null,TA=null;

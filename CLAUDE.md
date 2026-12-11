@@ -85,3 +85,6 @@
 ## v143
 - `layer_gim2.js`：機關第二批（GT2）：四盞燈籠(lamps 14 秒內全亮)、屬性石碑(quiz 3 題全對)、逃跑的光靈(chase 30 秒追逐)、藏寶圖(treasure，座標存 `G.ow.gmt[i]`，HUD 顯示方向距離)、試煉守護者(guard，擊敗強化野生怪)。沿用 `GM`/`G.ow.gm`，繪製包裝 `o3GimDraw`。
 - `sw.js` + `layer_sw.js`：圖片快取 Service Worker（官方圖看過一次後離線也有；找不到才用 spx 程式生成像素圖）。
+
+## v144
+- `layer_feel.js`：競技場打擊停頓（暴擊／擊殺／Boss：`r.hs` 讓 a3Step 的 dt×0.06）。`layer_tutorial.js` 新增 lm（座標）與 gim（機關）教學步驟。
