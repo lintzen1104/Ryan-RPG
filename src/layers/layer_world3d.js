@@ -125,8 +125,9 @@ function w3Chunks(px,py){const C=W3.C,CN=W3.CN,pcx=Math.floor(px/C),pcy=Math.flo
 function w3Props(px,py){const key=(px/8|0)+","+(py/8|0);if(W3.lastP==key)return;W3.lastP=key;const N=OWN,PR=W3Q.pr,ix=px|0,iy=py|0,L={},M=new THREE.Matrix4();
  const add=(n,x,z,s)=>{const m=WP_M[n];if(!m)return;(L[n]||(L[n]=[])).push(x,o3G(x,z)-m[2]*s,z,m[0]*s,m[1]*s)};
  for(let ty=Math.max(0,iy-PR);ty<Math.min(N,iy+PR);ty++)for(let tx=Math.max(0,ix-PR);tx<Math.min(N,ix+PR);tx++){const dx=tx-ix,dy=ty-iy;if(dx*dx+dy*dy>PR*PR)continue;const tt=OW.T[ty*N+tx];if(tt==3||tt==4)continue;const h1=owh(tx,ty,41);
-  if(tt==2||tt==17&&h1<.12){const h4=owh(tx,ty,44),kind=tt==17?"snow":(window.o3BioKind?o3BioKind(tx,ty):""),n=wpName(kind,h4);add(n,tx+.5+(owh(tx,ty,42)-.5)*.3,ty+.5+(owh(tx,ty,43)-.5)*.3,(.85+h4*.5)*(kind=="cactus"?.9:.82))}
-  else if((tt==0||tt==1)&&(h1>.975||h1<.06&&tt==0)){const x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;if(h1>.975)add("flower"+(owh(tx,ty,45)>.5?1:0),x,z,.5);else add("bush"+(owh(tx,ty,45)>.5?1:0),x,z,.62)}
+  if(tt==2||tt==17&&h1<.12){const h4=owh(tx,ty,44),kind=tt==17?"snow":(window.o3BioKind?o3BioKind(tx,ty):""),n=wpName(kind,h4);add(n,tx+.5+(owh(tx,ty,42)-.5)*.3,ty+.5+(owh(tx,ty,43)-.5)*.3,(.85+h4*.5)*(kind=="cactus"?.9:.82)*1.3)}
+  else if((tt==0||tt==1)&&owh(tx,ty,77)<.014){const h7=owh(tx,ty,78),x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;add(h7<.35?"stump0":h7<.6?"log0":h7<.85?"mush0":"pillar0",x,z,h7<.85?.7:.9)}
+  else if((tt==0||tt==1)&&(h1>.955||h1<.06&&tt==0)){const x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;if(h1>.955)add("flower"+(owh(tx,ty,45)>.5?1:0),x,z,.5);else add("bush"+(owh(tx,ty,45)>.5?1:0),x,z,.62)}
   else if(window.EX&&EX.rk[tx+","+ty]>Date.now())continue;else if((tt==6||tt==8)&&h1<.16||tt==5&&h1<.05||tt==7&&h1<.025){const h4=owh(tx,ty,44);add("rock"+(h4>.5?1:0),tx+.5+(owh(tx,ty,42)-.5)*.6,ty+.5+(owh(tx,ty,43)-.5)*.6,.45+h4*.7)}}
  for(const n in W3.PM)W3.PM[n].m.count=0;
  for(const n in L){const a=L[n],c=a.length/5,P=W3.propMesh(n,Math.ceil(c*1.3/64)*64);for(let i=0;i<c;i++){M.makeScale(a[i*5+3],a[i*5+4],1);M.setPosition(a[i*5],a[i*5+1],a[i*5+2]);P.m.setMatrixAt(i,M)}P.m.count=c;P.m.instanceMatrix.needsUpdate=true}}
