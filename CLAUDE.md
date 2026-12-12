@@ -245,3 +245,13 @@
 - 換頁淡入（只在 S 改變時）、觸控震動回饋。
 - Blender 新立牌 `wp/{flower0,flower1,mush0,stump0,log0,pillar0,lantern0}.webp`（props.py 新增 flowers/mushrooms/stump/log/pillar/lantern），layer_polish 的 o3Decor 包裝在草原／秋林／沼澤／櫻花裝飾格隨機放置。
 - 「聖遺物」改名「遺珍」（只改顯示文字，存檔欄位不變）。
+
+## v175（第 A 階段＋B1）
+- **統一特效系統** `layer_vfx.js`（＋`layer_vfxdata.js` 格子表，由 post.py 產生）：Blender（bpy 5.3，Cycles 純發光＋透明、正交相機）程序化算繪 22 種零件序列圖（`src/tools/vfx/parts.py` → `post.py` 泛光＋打包）→ `vfx/fx.webp`（2048×2560 灰階貼圖集，約 460KB；不放 assets/，sw.js 也快取 /vfx/）。零件：slash claw beam orb burst shock spike tornado bolt circle vortex flame splash smoke shield pillar spark star leaf comet crack bubble。
+  - 遊戲端依屬性上色（`vxTint`：亮度→屬性色→白，smoke 用一般混合）。`VXP` 18 屬性配色 [主色,亮色,煙色]。
+  - 引擎 `VXE.du`（魔王對決 three.js，亮度係數 al .42 避免和原本 bloom 疊成白）、`VXE.a3`（競技場 three.js，沒有 AT 時退回 2D）、`VXE.sv`（橫向對戰：body 上的固定 2D 疊層 #vxSv，跟著 .svS 位置）。座標一律 (地面x, 地面y, 高度h) 公尺。實例上限 150。
+  - 共用原件：`vxImpact`（爆發＋衝擊波＋火花＋屬性招牌 `vxSig`）、`vxCast`（魔法陣＋光柱）、`vxSlash`、`vxFly`、`vxBeam`、`vxUlt`；參數：力道 pw、持續 L、震動 `vxShake`、慢動作 `vxSlow`。
+  - 12 種打法：魔王對決保留 layer_skills 的玩法，DU.fx 的 burst/slash/beam/ring 與起手、終極技都加 Blender 特效；**3D 競技場**自動技能 `a3Fire` 依 `skArch(s.n,s.ty)` 換成 12 種打法（`vxA3Fire`，邏輯排程 `A3Q` 在 a3Step 推進；傷害以 a3Dmg 為基準）；**橫向對戰**依招式播放 `VXARCH[打法]` 演出（battle 包裝比對 HP）。
+  - 測試：`python3 tests/vfx.py [sv,duel,a3] [截圖資料夾]`：12 打法 × 18 屬性在三種模式各出招，檢查錯誤與特效生成（需要 /tmp/cdn/three：`npm pack three@0.147.0`）。注意：測試若讓怪物大量死亡重生，模型載入失敗會讓 draco WASM 記憶體用完（與特效無關，測試已改用不死怪）。
+- **大世界鏡頭 B1** `layer_cam.js`：o3Cam 跟隨點平滑延遲；移動時自動慢慢轉到背後（橫走最多約 0.6 rad/s，手動轉鏡頭後 1.4 秒不介入，往鏡頭方向走不轉）；🎯／L 鎖定最近野生寶可夢（準星、鏡頭朝向目標、O3.tg 同步）；💨（按住）／Shift 衝刺 ×1.7（騎乘 ×1.35），體力 100、用完要回到 30 才能再衝，角色旁原神風體力環；🎥 鏡頭設定（`G.ow.cam.auto/sm`，0＝關）。按鈕 #camUi 在右側 29% 高度。
+- 尚未實機看過：特效亮度／大小、鏡頭轉速可能要依手感調整。incoming/vfx/ 素材包還沒放，目前全部是 Blender 程序化零件。

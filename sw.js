@@ -5,5 +5,5 @@ self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.al
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!="GET")return;const u=new URL(r.url);
  const img=r.destination=="image"||/\.(png|webp|jpg|glb)$/.test(u.pathname)||(/three@|draco/.test(u.pathname)&&/\.(js|wasm)$/.test(u.pathname))||u.pathname.includes("/duel3d/");
  const ext=/githubusercontent|jsdelivr|pokemon\.com|gstatic/.test(u.host);
- if(!(img&&(ext||u.pathname.includes("/assets/")||u.pathname.includes("/spr/")||u.pathname.includes("/col/")||u.pathname.includes("/bio/")||u.pathname.includes("/duel/")||u.pathname.includes("/m3/")||u.pathname.includes("/wp/")||u.pathname.includes("/duel3d/"))))return;
+ if(!(img&&(ext||u.pathname.includes("/assets/")||u.pathname.includes("/spr/")||u.pathname.includes("/col/")||u.pathname.includes("/bio/")||u.pathname.includes("/duel/")||u.pathname.includes("/m3/")||u.pathname.includes("/wp/")||u.pathname.includes("/duel3d/")||u.pathname.includes("/vfx/"))))return;
  e.respondWith(caches.open(C).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x&&(x.ok||x.type=="opaque"))c.put(r,x.clone());return x}).catch(()=>h||Response.error()))))});
