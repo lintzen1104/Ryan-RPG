@@ -181,9 +181,12 @@
 ## v165（3D 化大改版）
 - **寶可夢圖全面換成 Blender 3D 渲染**：`m3/<id>.webp`（正面，朝左）、`<id>b`（背面）、`s` 前綴＝色違。來源：使用者提供的 assets-main（= GitHub `Pokemon-3D-api/assets`，models/opt/*.glb，draco 壓縮）。流程：`gltf-transform copy` 解 draco → `src/tools/m3/render.py`（Cycles，柔光＋反向外殼描邊）→ `src/tools/m3/post.py`（裁切 256px、產生 `layer_m3data.js` 的 `M3IDS`/`M3SH`/`M3GEN`）。色違：150 隻有色違模型（剪影 IoU 驗證通過才用），其餘用 `src/tools/m3/shiny.py` 從 spr/front vs spr/sfront 學配色（`m3/shp.json`）轉色。壞模型排除清單在 post.py 的 BAD。沒有的約 65 隻沿用舊圖。
 - `layer_m3.js`：`m3u(id,s,back)`；build.py R 的 `spr` 先用 m3；`owIm`、`svSprite`（橫向對戰，失敗退回 Showdown GIF → 像素圖）都改用 m3。箱子多了「🧊 3D」→ `m3View(u)` 360° 檢視＋播放動作。
-- `layer_duel3d.js`：魔王對決改成 three.js（r147 UMD，jsdelivr）即時 3D。場景＝Blender 烘焙的哥德教堂（`src/tools/duel3d/arena3d.py`：地板光照圖用正交俯視算繪、建築 COMBINED 烘焙成 atlas；`floortex.py` 產生石板貼圖）→ `duel3d/arena_<th>.glb/.json`、`arch_/glass_/lm_/floor_/floorn_<th>.webp`。彩繪玻璃用 shader（`d3Glass`）。寶可夢 3D 模型從 jsdelivr `gh/Pokemon-3D-api/assets@main` 即時載入（失敗退 raw.githubusercontent，再退 2D 立牌）；`d3Fit` 依蒙皮後頂點算包圍盒、`d3Upright` 在檔案姿勢／綁定姿勢中選站著的。鏡頭鎖定魔王第三人稱，`duIn` 轉成鏡頭相對方向。HUD 改 PokéBorne 風（Cinzel、細長血條、破防條、方形圖示按鈕）。第一次進入有 6 頁操作教學（`G.tu.duel`）。巨像仍是 2D 立牌，用 `col/<k>_c.webp`（主圖＋橢圓羽化透明邊；AI 去背在雲端記憶體不足、MobileSAM 被安全檢查擋下）。
+- `layer_duel3d.js`：魔王對決改成 three.js（r147 UMD，jsdelivr）即時 3D。場景＝Blender 烘焙的哥德教堂（`src/tools/duel3d/arena3d.py`：地板光照圖用正交俯視算繪、建築 COMBINED 烘焙成 atlas；`floortex.py` 產生石板貼圖）→ `duel3d/arena_<th>.glb/.json`、`arch_/glass_/lm_/floor_/floorn_<th>.webp`。彩繪玻璃用 shader（`d3Glass`）。寶可夢 3D 模型從 jsdelivr `gh/Pokemon-3D-api/assets@main` 即時載入（失敗退 raw.githubusercontent，再退 2D 立牌）；`d3Fit` 依蒙皮後頂點算包圍盒、`d3Upright` 在檔案姿勢／綁定姿勢中選站著的。鏡頭鎖定魔王第三人稱，`duIn` 轉成鏡頭相對方向。HUD 改 PokéBorne 風（Cinzel、細長血條、破防條、方形圖示按鈕）。第一次進入有 6 頁操作教學（`G.tu.duel`）。巨像仍是 2D 立牌，用去背主圖 `col/<k>_c.webp`（使用者第二批白底／棋盤格設定圖，`src/tools/colossus/cut2.py` 去背；輪迴神鳥沒有新圖，用橢圓羽化版）。layer_m3.js 尾端把 CZ/FM 的 img 換成 _c 並拿掉舊的圓形遮罩。
 - `layer_a3three.js`：3D 競技場也改成 three.js：地形用原本高度圖（低多邊形、石磚貼圖），五區對應地城主題 `AT_KIT`（苔蘚遺跡／燭光大廳／雨中石城／紫晶地窖／熔爐），外圍高牆柱子火把，`r.deco` 轉成道具（InstancedMesh：柱、木箱、木桶、燭台、雕像、水晶…），擋住鏡頭的道具用 dither 淡出（`atOcc`）。鏡頭投影矩陣和 `a3P` 完全一致，所以原本 2D 特效／數字／HUD 直接疊在 2D 畫布上。
 - `layer_note.js`：原神風提示（`gnLevel` 升級橫幅、`gnItem` 左側獲得物品、`gnWarn` 警告、`gnQuest` 大標題、`gnAuto(t)` 依文字分類）；包裝 addXp／owMsg／draw（大世界頁的 M 改成橫幅）。
 - `layer_wprops.js`：大世界樹木／仙人掌／岩石／草叢改用 Blender 算繪立牌 `wp/*.webp`（`src/tools/world/props.py`），霧／夜晚預先染色快取。
 - 教學（layer_tutorial.js）新增：三種坐騎、✋、飛行高度、回合制對戰、AUTO/×2、箱子、賽季、主線、魔王對決、傳送門（`bt:1` 的步驟可以在戰鬥中顯示）。
 - 測試：`tests/shot3d.py MODE out.png [W H 秒]`（a3／duel／duelTu／czduel／world／sv／box／m3v）；three.js／draco／模型由 /tmp/cdn、/tmp/p3d 本機供應（環境變數 ZI、JS、DBG、ID）。
+
+## v166
+- 神域巨像主圖換成使用者第二批設定圖的去背版（`src/tools/colossus/cut2.py`：白底／假棋盤格用「低彩度＋高亮度＋連通邊界」去除，真透明圖直接用 alpha；主圖裁切比例寫在腳本 S 表）。魔王對決 3D 場景裡巨像立牌改 alphaTest＋depthWrite，不再被後方燭光穿透。

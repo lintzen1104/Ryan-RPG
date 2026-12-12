@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=165;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=166;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -7430,7 +7430,7 @@ const D3CL={idle:/battlewait|defaultwait|wait01_loop|idle|idol|stand|aidle/i,run
 function d3Clips(an){const r={};for(const k in D3CL){r[k]=an.find(c=>D3CL[k].test(c.name)&&!/end|start/.test(c.name)&&k!="down")||an.find(c=>D3CL[k].test(c.name))}return r}
 // 建立角色（3D 模型或 2D 立牌）
 function d3Actor(m,h,isB){const A={m,h,isB,root:new THREE.Group(),ready:0,mats:[],yaw:isB?Math.PI:0,cur:null,fl:0,hov:[9,13].some(t=>ty(m.id).includes(t))||(m.id==92||m.id==93)};D3.scene.add(A.root);
- const bill=()=>{const im=d3Img(m.id,m.s,m.fm,isB&&DU.boss.img&&DU.boss.img.replace(/\.webp$/,"_c.webp"));const tex=new THREE.Texture(im);tex.encoding=THREE.sRGBEncoding;const mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.04,side:THREE.DoubleSide,depthWrite:false,fog:true}),g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);A.spr=new THREE.Mesh(g,mt);A.spr.renderOrder=3;if(isB&&DU.boss.img){mt.blending=THREE.NormalBlending;mt.alphaTest=0}
+ const bill=()=>{const im=d3Img(m.id,m.s,m.fm,isB&&DU.boss.img&&(DU.boss.img.includes("_c.")?DU.boss.img:DU.boss.img.replace(/\.webp$/,"_c.webp")));const tex=new THREE.Texture(im);tex.encoding=THREE.sRGBEncoding;const mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.04,side:THREE.DoubleSide,depthWrite:false,fog:true}),g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);A.spr=new THREE.Mesh(g,mt);A.spr.renderOrder=3;if(isB&&DU.boss.img){mt.alphaTest=.3;mt.depthWrite=true}
   const up=()=>{tex.needsUpdate=true;const r=(im.naturalWidth||1)/(im.naturalHeight||1);A.spr.scale.set(h*r*1.1,h*1.1,1)};if(im.complete&&im.naturalWidth)up();else im.addEventListener("load",up);A.root.add(A.spr);A.mats=[mt];A.ready=1;A.bill=1};
  const want=!(isB&&DU.boss.img)&&!(m.fm)&&d3HasM(m.id);
  if(!want){bill();return A}
@@ -7867,6 +7867,11 @@ function m3View(u){const m=G.mons[u];if(!m)return;const ov=document.createElemen
 #m3V .an button{margin:0;padding:8px 14px;border-radius:20px;background:rgba(20,24,40,.8);color:#fff;border:1px solid rgba(255,255,255,.35)}
 #m3V .ld{position:absolute;left:0;right:0;top:48%;text-align:center;opacity:.85}`;document.head.appendChild(st)}
 {const _b=box;box=function(){const h=_b.apply(this,arguments);try{return h.replace(/(<button[^>]*skOpen\((\d+),'iv'\)[^>]*>[^<]*<\/button>)/g,(a,b,u)=>{const m=G.mons[u];return m&&typeof d3HasM=="function"&&d3HasM(m.id)&&!m.fm?b+`<button class=alt onclick="m3View(${u})">🧊 3D</button>`:b})}catch(e){return h}}}
+// ===== 神域巨像：改用去背主圖 col/<k>_c.webp（使用者第二批設定圖；輪迴神鳥沿用羽化版） =====
+try{CZ.forEach(z=>{z.img=CZ_BASE+z.k+"_c.webp";const f=FM[z.fm-1];if(f&&f.cz==z.k)f.img=z.img})}catch(e){}
+{const st=document.createElement("style");st.textContent=`
+.czIntro .czart{-webkit-mask-image:none!important;mask-image:none!important;background-size:contain!important;background-position:center bottom!important;filter:drop-shadow(0 0 24px var(--czc,#a8f)) drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.svS.cz .spr:not(.me) img{-webkit-mask-image:none!important;mask-image:none!important;object-fit:contain!important}`;document.head.appendChild(st)}
 
 // ===== 3D 競技場 PokéBorne 化：three.js 即時 3D（地城場景、3D 寶可夢模型、即時光影、雨／霧） =====
 // 地形高度／地面種類／裝飾位置沿用 layer_a3d.js 的資料；鏡頭與 a3Cam/a3P 完全一致，所以 2D 的特效、傷害數字、HUD 直接疊在上面。

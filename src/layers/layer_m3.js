@@ -38,3 +38,8 @@ function m3View(u){const m=G.mons[u];if(!m)return;const ov=document.createElemen
 #m3V .an button{margin:0;padding:8px 14px;border-radius:20px;background:rgba(20,24,40,.8);color:#fff;border:1px solid rgba(255,255,255,.35)}
 #m3V .ld{position:absolute;left:0;right:0;top:48%;text-align:center;opacity:.85}`;document.head.appendChild(st)}
 {const _b=box;box=function(){const h=_b.apply(this,arguments);try{return h.replace(/(<button[^>]*skOpen\((\d+),'iv'\)[^>]*>[^<]*<\/button>)/g,(a,b,u)=>{const m=G.mons[u];return m&&typeof d3HasM=="function"&&d3HasM(m.id)&&!m.fm?b+`<button class=alt onclick="m3View(${u})">🧊 3D</button>`:b})}catch(e){return h}}}
+// ===== 神域巨像：改用去背主圖 col/<k>_c.webp（使用者第二批設定圖；輪迴神鳥沿用羽化版） =====
+try{CZ.forEach(z=>{z.img=CZ_BASE+z.k+"_c.webp";const f=FM[z.fm-1];if(f&&f.cz==z.k)f.img=z.img})}catch(e){}
+{const st=document.createElement("style");st.textContent=`
+.czIntro .czart{-webkit-mask-image:none!important;mask-image:none!important;background-size:contain!important;background-position:center bottom!important;filter:drop-shadow(0 0 24px var(--czc,#a8f)) drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.svS.cz .spr:not(.me) img{-webkit-mask-image:none!important;mask-image:none!important;object-fit:contain!important}`;document.head.appendChild(st)}

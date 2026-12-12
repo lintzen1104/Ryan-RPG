@@ -40,7 +40,7 @@ const D3CL={idle:/battlewait|defaultwait|wait01_loop|idle|idol|stand|aidle/i,run
 function d3Clips(an){const r={};for(const k in D3CL){r[k]=an.find(c=>D3CL[k].test(c.name)&&!/end|start/.test(c.name)&&k!="down")||an.find(c=>D3CL[k].test(c.name))}return r}
 // 建立角色（3D 模型或 2D 立牌）
 function d3Actor(m,h,isB){const A={m,h,isB,root:new THREE.Group(),ready:0,mats:[],yaw:isB?Math.PI:0,cur:null,fl:0,hov:[9,13].some(t=>ty(m.id).includes(t))||(m.id==92||m.id==93)};D3.scene.add(A.root);
- const bill=()=>{const im=d3Img(m.id,m.s,m.fm,isB&&DU.boss.img&&DU.boss.img.replace(/\.webp$/,"_c.webp"));const tex=new THREE.Texture(im);tex.encoding=THREE.sRGBEncoding;const mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.04,side:THREE.DoubleSide,depthWrite:false,fog:true}),g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);A.spr=new THREE.Mesh(g,mt);A.spr.renderOrder=3;if(isB&&DU.boss.img){mt.blending=THREE.NormalBlending;mt.alphaTest=0}
+ const bill=()=>{const im=d3Img(m.id,m.s,m.fm,isB&&DU.boss.img&&(DU.boss.img.includes("_c.")?DU.boss.img:DU.boss.img.replace(/\.webp$/,"_c.webp")));const tex=new THREE.Texture(im);tex.encoding=THREE.sRGBEncoding;const mt=new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.04,side:THREE.DoubleSide,depthWrite:false,fog:true}),g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);A.spr=new THREE.Mesh(g,mt);A.spr.renderOrder=3;if(isB&&DU.boss.img){mt.alphaTest=.3;mt.depthWrite=true}
   const up=()=>{tex.needsUpdate=true;const r=(im.naturalWidth||1)/(im.naturalHeight||1);A.spr.scale.set(h*r*1.1,h*1.1,1)};if(im.complete&&im.naturalWidth)up();else im.addEventListener("load",up);A.root.add(A.spr);A.mats=[mt];A.ready=1;A.bill=1};
  const want=!(isB&&DU.boss.img)&&!(m.fm)&&d3HasM(m.id);
  if(!want){bill();return A}
