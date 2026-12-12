@@ -58,7 +58,7 @@ function w3ObjStep(tm){const t=tm/1000,dt=Math.min(.05,t-(W3O.lt||t));W3O.lt=t;c
  let fx=O3.fx||0,fy=O3.fy||1;const fl=Math.hypot(cx,cz)||1,a=-(fx*cx+fy*cz)/fl,s=fx*(cz/fl)-fy*(cx/fl);let v=HV.v;if(a>.5||(v=="b"&&a>.3))v="b";else if(a<-.5||(v=="f"&&a<-.3))v="f";else v="s";if(window.EX&&EX.gl)v="b";HV.v=v;HV.fl=s>0?1:0;
  const sw=heroSw(i),im=heroImg(i,(sw?"w":"")+v)||(sw&&v=="b"?heroImg(i,"ws"):null)||heroImg(i,(sw?"w":"")+"f")||heroImg(i,"f");if(!im)return;
  const tex=heroTex(im);if(me.material.map!==tex){me.material.map=tex;me.material.needsUpdate=true;me.customDepthMaterial.map=tex;me.customDepthMaterial.needsUpdate=true}
- const mv=OW.moving&&!rd,run=mv?(typeof CAM!="undefined"&&CAM.run?1.35:1):0,ph=OW.an/1000*(run>1?13:10),H=1.75*(rd?.9:1),W=H*im.naturalWidth/im.naturalHeight;
+ const mv=OW.moving&&!rd,run=mv?(typeof CAM!="undefined"&&CAM.run?1.35:1):0,ph=OW.an/1000*(run>1?13:10),H=(W3O.q?1.35:1.75)*(rd?.9:1),W=H*im.naturalWidth/im.naturalHeight;
  const bob=mv?Math.abs(Math.sin(ph))*.045*H:0,sq=mv?1+Math.sin(ph*2)*.025:1+Math.sin(t*2.1)*.012;let lean=mv?(v=="s"?.1*(HV.fl?1:-1):0)*run+(v!="s"?Math.sin(ph)*.03:0):0;
  const k=(performance.now()-(typeof TH!="undefined"?TH.t:0))/450;if(k>=0&&k<=1)lean+=(k<.35?-k/.35*.22:-.22+(k-.35)/.65*.5*(1-Math.max(0,(k-.7)/.3)))*(HV.fl?-1:1);
  me.position.set(px,gy+(O3.gl||0)+(O3.clb||0)+ridH+bob,py);me.rotation.set(0,Math.atan2(cx,cz),0);me.rotateZ(-lean);me.scale.set(W/Math.sqrt(sq)*(v=="s"&&HV.fl?-1:1),H*sq,1);
