@@ -38,7 +38,7 @@ setInterval(()=>{try{if(S=="world"&&G.ow&&G.ow.hrs&&G.ow.hrs.length&&!G.ow.cam18
 {const _h=heroCam;heroCam=function(first){if(first){O3.pit=.17;O3.dist=4.6}}}
 // ---- 畫質：像素比、色調映射、雪地降亮 ----
 W3Q.dpr=W3LO?1.75:2;
-{const _w=w3Frame;w3Frame=function(tm){try{const R=W3.R;if(R&&!R._hq){R._hq=1;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15}}catch(e){}return _w.apply(this,arguments)}}
+{const _w=w3Frame;w3Frame=function(tm){try{const R=W3.R;if(R&&!R._hq){R._hq=1;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0}}catch(e){}return _w.apply(this,arguments)}}
 // 雪地／高亮地表降亮：亮度超過 190 的地表顏色壓回來並偏冷灰
 {const _c=w3TileCol;w3TileCol=function(x,y){const c=_c.apply(this,arguments),L=(c[0]+c[1]+c[2])/3;if(L>185){const k=(185+(L-185)*.35)/L;return [c[0]*k*.97,c[1]*k*.99,c[2]*k*1.03]}return c}}
 // NPC 也改用使用者的 8 位角色（不再出現舊造型系統人物）；避開玩家目前的角色

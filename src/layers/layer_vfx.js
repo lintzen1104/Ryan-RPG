@@ -16,7 +16,7 @@ function vxTint(p,col,mode){const k=p+col+(mode||"");if(VX.C[k])return VX.C[k];c
 const VXE={};
 function vxEng(id,ad){const E=VXE[id]||(VXE[id]={id,I:[],Q:[],t:0});E.ad=ad;return E}
 // 生成一個零件實例。s: {p 零件, c 顏色, g:[x,y,h] 或 f(t)→[x,y,h]|null, sz 大小(公尺), L 壽命, loop, fps, fr 固定格, rot 角度, spin, gnd 平貼地面, b 底部對齊, a 透明度, fi 淡入秒, fo 淡出比例, gr:[起,終] 縮放, n 一般混合(煙), beam:[A,B] 或 bf()→[A,B], w 光束寬, dir:()→[dx,dy,dh] 依移動方向旋轉}
-function vxS(E,s){if(!E||!VXA[s.p])return null;if(E.I.length>150){const o=E.I.shift();try{E.ad.rm(o)}catch(e){}}s.t=0;s.L=s.L||.6;s.a=(s.a==null?1:s.a)*(E.ad.al||1);s.sz=(s.sz||1)*(E.ad.k||1);if(s.w)s.w*=E.ad.k||1;try{E.ad.add(s)}catch(e){return null}E.I.push(s);return s}
+function vxS(E,s){if(!E||!VXA[s.p])return null;if(E.I.length>210){const o=E.I.shift();try{E.ad.rm(o)}catch(e){}}s.t=0;s.L=s.L||.6;s.a=(s.a==null?1:s.a)*(E.ad.al||1);s.sz=(s.sz||1)*(E.ad.k||1);if(s.w)s.w*=E.ad.k||1;try{E.ad.add(s)}catch(e){return null}E.I.push(s);return s}
 // 排程（依引擎時間，會跟著慢動作／暫停）
 function vxAt(E,d,fn){if(E)E.Q.push({t:E.t+d,fn})}
 function vxPos(s){if(s.beam||s.bf)return null;return s.f?s.f(s.t):s.g}

@@ -337,3 +337,11 @@
 - 原神鏡頭：dist 4.6、pit .17（每存檔套用一次 `G.ow.cam185`）。畫質：`W3Q.dpr` 手機 1.75／電腦 2、ACES 色調映射（曝光 1.15）。`hero/*` 重切為原生解析度（最高 1024 高）。
 - 雪地降亮：地形 shader 積雪色 (.76,.79,.86)、`w3TileCol` 亮度 >185 壓暗偏冷。
 - 橫向對戰我方 3D 模型鏡頭距離 ×2.1（原 1.55），不再壓到名牌。
+
+## v186（主角真 3D 化、360° 視角、寶可夢外觀、第二批特效素材）
+- **主角 3D 模型** `hero3d/h<i>_<o>.glb`（14 個，`src/tools/hero3d/build.py ROOT`，bpy）：正面＋側面去背圖做超橢圓截面 visual hull（側面圖是 3/4 視角，深度 ×`DS`=.72）→ marching cubes → Blender 減面到 9k 面＋平滑 → 13 根骨頭（髖／脊椎／胸／頸／頭／大腿／小腿／上臂／前臂）、依區域算權重 → 8 個動作（idle walk run climb glide ride throw jump，以 NLA 軌匯出）。投影參數寫在 `hero3d/meta.json`。
+- `layer_hero3d.js`（接在 layer_heroanim 後）：`h3Mat` 用三張設定圖依綁定姿勢座標＋法線投影上色（MeshToonMaterial＋邊緣光），`h3Outline` 反向外殼描邊。`h3Step` 包裝 w3ObjStep：載入目前角色／服裝，隱藏立牌與紙偶，依狀態切換動作（交叉淡入），朝移動方向轉身。訓練家 NPC 也改成其他 7 位角色的 3D 模型（`NP3`，最多 8 個，近距離轉頭看玩家；2D 不再畫 k==5）。
+- **360° 鏡頭**：o3Pre 包裝把舊的「自動轉回背後」（layer_cam＋layer_hero 疊加）取消，只在移動且 3 秒沒手動時極慢地跟；右側新增「視角」搖桿 `#h3Stk`（`H3C.jx/jy` 轉 yaw／pitch，pitch .06–1.2）。原神近距：dist 3.7、pit .2（`G.ow.cam186`）。
+- `layer_pkvis.js`：寶可夢描邊＋邊緣光（`pkVis`：大世界野生／坐騎／夥伴、橫向對戰）；大小依進化階段 `pkSize`；野生停下時保持原方向（警戒或 7 格內才看玩家）。橫向對戰我方改成背對鏡頭朝右前（`Math.PI-.45`，原本朝左後）。
+- **第二批特效素材** `vfx/fx3.webp`＋`layer_vfxdata3.js`（`src/tools/vfx2/pack3.py`：VFX Free Pack 的 Worm／Tentacles／PowerChords／Kabooms／FastPixelFire／DitheredFire／Constellation＋Ashen Wilds 其餘 14 種）。`layer_vfx4.js`：`VX4` 18 屬性專屬層（命中 h／大招 big／起手 c），包裝 vxImpact／vxCast／vxUlt，三種戰鬥都套用；特效實例上限 150→210。
+- Higgsfield 連接器目前是唯讀版（不能生成），所以沒用到。

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=185;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=186;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -8925,7 +8925,7 @@ function vxTint(p,col,mode){const k=p+col+(mode||"");if(VX.C[k])return VX.C[k];c
 const VXE={};
 function vxEng(id,ad){const E=VXE[id]||(VXE[id]={id,I:[],Q:[],t:0});E.ad=ad;return E}
 // 生成一個零件實例。s: {p 零件, c 顏色, g:[x,y,h] 或 f(t)→[x,y,h]|null, sz 大小(公尺), L 壽命, loop, fps, fr 固定格, rot 角度, spin, gnd 平貼地面, b 底部對齊, a 透明度, fi 淡入秒, fo 淡出比例, gr:[起,終] 縮放, n 一般混合(煙), beam:[A,B] 或 bf()→[A,B], w 光束寬, dir:()→[dx,dy,dh] 依移動方向旋轉}
-function vxS(E,s){if(!E||!VXA[s.p])return null;if(E.I.length>150){const o=E.I.shift();try{E.ad.rm(o)}catch(e){}}s.t=0;s.L=s.L||.6;s.a=(s.a==null?1:s.a)*(E.ad.al||1);s.sz=(s.sz||1)*(E.ad.k||1);if(s.w)s.w*=E.ad.k||1;try{E.ad.add(s)}catch(e){return null}E.I.push(s);return s}
+function vxS(E,s){if(!E||!VXA[s.p])return null;if(E.I.length>210){const o=E.I.shift();try{E.ad.rm(o)}catch(e){}}s.t=0;s.L=s.L||.6;s.a=(s.a==null?1:s.a)*(E.ad.al||1);s.sz=(s.sz||1)*(E.ad.k||1);if(s.w)s.w*=E.ad.k||1;try{E.ad.add(s)}catch(e){return null}E.I.push(s);return s}
 // 排程（依引擎時間，會跟著慢動作／暫停）
 function vxAt(E,d,fn){if(E)E.Q.push({t:E.t+d,fn})}
 function vxPos(s){if(s.beam||s.bf)return null;return s.f?s.f(s.t):s.g}
@@ -9398,6 +9398,42 @@ for(const k of["vortex","storm"]){const f=VXARCH[k];VXARCH[k]=function(E,t,A,B,p
 {const f=VXARCH.rush;VXARCH.rush=function(E,t,A,B,pw,hb){const r=f.apply(this,arguments);try{const[c,c2]=vxC(t);vxRib(E,u=>[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,hb],{c:c2,e:c,w:1.1*pw,L:.16,fo:.3,len:.9})}catch(e){}return r}}
 // 衝刺類動作：身後拖一條寬緞帶（中間白、邊緣屬性色）
 {const _m=mvPlay;mvPlay=function(A,k,o){const r=_m.apply(this,arguments);try{if(o&&o.g&&o.E&&/dash|roll|leap|backflip|spin2/.test(k)&&A&&A.mv&&A.mv.k==k){const E=o.E();if(E){const h=(A.mh||2)*.55,g=()=>{const p=o.g();return p?[p[0],p[1],h+(A.mg?A.mg.position.y-A.c0:0)]:null};vxTrail(E,g,A.mv.d,{c:o.c||"#cfe8ff",e:o.c||"#9ad0ff",w:(A.mh||2)*.42,a:.8})}}}catch(e){}return r}}
+
+// 由 src/tools/vfx2/pack3.py 產生：vfx/fx3.webp（RGBA 彩色特效）格子表。span 類（ox,oy,cw,ch,tf）以原畫布座標描述「施法者在左、目標腳點在 tf」
+const VXB3={"vf_worm":{"x":1830,"y":0,"w":140,"h":126,"n":15,"c":15,"hu":123.5},"vf_tentacles":{"x":0,"y":360,"w":140,"h":104,"n":15,"c":15,"hu":321.8},"vf_chords":{"x":928,"y":464,"w":140,"h":94,"n":15,"c":15,"hu":68.9},"vf_kabooms":{"x":768,"y":244,"w":140,"h":114,"n":15,"c":15,"hu":33.7},"vf_pxfire":{"x":2100,"y":360,"w":92,"h":102,"n":15,"c":15,"hu":27.5},"vf_dfire":{"x":0,"y":654,"w":140,"h":66,"n":15,"c":15,"hu":34.7},"vf_const":{"x":0,"y":0,"w":122,"h":128,"n":15,"c":15,"hu":159.7},"aw_arcane":{"x":2752,"y":560,"w":116,"h":68,"n":8,"c":8,"hu":262.2},"aw_arrowimp":{"x":0,"y":128,"w":82,"h":116,"n":8,"c":8,"hu":25.1},"aw_burn":{"x":3028,"y":464,"w":116,"h":94,"n":8,"c":8,"hu":24.2},"aw_dust":{"x":928,"y":560,"w":112,"h":92,"n":8,"c":8,"hu":31.5},"aw_trail":{"x":2100,"y":654,"w":116,"h":46,"n":8,"c":8,"hu":224.3},"aw_frost":{"x":0,"y":560,"w":116,"h":94,"n":8,"c":8,"hu":196.4},"aw_grave":{"x":656,"y":128,"w":110,"h":116,"n":8,"c":8,"hu":274.3},"aw_beacon":{"x":1536,"y":128,"w":70,"h":116,"n":8,"c":8,"hu":34.5},"aw_poison":{"x":0,"y":464,"w":116,"h":96,"n":8,"c":8,"hu":94.1},"aw_resto":{"x":2868,"y":244,"w":116,"h":110,"n":8,"c":8,"hu":53.1},"aw_shield":{"x":2096,"y":128,"w":88,"h":116,"n":8,"c":8,"hu":221.1},"aw_steel":{"x":2800,"y":128,"w":112,"h":116,"n":8,"c":8,"hu":22.0},"aw_stun":{"x":1824,"y":560,"w":116,"h":80,"n":8,"c":8,"hu":39.4},"aw_tele":{"x":0,"y":244,"w":96,"h":116,"n":8,"c":8,"hu":192.7}};
+
+// ===== v186 第二批彩色素材（vfx/fx3.webp）＋ 18 屬性專屬招式層次 =====
+// 素材：VFX Free Pack 的 Worm／Tentacles／PowerChords／Kabooms／FastPixelFire／DitheredFire／Constellation，
+//       Ashen Wilds 的 arcane／arrow-impact／burning-aura／dust-kick／arrow-trail／frost-lance／grave／beacon／poison-orb／restoration／shield／steel-arc／stun-stars／teleport。
+// 每個屬性有「命中層」h、「大招追加」big、「起手層」c：[零件, 大小倍率, {gnd 貼地, z 高度偏移, d 延遲秒, raw 保留原色, spin 旋轉, a 透明度}]
+const VXB3S={ok:0,img:null};
+(function(){try{for(const k in VXB3)VXA[k]=Object.assign({rgba:1,im:2,atl:3},VXB3[k]);const i=new Image();i.onload=()=>{VXB3S.ok=1};i.src="vfx/fx3.webp";VXB3S.img=i}catch(e){}})();
+{const _t=vxTint;vxTint=function(p){const a=VXA[p];if(a&&a.atl==3){if(!VXB3S.ok)return null;const s=VXB2.img,ok=VXB2.ok;VXB2.img=VXB3S.img;VXB2.ok=1;try{return _t.apply(this,arguments)}finally{VXB2.img=s;VXB2.ok=ok}}return _t.apply(this,arguments)}}
+Object.assign(VXADD,{vf_const:1,vf_chords:1,aw_tele:1,aw_beacon:1,aw_arcane:1});
+const VX4={
+ 0:{h:[["aw_stun",1.1,{z:.9,d:.12}]],big:[["vf_kabooms",2.4,{raw:1,d:.05}]],c:[["aw_dust",1.6,{gnd:1}]]},
+ 1:{h:[["vf_dfire",2.2,{gnd:1,z:.4}],["vf_pxfire",1.4,{d:.1}]],big:[["aw_burn",3,{gnd:1}],["vf_kabooms",2.2,{raw:1,d:.15}]],c:[["aw_burn",2,{gnd:1}]]},
+ 2:{h:[["aw_tele",1.8,{d:.05}]],big:[["aw_resto",3.2,{gnd:1}]],c:[["aw_resto",2,{gnd:1}]]},
+ 3:{h:[["aw_resto",2,{gnd:1}],["aw_beacon",1.6,{d:.1}]],big:[["vf_const",3,{}]],c:[["aw_resto",2.2,{gnd:1}]]},
+ 4:{h:[["vf_chords",2.6,{}],["aw_arcane",1.3,{d:.08}]],big:[["vf_chords",3.6,{d:.12}]],c:[["vf_chords",1.8,{z:.6}]]},
+ 5:{h:[["aw_frost",2.2,{}]],big:[["aw_frost",3,{d:.1}],["aw_tele",2.4,{d:.2}]],c:[["aw_frost",1.6,{z:.5}]]},
+ 6:{h:[["aw_dust",1.6,{gnd:1,z:.3}]],big:[["vf_kabooms",2.8,{raw:1}]],c:[["aw_dust",1.8,{gnd:1}]]},
+ 7:{h:[["aw_poison",2,{}],["vf_tentacles",2.2,{gnd:1,z:.5,d:.08}]],big:[["vf_tentacles",3.2,{gnd:1,z:.8}]],c:[["aw_poison",1.4,{z:.6}]]},
+ 8:{h:[["aw_dust",2.2,{gnd:1,z:.3}],["vf_kabooms",1.8,{raw:1,d:.1}]],big:[["vf_worm",3,{gnd:1,z:.8}]],c:[["aw_dust",2,{gnd:1}]]},
+ 9:{h:[["aw_trail",2.4,{}],["aw_steel",2,{d:.06}]],big:[["aw_tele",3,{}]],c:[["aw_trail",1.8,{z:.6}]]},
+ 10:{h:[["vf_const",2.4,{}],["aw_tele",1.8,{d:.1}]],big:[["vf_const",3.6,{d:.1}]],c:[["aw_tele",1.8,{}]]},
+ 11:{h:[["aw_arrowimp",1.8,{}],["aw_poison",1.4,{d:.08}]],big:[["vf_const",2.6,{}]],c:[["aw_beacon",1.4,{}]]},
+ 12:{h:[["aw_dust",2,{gnd:1,z:.3}],["aw_arrowimp",1.6,{d:.05}]],big:[["vf_kabooms",2.8,{raw:1}]],c:[["aw_dust",1.8,{gnd:1}]]},
+ 13:{h:[["vf_tentacles",2.6,{gnd:1,z:.6}],["aw_grave",2,{gnd:1,d:.1}]],big:[["aw_grave",3.2,{gnd:1}]],c:[["aw_grave",2,{gnd:1}]]},
+ 14:{h:[["vf_worm",2.6,{}],["vf_dfire",2,{gnd:1,z:.4,d:.1}]],big:[["vf_worm",3.6,{d:.1}]],c:[["vf_worm",1.8,{z:.6}]]},
+ 15:{h:[["vf_tentacles",2.4,{gnd:1,z:.5}],["aw_grave",1.8,{gnd:1,d:.08}]],big:[["vf_tentacles",3.4,{gnd:1,z:.8}]],c:[["aw_grave",1.8,{gnd:1}]]},
+ 16:{h:[["aw_steel",2.4,{}],["aw_shield",1.6,{d:.1}]],big:[["aw_steel",3.4,{d:.08}]],c:[["aw_shield",1.8,{}]]},
+ 17:{h:[["aw_tele",2,{}],["aw_resto",2,{gnd:1,d:.06}]],big:[["vf_const",3.2,{}]],c:[["aw_resto",2.2,{gnd:1}]]}};
+function vx4(E,t,L,G,R,h){if(!L||!E)return;for(const[p,s,o]of L){const f=()=>{const q={a:o.a==null?.95:o.a,L:(VXA[p]?VXA[p].n:8)/(o.gnd?22:26)};if(o.gnd)q.gnd=1;if(o.raw)q.c="raw";if(o.spin)q.spin=o.spin;
+  vxB(E,p,t,[G[0],G[1],o.gnd?.02:(h+(o.z||0))],R*s,q)};o.d&&typeof vxAt=="function"?vxAt(E,o.d,f):f()}}
+{const _i=vxImpact;vxImpact=function(E,t,G,R,big,o){const r=_i.apply(this,arguments);try{const S=VX4[t];if(S&&VXB3S.ok){const Rr=(R||1.2)*((o&&o.pw)||1),h=G[2]!=null?G[2]:1;vx4(E,t,S.h,G,Rr,h);if(big)vx4(E,t,S.big,G,Rr,h)}}catch(e){}return r}}
+{const _c=vxCast;vxCast=function(E,t,G,R){const r=_c.apply(this,arguments);try{const S=VX4[t];if(S&&VXB3S.ok)vx4(E,t,S.c,G,R||1.2,.8)}catch(e){}return r}}
+{const _u=vxUlt;vxUlt=function(E,t,G,R){const r=_u.apply(this,arguments);try{const S=VX4[t];if(S&&VXB3S.ok){vx4(E,t,S.c,G,(R||3)*.9,.6);vxAt(E,.55,()=>{vx4(E,t,S.h,G,(R||3)*.8,1.4);vx4(E,t,S.big,G,(R||3)*.8,1.4)})}}catch(e){}return r}}
 
 // ===== v175 大世界鏡頭（原神手感 B1）：平滑跟隨延遲、移動時自動轉到背後、鎖定目標、衝刺＋體力條 =====
 // 不改地圖繪製：只包裝 o3Cam（跟隨點平滑）與 o3Pre（自動轉向、鎖定、衝刺）。設定不進存檔（G.ow.cam 只存開關）。
@@ -10117,7 +10153,7 @@ function sv3Loop(){SV3.raf=0;const st=document.querySelector(".svS");if(!st||typ
   const hurt=el.classList.contains("hurt")||el.classList.contains("crit"),faint=el.classList.contains("faint")||(m.hp<=0);if(hurt&&!A.hw)mvPlay(A,"recoil",{sc:1,d:.35});A.hw=hurt;
   A.fade=faint?Math.min(1,(A.fade||0)+dt*1.6):0;
   const H=A.H||1.6,cam=A.cam;cam.aspect=w/h;cam.fov=26;cam.updateProjectionMatrix();const dist=(H*.62*(mine?2.1:1.3))/Math.tan(13*Math.PI/180);
-  A.root.rotation.y=mine?Math.PI+.55:-.62;A.root.position.y=-(A.fade||0)*H*.8;A.root.scale.setScalar(1-(A.fade||0)*.25);
+  A.root.rotation.y=mine?Math.PI-.45:-.62;A.root.position.y=-(A.fade||0)*H*.8;A.root.scale.setScalar(1-(A.fade||0)*.25);
   cam.position.set(0,H*.62,dist);cam.lookAt(0,H*.46,0);
   try{if(A.mix)A.mix.update(dt);else if(A.rig&&typeof rgStep=="function")rgStep(A.rig,dt,{mv:0,atk:A.mv&&/dash|bite|swipe|spin|leap|stomp|uppercut/.test(A.mv.k)?1:0});mvApply(A,dt)}catch(x){}
   R.setViewport(x,r.height-y-h,w,h);R.setScissor(x,r.height-y-h,w,h);R.render(A.sc,cam)}
@@ -10168,11 +10204,126 @@ setInterval(()=>{try{if(S=="world"&&G.ow&&G.ow.hrs&&G.ow.hrs.length&&!G.ow.cam18
 {const _h=heroCam;heroCam=function(first){if(first){O3.pit=.17;O3.dist=4.6}}}
 // ---- 畫質：像素比、色調映射、雪地降亮 ----
 W3Q.dpr=W3LO?1.75:2;
-{const _w=w3Frame;w3Frame=function(tm){try{const R=W3.R;if(R&&!R._hq){R._hq=1;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15}}catch(e){}return _w.apply(this,arguments)}}
+{const _w=w3Frame;w3Frame=function(tm){try{const R=W3.R;if(R&&!R._hq){R._hq=1;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0}}catch(e){}return _w.apply(this,arguments)}}
 // 雪地／高亮地表降亮：亮度超過 190 的地表顏色壓回來並偏冷灰
 {const _c=w3TileCol;w3TileCol=function(x,y){const c=_c.apply(this,arguments),L=(c[0]+c[1]+c[2])/3;if(L>185){const k=(185+(L-185)*.35)/L;return [c[0]*k*.97,c[1]*k*.99,c[2]*k*1.03]}return c}}
 // NPC 也改用使用者的 8 位角色（不再出現舊造型系統人物）；避開玩家目前的角色
 npcArt=function(e){const L=HERO.map((h,i)=>i).filter(i=>i!==G.ow.hr);if(!L.length)return null;const h=Math.abs((e.id|0)*2654435761>>>0),i=L[h%L.length],v=HERO[i][3]&&(h>>3)%3==0?"wf":"f";try{const im=heroImg(i,v);return im&&im.complete&&im.naturalWidth?im:null}catch(x){return null}};
+
+// ===== v186 主角真 3D 模型（Blender 重建＋骨架動作），取代立牌／紙偶 =====
+// 模型 hero3d/h<i>_<o>.glb：src/tools/hero3d/build.py 由設定圖正／側面輪廓在 Blender 重建（超橢圓截面 visual hull → 減面 → 平滑），
+// 13 根骨頭、8 個動作（idle walk run climb glide ride throw jump）。貼圖不在 GLB 裡：遊戲用三張設定圖依「綁定姿勢座標＋法線」投影
+// （正面／背面／側面加權混合），所以骨架動起來貼圖也跟著；外加賽璐璐描邊（反向外殼）、邊緣光。
+const H3={C:{},A:null,st:"",t0:0},H3B="hero3d/";
+let H3META=null;
+function h3Meta(){if(H3META)return Promise.resolve(H3META);if(H3.mp)return H3.mp;return H3.mp=fetch(H3B+"meta.json").then(r=>r.json()).then(j=>H3META=j)}
+function h3Tex(src){const t=new THREE.TextureLoader().load(src);t.anisotropy=8;return t}
+function h3Mat(i,o,M){const pre=o?"w":"",hb=M.b?1:0,U={tF:{value:h3Tex(HB+"h"+i+"_"+pre+"f.webp")},tS:{value:h3Tex(HB+"h"+i+"_"+pre+"s.webp")},tB:{value:hb?h3Tex(HB+"h"+i+"_"+pre+"b.webp"):null},
+  uF:{value:new THREE.Vector2(M.f[0],M.f[1])},uS:{value:new THREE.Vector2(M.s[0],M.s[1])},uB:{value:new THREE.Vector2(...(M.b||M.f))},uDS:{value:M.ds||.62},uHB:{value:hb},uTint:{value:new THREE.Color(1,1,1)}};
+ if(!H3.grad){const d=new Uint8Array([95,95,95,255,170,170,170,255,232,232,232,255,255,255,255,255]);H3.grad=new THREE.DataTexture(d,4,1);H3.grad.minFilter=H3.grad.magFilter=THREE.NearestFilter;H3.grad.needsUpdate=true}
+ const m=new THREE.MeshToonMaterial({gradientMap:H3.grad});m.userData.U=U;
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader="varying vec3 vBP;varying vec3 vBN;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvBP=position;vBN=normal;");
+  s.fragmentShader="varying vec3 vBP;varying vec3 vBN;uniform sampler2D tF,tS,tB;uniform vec2 uF,uS,uB;uniform float uDS,uHB;uniform vec3 uTint;\n"+s.fragmentShader
+   .replace("#include <map_fragment>",`vec3 bn=normalize(vBN);float vy=clamp(vBP.y,.001,.999);
+    vec4 cf=texture2D(tF,vec2((vBP.x+uF.x)/uF.y,vy));vec4 cs=texture2D(tS,vec2((uS.x-vBP.z/uDS)/uS.y,vy));
+    vec4 cb=uHB>.5?texture2D(tB,vec2((uB.x-vBP.x)/uB.y,vy)):vec4(0.);
+    float wf=pow(max(bn.z,0.),1.6)*cf.a,wb=pow(max(-bn.z,0.),1.6)*cb.a,ws=pow(abs(bn.x),1.6)*cs.a*.9;
+    if(bn.z<-.2&&uHB<.5)ws+=.6*cs.a;
+    float wt=wf+wb+ws;vec3 hc=wt>.02?(cf.rgb*wf+cb.rgb*wb+cs.rgb*ws)/wt:(cf.a>.3?cf.rgb:cs.a>.3?cs.rgb:cb.rgb);
+    hc=pow(hc,vec3(2.2))*uTint;diffuseColor.rgb*=hc;`)
+   .replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
+    float rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),4.);totalEmissiveRadiance+=hc*.07+vec3(1.,.93,.86)*rim*.1;`)};
+ m.customProgramCacheKey=()=>"h3m";return m}
+function h3Outline(mesh){const om=new THREE.MeshBasicMaterial({color:0x1b1522,side:THREE.BackSide});
+ om.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*.0048;")};om.customProgramCacheKey=()=>"h3o";
+ const o=new THREE.SkinnedMesh(mesh.geometry,om);o.bind(mesh.skeleton,mesh.bindMatrix);o.frustumCulled=false;o.castShadow=false;mesh.parent.add(o);
+ o.position.copy(mesh.position);o.quaternion.copy(mesh.quaternion);o.scale.copy(mesh.scale);return o}
+// 載入一位角色（i 角色、o 服裝）→ Promise<{g 群組, mx 混合器, act{名:動作}, mesh}>
+function h3Load(i,o){const k=i+"_"+o;if(H3.C[k])return H3.C[k];
+ return H3.C[k]=h3Meta().then(MT=>{const M=MT[k]||MT[i+"_0"];if(!M)throw "nometa";const kk=MT[k]?k:i+"_0";
+  return new Promise((ok,no)=>new THREE.GLTFLoader().load(H3B+"h"+kk+".glb",gl=>{const g=new THREE.Group(),sc=gl.scene;g.add(sc);let mesh=null;
+   sc.traverse(n=>{if(n.isSkinnedMesh){mesh=n;n.material=h3Mat(i,MT[k]?o:0,M);n.castShadow=true;n.frustumCulled=false}});
+   if(mesh)h3Outline(mesh);const mx=new THREE.AnimationMixer(sc),act={};
+   for(const c of gl.animations){const a=mx.clipAction(c);if(/throw|jump/.test(c.name)){a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true}act[c.name]=a}
+   ok({g,mx,act,mesh,k})},undefined,no))})}
+// 切換動作（交叉淡入）
+function h3Play(R,name,fade,speed){const a=R.act[name];if(!a)return;if(R.cur===name){if(speed)a.timeScale=speed;return}
+ const p=R.act[R.cur];a.reset();a.timeScale=speed||1;a.enabled=true;a.setEffectiveWeight(1);a.play();if(p)p.crossFadeTo(a,fade==null?.18:fade,false);R.cur=name}
+// ---------- 大世界：真 3D 主角取代立牌／紙偶 ----------
+function h3Hide(){if(H3.R)H3.R.g.visible=false}
+function h3Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero,i=G.ow.hr;if(H3.fail||!(i>=0)||W3O.q||(typeof akOn=="function"&&akOn())){h3Hide();return}
+ const o=heroSw(i)?1:0,key=i+"_"+o;
+ if(H3.key!==key){H3.key=key;h3Load(i,o).then(R=>{if(H3.key!==key)return;if(H3.R&&H3.R!==R)W3.sc.remove(H3.R.g);H3.R=R;W3.sc.add(R.g);R.cur=null;h3Play(R,"idle",0)}).catch(e=>{console.warn("h3",e);H3.fail=1})}
+ const R=H3.R;if(!R||R.k&&R.k.split("_")[0]!=String(i)){if(me&&W3O.heroOk)me.visible=true;return}
+ if(!me||!W3O.heroOk){R.g.visible=false;return}
+ me.visible=false;if(W3O.pup)W3O.pup.g.visible=false;R.g.visible=true;
+ const t=tm/1000,dt=Math.min(.05,t-(H3.lt||t));H3.lt=t;const px=OW.px,py=OW.py,rd=G.ow.m||0,mv=OW.moving&&!rd,run=typeof CAM!="undefined"&&CAM.run,gl=typeof EX!="undefined"&&EX.gl,
+  tt=owT(Math.floor(px),Math.floor(py)),climb=tt==7&&!rd&&!gl,H=1.75*(rd?.92:1);
+ let y=rd?me.position.y-.44*H+.05:o3G(px,py)+(O3.gl||0)+(O3.clb||0);
+ R.g.position.set(px,y,py);R.g.scale.setScalar(H);
+ // 朝向：移動方向（平滑）
+ const fx=O3.fx||0,fy=O3.fy||1,want=Math.atan2(fx,fy);let d=want-(H3.yaw==null?want:H3.yaw);d=Math.atan2(Math.sin(d),Math.cos(d));H3.yaw=(H3.yaw==null?want:H3.yaw)+d*Math.min(1,dt*(mv?12:6));R.g.rotation.set(0,H3.yaw,0);
+ // 動作
+ const th=(performance.now()-(typeof TH!="undefined"?TH.t:-1e9));let st="idle",sp=1;
+ if(th>=0&&th<700)st="throw";else if(rd)st="ride";else if(gl)st="glide";else if(climb){st="climb";sp=mv?1:0}else if(mv){st=run?"run":"walk";sp=run?1.05:1.1}
+ if(st!=R.cur){h3Play(R,st,st=="throw"?.08:.2,sp);if(st=="throw")R.act.throw.reset().play()}else{const a=R.act[st];if(a)a.timeScale=sp}
+ R.mx.update(dt);
+ const n=W3.U.uNight.value,k=1-n*.45;if(R.mesh){const U=R.mesh.material.userData.U;if(U)U.uTint.value.setRGB(k,k,k*(1+n*.2))}}
+{const _s=w3ObjStep;w3ObjStep=function(tm){const r=_s.apply(this,arguments);try{h3Step(tm)}catch(e){console.error("h3",e)}return r}}
+// ---------- 鏡頭：360° 自由視角（不再被自動轉回背後拉走）＋右側視角搖桿 ----------
+const H3C={jx:0,jy:0,man:0};
+{const _p=o3Pre;o3Pre=function(dt){const y0=O3.yaw;const r=_p.apply(this,arguments);try{if(S=="world"&&!(typeof VS!="undefined"&&VS.cin)&&!(typeof CAM!="undefined"&&CAM.lk)&&!O3.cm){O3.yaw=y0;
+  const s=dt/1000;if(H3C.jx||H3C.jy){O3.yaw-=H3C.jx*s*2.6;O3.pit=Math.max(.06,Math.min(1.2,O3.pit+H3C.jy*s*1.3));H3C.man=performance.now();if(typeof CAM!="undefined")CAM.man=H3C.man}
+  else if(OW.j&&OW.moving&&performance.now()-Math.max(H3C.man,(typeof CAM!="undefined"&&CAM.man)||0)>3000&&(typeof camOn!="function"||camOn("auto"))){const want=Math.atan2(-(O3.fx||0),-(O3.fy||1));let d=want-O3.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<2.2)O3.yaw+=Math.sign(d)*Math.min(Math.abs(d),s*.32*Math.abs(Math.sin(d)))}}}catch(e){}return r}}
+function h3Stick(){if(document.getElementById("h3Stk"))return;const d=document.createElement("div");d.id="h3Stk";d.innerHTML='<div class="kn"></div><span>視角</span>';document.body.appendChild(d);
+ const st=document.createElement("style");st.textContent='#h3Stk{position:fixed;right:14px;width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,236,190,.55);background:radial-gradient(circle,rgba(20,26,44,.18),rgba(20,26,44,.42));z-index:30;touch-action:none;display:none;box-shadow:0 0 14px rgba(0,0,0,.35) inset}#h3Stk .kn{position:absolute;left:28px;top:28px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8e6,#d9b977);box-shadow:0 2px 6px rgba(0,0,0,.5)}#h3Stk span{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font:600 11px "Noto Serif TC",serif;color:#f3e3bd;text-shadow:0 1px 2px #000}';document.head.appendChild(st);
+ let id=null;const kn=d.querySelector(".kn"),mvv=e=>{const r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let x=(e.clientX-cx)/40,y=(e.clientY-cy)/40;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}H3C.jx=Math.abs(x)<.12?0:x;H3C.jy=Math.abs(y)<.12?0:y;kn.style.transform=`translate(${x*34}px,${y*34}px)`};
+ d.addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();id=e.pointerId;d.setPointerCapture(id);mvv(e)});d.addEventListener("pointermove",e=>{if(e.pointerId===id){e.stopPropagation();mvv(e)}});
+ const up=e=>{if(e.pointerId!==id)return;id=null;H3C.jx=H3C.jy=0;kn.style.transform=""};d.addEventListener("pointerup",up);d.addEventListener("pointercancel",up)}
+setInterval(()=>{try{h3Stick();const d=document.getElementById("h3Stk"),wc=document.getElementById("wc");const on=S=="world"&&wc&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv");d.style.display=on?"block":"none";
+ if(on){const r=wc.getBoundingClientRect();d.style.top=Math.round(r.top+r.height*.555-46)+"px"}}catch(e){}},250);
+
+// 原神式近距：角色在畫面下方中央、佔畫面約三成高
+setInterval(()=>{try{if(S=="world"&&G.ow&&!G.ow.cam186&&H3.R){G.ow.cam186=1;O3.pit=.2;O3.dist=3.7}}catch(e){}},700);
+// ---------- 訓練家 NPC 也用 3D 角色模型（其他 7 位角色，待機動作、近距離會轉頭看玩家）----------
+const NP3={m:new Map(),f:0};
+{const _o=o3Obj;o3Obj=function(c,k,a){if(k==5&&a&&!a.rare&&window.W3&&W3.on&&H3META&&THREE.SkeletonUtils&&!H3.fail){NP3.m.has(a)?NP3.m.get(a).seen=performance.now():NP3.m.set(a,{seen:performance.now()});return}return _o.apply(this,arguments)}}
+function np3Step(dt){const now=performance.now();let n=0;
+ for(const[e,N]of NP3.m){if(now-N.seen>1200||Math.hypot(e.x-OW.px,e.y-OW.py)>36){if(N.g)W3.sc.remove(N.g);NP3.m.delete(e);continue}
+  if(!N.g&&!N.ld&&n<8){N.ld=1;const L=HERO.map((h,i)=>i).filter(i=>i!==G.ow.hr),h=Math.abs((e.id|0)*2654435761>>>0),hi=L[h%L.length];N.yaw=(h%628)/100;
+   h3Load(hi,0).then(R=>{if(!NP3.m.has(e))return;const g=THREE.SkeletonUtils.clone(R.g);g.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false}});const mx=new THREE.AnimationMixer(g.children[0]||g);
+    const c=R.act.idle&&R.act.idle.getClip();if(c){const a=mx.clipAction(c);a.time=Math.random()*c.duration;a.play()}N.g=g;N.mx=mx;g.scale.setScalar(1.7);W3.sc.add(g)}).catch(()=>{})}
+  if(N.g){n++;const gy=o3G(e.x,e.y),d=Math.hypot(OW.px-e.x,OW.py-e.y);N.g.position.set(e.x,gy,e.y);const want=d<6?Math.atan2(OW.px-e.x,OW.py-e.y):N.yaw;let dd=want-(N.cy==null?want:N.cy);dd=Math.atan2(Math.sin(dd),Math.cos(dd));N.cy=(N.cy==null?want:N.cy)+dd*Math.min(1,dt*4);N.g.rotation.y=N.cy;N.mx.update(dt)}}}
+{const _s=h3Step;h3Step=function(tm){const r=_s.apply(this,arguments);try{np3Step(Math.min(.05,(tm-(NP3.lt||tm))/1000));NP3.lt=tm}catch(e){}return r}}
+
+// ===== v186 寶可夢外觀強化＋方向／大小修正 =====
+// 1. 賽璐璐描邊（反向外殼，與主角一致）＋邊緣光＋柔和自發光：大世界野生／坐騎／夥伴、橫向對戰都套用（pkVis）。
+// 2. 大小依進化階段（基本型小、最終型大、傳說更大），不再每隻一樣高。
+// 3. 野生寶可夢方向：移動時朝移動方向；停下時保持原方向，只有警戒（w.al）或玩家 7 格內才轉頭看玩家。
+function pkStage(id){const e=k=>EV[k]!=null&&EV[k]>0;if(LG.includes(id))return 9;const p1=id>1&&e(id-1),p2=p1&&id>2&&e(id-2);const n=e(id);return p2?3:p1?(n?2:3.2):(n?1:0)}
+function pkSize(id){const s=pkStage(id);return s==9?2.3:s==3?1.6:s==3.2?1.35:s==2?1.12:s==1?.78:1.2}
+function pkVis(root,h){if(!root||root.userData.pv)return;root.userData.pv=1;const ms=[];root.updateMatrixWorld(true);
+ root.traverse(n=>{if(!n.isMesh||n.userData.ol)return;ms.push(n)});
+ for(const n of ms){const M=Array.isArray(n.material)?n.material:[n.material];
+  for(const m of M){if(!m||m.userData.pv)continue;m.userData.pv=1;const ob=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{ob&&ob.call(m,s,r);if(s.fragmentShader.includes("#include <emissivemap_fragment>")&&s.fragmentShader.includes("vViewPosition"))s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
+   {float rimv=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.);totalEmissiveRadiance+=diffuseColor.rgb*.12+vec3(1.,.96,.9)*rimv*.2;}`)};m.customProgramCacheKey=()=>"pkv"+(m.skinning?1:0)+(m.map?1:0);m.needsUpdate=true}
+  // 描邊：與原 mesh 共用幾何／骨架，往法線方向推出（以世界尺度換算）
+  const v=new THREE.Vector3();n.getWorldScale(v);const sc=Math.max(1e-4,(v.x+v.y+v.z)/3),w=(h||1)*.014/sc;
+  const om=new THREE.MeshBasicMaterial({color:0x17121c,side:THREE.BackSide});om.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*"+w.toFixed(5)+";")};om.customProgramCacheKey=()=>"pko"+w.toFixed(5);
+  let o;if(n.isSkinnedMesh){o=new THREE.SkinnedMesh(n.geometry,om);o.bind(n.skeleton,n.bindMatrix)}else o=new THREE.Mesh(n.geometry,om);
+  o.userData.ol=1;o.frustumCulled=false;o.castShadow=false;o.renderOrder=-1;o.position.copy(n.position);o.quaternion.copy(n.quaternion);o.scale.copy(n.scale);if(n.parent)n.parent.add(o);
+  if(n.morphTargetInfluences)o.morphTargetInfluences=n.morphTargetInfluences}}
+// 野生：大小＋方向＋外觀
+{const _w=wdStep;wdStep=function(tm){for(const[w,A]of WD.m){if(A.ok){const mv=Math.hypot(w.vx||0,w.vy||0)>.05,near=Math.hypot(w.x-OW.px,w.y-OW.py)<7;
+   if(!mv&&!w.al&&!near){A.yawHold=A.yaw}else A.yawHold=null}}
+  const r=_w.apply(this,arguments);
+  for(const[w,A]of WD.m){if(!A.ok)continue;if(A.yawHold!=null){A.yaw=A.yawHold;A.root.rotation.y=A.yaw}
+   const k=pkSize(A.id)*(w.king?4:1)/1.15;A.root.scale.setScalar(k);if(!A.root.userData.pv)pkVis(A.root,A.h)}return r}}
+// 坐騎／夥伴
+{const _s=w3ObjStep;w3ObjStep=function(tm){const r=_s.apply(this,arguments);try{for(const k of["mount","comp"]){const A=typeof W3A!="undefined"&&W3A[k];const R=A&&(A.root||A.g);if(A&&A.ok&&R&&!R.userData.pv)pkVis(R,A.h||1.5)}}catch(e){}return r}}
+// 橫向對戰
+{const _l=sv3Loop;sv3Loop=function(){try{for(const k in SV3.A){const A=SV3.A[k];if(A&&A.ok&&A.root&&!A.root.userData.pv)pkVis(A.root,A.H||A.h||1)}}catch(e){}return _l.apply(this,arguments)}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`
