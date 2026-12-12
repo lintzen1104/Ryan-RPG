@@ -190,3 +190,7 @@
 
 ## v166
 - 神域巨像主圖換成使用者第二批設定圖的去背版（`src/tools/colossus/cut2.py`：白底／假棋盤格用「低彩度＋高亮度＋連通邊界」去除，真透明圖直接用 alpha；主圖裁切比例寫在腳本 S 表）。魔王對決 3D 場景裡巨像立牌改 alphaTest＋depthWrite，不再被後方燭光穿透。
+
+## v167
+- 輪迴神鳥新設定圖（上傳 4312ae9b）：`cut2.py` 加入 rinne 主圖去背，並從同張圖切出 5 張招式插圖 `col/rinne_m0–4.webp`（MV 表）。
+- sw.js 快取名稱改 `rpg-img-v2`，activate 時刪除舊快取（快取是 cache-first，同檔名換圖必須換快取名才會更新）。
