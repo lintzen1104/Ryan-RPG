@@ -261,3 +261,10 @@
   - 每個 three 引擎兩批 `THREE.Points`（加法／一般混合，各 1400 顆），自訂 shader：灰階貼圖集依顏色上色、旋轉、依速度拉長（火花）。2D（橫向對戰）用 drawImage。
   - 行為：發射形狀 point/sphere/hemi/cone/ring/disc（`inv` 往內吸）、隨壽命變色／變大小、淡入淡出、重力、阻力、亂流、自轉、逐格動畫、子發射器 `sub`（碎片拖煙）。API：`vqBurst(E,o)`、`vqEmit(E,dur,rate,f,o)`。
   - 配方：`vqBoom` 分層爆炸（閃光→火球→拉長火花→上捲煙→擴散煙環→餘燼→大招碎片拖煙，參考 quarks 的 Unity 匯出爆炸 ps.json／subEmitter2.json 的分層）、`vqTypeFx` 18 屬性附加層、`vqCharge` 集氣、`vqTrail` 拖尾。包裝 vxImpact／vxCast／vxFly／vxBeam／vxUlt／vxSig，三種戰鬥自動套用。
+
+## v177
+- `layer_vfx2.js`（接在 layer_vfxq 後）＋`layer_vfxdata2.js`（VXB 格子表）＋`vfx/fx2.webp`（4096×3136 RGBA，2.6MB）：使用者提供的彩色特效素材（Painted Spells 試用版：冰花／弧光斬／回春／金鱗護盾；Craftpix 6 種斬擊；VFX Free Pack：爆炸／衝擊／漩渦／魔法輪／電盾／極速線…；SovDigital；Ashen Wilds）。由 `src/tools/vfx2/pack.py UPLOADS ROOT` 裁切＋縮小＋泛光銳化＋打包（記錄平均色相 `hu`）。**原始素材不進 repo**（授權：可改圖隨遊戲發佈、不可單獨轉發；Painted Spells 禁止拿去訓練 AI）。
+  - 引擎：`vxTint` 包裝，彩色零件（`VXA[p].rgba`）以 per-pixel 色相旋轉（矩陣，不用 ctx.filter）轉成屬性色，快取於 `VX.C`；`vxB(E,零件,屬性,位置,大小,選項)`。
+  - 配方：`vxImpact`（依屬性 `VXIM` 疊爆炸／冰花／金鱗／暗影…，大招再疊 bighit）、`vxSlash`（`VXSL` Craftpix 斬擊弧）、`vxCast`（符文輪）、`vxUlt`（漩渦＋魔法輪＋極速線＋爆炸）。
+  - 招式名大字卡 `vxBanner(名,屬性,big)`＋全螢幕放射速度線 `vxLines()`：3D 競技場（vxA3Fire 包裝）與橫向對戰（vxSvPlay 包裝）。魔王對決原本就有 duSplash。
+- 尚未做：高難度身體動作庫（dash/spin/leap-slam…，layer_rig.js）、DODGED/PARRY 字樣統一風格。
