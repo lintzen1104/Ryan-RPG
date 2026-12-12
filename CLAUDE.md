@@ -267,4 +267,13 @@
   - 引擎：`vxTint` 包裝，彩色零件（`VXA[p].rgba`）以 per-pixel 色相旋轉（矩陣，不用 ctx.filter）轉成屬性色，快取於 `VX.C`；`vxB(E,零件,屬性,位置,大小,選項)`。
   - 配方：`vxImpact`（依屬性 `VXIM` 疊爆炸／冰花／金鱗／暗影…，大招再疊 bighit）、`vxSlash`（`VXSL` Craftpix 斬擊弧）、`vxCast`（符文輪）、`vxUlt`（漩渦＋魔法輪＋極速線＋爆炸）。
   - 招式名大字卡 `vxBanner(名,屬性,big)`＋全螢幕放射速度線 `vxLines()`：3D 競技場（vxA3Fire 包裝）與橫向對戰（vxSvPlay 包裝）。魔王對決原本就有 duSplash。
-- 尚未做：高難度身體動作庫（dash/spin/leap-slam…，layer_rig.js）、DODGED/PARRY 字樣統一風格。
+- （v178 已補身體動作庫）
+
+## v178
+- `layer_move.js`（接在 layer_vfx2 後）：身體動作庫 `MVK`（dash 衝刺／roll 翻滾／spin 旋轉斬／spin2 二連旋／swipeR・swipeL 揮擊／leap 跳躍重擊／backflip 後空翻／uppercut 上勾／bite 咬擊突進／charge 蓄力抖動／stomp 踐踏／recoil 受擊後仰／cast 施法），關鍵格用三次 Hermite（Catmull-Rom 切線）內插，速度連續。`mvPlay(A,k,o)`（o: d 秒、hit 落點回呼、sh 抖動、sc 幅度、pri 優先、g()/E() 給速度線與揚塵），`mvApply(A,dt)`。
+  - 3D：`mvPivot` 在 A.body 與模型之間插入身體中心樞紐 `A.mg`（高度用 d3Fit 的 A.H／競技場 A.h），整隻繞重心翻轉／擠壓伸展；衝刺／翻滾／跳躍沿路留白色速度線（vx beam）、起跳落地揚塵。
+  - 魔王對決：普攻三段＝右揮／左揮／旋轉斬，閃避＝往前衝刺或翻滾，技能依打法 `MV_ARCH`，終極技＝跳躍重擊（落地衝擊＋震動），魔王預警＝蓄力抖動、出招依範圍形狀（line/charge 衝刺、cone 咬擊、circle 跳砸、其他踐踏），受擊後仰，PARRY＝玩家上勾＋魔王大後仰。
+  - 3D 競技場：技能（vxA3Fire）依打法、閃避、敵人攻擊／受擊。
+  - 橫向對戰：`mvSv` 用 Web Animations 播放同名 2D 動作，衝刺類加 3 層殘影（.mvGh）。
+- 亮度：彩色素材改一般混合（`VXADD` 列出的光環／速度線才用加法）；魔王對決 bloom 強度 ×0.55、門檻 .96；舊 d3Glow 光暈縮小（流星一次 4 個會整片白）。招式大字卡改深色斜帶＋屬性色邊線。
+- 測試：`tests/vfx.py` duel 會逐一檢查 14 種動作；`tests/fxshot.py MODE 招式名 屬性 out.png [ms,...]` 單招時間序列截圖（PRE 環境變數可先執行一段 JS）。

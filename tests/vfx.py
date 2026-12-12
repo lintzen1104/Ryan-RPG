@@ -32,13 +32,22 @@ with sync_playwright() as p:
         try: pg.wait_for_function(READY[M], timeout=25000)
         except Exception: print(M, 'NOT READY', err[:5]); ok = False; pg.close(); continue
         if M == 'a3': pg.evaluate("()=>{A3.run.p.inv=1e9;A3.run.p.mx=A3.run.p.hp=1e9}")
-        if M == 'duel': pg.evaluate("()=>{DU.p.inv=1e9}")
+        if M == 'duel': pg.evaluate("()=>{DU.p.inv=1e9;DU.boss.max=DU.boss.hp=1e12}")
         n0 = len(err); res = pg.evaluate("""async(arg)=>{const[names,fire]=arg;const F=eval(fire),out={n:0,peak:0,arch:{},eng:null};let i=0;
           for(const[a,n]of Object.entries(names)){out.arch[a]=0;for(let t=0;t<18;t++){try{F(n,t,i++);out.n++}catch(e){out.err=(out.err||'')+a+t+':'+e.message+';'}
             await new Promise(r=>setTimeout(r,70));const E=VXE[%s];if(E){out.peak=Math.max(out.peak,E.I.length);out.arch[a]=Math.max(out.arch[a],E.I.length+E.Q.length);out.eng=E.ad.draw?'2d':'three'}}}
           await new Promise(r=>setTimeout(r,1500));return out}""" % ("'du'" if M == 'duel' else repr(M)), [NAMES, FIRE[M]])
         if SHOT:
             pg.evaluate("async(fire)=>{const F=eval(fire);F('破壞光線',1,1);await new Promise(r=>setTimeout(r,300));F('流星',4,1);}", FIRE[M]); pg.wait_for_timeout(650); pg.screenshot(path=os.path.join(SHOT, M + '.png'))
+        if M == 'duel':  # v178 動作庫：每種動作都在玩家與魔王身上播一次
+            mv = pg.evaluate("""async()=>{window._hsI=setInterval(()=>{DU.hs=0;DU.slow=0;DU.b.cd=99;DU.b.st="chase"},16);await new Promise(r=>setTimeout(r,800));const out={},A=D3.A[0];
+              for(const k of Object.keys(MVK)){mvPlay(A,k,mvDuO(0,{pri:9}));const d=A.mv.d;mvApply(A,d*.45);out[k]=A.mg?[+A.mg.position.y.toFixed(2),+A.mg.rotation.x.toFixed(2),+A.mg.rotation.y.toFixed(2),+A.mg.scale.y.toFixed(2)]:null;mvApply(A,d);mvApply(A,.01)}
+              out.rest=A.mg?[A.mg.rotation.x,A.mg.scale.y]:null;out.qd=A.qd;return out}""")
+            print('moves', mv)
+            if not mv or mv.get('leap') is None or abs(mv['rest'][0] % 6.283) > .01 and abs(mv['rest'][0] % 6.283 - 6.283) > .01: ok = False
+            if SHOT:
+                pg.evaluate("()=>{mvPlay(D3.A[0],'leap',mvDuO(0,{pri:9}));mvPlay(D3.A[1],'stomp',mvDuO(1,{pri:9}))}"); pg.wait_for_timeout(420); pg.screenshot(path=os.path.join(SHOT, 'move_leap.png'))
+                pg.evaluate("()=>{mvPlay(D3.A[0],'dash',mvDuO(0,{pri:9}));DU.p.vx=14;DU.p.dash=.25}"); pg.wait_for_timeout(160); pg.screenshot(path=os.path.join(SHOT, 'move_dash.png'))
         e2 = [e for e in err[n0:] if 'Failed to load resource' not in e and '404' not in e]
         bad = [a for a, v in res['arch'].items() if v == 0]
         print(M, 'casts', res['n'], 'peak', res['peak'], 'engine', res['eng'], 'no-fx', bad, 'err', res.get('err'), e2[:6])
