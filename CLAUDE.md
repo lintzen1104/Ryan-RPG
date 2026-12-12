@@ -289,3 +289,9 @@
   - 攀爬：走進山（tile 7）就攀爬，速度 ×0.55、耗體力（layer_cam 的 `CAM.st`），體力用完滑回最後站穩處 `EX.safe`。通行判斷由 build.py R 在 owFree 注入 `exFree(t,tx,ty)`。
   - 滑翔：站在比周圍高 1.2 以上或攀爬中按 🪂／X，`EX.A` 高度緩降、速度 ×1.55、可越過水和山；`O3.gl` 讓鏡頭與角色升高（layer_o3d.js 的 o3Cam／o3Player 已加 O3.gl、O3.clb）。落地若卡在擋路格會找最近可走處，深水回岸。
   - 元素互動 ✨／C（依隊伍第一隻屬性 `EX_TY`）：火燒草（45 秒長回、可能撿到錢）、冰凍水面成冰道（30 秒，3D 冰塊實例）、水澆灌（體力回滿、熄火）、草蟲採集、電落雷麻痺野生寶可夢、飛行龍上升氣流（步行直接起飛）、地面岩石格鬥鋼碎石震地、其他感知寶物光柱。冷卻 5 秒。世界特效引擎 `VXE.ow`（3D 時接 W3 場景）。
+
+## v180
+- `layer_vfx3.js`（接在 layer_move 後）：對照 PokéBorne 影片補的招式質感。
+  - 3D 緞帶 `vxRib(E,path(u),o)`：沿參數路徑前進的寬帶（白芯＋屬性色邊、頭跑尾追），three 引擎用動態 BufferGeometry＋shader（深度測試開、不寫深度，會纏在角色身上被擋住），2D 引擎畫漸層折線。路徑 `vxSpiral`／`vxArc`；動態拖尾 `vxTrail(E,getPos,dur,o)`。
+  - 放射速度線 `vxRays`、賽璐璐卡通雲團 `vxPuff`（執行時 canvas 畫的零件 `VXA.puff`，白色＋屬性色陰影，一般混合）。
+  - 套用：vxImpact（速度線；大招再加符文輪 vf_elden＋雲團，限一般／水／冰／飛行／妖精／超能／電）、vxSlash（弧形緞帶，爪類三道）、vxUlt（三條螺旋緞帶＋速度線＋雲團）、VXARCH.vortex／storm（螺旋緞帶，storm 加雲團）、crescent／rush（路徑緞帶）、mvPlay 的 dash/roll/leap/backflip/spin2（身後拖尾緞帶）。
