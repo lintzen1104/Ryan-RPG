@@ -8,7 +8,7 @@ A = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 OUT = A[0]; ONLY = A[1].split(',') if len(A) > 1 else None
 os.makedirs(OUT, exist_ok=True)
 EL = math.radians(28); PX = 72  # pixels per world unit
-FR = {'tree': (3.6, 4.6, .3), 'pine': (3.0, 5.0, .3), 'cactus': (2.4, 3.2, .25), 'rock': (1.6, 1.4, .2), 'bush': (1.6, 1.3, .2)}
+FR = {'tree': (3.6, 4.6, .3), 'pine': (3.0, 5.0, .3), 'cactus': (2.4, 3.2, .25), 'rock': (1.6, 1.4, .2), 'bush': (1.6, 1.3, .2), 'small': (1.4, 1.0, .2), 'log': (2.2, 1.1, .25), 'pillar': (1.6, 3.2, .25), 'lantern': (1.0, 1.8, .2)}
 
 
 def reset():
@@ -191,6 +191,75 @@ SET = {
     'rock0': ('rock', lambda: rock(1, [(.46, .46, .48), (.3, .3, .32), 1])), 'rock1': ('rock', lambda: rock(5, [(.5, .47, .42), (.32, .3, .28), 0])),
     'bush0': ('bush', lambda: bush(2, [(.1, .3, .1), (.22, .52, .18), (.9, .15, .2)])), 'bush1': ('bush', lambda: bush(8, [(.12, .32, .1), (.26, .56, .2), None])),
 }
+
+
+# ---- v174 新增：花叢、蘑菇、樹樁、倒木、遺跡斷柱、石燈籠 ----
+def flowers(seed, cols):
+    random.seed(seed); st = mat('stem', (.2, .5, .16), None, .8); lf = mat('lf', (.24, .56, .2), (.14, .4, .12), .8, scale=5)
+    for k in range(4): lump('lf', (random.uniform(-.35, .35), random.uniform(-.2, .2), .05), .16, lf, 1, .3, seed + k, (1.4, 1, .35))
+    for k in range(11):
+        x, y = random.uniform(-.45, .45), random.uniform(-.25, .25); h = random.uniform(.25, .55)
+        cone('st', (x, y, h / 2), .012, .012, h, st, 4)
+        pm = mat('pt%d' % k, cols[k % len(cols)], None, .5)
+        for j in range(5):
+            a = j / 5 * math.tau; lump('pt', (x + math.cos(a) * .055, y + math.sin(a) * .055, h), .045, pm, 1, .1, k * 7 + j, (1.3, 1.3, .45))
+        lump('ctr', (x, y, h + .01), .03, mat('c%d' % k, (1, .85, .2), None, .5), 1, 0)
+
+
+def mushrooms(seed):
+    random.seed(seed); stem = mat('ms', (.92, .88, .8), None, .7); cap = mat('mc', (.82, .1, .08), (.55, .05, .04), .5, scale=6); dot = mat('md', (1, 1, .96), None, .5)
+    for k in range(4):
+        x, y = random.uniform(-.3, .3), random.uniform(-.15, .15); h = random.uniform(.18, .42); r = h * .7
+        cone('s', (x, y, h / 2), .05 + r * .15, .04 + r * .12, h, stem, 10)
+        c = lump('cap', (x, y, h), r, cap, 2, .05, k, (1, 1, .55))
+        for j in range(5):
+            a = random.uniform(0, math.tau); lump('d', (x + math.cos(a) * r * .55, y + math.sin(a) * r * .55, h + r * .3), r * .1, dot, 1, 0)
+
+
+def stump(seed):
+    random.seed(seed); bk = BARK(); rings = mat('ring', (.72, .55, .34), (.55, .4, .24), .8, scale=12)
+    cone('stump', (0, 0, .25), .42, .36, .5, bk, 14, jit=.08); cone('top', (0, 0, .505), .35, .35, .01, rings, 14)
+    for k in range(4):
+        a = k / 4 * math.tau + .3; branch((math.cos(a) * .3, math.sin(a) * .3, .1), (math.cos(a) * .55, math.sin(a) * .55, 0), .1, .05, bk)
+    mm = mat('moss', (.3, .5, .22), (.2, .36, .16), .9); lump('moss', (-.2, .1, .35), .2, mm, 1, .3, seed, (1.2, 1, .5))
+    mushrooms_small = mat('mc2', (.9, .6, .2), None, .5); lump('m', (.3, -.2, .15), .08, mushrooms_small, 1, .05, 3, (1, 1, .5))
+
+
+def log(seed):
+    random.seed(seed); bk = BARK(); rings = mat('ring', (.72, .55, .34), (.55, .4, .24), .8, scale=12)
+    o = cone('log', (0, 0, .26), .26, .24, 1.7, bk, 12, rot=(0, math.pi / 2, .25), jit=.05)
+    for s in (-1, 1): cone('end', (s * .84, s * .21, .26), .24, .24, .02, rings, 12, rot=(0, math.pi / 2, .25))
+    mm = mat('moss', (.3, .5, .22), (.2, .36, .16), .9)
+    for k in range(4): lump('moss', (random.uniform(-.6, .6), random.uniform(-.1, .1), .44), .14, mm, 1, .3, k, (1.4, 1, .4))
+    fern = mat('fern', (.2, .5, .18), (.12, .36, .12), .8)
+    for k in range(5): cone('fern', (random.uniform(-.7, .7), -.3, .2), .04, 0, .45, fern, 4, rot=(random.uniform(-.6, .6), random.uniform(-.6, .6), 0))
+
+
+def pillar(seed):
+    random.seed(seed); st = mat('stone', (.72, .7, .64), (.5, .48, .44), .9, scale=5); mm = mat('moss', (.3, .5, .22), (.2, .36, .16), .9)
+    cone('base', (0, 0, .12), .5, .5, .24, st, 4, rot=(0, 0, math.pi / 4))
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=.3, radius2=.27, depth=2.0)
+    for v in bm.verts:
+        a = math.atan2(v.co.y, v.co.x); k = 1 + .06 * math.cos(a * 8); v.co.x *= k; v.co.y *= k
+        if v.co.z > .9: v.co.z += random.uniform(-.35, .05) * (1 if v.co.x > 0 else .4)
+    me = bpy.data.meshes.new('col'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('col', me); bpy.context.scene.collection.objects.link(o); o.location = (0, 0, 1.24); o.data.materials.append(st)
+    for k in range(3): lump('rub', (random.uniform(-.6, .6), random.uniform(-.4, .1), .08), random.uniform(.1, .18), st, 1, .3, k, (1, 1, .7))
+    lump('moss', (.05, -.1, .4), .3, mm, 1, .3, seed, (1, .9, .5)); lump('moss2', (-.1, -.15, 1.6), .18, mm, 1, .3, seed + 4, (1.2, .9, .4))
+    rune = mat('rune', (.4, 1, .8), None, .4, em=(.3, 1, .75), emE=4)
+    lump('rn', (0, -.29, 1.0), .06, rune, 1, 0, 0, (1.4, .2, 1.4))
+
+
+def lantern(seed):
+    random.seed(seed); st = mat('stone', (.7, .68, .62), (.5, .48, .44), .9, scale=5); glow = mat('glow', (1, .8, .4), None, .4, em=(1, .7, .3), emE=6)
+    cone('b', (0, 0, .08), .3, .3, .16, st, 6); cone('p', (0, 0, .5), .1, .1, .7, st, 6); cone('pl', (0, 0, .9), .26, .26, .1, st, 6)
+    cone('box', (0, 0, 1.12), .2, .2, .34, st, 4, rot=(0, 0, math.pi / 4)); lump('gl', (0, -.13, 1.12), .1, glow, 1, 0, 0, (1, .3, 1.2))
+    cone('roof', (0, 0, 1.42), .38, .02, .32, st, 6); lump('tip', (0, 0, 1.62), .06, st, 1, 0)
+    mm = mat('moss', (.3, .5, .22), (.2, .36, .16), .9); lump('moss', (.1, -.1, .95), .14, mm, 1, .3, seed, (1.4, 1, .3))
+
+
+SET.update({'flower0': ('small', lambda: flowers(1, [(.95, .3, .45), (1, .85, .3), (.95, .95, 1)])), 'flower1': ('small', lambda: flowers(5, [(.6, .4, 1), (.35, .6, 1), (1, .6, .8)])),
+    'mush0': ('small', lambda: mushrooms(2)), 'stump0': ('small', lambda: stump(3)), 'log0': ('log', lambda: log(4)), 'pillar0': ('pillar', lambda: pillar(6)), 'lantern0': ('lantern', lambda: lantern(7))})
+
 meta = {}
 for k, (kind, fn) in SET.items():
     if ONLY and k not in ONLY: continue
