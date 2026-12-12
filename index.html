@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=181;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=182;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -9476,6 +9476,8 @@ function w3TileCol(x,y){const N=OWN,tt=OW.T[y*N+x];let col=(O3OC[tt]||[90,160,80
  else if(tt==17||tt==5||tt==10||tt==20||tt==21||tt==9)col=col.map((v,i)=>v+hv*(i==2?8:16));
  else if(tt==18)col=o3Mix(col,[255,60,160],.35);
  return col}
+// 地勢加高（更壯麗的山）：陸地高度 0.3 以上 ×1.45；所有用 O3.hv 的地方（角色站位、鏡頭、2D 疊圖）一起變，彼此一致
+{const _i=o3Init;o3Init=function(){const had=O3.hv;const r=_i.apply(this,arguments);try{if(!had&&O3.hv&&!O3.hv._x){const H=O3.hv;for(let k=0;k<H.length;k++){const h=H[k];if(h>.3)H[k]=.3+(h-.3)*1.45}H._x=1}}catch(e){}return r}}
 function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
  const R=new THREE.WebGLRenderer({antialias:!W3LO,powerPreference:"high-performance"});R.setPixelRatio(Math.min(devicePixelRatio||1,W3Q.dpr));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
  const cv=R.domElement;cv.id="w3cv";cv.style.cssText="position:absolute;pointer-events:none;z-index:0;display:none";
@@ -9708,26 +9710,27 @@ function exBtn(){let u=document.getElementById("exUi");if(!u){u=document.createE
 setInterval(()=>{try{exBtn()}catch(e){}},400);
 addEventListener("keydown",e=>{if(S!="world")return;if(e.key=="x"||e.key=="X"){if(EX.gl)exLand(exT(OW.px,OW.py)==3);else exGlide()}else if(e.key=="c"||e.key=="C")exAct()});
 
-// ===== v181 主角立繪（使用者提供的 10 張角色設定圖）＋原神式劍盾視角 =====
+// ===== v181/v182 主角立繪（使用者提供的角色設定圖；v182 改為 8 人＋泳裝第二套＋角色祈願）＋原神式劍盾視角 =====
 // 圖：hero/h<i>_{f 正面,s 側面(朝左),b 背面,i 頭像}.webp（src/tools/hero/cut.py 只取設定圖上排的著裝三視圖）。
 // 大世界步行時（G.ow.hero 有值且沒騎乘）用真人比例立繪取代 Q 版：依「面向 vs 鏡頭」切換正／側／背，往畫面前方跑就是看背面（人在鏡頭前跑）；
 // 跑步上下彈跳＋前傾＋擠壓、待機呼吸。身高約 1.75，樹放大 1.3 倍，人比樹小。
 // 鏡頭：選了主角後預設改成低角度、近距離的劍盾視角（pit .3、dist 7），移動時更積極地轉到背後。
-const HERO=[["緋夜","🔥","#d33a4a"],["紫霜","❄️","#9a7ad8"],["蒼雫","💧","#3a6ad8"],["櫻華","🌸","#f07aa8"],["墨羽","⚡","#c89a3a"],["夜堇","🌙","#7a5ab8"],["翠銀","🍃","#3a9a7a"],["霜琥","✨","#c8b070"],["綠芽","🌿","#6a9a3a"],["星淵","⭐","#3a4a9a"]];
+const HERO=[["銀雪","❄️","#8aa8e8",1],["紫霜","🔮","#9a7ad8",0],["緋夜","🔥","#d33a4a",1],["夜堇","🌙","#7a5ab8",1],["墨羽","⚡","#c89a3a",1],["翠銀","🍃","#3a9a7a",1],["蒼雫","💧","#3a6ad8",0],["櫻華","🌸","#f07aa8",1]];// [名,屬性圖示,主色,有泳裝]
 const HB=location.pathname.replace(/[^/]*$/,"")+"hero/",HIM={};
 function heroImg(i,v){const k=i+v;let im=HIM[k];if(!im){im=HIM[k]=new Image();im.src=HB+"h"+i+"_"+v+".webp"}return im.complete&&im.naturalWidth?im:null}
-function heroOn(){try{const h=G.ow.hero;return h!=null&&h>=0&&h<HERO.length&&!G.ow.m}catch(e){return false}}
+function heroOn(){try{const h=G.ow.hr;return h!=null&&h>=0&&h<HERO.length&&(G.ow.hrs||[]).includes(h)&&!G.ow.m}catch(e){return false}}
+function heroSw(i){try{return HERO[i][3]&&G.ow.hro&&G.ow.hro[i]==1}catch(e){return false}}
 const HV={v:"b",fl:0};
 {const _p=o3Player;o3Player=function(c,t){if(!heroOn())return _p.apply(this,arguments);try{if(heroDraw(c,t))return}catch(e){}return _p.apply(this,arguments)}}
-function heroDraw(c,t){const i=G.ow.hero,px=OW.px,py=OW.py,gy=o3G(px,py)+(O3.gl||0)+(O3.clb||0),cam=O3.cam,mv=OW.moving;
+function heroDraw(c,t){const i=G.ow.hr,px=OW.px,py=OW.py,gy=o3G(px,py)+(O3.gl||0)+(O3.clb||0),cam=O3.cam,mv=OW.moving;
  // 面向 → 視圖（遲滯避免來回閃）
  let fx=O3.fx||0,fy=O3.fy||1;const fl=Math.hypot(cam.fx,cam.fz)||1,a=(fx*cam.fx+fy*cam.fz)/fl,s=fx*cam.rx+fy*cam.rz;
  let v=HV.v;if(a>.5||(v=="b"&&a>.3))v="b";else if(a<-.5||(v=="f"&&a<-.3))v="f";else v="s";if(EX&&EX.gl)v="b";HV.v=v;HV.fl=s>0?1:0;
- const im=heroImg(i,v)||heroImg(i,"f");if(!im)return false;
+ const sw=heroSw(i),pre=sw?"w":"",im=heroImg(i,pre+v)||(sw&&v=="b"?heroImg(i,"ws"):null)||heroImg(i,pre+"f")||heroImg(i,"f");if(sw&&v=="b"&&!heroImg(i,"wb"))HV.fl=0;if(!im)return false;
  o3Shadow(c,px,py,.42,.3);const o={};o3P(px,gy,py,o);if(o.z<=0)return true;
  const H=1.75*(EX&&EX.gl?.96:1),hh=H*o.k,ww=hh*im.naturalWidth/im.naturalHeight,run=mv?(typeof CAM!="undefined"&&CAM.run?1.35:1):0,ph=OW.an/1000*(run>1?13:10);
- const bob=mv?Math.abs(Math.sin(ph))*.045*H*o.k:0,sq=mv?1+Math.sin(ph*2)*.025:1+Math.sin(t*2.1)*.012,lean=mv?(v=="s"?.1*(HV.fl?1:-1):0)*run:0,sw=mv&&v!="s"?Math.sin(ph)*.035:0;
- c.save();c.translate(o.x,o.y-bob);c.transform(1,0,-lean+sw,1,0,0);c.scale(v=="s"&&HV.fl?-1:1,1);c.scale(1/Math.sqrt(sq),sq);c.imageSmoothingEnabled=true;
+ const bob=mv?Math.abs(Math.sin(ph))*.045*H*o.k:0,sq=mv?1+Math.sin(ph*2)*.025:1+Math.sin(t*2.1)*.012,lean=mv?(v=="s"?.1*(HV.fl?1:-1):0)*run:0,swy=mv&&v!="s"?Math.sin(ph)*.035:0;
+ c.save();c.translate(o.x,o.y-bob);c.transform(1,0,-lean+swy,1,0,0);c.scale(v=="s"&&HV.fl?-1:1,1);c.scale(1/Math.sqrt(sq),sq);c.imageSmoothingEnabled=true;
  const near=O3.dist<4.2;if(near)c.globalAlpha=.55;c.drawImage(im,-ww/2,-hh,ww,hh);c.restore();c.globalAlpha=1;return true}
 // ---- 鏡頭：劍盾視角 ----
 function heroCam(first){if(first){O3.pit=.3;O3.dist=7}}
@@ -9742,17 +9745,33 @@ function heroCam(first){if(first){O3.pit=.3;O3.dist=7}}
 #heroOv .c.on{border-color:#ffd25a;box-shadow:0 0 16px #ffb020}#heroOv .c .el{position:absolute;top:5px;left:6px;font-size:15px}
 #heroOv .pv{display:flex;gap:4px;height:min(42vh,300px);margin:6px 0 10px}#heroOv .pv img{height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 #heroOv .bt{margin:12px 6px 0;padding:9px 18px;border-radius:20px;border:1px solid #c8a060;background:#2a2030;color:#ffe8b8;font-size:14px}`;document.head.appendChild(st)})();
-function heroUi(){const o=G.ow;let sel=o.hero!=null?o.hero:0;const ov=document.createElement("div");ov.id="heroOv";
- const pv=()=>`<div class=pv>${["f","s","b"].map(v=>`<img src="${HB}h${sel}_${v}.webp">`).join("")}</div>`;
- const render=()=>{ov.innerHTML=`<h3>✦ 選擇角色 ✦</h3><div class=sub>大世界步行時的主角立繪（騎乘時仍顯示坐騎）</div>${pv()}<div style="font-size:18px;margin-bottom:8px">${HERO[sel][1]} <b style="color:${HERO[sel][2]}">${HERO[sel][0]}</b></div>
-  <div class=g>${HERO.map((h,i)=>`<div class="c${i==sel?" on":""}" data-i=${i}><span class=el>${h[1]}</span><img src="${HB}h${i}_f.webp" loading=lazy><b>${h[0]}</b></div>`).join("")}</div>
-  <div><button class=bt data-a=ok>使用這個角色</button><button class=bt data-a=off>原本的 Q 版角色</button><button class=bt data-a=x>關閉</button></div>`};
+function heroUi(){const o=G.ow;o.hrs=o.hrs||[];o.hro=o.hro||{};let sel=o.hr!=null&&o.hr>=0?o.hr:(o.hrs[0]||0);const ov=document.createElement("div");ov.id="heroOv";
+ const own=i=>o.hrs.includes(i),sw=i=>HERO[i][3]&&o.hro[i]==1;
+ const pv=()=>{const p=sw(sel)?"w":"";const vs=p?["wf","ws",HERO[sel][3]&&HAS_WB[sel]?"wb":null].filter(Boolean):["f","s","b"];return`<div class=pv style="${own(sel)?"":"filter:brightness(0) drop-shadow(0 0 6px #8a6aff);opacity:.75"}">${vs.map(v=>`<img src="${HB}h${sel}_${v}.webp">`).join("")}</div>`};
+ const render=()=>{const h=HERO[sel];ov.innerHTML=`<h3>✦ 角色 ✦</h3><div class=sub>已擁有 ${o.hrs.length}/${HERO.length}・祈願卷 ${o.wt||0} 張・🪙 $${(G.money||0).toLocaleString()}</div>${pv()}
+  <div style="font-size:18px;margin-bottom:6px">${h[1]} <b style="color:${h[2]}">${own(sel)?h[0]:"？？？"}</b></div>
+  ${own(sel)&&h[3]?`<div style="margin-bottom:6px"><button class="bt${sw(sel)?"":" on"}" data-a=o0>👗 著裝</button><button class="bt${sw(sel)?" on":""}" data-a=o1>👙 泳裝</button></div>`:""}
+  <div class=g>${HERO.map((x,i)=>`<div class="c${i==sel?" on":""}${own(i)?"":" lk"}" data-i=${i}><span class=el>${x[1]}</span><img src="${HB}h${i}_f.webp" loading=lazy><b>${own(i)?x[0]:"未解鎖"}</b></div>`).join("")}</div>
+  <div style="text-align:center">${own(sel)?`<button class=bt data-a=ok>使用這個角色</button>`:""}<button class=bt data-a=pull>🌟 角色祈願（祈願卷×1 或 $300,000）</button><button class=bt data-a=off>原本的 Q 版</button><button class=bt data-a=x>關閉</button></div>`};
  render();ov.onclick=e=>{const c=e.target.closest(".c");if(c){sel=+c.dataset.i;render();return}const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
-  if(a=="ok"){const first=o.hero==null||o.hero<0;o.hero=sel;heroCam(first);try{o3Toast("👤 角色："+HERO[sel][0])}catch(x){}}else if(a=="off")o.hero=-1;try{save()}catch(x){}ov.remove()};document.body.appendChild(ov)}
+  if(a=="o0"||a=="o1"){o.hro[sel]=a=="o1"?1:0;try{save()}catch(x){}render();return}
+  if(a=="pull"){const left=HERO.map((_,i)=>i).filter(i=>!own(i));if(!left.length){try{o3Toast("已擁有全部角色")}catch(x){}return}
+   if((o.wt||0)>=1)o.wt--;else if((G.money||0)>=300000)G.money-=300000;else{try{o3Toast("需要祈願卷 1 張或 $300,000")}catch(x){}return}
+   const k=left[Math.floor(Math.random()*left.length)];o.hrs.push(k);sel=k;try{save()}catch(x){}heroReveal(k,()=>render());return}
+  if(a=="ok"){const first=o.hr==null||o.hr<0;o.hr=sel;heroCam(first);try{o3Toast("👤 角色："+HERO[sel][0])}catch(x){}}else if(a=="off")o.hr=-1;try{save()}catch(x){}ov.remove()};document.body.appendChild(ov)}
+const HAS_WB={0:1,2:1,3:1,5:1};
+// 抽到角色的演出：光柱＋卡片翻開
+function heroReveal(k,cb){const d=document.createElement("div");d.id="heroRv";d.innerHTML=`<div class=bm></div><div class=cd><img src="${HB}h${k}_f.webp"><b>${HERO[k][1]} ${HERO[k][0]}</b><i>NEW!</i></div>`;document.body.appendChild(d);d.onclick=()=>{d.remove();cb&&cb()};setTimeout(()=>{if(d.parentNode){d.remove();cb&&cb()}},3800)}
+(function(){const st=document.createElement("style");st.textContent=`#heroOv .c.lk img{filter:brightness(0) drop-shadow(0 0 4px #8a6aff);opacity:.7}#heroOv .bt.on{border-color:#ffd25a;box-shadow:0 0 10px #ffb020;background:#4a3420}
+#heroRv{position:fixed;inset:0;z-index:330;background:radial-gradient(circle,rgba(60,40,90,.9),rgba(0,0,0,.96));display:flex;align-items:center;justify-content:center;overflow:hidden}
+#heroRv .bm{position:absolute;left:50%;top:-10%;width:120px;height:120%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,230,150,.85),transparent);filter:blur(6px);animation:hrB 1s ease-out both}
+#heroRv .cd{position:relative;width:min(62vw,260px);aspect-ratio:3/5;border-radius:16px;border:2px solid #ffd25a;background:linear-gradient(#2a1a40,#120a1c);box-shadow:0 0 40px #ffb020;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:hrC 1.1s .5s cubic-bezier(.2,.8,.2,1) both}
+#heroRv img{height:86%;position:absolute;bottom:12%;background:none!important}#heroRv b{position:relative;color:#fff3c8;font:700 20px "Noto Serif TC",serif;margin-bottom:10px;text-shadow:0 0 10px #c89a3a}#heroRv i{position:absolute;top:8px;right:10px;color:#ffd25a;font-weight:900;font-style:normal}
+@keyframes hrB{0%{opacity:0;width:10px}40%{opacity:1}100%{opacity:.25;width:220px}}@keyframes hrC{0%{transform:rotateY(90deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}`;document.head.appendChild(st)})();
 // 按鈕：放在 🪂／✨ 那一排最上面
 setInterval(()=>{try{const u=document.getElementById("exUi");if(u&&!document.getElementById("exHero")){const b=document.createElement("button");b.id="exHero";b.innerHTML='👤<small>角色</small>';b.onclick=heroUi;u.insertBefore(b,u.firstChild)}
- if(S=="world"&&G.ow&&G.ow.hero==null&&!G.ow.heroAsk&&!window.HERO_NOASK&&!document.getElementById("gimOv")&&!document.getElementById("migOv")){G.ow.heroAsk=1;setTimeout(heroUi,800)}}catch(e){}},700);
-setTimeout(()=>{for(let i=0;i<HERO.length;i++)["f","s","b"].forEach(v=>heroImg(i,v))},2500);
+ if(S=="world"&&G.ow&&!(G.ow.hrs&&G.ow.hrs.length)&&!window.HERO_NOASK&&!document.getElementById("gimOv")&&!document.getElementById("migOv")){const k=Math.floor(Math.random()*HERO.length);G.ow.hrs=[k];G.ow.hr=k;G.ow.hro={};heroCam(true);try{save()}catch(x){}heroReveal(k,()=>{try{o3Toast("👤 初始角色："+HERO[k][0]+"（👤 可抽更多角色、切換泳裝）")}catch(x){}})}}catch(e){}},700);
+setTimeout(()=>{for(let i=0;i<HERO.length;i++)["f","s","b","wf","ws","wb"].forEach(v=>{if(v[0]!="w"||HERO[i][3])heroImg(i,v)})},2500);
 
 // ===== v181 觀景點＋大世界造景細節 =====
 // 觀景點 VP：從地圖自動挑 14 個高處（高度 >2.6、彼此距離 ≥70 格），3D 有石座＋浮空晶石＋遠處可見的光柱（還沒去過才有光柱）。
@@ -9803,6 +9822,95 @@ function vpBuild3(){const W=W3;if(W.vpG)return;const g=new THREE.Group();W.sc.ad
   const key=JSON.stringify(G.ow.vp||{});for(const[v,m]of W3.vpM){const seen=vpSeen(v.i),d=Math.hypot(v.x-OW.px,v.y-OW.py);m.visible=d<W3Q.dr*1.6;m.userData.b.visible=!seen;m.userData.b.material.opacity=.22+.1*Math.sin(t*2+v.i);m.userData.c.position.y=1.9+Math.sin(t*1.6+v.i)*.15;m.userData.c.rotation.y=t*1.2}
   W3.ambU.value.set(OW.px,o3G(OW.px,OW.py),OW.py);
   const night=W3.U.uNight.value;W3.birds.forEach(([s,i])=>{s.visible=night<.5;const a=t*.12+i*.28,r=24+(i%3)*3;s.position.set(OW.px+Math.cos(a)*r+(i%3)*2,o3G(OW.px,OW.py)+14+Math.sin(t+i)*1.2+(i%4),OW.py+Math.sin(a)*r);s.material.map.offset.y=0;s.scale.y=.8*(.6+.4*Math.abs(Math.sin(t*6+i)))})}}catch(e){}return _w.apply(this,arguments)}}
+
+// ===== v182 大地圖（原神 M 鍵那種）=====
+// 全螢幕地圖：地表顏色（真 3D 的 W3.cd 或圖塊色）＋高度陰影（hillshade）＋海水深淺＋海岸線＋等高細線，畫一次快取成 720² 畫布。
+// 標記：玩家（箭頭＋視野扇形）、觀景點（已造訪＝傳送點，點了可以傳送）、古代遺跡、機關、地標、起始城鎮。
+// 操作：拖曳平移、滾輪／雙指／＋－縮放、M 鍵或 🗺️ 開關、點已造訪的觀景點傳送。
+const MAPV={cv:null,z:2.2,cx:0,cy:0};
+function mapBase(){if(MAPV.cv)return MAPV.cv;const N=OWN,cv=document.createElement("canvas");cv.width=cv.height=N;const x=cv.getContext("2d"),d=x.createImageData(N,N),D=d.data,L=[-.6,.7,-.5],ll=Math.hypot(...L);
+ for(let y=0;y<N;y++)for(let i=0;i<N;i++){const k=y*N+i,t=OW.T[k];let c;if(window.W3&&W3.cd){c=[W3.cd[k*4],W3.cd[k*4+1],W3.cd[k*4+2]]}else{c=(typeof w3TileCol=="function"?w3TileCol(i,y):(O3OC[t]||[90,160,80])).slice()}
+  const h=o3H(i+.5,y+.5),hx=o3H(i+1.5,y+.5)-o3H(i-.5,y+.5),hy=o3H(i+.5,y+1.5)-o3H(i+.5,y-.5);let sh=(-hx*L[0]*2.2+L[1]*1-hy*L[2]*2.2)/Math.hypot(hx*2.2,1,hy*2.2)/ll;
+  if(t==3||t==4||h<O3WL){const dp=Math.min(1,Math.max(0,(O3WL-h)/1.6));c=[30+60*(1-dp),110+70*(1-dp),170+50*(1-dp)];sh=.85+.15*sh}
+  else{const ct=Math.abs((h*2.2)%1-.5)<.06&&h>.6?.88:1;c=c.map(v=>v*ct)}
+  const k4=k*4,s=.55+.6*sh;D[k4]=Math.min(255,c[0]*s);D[k4+1]=Math.min(255,c[1]*s);D[k4+2]=Math.min(255,c[2]*s);D[k4+3]=255}
+ // 海岸白線
+ for(let y=1;y<N-1;y++)for(let i=1;i<N-1;i++){const k=y*N+i,w=OW.T[k]==3||OW.T[k]==4;if(!w)continue;if(OW.T[k-1]!=3&&OW.T[k-1]!=4||OW.T[k+1]!=3&&OW.T[k+1]!=4||OW.T[k-N]!=3&&OW.T[k-N]!=4||OW.T[k+N]!=3&&OW.T[k+N]!=4){const k4=k*4;D[k4]=D[k4]*.4+240*.6;D[k4+1]=D[k4+1]*.4+236*.6;D[k4+2]=D[k4+2]*.4+214*.6}}
+ x.putImageData(d,0,0);MAPV.cv=cv;return cv}
+function mapPOI(){const P=[];try{if(typeof vpList=="function")for(const v of vpList())P.push({x:v.x,y:v.y,ic:vpSeen(v.i)?"◈":"◇",n:v.n,c:vpSeen(v.i)?"#ffd25a":"#9aa",tp:vpSeen(v.i),k:"vp"})}catch(e){}
+ try{if(typeof ruSpots=="function")ruSpots();for(const r of RU)if(r.x)P.push({x:r.x,y:r.y,ic:r.ic||"🏛️",n:r.n,c:r.col||"#fff",k:"ru"})}catch(e){}
+ try{if(typeof gmFind=="function")gmFind();for(const g of GM)P.push({x:g.x+.5,y:g.y+.5,ic:(G.ow.gm||{})[g.i]?"✓":(g.ic||"🧩"),n:g.n,c:"#7fe",k:"gm",sm:1})}catch(e){}
+ try{for(const l of (O3.lm||[]))P.push({x:l.x,y:l.y,ic:l.ic||"📍",n:l.n||l.id,c:"#fc6",k:"lm"})}catch(e){}
+ P.push({x:OWN/2,y:OWN/2,ic:"🏠",n:"起始城鎮",c:"#fff",k:"town"});return P}
+(function(){const st=document.createElement("style");st.textContent=`#mapOv{position:fixed;inset:0;z-index:310;background:#0c1018;touch-action:none;font-family:"Noto Serif TC",serif;color:#f4ead2}
+#mapOv canvas{position:absolute;inset:0;width:100%;height:100%}#mapOv .hd{position:absolute;left:0;right:0;top:0;padding:10px 14px calc(10px + env(safe-area-inset-top));background:linear-gradient(rgba(10,10,20,.85),transparent);display:flex;align-items:center;gap:10px;pointer-events:none}
+#mapOv .hd b{font-size:18px;letter-spacing:.25em;color:#ffe0a0}#mapOv .hd span{font-size:12px;opacity:.8}
+#mapOv .zb{position:absolute;right:12px;bottom:90px;display:flex;flex-direction:column;gap:8px}#mapOv .zb button,#mapOv .x{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,224,160,.6);background:rgba(20,16,28,.85);color:#ffe8b8;font-size:20px}
+#mapOv .x{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top))}#mapOv .tip{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:8px 14px;border-radius:14px;background:rgba(20,16,28,.9);border:1px solid #c8a060;display:none;white-space:nowrap}
+#mapOv .tip button{margin-left:10px;padding:5px 12px;border-radius:12px;border:1px solid #ffd25a;background:#4a3420;color:#ffe8b8}`;document.head.appendChild(st)})();
+function mapOpen(){if(document.getElementById("mapOv")){mapClose();return}if(!O3.hv)return;const ov=document.createElement("div");ov.id="mapOv";ov.innerHTML=`<canvas></canvas><div class=hd><b>✦ 天裂大陸 ✦</b><span>拖曳移動・滾輪／雙指縮放・點 ◈ 傳送</span></div><button class=x>✕</button><div class=zb><button data-z=1.4>＋</button><button data-z=.7>－</button><button data-c=1>⌖</button></div><div class=tip></div>`;document.body.appendChild(ov);
+ MAPV.cx=OW.px;MAPV.cy=OW.py;const cv=ov.querySelector("canvas"),tip=ov.querySelector(".tip");let sel=null;const P=mapPOI(),base=mapBase();
+ const draw=()=>{const r=ov.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext("2d"),z=MAPV.z*dpr,ox=cv.width/2-MAPV.cx*z,oy=cv.height/2-MAPV.cy*z;
+  c.fillStyle="#1a3a66";c.fillRect(0,0,cv.width,cv.height);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(base,ox,oy,OWN*z,OWN*z);
+  // 羊皮紙暗角＋經緯線
+  c.strokeStyle="rgba(255,240,200,.08)";c.lineWidth=1;for(let g=0;g<=OWN;g+=60){c.beginPath();c.moveTo(ox+g*z,oy);c.lineTo(ox+g*z,oy+OWN*z);c.moveTo(ox,oy+g*z);c.lineTo(ox+OWN*z,oy+g*z);c.stroke()}
+  const vg=c.createRadialGradient(cv.width/2,cv.height/2,Math.min(cv.width,cv.height)*.35,cv.width/2,cv.height/2,Math.max(cv.width,cv.height)*.75);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(10,6,0,.55)");c.fillStyle=vg;c.fillRect(0,0,cv.width,cv.height);
+  c.textAlign="center";c.textBaseline="middle";for(const p of P){const X=ox+p.x*z,Y=oy+p.y*z;if(X<-20||Y<-20||X>cv.width+20||Y>cv.height+20)continue;if(p.sm&&MAPV.z<1.6)continue;const s=(p.sm?11:p.k=="vp"?19:16)*dpr;
+   c.fillStyle="rgba(10,8,16,.75)";c.beginPath();c.arc(X,Y,s*.75,0,6.283);c.fill();c.strokeStyle=p.c;c.lineWidth=1.5*dpr;c.stroke();c.fillStyle=p.c;c.font=`${s}px sans-serif`;c.fillText(p.ic,X,Y+1);
+   if(MAPV.z>2.6&&!p.sm||p===sel){c.font=`700 ${11*dpr}px "Noto Serif TC",serif`;c.fillStyle="#fff6dc";c.strokeStyle="rgba(0,0,0,.8)";c.lineWidth=3*dpr;c.strokeText(p.n,X,Y+s*1.1);c.fillText(p.n,X,Y+s*1.1)}}
+  // 玩家
+  const X=ox+OW.px*z,Y=oy+OW.py*z,a=Math.atan2(O3.fy||1,O3.fx||0),ca=Math.atan2(-Math.cos(O3.yaw),-Math.sin(O3.yaw));c.save();c.translate(X,Y);
+  const fv=c.createRadialGradient(0,0,0,0,0,60*dpr);fv.addColorStop(0,"rgba(255,240,180,.35)");fv.addColorStop(1,"rgba(255,240,180,0)");c.fillStyle=fv;c.beginPath();c.moveTo(0,0);c.arc(0,0,60*dpr,ca-.55,ca+.55);c.closePath();c.fill();
+  c.rotate(a);c.fillStyle="#ffd25a";c.strokeStyle="#3a2400";c.lineWidth=2*dpr;c.beginPath();c.moveTo(12*dpr,0);c.lineTo(-8*dpr,-8*dpr);c.lineTo(-4*dpr,0);c.lineTo(-8*dpr,8*dpr);c.closePath();c.fill();c.stroke();c.restore()};
+ MAPV.draw=draw;draw();const P2={};let pinch=0;
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P2[e.pointerId]={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()}};
+ cv.onpointermove=e=>{const p=P2[e.pointerId];if(!p)return;const ids=Object.keys(P2);if(ids.length==2){const[a,b]=ids.map(i=>P2[i]),d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y);if(d0>0)MAPV.z=Math.max(.6,Math.min(12,MAPV.z*d1/d0));pinch=1;draw();return}
+  MAPV.cx-=(e.clientX-p.x)/MAPV.z;MAPV.cy-=(e.clientY-p.y)/MAPV.z;p.x=e.clientX;p.y=e.clientY;draw()};
+ cv.onpointerup=cv.onpointercancel=e=>{const p=P2[e.pointerId];delete P2[e.pointerId];if(!p||pinch){if(!Object.keys(P2).length)pinch=0;return}if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>8)return;
+  const r=cv.getBoundingClientRect(),mx=MAPV.cx+(e.clientX-r.left-r.width/2)/MAPV.z,my=MAPV.cy+(e.clientY-r.top-r.height/2)/MAPV.z;let b=null,bd=22/MAPV.z;for(const q of P){const d=Math.hypot(q.x-mx,q.y-my);if(d<bd){bd=d;b=q}}sel=b;draw();
+  if(!b){tip.style.display="none";return}tip.style.display="block";tip.innerHTML=`${b.ic} ${b.n}${b.tp?`<button>傳送</button>`:b.k=="vp"?"（尚未造訪）":""}`;const bt=tip.querySelector("button");if(bt)bt.onclick=()=>{mapTp(b);mapClose()}};
+ cv.onwheel=e=>{e.preventDefault();MAPV.z=Math.max(.6,Math.min(12,MAPV.z*(e.deltaY<0?1.15:.87)));draw()};
+ ov.querySelector(".x").onclick=mapClose;ov.querySelectorAll(".zb button").forEach(b=>b.onclick=()=>{if(b.dataset.c){MAPV.cx=OW.px;MAPV.cy=OW.py}else MAPV.z=Math.max(.6,Math.min(12,MAPV.z*+b.dataset.z));draw()});
+ addEventListener("resize",draw)}
+function mapClose(){const o=document.getElementById("mapOv");if(o)o.remove()}
+function mapTp(b){if(G.ow.m==2){}const vt=document.createElement("div");vt.style.cssText="position:fixed;inset:0;z-index:340;background:#fff;opacity:0;transition:opacity .35s;pointer-events:none";document.body.appendChild(vt);requestAnimationFrame(()=>vt.style.opacity="1");
+ setTimeout(()=>{OW.px=b.x+1.6;OW.py=b.y+.4;try{if(window.EX){EX.gl=0;O3.gl=0;EX.safe=[OW.px,OW.py]}if(window.W3){W3.lastC=W3.lastP=W3.lastG=""}OW.W.length=0}catch(e){}vt.style.opacity="0";setTimeout(()=>vt.remove(),400);try{o3Toast("✦ 傳送到「"+b.n+"」")}catch(e){}},380)}
+addEventListener("keydown",e=>{if((e.key=="m"||e.key=="M")&&S=="world"){mapOpen();e.preventDefault()}else if(e.key=="Escape")mapClose()});
+setInterval(()=>{try{const u=document.getElementById("exUi");if(u&&!document.getElementById("exMap")){const b=document.createElement("button");b.id="exMap";b.innerHTML='🗺️<small>地圖</small>';b.onclick=mapOpen;const h=document.getElementById("exHero");u.insertBefore(b,h?h.nextSibling:u.firstChild)}if(S!="world")mapClose()}catch(e){}},700);
+
+// ===== v182 大世界野生寶可夢改用 3D 模型（與魔王對決／競技場同一套：d3Model＋d3Fit＋程序化骨架＋動作庫）＋丟球姿勢與特效 =====
+// 真 3D 開著時，玩家周圍 40 格內的野生寶可夢用 GLB 模型（最多 16 隻同時載入，其餘維持 2D 立牌），
+// 走路／待機／警戒衝過來／受擊的動作都交給 atPose（與 3D 競技場一致：動作片段或程序化骨架、走路擺動、攻擊前撲）。
+// 2D 只畫名牌（Lv、色違、警戒 ❗）。模型身高：一般 1.15、傳說 1.7、擬王種 ×5（與 2D 立牌一致）。
+const WD={m:new Map(),n:0,lt:0};
+function wdActor(w){let A=WD.m.get(w);if(A)return A;if(WD.n>=16||!W3.sc||typeof d3Model!="function")return null;const f=w.f,lg=LG.includes(f.id),h=(lg?1.7:1.15)*(w.king?5:1)*1.1;
+ if(typeof d3HasM=="function"&&!d3HasM(f.id))return null;A={id:f.id,h,root:new THREE.Group(),mats:[],yaw:0,fl:0,o:{},ok:0};W3.sc.add(A.root);WD.m.set(w,A);WD.n++;
+ d3Model(f.id,!!f.s).then(g=>{if(WD.m.get(w)!==A)return;const q=THREE.SkeletonUtils?THREE.SkeletonUtils.clone(g.scene):g.scene.clone(true);
+  q.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=false;n.frustumCulled=false;const ms=(Array.isArray(n.material)?n.material:[n.material]).map(x=>{const c=x.clone();if(c.transparent&&!c.alphaTest)c.alphaTest=.3;A.mats.push(c);return c});n.material=Array.isArray(n.material)?ms:ms[0]}});
+  A.body=new THREE.Group();A.body.add(q);A.root.add(A.body);d3Fit(A,q,g.animations,h);A.ok=1}).catch(()=>{A.bad=1});return A}
+function wdDrop(w){const A=WD.m.get(w);if(!A)return;A.root.parent&&A.root.parent.remove(A.root);WD.m.delete(w);WD.n--}
+function wdStep(tm){if(!(window.W3&&W3.on&&W3.sc)){if(WD.m.size)for(const w of[...WD.m.keys()])wdDrop(w);return}const t=tm/1000,dt=Math.min(.05,t-(WD.lt||t));WD.lt=t;
+ for(const w of[...WD.m.keys()])if(!OW.W.includes(w)||Math.hypot(w.x-OW.px,w.y-OW.py)>46||S!="world")wdDrop(w);
+ const L=OW.W.filter(w=>Math.hypot(w.x-OW.px,w.y-OW.py)<40).sort((a,b)=>Math.hypot(a.x-OW.px,a.y-OW.py)-Math.hypot(b.x-OW.px,b.y-OW.py));
+ for(const w of L){const A=wdActor(w);if(!A||!A.ok)continue;const gy=o3G(w.x,w.y),mv=Math.hypot(w.vx||0,w.vy||0)>.05;let tx=w.x+(w.vx||0),tz=w.y+(w.vy||0);if(w.al||!mv){tx=OW.px;tz=OW.py}
+  const st={hf:w.hf>0,atk:0};try{atPose(A,w.x,gy,w.y,tx,tz,dt,t,st)}catch(e){A.root.position.set(w.x,gy,w.y)}
+  const fl=!!w.f.s||LG.includes(w.f.id);if(fl!=A.gl){A.gl=fl;for(const m of A.mats)if(m.emissive)m.emissive.setRGB(fl?.12:0,fl?.1:0,fl?.04:0)}}}
+{const _w=w3Frame;w3Frame=function(tm){try{wdStep(tm)}catch(e){}return _w.apply(this,arguments)}}
+// 2D：已有 3D 模型的野生寶可夢只畫名牌
+{const _o=o3Obj;o3Obj=function(c,k,a,t,night,sky,fe){if(k==6&&window.W3&&W3.on){const A=WD.m.get(a);if(A&&A.ok){try{const w=a,f=w.f,o={};o3P(w.x,o3G(w.x,w.y)+A.h+.35,w.y,o);if(o.z>0){c.font="bold "+Math.max(8,.3*o.k)+"px sans-serif";c.textAlign="center";c.lineWidth=2.5;c.strokeStyle="#000";const tx="Lv"+f.L+(f.s?"✨":"")+(w.al?" ❗":"");c.strokeText(tx,o.x,o.y);c.fillStyle=w.al?"#ff6a5a":f.s?"#ffe27a":"#fff";c.fillText(tx,o.x,o.y)}}catch(e){}return}}return _o.apply(this,arguments)}}
+// ---- 丟球：主角投擲姿勢＋球的拖尾＋命中特效 ----
+const TH={t:0};
+{const _l=o3Launch;o3Launch=function(sx,sy){const had=!!O3.ball;const r=_l.apply(this,arguments);try{if(!had&&O3.ball){TH.t=performance.now();const b=O3.ball,E=typeof exE=="function"?exE():null;
+  if(E){const g=()=>O3.ball===b&&b.pos?[b.pos[0],b.pos[2],b.pos[1]-o3G(b.pos[0],b.pos[2])]:null;vxTrail(E,g,1.2,{c:"#ffffff",e:"#ff5a5a",w:.35,a:.85});vxS(E,{p:"spark",c:"#fff2c0",g:[OW.px,OW.py,1.4],sz:1.2,L:.25})}}}catch(e){}return r}}
+{const _e=o3BallEnd;o3BallEnd=function(b){try{const E=typeof exE=="function"?exE():null,w=b.w;if(E&&w){const P=[w.x,w.y,.8];if(b.ok){vxImpact(E,17,P,1.3,1,{sig:0});vxPuff(E,17,[w.x,w.y,.4],1.2,{n:7});vxRays(E,P,{n:14,c:"#ffe27a",r1:2.6})}else{vxImpact(E,0,P,1,0,{sig:0});vxS(E,{p:"smoke",c:"#d8d0c0",n:1,g:P,sz:1.4,L:.6,a:.5,gr:[.5,1.3]})}}}catch(e){}return _e.apply(this,arguments)}}
+// 投擲姿勢：0–0.45 秒，向後蓄力→往前甩（套在 heroDraw 的畫布變換上）
+{const _h=heroDraw;heroDraw=function(c,t){const k=(performance.now()-TH.t)/450;if(k<0||k>1)return _h.apply(this,arguments);const a=k<.35?-k/.35*.22:-.22+(k-.35)/.65*.5*(1-Math.max(0,(k-.7)/.3)),s=1+Math.sin(Math.PI*k)*.06,o={};o3P(OW.px,o3G(OW.px,OW.py),OW.py,o);
+ c.save();if(o.z>0){c.translate(o.x,o.y);c.rotate(a*(HV.fl?-1:1));c.scale(s,1/s);c.translate(-o.x,-o.y)}const r=_h.apply(this,arguments);c.restore();return r}}
+// ---- 訓練家 NPC：像素小人換成插畫全身圖（造型系統的 bf_ 立繪，依 NPC id 固定挑一張；身高 1.7）----
+const NPCI={L:null,C:{}};
+function npcArt(e){if(!NPCI.L)NPCI.L=Object.keys(OWIMG).filter(k=>k.startsWith("bf_")&&typeof OWIMG[k]=="string");if(!NPCI.L.length)return null;const k=NPCI.L[Math.abs((e.id|0)*2654435761>>>0)%NPCI.L.length];let im=NPCI.C[k];if(!im){im=NPCI.C[k]=new Image();im.src=OWIMG[k]}return im.complete&&im.naturalWidth?im:null}
+{const _o=o3Obj;o3Obj=function(c,k,a,t,night,sky,fe){if(k==5&&!a.rare){try{const e=a,im=npcArt(e);if(im){const gy=o3G(e.x,e.y),q={};o3Shadow(c,e.x,e.y,.42,.3);o3P(e.x,gy,e.y,q);if(q.z>0){const mv=e.st==2,h=1.7*q.k*(1+(mv?Math.abs(Math.sin(t*9))*.02:Math.sin(t*2+e.x)*.01)),w=h*im.naturalWidth/im.naturalHeight,fl=mv?(OW.px<e.x):(e.dir==3);c.imageSmoothingEnabled=true;c.save();c.translate(q.x,q.y-(mv?Math.abs(Math.sin(t*9))*.05*q.k:0));if(fl)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore();
+ if(e.st==1){const o={};o3P(e.x,gy+1.95,e.y,o);if(o.z>0){c.font=Math.max(10,.7*o.k)+"px serif";c.textAlign="center";c.fillText("❗",o.x,o.y)}}}return}}catch(x){}}return _o.apply(this,arguments)}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

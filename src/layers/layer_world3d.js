@@ -22,6 +22,8 @@ function w3TileCol(x,y){const N=OWN,tt=OW.T[y*N+x];let col=(O3OC[tt]||[90,160,80
  else if(tt==17||tt==5||tt==10||tt==20||tt==21||tt==9)col=col.map((v,i)=>v+hv*(i==2?8:16));
  else if(tt==18)col=o3Mix(col,[255,60,160],.35);
  return col}
+// 地勢加高（更壯麗的山）：陸地高度 0.3 以上 ×1.45；所有用 O3.hv 的地方（角色站位、鏡頭、2D 疊圖）一起變，彼此一致
+{const _i=o3Init;o3Init=function(){const had=O3.hv;const r=_i.apply(this,arguments);try{if(!had&&O3.hv&&!O3.hv._x){const H=O3.hv;for(let k=0;k<H.length;k++){const h=H[k];if(h>.3)H[k]=.3+(h-.3)*1.45}H._x=1}}catch(e){}return r}}
 function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
  const R=new THREE.WebGLRenderer({antialias:!W3LO,powerPreference:"high-performance"});R.setPixelRatio(Math.min(devicePixelRatio||1,W3Q.dpr));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
  const cv=R.domElement;cv.id="w3cv";cv.style.cssText="position:absolute;pointer-events:none;z-index:0;display:none";
