@@ -217,3 +217,10 @@
   - 戰鬥間：`a3Start("c")`＋`A3.run.ruin={goal}`，擊倒數達標 a3End("win")（不給守護者選擇），結算後回路線。
   - 解謎（#pzOv 全螢幕畫布）：`pzBeam` 鏡面反射光束（倒推路徑產生、保證有解）、`pzRings` 三環連動轉盤（從解答狀態隨機轉動產生）、`pzPush` 推石壓法陣（倒拉產生）。
   - Boss：`duelStart({d:{id:king,...,tier:"擬王種"},ruin:id})`；duEnd 包裝：不佔用每日魔王 5 勝獎勵，首次通關（$、碎片 +1、稱號）、每日討伐（碎片 +0.5、星之砂），`G.ow.kq++`，按鈕改回遺跡。
+
+## v171
+- `layer_fx2.js`（接在 layer_ruins 後）：招式特效。
+  - 魔王對決：包裝 d3Sync，新 burst／slash／beam 加屬性招牌特效 `fx2Sig`：火焰龍捲、水花皇冠＋漣漪、連續落雷、葉片旋風、冰／岩／地／鋼地刺（ConeGeometry 竄出沉下，`fx2Spikes`）、幽靈惡龍毒超能螺旋漩渦（`fx2Vortex`）、妖精星屑、格鬥衝擊波；刀光加白色核心殘影＋火花線；終極技 DOM 速度線閃光 `.fx2Ult`。動畫物件在 `FX2.L` 每幀更新。
+  - 3D 競技場：包裝 a3Hit 記錄 `AFX`，a3Render 後在 2D 畫布疊白閃、衝擊波環、放射火花、屬性形狀粒子、電屬性閃電。
+  - 橫向對戰：battle 外層比對血量（`SVX`），在 .svS 注入 `.svX` 爆發（白閃、雙環、放射光線、16 顆屬性粒子、電屬性 SVG 閃電、物理招十字刀光），大傷害／暴擊加全畫面 `.svFl`。
+- layer_sv.js：舞台不再限定 wild/trainer（raid 除外），劇情等對戰也是橫向。
