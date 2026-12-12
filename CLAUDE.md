@@ -255,3 +255,9 @@
   - 測試：`python3 tests/vfx.py [sv,duel,a3] [截圖資料夾]`：12 打法 × 18 屬性在三種模式各出招，檢查錯誤與特效生成（需要 /tmp/cdn/three：`npm pack three@0.147.0`）。注意：測試若讓怪物大量死亡重生，模型載入失敗會讓 draco WASM 記憶體用完（與特效無關，測試已改用不死怪）。
 - **大世界鏡頭 B1** `layer_cam.js`：o3Cam 跟隨點平滑延遲；移動時自動慢慢轉到背後（橫走最多約 0.6 rad/s，手動轉鏡頭後 1.4 秒不介入，往鏡頭方向走不轉）；🎯／L 鎖定最近野生寶可夢（準星、鏡頭朝向目標、O3.tg 同步）；💨（按住）／Shift 衝刺 ×1.7（騎乘 ×1.35），體力 100、用完要回到 30 才能再衝，角色旁原神風體力環；🎥 鏡頭設定（`G.ow.cam.auto/sm`，0＝關）。按鈕 #camUi 在右側 29% 高度。
 - 尚未實機看過：特效亮度／大小、鏡頭轉速可能要依手感調整。incoming/vfx/ 素材包還沒放，目前全部是 Blender 程序化零件。
+
+## v176
+- `layer_vfxq.js`（接在 layer_vfx 後）：GPU 粒子引擎，設計參考使用者下載的 three.quarks（MIT；**只參考程式設計**：quarks 0.18 需要 three r182+，遊戲是 r147 不能直接用；範例貼圖 `cfxr *` 是 Unity 商店 Cartoon FX、其他無來源，依決策記錄不使用）。
+  - 每個 three 引擎兩批 `THREE.Points`（加法／一般混合，各 1400 顆），自訂 shader：灰階貼圖集依顏色上色、旋轉、依速度拉長（火花）。2D（橫向對戰）用 drawImage。
+  - 行為：發射形狀 point/sphere/hemi/cone/ring/disc（`inv` 往內吸）、隨壽命變色／變大小、淡入淡出、重力、阻力、亂流、自轉、逐格動畫、子發射器 `sub`（碎片拖煙）。API：`vqBurst(E,o)`、`vqEmit(E,dur,rate,f,o)`。
+  - 配方：`vqBoom` 分層爆炸（閃光→火球→拉長火花→上捲煙→擴散煙環→餘燼→大招碎片拖煙，參考 quarks 的 Unity 匯出爆炸 ps.json／subEmitter2.json 的分層）、`vqTypeFx` 18 屬性附加層、`vqCharge` 集氣、`vqTrail` 拖尾。包裝 vxImpact／vxCast／vxFly／vxBeam／vxUlt／vxSig，三種戰鬥自動套用。
