@@ -1,11 +1,12 @@
 // ===== v162：Blender 野外對戰場景、飛行高度（浮島要飛高才能降落）、神域巨像進度系統 =====
 // ---------- 1. 橫向對戰：Blender 3D 場景（bio/<kind>.webp），夜晚用濾鏡 ----------
+const BIOL={};function bioOk(k){const v=BIOL[k];if(v===1)return true;if(v===undefined){BIOL[k]=0;const i=new Image();i.onload=()=>{BIOL[k]=1;try{if(S=="battle"&&B&&B.sv)draw()}catch(e){}};i.onerror=()=>{BIOL[k]=-1};i.src=BIOB+k+".webp"}return false}
 const BIOK=["grass","autumn","desert","snow","volcano","swamp","sakura","crystal","beach"],BIOB=location.pathname.replace(/[^/]*$/,"")+"bio/";
 {const st=document.createElement("style");st.textContent=`.svS .b3d{position:absolute;inset:0;background:center/cover no-repeat;z-index:0}
 .svS.has3d>div[style*="pixelated"]{display:none}
 .svS.has3d>div[style*="z-index:5"]{display:none}
 .svS.has3d .spr img.px{filter:drop-shadow(0 4px 2px rgba(0,0,0,.35)) drop-shadow(0 0 1px rgba(0,0,0,.6))}`;document.head.appendChild(st)}
-{const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||B.cz||h.indexOf("svS")<0)return h;try{const k=BIOK[B.svb||0]||"grass",n=(OW.dk||0)>.08;let i=h.indexOf('<div class="svS');if(i<0)i=h.indexOf("<div class=svS");if(i<0)return h;const j=h.indexOf(">",i);
+{const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||B.cz||h.indexOf("svS")<0)return h;try{const k=BIOK[B.svb||0]||"grass",n=(OW.dk||0)>.08;if(!bioOk(k))return h;let i=h.indexOf('<div class="svS');if(i<0)i=h.indexOf("<div class=svS");if(i<0)return h;const j=h.indexOf(">",i);
   const open=h.slice(i,j).replace("svS","svS has3d");return h.slice(0,i)+open+`><div class=b3d style="background-image:url(${BIOB}${k}.webp);${n?"filter:brightness(.6) saturate(.75)":""}"></div>${n?`<div class=b3d style="background:linear-gradient(rgba(10,20,70,.45),rgba(10,20,60,.25));mix-blend-mode:multiply"></div>`:""}`+h.slice(j+1)}catch(e){return h}}}
 // ---------- 2. 飛行高度 ----------
 O3.alt=0;let altV=0;

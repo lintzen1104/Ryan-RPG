@@ -89,7 +89,7 @@ function svSprite(m,cls,pos,fx,back){const anim=!m.fm&&m.id<=1009&&navigator.onL
     ${dmF}${dmM}${crit}<div class=lg>${lg}</div>
     </div>`;
    return`<div class="svw full">${stage}<div class=svP>${h.slice(i)}</div></div>`}catch(e){console.error(e);return h}}}
-{const _s=start;start=function(k,f,meta){const w=(k=="wild"||k=="trainer")&&S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0);let bio=0;try{bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};const r=_s.apply(this,arguments);if(w&&B&&S=="battle"){B.sv=1;B.svb=bio;draw()}return r}}
+{const _s=start;start=function(k,f,meta){const w=(S=="world"?(k=="wild"||k=="trainer"):k!="raid")&&SV.on()&&G.team.some(u=>G.mons[u].hp>0);let bio=0;try{if(OW&&OW.px!=null)bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};const r=_s.apply(this,arguments);if(w&&B&&S=="battle"){B.sv=1;B.svb=bio;draw()}return r}}
 // v148：所有野生遭遇（碰撞、警戒追擊、派出寶可夢、⚔️）都改走橫向對戰；訓練家維持即時戰
 {const _fs=fbStart;fbStart=function(w){try{if(SV.on()&&S=="world"&&w&&!w.tr&&!O3.fb&&OW.W.includes(w)&&G.team.some(u=>G.mons[u].hp>0)){stm();if(G.sta<1){owMsg("⚡體力不足，野生寶可夢不想理你（每10分鐘恢復1點）");OW.cd=5;return}
    const i=OW.W.indexOf(w);OW.W.splice(i,1);STX={ow:1};start("wild",[w.f],"");if(B){B.svw={king:!!w.king,f:w.f};if(w.king)B.log.push("👑 擬王種！血量是一般的 10 倍，打贏可得祈願碎片 +0.5");try{if(AR[w.a]&&AR[w.a][2])B.hid=1}catch(e){}draw()}return}}catch(e){console.error(e)}return _fs.apply(this,arguments)}}

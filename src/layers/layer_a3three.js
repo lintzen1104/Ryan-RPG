@@ -3,9 +3,9 @@
 const AT={on:0,R:null};
 // 五個區域 → 地城主題（青草原＝苔蘚遺跡、礫石岩場＝燭光大廳、蒼藍海岸＝雨中石城、幽暗沼澤＝紫晶地窖、熔岩火山＝熔爐）
 const AT_KIT=[
- {n:"ruins",st:[[104,112,96],[78,86,74]],mort:[38,42,36],wall:[96,104,92],fog:0x9fb7a8,fd:.012,hemi:[0xcfe8ff,0x4a5a3a,1.25],sun:[0xfff0d0,2.1],sky:[0x9cc6e8,0xd8eadc],accent:0x7adf8a},
+ {n:"ruins",st:[[100,110,94],[74,84,72]],mort:[34,40,34],wall:[92,100,88],fog:0x26302c,fd:.02,hemi:[0xa8c4d8,0x26301e,.85],sun:[0xffe2b8,2.2],sky:[0x121a22,0x34443e],accent:0x7adf8a,candles:1},
  {n:"hall",st:[[132,104,82],[104,80,64]],mort:[48,36,30],wall:[120,86,66],fog:0x3a2418,fd:.011,hemi:[0xffd8b0,0x3a2418,1.05],sun:[0xffc890,1.7],sky:[0x2a1810,0x6a4030],accent:0xffb060,candles:1},
- {n:"rain",st:[[86,100,136],[66,78,112]],mort:[30,36,54],wall:[76,88,124],fog:0x2c3a5c,fd:.02,hemi:[0x9ab8ff,0x1a2238,1.15],sun:[0xc8d8ff,1.3],sky:[0x141c34,0x3a4a70],accent:0x8ac8ff,rain:1},
+ {n:"rain",st:[[86,100,136],[66,78,112]],mort:[30,36,54],wall:[76,88,124],fog:0x1c2640,fd:.024,hemi:[0x9ab8ff,0x1a2238,.95],sun:[0xc8d8ff,1.3],sky:[0x141c34,0x3a4a70],accent:0x8ac8ff,rain:1},
  {n:"crypt",st:[[82,70,104],[62,52,82]],mort:[28,22,40],wall:[74,62,98],fog:0x241a3a,fd:.022,hemi:[0xb8a0ff,0x1a1028,1.0],sun:[0xc8b0ff,1.2],sky:[0x0e0a1c,0x3a2a5a],accent:0xc89aff,candles:1},
  {n:"forge",st:[[96,64,58],[70,46,44]],mort:[30,16,14],wall:[86,56,50],fog:0x3a120c,fd:.02,hemi:[0xffa080,0x2a0a06,1.0],sun:[0xff9a60,1.6],sky:[0x1a0604,0x6a2010],accent:0xff7a3a,lava:1,candles:1}];
 function atKit(r){const Z=a3Zone(r);if(Z.rift){const k=Object.assign({},AT_KIT[3]);const c=new THREE.Color(TC[Z.t]||"#a8f");k.accent=c.getHex();k.fog=c.clone().multiplyScalar(.18).getHex();return k}return AT_KIT[r.zi%AT_KIT.length]}

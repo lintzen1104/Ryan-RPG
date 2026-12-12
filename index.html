@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=168;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=169;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -5946,7 +5946,7 @@ owDoll=function(ci,oe,oa,H){const c=OWCS[ci];return c&&c[4]&&OWIMG[c[4]]?`<img s
 // ---------- 擬王種 ----------
 {const _mh=mh;mh=function(m){const v=_mh.apply(this,arguments);return m&&m.hb?Math.round(v*m.hb):v}}
 {const _d=owDmg;owDmg=function(a,b,mv){let r=_d.apply(this,arguments);if(a&&a.m&&a.m.kd&&r>0)r=Math.round(r*a.m.kd);return r}}
-{const _s=owSpawn;owSpawn=function(){const n=OW.W.length;_s.apply(this,arguments);if(OW.W.length>n&&!OW.W.some(x=>x.king)&&Math.random()<.04){const w=OW.W[OW.W.length-1];if(w&&w.f&&!w.tr){w.king=1;w.f.hb=10;w.f.kd=3;w.f.hp=mh(w.f);owMsg(`👑 <b>擬王種</b>「${N[w.f.id-1]}」出現在附近！體型是一般的 5 倍、強度 10 倍，打贏可得祈願碎片 +${KING_FRAG}`)}}}}
+{const _s=owSpawn;owSpawn=function(){const n=OW.W.length;_s.apply(this,arguments);if(OW.W.length>n&&!OW.W.some(x=>x.king)&&Math.random()<(G.ow.kingW||0)){const w=OW.W[OW.W.length-1];if(w&&w.f&&!w.tr){w.king=1;w.f.hb=10;w.f.kd=3;w.f.hp=mh(w.f);owMsg(`👑 <b>擬王種</b>「${N[w.f.id-1]}」出現在附近！體型是一般的 5 倍、強度 10 倍，打贏可得祈願碎片 +${KING_FRAG}`)}}}}
 {const _w=fbWin;fbWin=function(b){const k=b&&b.w&&b.w.king;_w.apply(this,arguments);if(k){try{mig();G.ow.kq++;addFrag(KING_FRAG);owMsg(`👑 擊敗擬王種！🌟 祈願碎片 +${KING_FRAG}（累計 ${G.ow.wf.toFixed(1)}）`)}catch(e){console.error(e)}}}}
 
 // ---------- 地圖為主畫面＋選單 ----------
@@ -6441,7 +6441,7 @@ function svSprite(m,cls,pos,fx,back){const anim=!m.fm&&m.id<=1009&&navigator.onL
     ${dmF}${dmM}${crit}<div class=lg>${lg}</div>
     </div>`;
    return`<div class="svw full">${stage}<div class=svP>${h.slice(i)}</div></div>`}catch(e){console.error(e);return h}}}
-{const _s=start;start=function(k,f,meta){const w=(k=="wild"||k=="trainer")&&S=="world"&&SV.on()&&G.team.some(u=>G.mons[u].hp>0);let bio=0;try{bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};const r=_s.apply(this,arguments);if(w&&B&&S=="battle"){B.sv=1;B.svb=bio;draw()}return r}}
+{const _s=start;start=function(k,f,meta){const w=(S=="world"?(k=="wild"||k=="trainer"):k!="raid")&&SV.on()&&G.team.some(u=>G.mons[u].hp>0);let bio=0;try{if(OW&&OW.px!=null)bio=o3BioId(OW.px|0,OW.py|0)}catch(e){}svPrev={};const r=_s.apply(this,arguments);if(w&&B&&S=="battle"){B.sv=1;B.svb=bio;draw()}return r}}
 // v148：所有野生遭遇（碰撞、警戒追擊、派出寶可夢、⚔️）都改走橫向對戰；訓練家維持即時戰
 {const _fs=fbStart;fbStart=function(w){try{if(SV.on()&&S=="world"&&w&&!w.tr&&!O3.fb&&OW.W.includes(w)&&G.team.some(u=>G.mons[u].hp>0)){stm();if(G.sta<1){owMsg("⚡體力不足，野生寶可夢不想理你（每10分鐘恢復1點）");OW.cd=5;return}
    const i=OW.W.indexOf(w);OW.W.splice(i,1);STX={ow:1};start("wild",[w.f],"");if(B){B.svw={king:!!w.king,f:w.f};if(w.king)B.log.push("👑 擬王種！血量是一般的 10 倍，打贏可得祈願碎片 +0.5");try{if(AR[w.a]&&AR[w.a][2])B.hid=1}catch(e){}draw()}return}}catch(e){console.error(e)}return _fs.apply(this,arguments)}}
@@ -7471,7 +7471,7 @@ function d3Init(){const th=DU.boss.th||"dungeon",root=DU.root,cv=document.create
  // 粒子
  d3Parts();
  // 後製：bloom（手機上降解析度）
- try{const cp=new THREE.EffectComposer(R);cp.addPass(new THREE.RenderPass(scene,cam));const bl=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.45,.5,.88);cp.addPass(bl);D3.comp=cp;D3.bloom=bl}catch(e){}
+ try{const cp=new THREE.EffectComposer(R);cp.addPass(new THREE.RenderPass(scene,cam));const bl=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.38,.45,.9);cp.addPass(bl);D3.comp=cp;D3.bloom=bl}catch(e){}
  // 場景載入
  const L=new THREE.GLTFLoader();fetch(D3B+"arena_"+th+".json").then(r=>r.json()).then(meta=>{D3.meta=meta;const s=new THREE.Vector3(meta.sun[0],meta.sun[2],-meta.sun[1]).normalize();sun.position.copy(s.clone().multiplyScalar(-30));sun.target.position.set(0,0,0);rim.position.set(-s.x*-10,8,-s.z*-10);
   L.load(D3B+"arena_"+th+".glb",g=>{if(!D3||D3.th!=th)return;const tA=d3Tex(D3B+"arch_"+th+".webp",1),tF=d3Tex(D3B+"floor_"+th+".webp",1,1),tN=d3Tex(D3B+"floorn_"+th+".webp",0,1),tL=d3Tex(D3B+"lm_"+th+".webp",1);[tA,tL].forEach(t=>t.flipY=false);tF.flipY=tN.flipY=false;
@@ -7491,7 +7491,7 @@ function d3Glass(th){const P={dungeon:["#d8301a","#f0a020","#2050d0","#2a8a40","
 // 光柱、燭火、玫瑰窗光暈、灰塵
 function d3Props(meta){const sc=D3.scene,gl=d3GlowTex(),cc=new THREE.Color(...meta.candle),s=new THREE.Vector3(meta.sun[0],meta.sun[2],-meta.sun[1]).normalize();
  // 光柱：每扇窗沿著陽光方向拉出一個半透明體（加法混合、往地面漸淡）
- const shaftMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color(...meta.sunColor)},t:{value:0},k:{value:D3.th=="crimson"?.045:.05}},
+ const shaftMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color(...meta.sunColor)},t:{value:0},k:{value:D3.th=="crimson"?.028:.03}},
   vertexShader:"varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}",
   fragmentShader:"uniform vec3 c;uniform float t,k;varying vec2 vU;varying vec3 vW;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float e=smoothstep(0.,.25,vU.x)*smoothstep(1.,.75,vU.x);float l=smoothstep(0.,.12,vU.y)*mix(1.,.35,vU.y);float dust=.75+.5*n(vec2(vW.x*1.3+vW.z*.7,vW.y*1.6-t*.4));gl_FragColor=vec4(c*e*l*k*dust,1.);}"});D3.shaft=shaftMat;
  for(const w of meta.windows){if(w.side>0&&D3.th!="cosmic")continue;const top=new THREE.Vector3(w.x,w.z1-1.2,-w.y),bot=new THREE.Vector3(w.x,w.z0,-w.y),len=(w.z1-1.2)/Math.max(.2,-s.y)+.5,dir=s.clone().multiplyScalar(len);
@@ -7502,7 +7502,7 @@ function d3Props(meta){const sc=D3.scene,gl=d3GlowTex(),cc=new THREE.Color(...me
   g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));g.setIndex(I);const m=new THREE.Mesh(g,shaftMat);m.renderOrder=3;sc.add(m)}
  // 燭火：發光精靈＋小火焰
  const fm=new THREE.SpriteMaterial({map:gl,color:cc,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}),fm2=new THREE.SpriteMaterial({map:gl,color:new THREE.Color(1,.95,.8),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true});
- D3.flames=[];meta.flames.forEach((f,i)=>{const a=new THREE.Sprite(fm);a.position.set(f[0],f[2]+.05,-f[1]);a.scale.setScalar(.9);sc.add(a);const b=new THREE.Sprite(fm2);b.position.copy(a.position);b.scale.set(.12,.26,1);sc.add(b);D3.flames.push([a,b,Math.random()*9])});
+ D3.flames=[];meta.flames.forEach((f,i)=>{const a=new THREE.Sprite(fm);a.position.set(f[0],f[2]+.05,-f[1]);a.scale.setScalar(.5);sc.add(a);const b=new THREE.Sprite(fm2);b.position.copy(a.position);b.scale.set(.12,.26,1);sc.add(b);D3.flames.push([a,b,Math.random()*9])});
  // 幾盞會閃爍的燭光（實際照到角色）
  [[0,2.5,-14],[-6.9,2.6,-8*0],[6.9,2.6,0]].forEach(p=>{const l=new THREE.PointLight(cc,.9,9,2);l.position.set(...p);sc.add(l);D3.lit.push(l)});
  if(meta.rose){const r=new THREE.Sprite(new THREE.SpriteMaterial({map:gl,color:D3.th=="crimson"?0xff3030:D3.th=="cosmic"?0x9a6aff:0xffb060,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.28,fog:false}));r.position.set(0,meta.rose.z,-meta.rose.y+1.2);r.scale.setScalar(meta.rose.r*2.6);sc.add(r)}
@@ -7511,7 +7511,7 @@ function d3Props(meta){const sc=D3.scene,gl=d3GlowTex(),cc=new THREE.Color(...me
   for(let i=0;i<34;i++){const side=i%2?1:-1,y=R(-15,10),x=side*R(9.0,9.9),k=["crate","barrel","bones","broken","candles"][i%5];spots[k].push([x,y,R(.7,1.1),R(0,6.28)])}
   for(let i=0;i<8;i++)spots[i%2?"crate":"barrel"].push([R(-7,7),R(-15.6,-14.4),R(.8,1.1),R(0,6.28)]);
   for(const k in spots){const L=spots[k],im=new THREE.InstancedMesh(P[k],mt,L.length);L.forEach((q,i)=>im.setMatrixAt(i,atM(q[0],0,-q[1],0,q[3],0,q[2])));im.castShadow=true;im.receiveShadow=true;sc.add(im);
-   if(k=="candles")L.forEach(q=>{const a=new THREE.Sprite(fm);a.position.set(q[0],.95*q[2],-q[1]);a.scale.setScalar(1.3);sc.add(a);D3.flames.push([a,new THREE.Sprite(fm2),Math.random()*9])})}}}catch(e){console.error(e)}
+   if(k=="candles")L.forEach(q=>{const a=new THREE.Sprite(fm);a.position.set(q[0],.95*q[2],-q[1]);a.scale.setScalar(.75);sc.add(a);D3.flames.push([a,new THREE.Sprite(fm2),Math.random()*9])})}}}catch(e){console.error(e)}
  // 漂浮灰塵（光柱裡閃爍）
  const n=260,g=new THREE.BufferGeometry(),P=new Float32Array(n*3);for(let i=0;i<n;i++){P[i*3]=(Math.random()-.5)*20;P[i*3+1]=Math.random()*9;P[i*3+2]=(Math.random()-.5)*30}g.setAttribute("position",new THREE.BufferAttribute(P,3));
  D3.dust=new THREE.Points(g,new THREE.PointsMaterial({size:.06,map:gl,color:D3.th=="cosmic"?0xc8b0ff:0xffe0b0,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(D3.dust)}
@@ -7597,7 +7597,7 @@ function d3ActorStep(A,o,dt,t,isB,face){if(!A||!A.ready)return;const st=isB?DU.b
  if(isB&&DU.b.ph==2&&Math.random()<.35)d3Emit(o.x+(Math.random()-.5)*2,o.y+(Math.random()-.5)*2,.2,DU.boss.col||"#f44",{sp:.4,up:2.5,g:-1.2,k:2,s:1.1,L:.9})}
 // ---------- 鏡頭：鎖定魔王的第三人稱 ----------
 function d3Cam(dt,t){const p=DU.p,b=DU.b,cam=D3.cam;let dx=p.x-b.x,dy=p.y-b.y,L=Math.hypot(dx,dy);if(L<.6){dx=D3.bx||0;dy=D3.by||-1;L=1}D3.bx=dx/L;D3.by=dy/L;
- const port=D3.h>D3.w,dist=port?8.2:6.6,hh=port?6.2:3.8,side=port?1.9:1.6,cx=p.x+dx/L*dist+dy/L*side,cy=p.y+dy/L*dist-dx/L*side;let X=Math.max(-9.6,Math.min(9.6,cx)),Y=Math.max(-15.6,Math.min(15.6,cy));
+ const port=D3.h>D3.w,dist=port?9.4:8.8,hh=port?7:5.4,side=port?1.6:1.4,cx=p.x+dx/L*dist+dy/L*side,cy=p.y+dy/L*dist-dx/L*side;let X=Math.max(-9.6,Math.min(9.6,cx)),Y=Math.max(-15.6,Math.min(15.6,cy));
  const tp=new THREE.Vector3(X,hh,-Y),tt=new THREE.Vector3(p.x+(b.x-p.x)*.42,1.5+(DU.boss.size||4)*.12,-(p.y+(b.y-p.y)*.42)),k=1-Math.exp(-dt*(DU.dark>0?3:5.5));
  D3.cp.lerp(tp,k);D3.ct.lerp(tt,k);cam.position.copy(D3.cp);if(DU.shake>0){const s=DU.shake*.35;cam.position.x+=(Math.random()-.5)*s;cam.position.y+=(Math.random()-.5)*s;cam.position.z+=(Math.random()-.5)*s}
  // 終極技時鏡頭拉近
@@ -7787,12 +7787,13 @@ setInterval(()=>{try{if(!G||!G.ow||G.ow.g3m||!G.team||!G.team.length)return;cons
 
 // ===== v162：Blender 野外對戰場景、飛行高度（浮島要飛高才能降落）、神域巨像進度系統 =====
 // ---------- 1. 橫向對戰：Blender 3D 場景（bio/<kind>.webp），夜晚用濾鏡 ----------
+const BIOL={};function bioOk(k){const v=BIOL[k];if(v===1)return true;if(v===undefined){BIOL[k]=0;const i=new Image();i.onload=()=>{BIOL[k]=1;try{if(S=="battle"&&B&&B.sv)draw()}catch(e){}};i.onerror=()=>{BIOL[k]=-1};i.src=BIOB+k+".webp"}return false}
 const BIOK=["grass","autumn","desert","snow","volcano","swamp","sakura","crystal","beach"],BIOB=location.pathname.replace(/[^/]*$/,"")+"bio/";
 {const st=document.createElement("style");st.textContent=`.svS .b3d{position:absolute;inset:0;background:center/cover no-repeat;z-index:0}
 .svS.has3d>div[style*="pixelated"]{display:none}
 .svS.has3d>div[style*="z-index:5"]{display:none}
 .svS.has3d .spr img.px{filter:drop-shadow(0 4px 2px rgba(0,0,0,.35)) drop-shadow(0 0 1px rgba(0,0,0,.6))}`;document.head.appendChild(st)}
-{const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||B.cz||h.indexOf("svS")<0)return h;try{const k=BIOK[B.svb||0]||"grass",n=(OW.dk||0)>.08;let i=h.indexOf('<div class="svS');if(i<0)i=h.indexOf("<div class=svS");if(i<0)return h;const j=h.indexOf(">",i);
+{const _b=battle;battle=function(){const h=_b.apply(this,arguments);if(!B||!B.sv||B.cz||h.indexOf("svS")<0)return h;try{const k=BIOK[B.svb||0]||"grass",n=(OW.dk||0)>.08;if(!bioOk(k))return h;let i=h.indexOf('<div class="svS');if(i<0)i=h.indexOf("<div class=svS");if(i<0)return h;const j=h.indexOf(">",i);
   const open=h.slice(i,j).replace("svS","svS has3d");return h.slice(0,i)+open+`><div class=b3d style="background-image:url(${BIOB}${k}.webp);${n?"filter:brightness(.6) saturate(.75)":""}"></div>${n?`<div class=b3d style="background:linear-gradient(rgba(10,20,70,.45),rgba(10,20,60,.25));mix-blend-mode:multiply"></div>`:""}`+h.slice(j+1)}catch(e){return h}}}
 // ---------- 2. 飛行高度 ----------
 O3.alt=0;let altV=0;
@@ -7883,9 +7884,9 @@ try{CZ.forEach(z=>{z.img=CZ_BASE+z.k+"_c.webp";const f=FM[z.fm-1];if(f&&f.cz==z.
 const AT={on:0,R:null};
 // 五個區域 → 地城主題（青草原＝苔蘚遺跡、礫石岩場＝燭光大廳、蒼藍海岸＝雨中石城、幽暗沼澤＝紫晶地窖、熔岩火山＝熔爐）
 const AT_KIT=[
- {n:"ruins",st:[[104,112,96],[78,86,74]],mort:[38,42,36],wall:[96,104,92],fog:0x9fb7a8,fd:.012,hemi:[0xcfe8ff,0x4a5a3a,1.25],sun:[0xfff0d0,2.1],sky:[0x9cc6e8,0xd8eadc],accent:0x7adf8a},
+ {n:"ruins",st:[[100,110,94],[74,84,72]],mort:[34,40,34],wall:[92,100,88],fog:0x26302c,fd:.02,hemi:[0xa8c4d8,0x26301e,.85],sun:[0xffe2b8,2.2],sky:[0x121a22,0x34443e],accent:0x7adf8a,candles:1},
  {n:"hall",st:[[132,104,82],[104,80,64]],mort:[48,36,30],wall:[120,86,66],fog:0x3a2418,fd:.011,hemi:[0xffd8b0,0x3a2418,1.05],sun:[0xffc890,1.7],sky:[0x2a1810,0x6a4030],accent:0xffb060,candles:1},
- {n:"rain",st:[[86,100,136],[66,78,112]],mort:[30,36,54],wall:[76,88,124],fog:0x2c3a5c,fd:.02,hemi:[0x9ab8ff,0x1a2238,1.15],sun:[0xc8d8ff,1.3],sky:[0x141c34,0x3a4a70],accent:0x8ac8ff,rain:1},
+ {n:"rain",st:[[86,100,136],[66,78,112]],mort:[30,36,54],wall:[76,88,124],fog:0x1c2640,fd:.024,hemi:[0x9ab8ff,0x1a2238,.95],sun:[0xc8d8ff,1.3],sky:[0x141c34,0x3a4a70],accent:0x8ac8ff,rain:1},
  {n:"crypt",st:[[82,70,104],[62,52,82]],mort:[28,22,40],wall:[74,62,98],fog:0x241a3a,fd:.022,hemi:[0xb8a0ff,0x1a1028,1.0],sun:[0xc8b0ff,1.2],sky:[0x0e0a1c,0x3a2a5a],accent:0xc89aff,candles:1},
  {n:"forge",st:[[96,64,58],[70,46,44]],mort:[30,16,14],wall:[86,56,50],fog:0x3a120c,fd:.02,hemi:[0xffa080,0x2a0a06,1.0],sun:[0xff9a60,1.6],sky:[0x1a0604,0x6a2010],accent:0xff7a3a,lava:1,candles:1}];
 function atKit(r){const Z=a3Zone(r);if(Z.rift){const k=Object.assign({},AT_KIT[3]);const c=new THREE.Color(TC[Z.t]||"#a8f");k.accent=c.getHex();k.fog=c.clone().multiplyScalar(.18).getHex();return k}return AT_KIT[r.zi%AT_KIT.length]}
@@ -8256,7 +8257,8 @@ function pbAmb(c,dt,t,night){const W=O3W,px=OW.px,py=OW.py,s=O3.sun;
  const n=night>.3?34:22;while(PB_MO.length<n)PB_MO.push({x:px+(Math.random()-.5)*16,z:py+(Math.random()-.5)*16,h:.3+Math.random()*2.2,p:Math.random()*6.28,v:.2+Math.random()*.3});if(PB_MO.length>n)PB_MO.length=n;
  const fd=night>.3;c.save();c.globalCompositeOperation="lighter";for(const m of PB_MO){m.p+=dt*m.v*2;m.x+=Math.sin(m.p)*dt*.25;m.z+=Math.cos(m.p*.7)*dt*.25;m.h+=Math.sin(m.p*1.3)*dt*.15;if(Math.hypot(m.x-px,m.z-py)>9){m.x=px+(Math.random()-.5)*16;m.z=py+(Math.random()-.5)*16}
   const o=o3P(m.x,o3G(m.x,m.z)+m.h,m.z,{});if(o.z<0||o.z>O3.fe)continue;const bl=fd?.5+.5*Math.sin(t*3+m.p*3):.8,r=Math.min(fd?3:2.2,Math.max(1.2,(fd?.06:.035)*o.k));
-  const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,r*4);g.addColorStop(0,fd?`rgba(210,255,120,${.9*bl})`:`rgba(255,250,210,${.5*bl})`);g.addColorStop(1,"rgba(210,255,120,0)");c.fillStyle=g;c.fillRect(o.x-r*4,o.y-r*4,r*8,r*8)}c.restore()}
+  c.globalAlpha=fd?.9*bl:.5*bl;c.drawImage(pbDot(fd),o.x-r*4,o.y-r*4,r*8,r*8)}c.globalAlpha=1;c.restore()}
+const PB_DOT=[];function pbDot(fd){const i=fd?1:0;if(PB_DOT[i])return PB_DOT[i];const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,fd?"rgb(210,255,120)":"rgb(255,250,210)");g.addColorStop(.3,fd?"rgba(210,255,120,.5)":"rgba(255,250,210,.4)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,32,32);return PB_DOT[i]=c}
 
 // ===== 全介面質感：按鈕光澤／按壓回饋、卡片層次、頁面淡入；橫向對戰光影 =====
 (function(){const st=document.createElement("style");st.textContent=`
@@ -8272,6 +8274,104 @@ button:disabled{filter:grayscale(.6)}
 // 草原裝飾石：原本兩個灰色橢圓（遠看像月牙），改用 Blender 岩石立牌
 {const _d=o3Decor;o3Decor=function(c,a,t,night,fog){try{const tx=a&1023,ty=a>>10,b=o3BioId(tx,ty);if(b==0||b==4){const n="rock"+(owh(tx,ty,44)>.5?1:0);if(wpImg(n)){const x=tx+.5+(owh(tx,ty,42)-.5)*.7,z=ty+.5+(owh(tx,ty,43)-.5)*.7,sz=.8+owh(tx,ty,44)*.6;o3Shadow(c,x,z,.4*sz,.22);
   if(wpDraw(c,n,x,z,.55*sz,t,Math.max(night,b==4?.5:0),fog,0))return}}}catch(e){}return _d.apply(this,arguments)}}
+// 3D 競技場：電影感暗角＋上下壓暗（插在 3D 畫布和 2D HUD 畫布之間，HUD 不受影響）
+{const _i=atInit;atInit=function(){const r=_i.apply(this,arguments);try{if(AT.cv&&!AT.vg){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 110% 85% at 50% 48%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.28))";AT.cv.after(d);AT.vg=d}}catch(e){}return r}}
+{const _k=atKill;atKill=function(){try{if(AT.vg){AT.vg.remove();AT.vg=null}}catch(e){}return _k.apply(this,arguments)}}
+
+// ===== v169 程序化骨架動畫：沒有可用動作片段的 3D 寶可夢（約 85% 的模型）不再僵直／T 字 =====
+// 依骨頭名稱（LArm/RArm/LForeArm/Spine/Head/Tail1…/LThigh…，去掉 _數字 後綴）在「世界座標」做旋轉，所以不受各模型骨頭本地軸向不同影響。
+// 功能：T 字手臂放下、待機呼吸、頭部張望、尾巴擺動、走路擺手擺腿、攻擊揮擊＋前傾、受擊後仰。
+// 使用：d3Fit 之後若沒有 mixer → A.rig=rgSetup(q)；每幀 rgStep(A.rig,dt,{mv,atk,hurt})。
+const RG_N=["LArm","RArm","LForeArm","RForeArm","LShoulder","RShoulder","LThigh","RThigh","LLeg","RLeg","Spine","Spine1","Spine2","Waist","Hips","Neck","Neck1","Head","Jaw","Tail1","Tail2","Tail3","Tail4","Tail5","Tail6","LEar1","REar1"],RG_L=[];
+function rgV(x,y,z){return new THREE.Vector3(x,y,z)}
+function rgSetup(o){if(typeof THREE=="undefined")return null;const bones=new Set();o.traverse(n=>{if(n.isSkinnedMesh)n.skeleton.bones.forEach(b=>bones.add(b))});if(!bones.size)return null;
+ const B={};for(const b of bones){const k=(b.name||"").replace(/_\d+$/,"");if(RG_N.includes(k)&&!B[k])B[k]=b}
+ if(!B.Head&&!B.Spine&&!B.Spine1&&!B.LArm&&!B.Tail1)return null;
+ const used=Object.values(B),base=new Map(used.map(b=>[b,b.quaternion.clone()]));o.updateMatrixWorld(true);
+ const Q=o.getWorldQuaternion(new THREE.Quaternion()),up=rgV(0,1,0).applyQuaternion(Q),fwd=rgV(0,0,1).applyQuaternion(Q);
+ const R={o,B,base,arms:{},t:Math.random()*10,ph:0,st:{},alive:1};
+ for(const s of["L","R"]){const a=B[s+"Arm"],f=B[s+"ForeArm"];if(!a||!f)continue;const pa=a.getWorldPosition(rgV()),pf=f.getWorldPosition(rgV()),d=pf.sub(pa).normalize();
+  // 側向（去掉上與前的分量）
+  const side=d.clone().sub(up.clone().multiplyScalar(d.dot(up))).sub(fwd.clone().multiplyScalar(d.dot(fwd)));const sl=side.length();
+  // 世界轉回角色空間存起來，之後依當下朝向還原
+  const qi=Q.clone().invert();R.arms[s]={a,f,low:Math.abs(d.dot(up))<.5&&sl>.5,side:sl>.01?side.normalize().applyQuaternion(qi):rgV(s=="L"?1:-1,0,0)}}
+ RG_L.push(R);if(RG_L.length>24)RG_L.shift().alive=0;return R}
+const RG_T={q:null,q2:null,v:null};
+function rgRotW(b,axis,ang){if(!b||!ang)return;const P=b.parent.getWorldQuaternion(RG_T.q||(RG_T.q=new THREE.Quaternion())).invert(),a=(RG_T.v||(RG_T.v=rgV())).copy(axis).applyQuaternion(P).normalize();b.quaternion.premultiply((RG_T.q2||(RG_T.q2=new THREE.Quaternion())).setFromAxisAngle(a,ang));b.updateMatrixWorld(true)}
+function rgAim(b,c,tgt,w){if(!b||!c||w<=0)return;const pb=b.getWorldPosition(rgV()),pc=c.getWorldPosition(rgV()),d=pc.sub(pb).normalize(),q=new THREE.Quaternion().setFromUnitVectors(d,tgt.clone().normalize());if(w<1)q.slerp(new THREE.Quaternion(),1-w);
+ const P=b.parent.getWorldQuaternion(new THREE.Quaternion()),Pi=P.clone().invert();b.quaternion.premultiply(Pi.multiply(q).multiply(P));b.updateMatrixWorld(true)}
+function rgStep(R,dt,st){if(R)R.last=performance.now();return rgStep0(R,dt,st)}
+function rgStep0(R,dt,st){if(!R||!R.o)return;st=st||{};R.t+=dt;const t=R.t,B=R.B;for(const[b,q]of R.base)b.quaternion.copy(q);R.o.updateMatrixWorld(true);
+ const Q=R.o.getWorldQuaternion(new THREE.Quaternion()),up=rgV(0,1,0).applyQuaternion(Q),fwd=rgV(0,0,1).applyQuaternion(Q),lat=up.clone().cross(fwd).normalize();
+ const mv=st.mv?1:0;R.mvw=(R.mvw||0)+(mv-(R.mvw||0))*Math.min(1,dt*8);const m=R.mvw;R.ph+=dt*(5+4*m);const atk=Math.max(0,Math.min(1,st.atk||0)),hurt=Math.max(0,Math.min(1,st.hurt||0)),ko=st.ko?1:0;
+ const br=Math.sin(t*2.1)*.035;
+ // 身體：呼吸、移動前傾、攻擊前撲、受擊後仰
+ const sp=B.Spine1||B.Spine||B.Waist;rgRotW(sp,lat,br+m*.1+atk*.32-hurt*.42-ko*.5);if(B.Spine2)rgRotW(B.Spine2,lat,br*.6);
+ rgRotW(sp,up,Math.sin(t*.9)*.04+atk*.25*(st.side||1));
+ // 頭：張望＋點頭；攻擊時盯前方
+ const hd=B.Head||B.Neck;rgRotW(hd,up,Math.sin(t*.55)*.22*(1-atk)*(1-m*.6));rgRotW(hd,lat,Math.sin(t*1.7)*.05+atk*.12-hurt*.2);
+ // 尾巴：波浪
+ for(let i=1;i<=6;i++){const b=B["Tail"+i];if(!b)break;rgRotW(b,up,Math.sin(t*2.4-i*.7)*(.1+m*.08+atk*.1));rgRotW(b,lat,Math.sin(t*1.6-i*.5)*.04)}
+ // 耳朵
+ for(const s of["L","R"])rgRotW(B[s+"Ear1"],fwd,Math.sin(t*3+(s=="L"?0:1.3))*.06*(Math.sin(t*.7)>.6?1:.2));
+ // 手臂
+ for(const s of["L","R"]){const A=R.arms[s];if(!A)continue;const side=A.side.clone().applyQuaternion(Q),sw=Math.sin(R.ph+(s=="L"?0:Math.PI))*.55*m+Math.sin(t*1.5+(s=="L"?0:1))*.05,hit=s=="R"?atk:atk*.45;
+  if(A.low){const tg=side.clone().multiplyScalar(.42).add(up.clone().multiplyScalar(-.88)).add(fwd.clone().multiplyScalar(.18+sw));rgAim(A.a,A.f,tg,1-hit*.0);if(hit>0)rgAim(A.a,A.f,fwd.clone().add(up.clone().multiplyScalar(.12)).add(side.clone().multiplyScalar(.25)),hit);rgRotW(A.f,lat,-.45*(1-hit))}
+  else{rgRotW(A.a,lat,-sw*.8-hit*1.1);rgRotW(A.f,lat,-hit*.4)}}
+ // 腿：走路擺動＋膝蓋彎曲
+ for(const s of["L","R"]){const th=B[s+"Thigh"],lg=B[s+"Leg"];if(!th)continue;const p=Math.sin(R.ph+(s=="L"?0:Math.PI));rgRotW(th,lat,-p*.5*m-hurt*.1);if(lg)rgRotW(lg,lat,Math.max(0,-Math.cos(R.ph+(s=="L"?0:Math.PI)))*.55*m)}
+ if(B.Jaw)rgRotW(B.Jaw,lat,(atk>.2?.25:0)+Math.max(0,Math.sin(t*.4))*.0)}
+// 接到 d3Fit：沒有動作片段 → 建立骨架
+// 材質：遊戲模型的貼圖是手繪底色，PBR 強光下高光會被色調映射洗成米白（噴火龍變奶油色）。統一非金屬＋壓低反照率
+function rgMat(q){q.traverse(n=>{if(!n.isMesh)return;(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{if(!m||m.userData.rgf||!m.isMeshStandardMaterial)return;m.userData.rgf=1;m.metalness=0;m.roughness=Math.max(.62,m.roughness);m.color.multiplyScalar(.74);m.needsUpdate=true})})}
+{const _f=d3Fit;d3Fit=function(A,q,an,h,tall){try{rgMat(q)}catch(e){}const r=_f.apply(this,arguments);try{if(A&&!A.mix)A.rig=rgSetup(q)}catch(e){console.error(e)}return r}}
+// 魔王對決
+{const _s=d3ActorStep;d3ActorStep=function(A,o,dt,t,isB,face){// 修正：玩家受擊閃白 p.flash 從來沒有遞減 → 第一次被打後整隻永遠泛白
+ try{if(!isB&&DU&&DU.p.flash>0)DU.p.flash=Math.max(0,DU.p.flash-dt)}catch(e){}const r=_s.apply(this,arguments);try{if(A&&A.rig&&DU){const st=isB?DU.b:DU.p;rgStep(A.rig,dt*(DU.hs>0?.1:1),{mv:isB?(Math.hypot(st.vx||0,st.vy||0)>.3||!!st.mv):(st.mv&&st.dash<=0),atk:(st.atkT||0)>0?Math.min(1,st.atkT/.18):(isB&&DU.b.tel?.35:0),hurt:isB?(DU.b.flash||0)*4:(st.hurt||0)*2,ko:isB&&DU.boss.hp<=0})}}catch(e){}return r}}
+// 3D 競技場
+{const _p=atPose;atPose=function(A,x,y,z,tx,tz,dt,t,st){const r=_p.apply(this,arguments);try{if(A&&A.rig)rgStep(A.rig,dt,{mv:st.mv,atk:st.atk?1:A.ra>0?A.ra:0,hurt:st.hurt||0});if(A){if(st.atk)A.ra=1;A.ra=Math.max(0,(A.ra||0)-dt*4)}}catch(e){}return r}}
+// 其他（3D 檢視器）：每幀更新仍在場景中的骨架
+(function rgLoop(){let lt=performance.now();const f=now=>{const dt=Math.min(.05,(now-lt)/1000);lt=now;for(const R of RG_L){if(!R.alive||R.ext)continue;let p=R.o,sc=0;while(p){if(p.isScene){sc=1;break}p=p.parent}if(!sc)continue;if(R.last&&now-R.last<40)continue;try{rgStep0(R,dt,R.st)}catch(e){R.alive=0}}requestAnimationFrame(f)};requestAnimationFrame(f)})();
+
+// ===== v169：戰鬥卡死保護／搖桿不再被重繪打斷／派出預覽重做／派出的寶可夢就是上場的那隻／全部對戰橫向化 =====
+// 1) win/lose 任何包裝層丟例外都會讓 B.menu 停在戰鬥中、沒有任何按鈕 → 外層 try/catch，保證進到結束畫面
+{const _w=win;win=function(){try{return _w.apply(this,arguments)}catch(e){console.error("win",e);try{if(B){B.menu="end";B.log&&B.log.push("戰鬥結束！");draw()}}catch(_){}}}}
+{const _l=lose;lose=function(){try{return _l.apply(this,arguments)}catch(e){console.error("lose",e);try{if(B){B.menu="end";draw()}}catch(_){}}}}
+{const _r=run;run=function(){try{return _r.apply(this,arguments)}catch(e){console.error("run",e);try{if(B){B.menu="end";draw()}}catch(_){}}}}
+// 2) 監看：卡在中繼狀態或沒有任何可按的按鈕太久 → 顯示「回到地圖」緊急鈕
+const V9={st:0};
+function v9Btns(){return[...document.querySelectorAll("#app button,.svw button")].filter(b=>!b.disabled&&b.offsetParent&&!b.closest("#btAux")&&!b.closest("#v9Esc")).length}
+function v9Esc(on){let e=document.getElementById("v9Esc");if(!on){if(e)e.remove();return}if(e)return;e=document.createElement("button");e.id="v9Esc";e.textContent="🗺️ 回到地圖";
+ e.style.cssText="position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9800;padding:10px 22px;border-radius:24px;border:1px solid #ffd27a;background:#1b2236;color:#fff;font-weight:900;font-size:15px";
+ e.onclick=()=>{try{if(B&&B.kind=="wild"&&B.menu!="end")B.log&&B.log.push("離開了戰鬥");}catch(_){}B=null;v9Esc(0);V9.st=0;try{go("world")}catch(_){location.reload()}};document.body.appendChild(e)}
+setInterval(()=>{try{if(S=="svx"){S="world";draw();return}
+ if(S=="battle"&&!B){go("world");return}
+ const busy=S=="battle"&&B&&!B.anim&&v9Btns()==0;V9.st=busy?V9.st+1:0;v9Esc(V9.st>=7);if(S!="battle")v9Esc(0)}catch(e){}},1000);
+// 3) 大世界畫面重繪（訊息、任務進度…）會重建 canvas 並把搖桿清掉 → 走路走到一半突然停下。保留按住中的搖桿／視角／拖曳狀態
+{const _s=o3Setup;o3Setup=function(){const k={js:O3.js,joy:O3.joy,cm:O3.cm,pl:O3.pl};const r=_s.apply(this,arguments);if(k.js){O3.js=k.js;O3.joy=k.joy}if(k.cm)O3.cm=k.cm;if(k.pl)O3.pl=k.pl;return r}}
+// 4) 拖曳派出：預覽改畫在 3D 場景裡（直拿時 HUD 被切成上下兩段，原本畫在 HUD 上的圈會錯位）
+{const _h=o3Hud;o3Hud=function(){const P=O3.pl;O3.pl=null;try{return _h.apply(this,arguments)}finally{O3.pl=P}}}
+const V9G=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.25,"rgba(255,255,255,.6)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return c})();
+{const _fx=o3Fx;o3Fx=function(c,dt,t){_fx.apply(this,arguments);try{const P=O3.pl;if(!P||!P.mv||!P.g)return;const g=P.g,gy=o3G(g.x,g.y),o={},m=o3CM();
+ // 地面光圈（兩圈旋轉虛線＋內圈）
+ c.save();c.lineCap="round";for(let ring=0;ring<2;ring++){const R=ring?1.25:.85,n=32;c.strokeStyle=ring?"rgba(255,226,122,.9)":"rgba(255,255,255,.75)";c.lineWidth=ring?2.2:1.4;c.setLineDash(ring?[6,5]:[]);c.lineDashOffset=-t*30*(ring?1:-1);c.beginPath();let f=1;for(let i=0;i<=n;i++){const a=i/n*6.283;o3P(g.x+Math.cos(a)*R,gy+.05,g.y+Math.sin(a)*R,o);if(o.z<0){f=1;continue}if(f){c.moveTo(o.x,o.y);f=0}else c.lineTo(o.x,o.y)}c.stroke()}c.setLineDash([]);
+ // 從玩家到落點的拋物線
+ c.strokeStyle="rgba(255,226,122,.55)";c.lineWidth=1.5;c.setLineDash([3,4]);c.beginPath();let f=1;for(let i=0;i<=16;i++){const s=i/16,x=OW.px+(g.x-OW.px)*s,z=OW.py+(g.y-OW.py)*s,y=o3G(x,z)+.5+Math.sin(s*Math.PI)*1.6;o3P(x,y,z,o);if(o.z<0)continue;if(f){c.moveTo(o.x,o.y);f=0}else c.lineTo(o.x,o.y)}c.stroke();c.setLineDash([]);
+ // 寶可夢預覽（半透明＋上下浮動）
+ o3P(g.x,gy+.05,g.y,o);if(o.z>0&&m){c.globalCompositeOperation="lighter";c.globalAlpha=.7;const r=1.4*o.k;c.drawImage(V9G,o.x-r,o.y-r*.45,r*2,r*.9);c.globalCompositeOperation="source-over";const im=owIm(m.id,m.s?1:0,m.fm);if(im&&im.complete&&im.naturalWidth){const h=1.5*o.k,w=h*im.naturalWidth/im.naturalHeight,bob=Math.sin(t*4)*.08*o.k;c.globalAlpha=.62;c.drawImage(im,o.x-w/2,o.y-h-bob,w,h)}c.globalAlpha=1;
+  const fs=Math.max(10,.3*o.k);c.font="900 "+fs+"px system-ui,sans-serif";c.textAlign="center";const tx="放開派出 "+nm(m),tw=c.measureText(tx).width+16,ty=o.y-1.75*o.k-10;c.fillStyle="rgba(12,16,28,.78)";c.beginPath();c.roundRect?c.roundRect(o.x-tw/2,ty-fs,tw,fs*1.6,fs*.8):c.rect(o.x-tw/2,ty-fs,tw,fs*1.6);c.fill();c.fillStyle="#ffe27a";c.fillText(tx,o.x,ty+fs*.25)}c.restore()}catch(e){}}}
+// 5) 上場的是你選中／派出的那隻（原本從隊伍隨機挑）
+{const _s=start;start=function(k,f,meta){const u=typeof O3!="undefined"?O3.cu:null,X=STX;const r=_s.apply(this,arguments);try{if(B&&S=="battle"&&!(X&&X.solo)&&u!=null&&G.team.includes(u)&&G.mons[u]&&G.mons[u].hp>0&&B.act!=u){B.act=u;svPrev={};draw()}}catch(e){}return r}}
+// 6) 橫向對戰角色：待機呼吸、敵方輕微晃動（3D 渲染圖）
+(function(){const st=document.createElement("style");st.textContent=`
+.svS .spr img{transform-origin:50% 100%;animation:v9br 2.6s ease-in-out infinite}
+.svS .spr.me img{animation-duration:2.2s;animation-delay:-.7s}
+@keyframes v9br{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.5%) scale(1.015,.985)}}
+.svS .spr:not(.me) img{animation-name:v9br2}
+@keyframes v9br2{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}30%{transform:translateY(-2%) rotate(-1deg) scale(1.01,.99)}70%{transform:translateY(-1%) rotate(1deg) scale(.995,1.01)}}`;document.head.appendChild(st)})();
+// 7) 環境粒子改用預先畫好的光點（每幀少建 30 個漸層）
+function pbAmb2(){}
+setTimeout(()=>{try{BIOK.forEach(bioOk)}catch(e){}},4000);
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

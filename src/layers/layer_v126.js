@@ -60,7 +60,7 @@ owDoll=function(ci,oe,oa,H){const c=OWCS[ci];return c&&c[4]&&OWIMG[c[4]]?`<img s
 // ---------- 擬王種 ----------
 {const _mh=mh;mh=function(m){const v=_mh.apply(this,arguments);return m&&m.hb?Math.round(v*m.hb):v}}
 {const _d=owDmg;owDmg=function(a,b,mv){let r=_d.apply(this,arguments);if(a&&a.m&&a.m.kd&&r>0)r=Math.round(r*a.m.kd);return r}}
-{const _s=owSpawn;owSpawn=function(){const n=OW.W.length;_s.apply(this,arguments);if(OW.W.length>n&&!OW.W.some(x=>x.king)&&Math.random()<.04){const w=OW.W[OW.W.length-1];if(w&&w.f&&!w.tr){w.king=1;w.f.hb=10;w.f.kd=3;w.f.hp=mh(w.f);owMsg(`👑 <b>擬王種</b>「${N[w.f.id-1]}」出現在附近！體型是一般的 5 倍、強度 10 倍，打贏可得祈願碎片 +${KING_FRAG}`)}}}}
+{const _s=owSpawn;owSpawn=function(){const n=OW.W.length;_s.apply(this,arguments);if(OW.W.length>n&&!OW.W.some(x=>x.king)&&Math.random()<(G.ow.kingW||0)){const w=OW.W[OW.W.length-1];if(w&&w.f&&!w.tr){w.king=1;w.f.hb=10;w.f.kd=3;w.f.hp=mh(w.f);owMsg(`👑 <b>擬王種</b>「${N[w.f.id-1]}」出現在附近！體型是一般的 5 倍、強度 10 倍，打贏可得祈願碎片 +${KING_FRAG}`)}}}}
 {const _w=fbWin;fbWin=function(b){const k=b&&b.w&&b.w.king;_w.apply(this,arguments);if(k){try{mig();G.ow.kq++;addFrag(KING_FRAG);owMsg(`👑 擊敗擬王種！🌟 祈願碎片 +${KING_FRAG}（累計 ${G.ow.wf.toFixed(1)}）`)}catch(e){console.error(e)}}}}
 
 // ---------- 地圖為主畫面＋選單 ----------

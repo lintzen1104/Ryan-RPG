@@ -108,7 +108,8 @@ function pbAmb(c,dt,t,night){const W=O3W,px=OW.px,py=OW.py,s=O3.sun;
  const n=night>.3?34:22;while(PB_MO.length<n)PB_MO.push({x:px+(Math.random()-.5)*16,z:py+(Math.random()-.5)*16,h:.3+Math.random()*2.2,p:Math.random()*6.28,v:.2+Math.random()*.3});if(PB_MO.length>n)PB_MO.length=n;
  const fd=night>.3;c.save();c.globalCompositeOperation="lighter";for(const m of PB_MO){m.p+=dt*m.v*2;m.x+=Math.sin(m.p)*dt*.25;m.z+=Math.cos(m.p*.7)*dt*.25;m.h+=Math.sin(m.p*1.3)*dt*.15;if(Math.hypot(m.x-px,m.z-py)>9){m.x=px+(Math.random()-.5)*16;m.z=py+(Math.random()-.5)*16}
   const o=o3P(m.x,o3G(m.x,m.z)+m.h,m.z,{});if(o.z<0||o.z>O3.fe)continue;const bl=fd?.5+.5*Math.sin(t*3+m.p*3):.8,r=Math.min(fd?3:2.2,Math.max(1.2,(fd?.06:.035)*o.k));
-  const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,r*4);g.addColorStop(0,fd?`rgba(210,255,120,${.9*bl})`:`rgba(255,250,210,${.5*bl})`);g.addColorStop(1,"rgba(210,255,120,0)");c.fillStyle=g;c.fillRect(o.x-r*4,o.y-r*4,r*8,r*8)}c.restore()}
+  c.globalAlpha=fd?.9*bl:.5*bl;c.drawImage(pbDot(fd),o.x-r*4,o.y-r*4,r*8,r*8)}c.globalAlpha=1;c.restore()}
+const PB_DOT=[];function pbDot(fd){const i=fd?1:0;if(PB_DOT[i])return PB_DOT[i];const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,fd?"rgb(210,255,120)":"rgb(255,250,210)");g.addColorStop(.3,fd?"rgba(210,255,120,.5)":"rgba(255,250,210,.4)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,32,32);return PB_DOT[i]=c}
 
 // ===== 全介面質感：按鈕光澤／按壓回饋、卡片層次、頁面淡入；橫向對戰光影 =====
 (function(){const st=document.createElement("style");st.textContent=`
@@ -124,3 +125,6 @@ button:disabled{filter:grayscale(.6)}
 // 草原裝飾石：原本兩個灰色橢圓（遠看像月牙），改用 Blender 岩石立牌
 {const _d=o3Decor;o3Decor=function(c,a,t,night,fog){try{const tx=a&1023,ty=a>>10,b=o3BioId(tx,ty);if(b==0||b==4){const n="rock"+(owh(tx,ty,44)>.5?1:0);if(wpImg(n)){const x=tx+.5+(owh(tx,ty,42)-.5)*.7,z=ty+.5+(owh(tx,ty,43)-.5)*.7,sz=.8+owh(tx,ty,44)*.6;o3Shadow(c,x,z,.4*sz,.22);
   if(wpDraw(c,n,x,z,.55*sz,t,Math.max(night,b==4?.5:0),fog,0))return}}}catch(e){}return _d.apply(this,arguments)}}
+// 3D 競技場：電影感暗角＋上下壓暗（插在 3D 畫布和 2D HUD 畫布之間，HUD 不受影響）
+{const _i=atInit;atInit=function(){const r=_i.apply(this,arguments);try{if(AT.cv&&!AT.vg){const d=document.createElement("div");d.style.cssText="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 110% 85% at 50% 48%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.28))";AT.cv.after(d);AT.vg=d}}catch(e){}return r}}
+{const _k=atKill;atKill=function(){try{if(AT.vg){AT.vg.remove();AT.vg=null}}catch(e){}return _k.apply(this,arguments)}}

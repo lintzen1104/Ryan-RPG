@@ -76,7 +76,7 @@ function d3Init(){const th=DU.boss.th||"dungeon",root=DU.root,cv=document.create
  // 粒子
  d3Parts();
  // 後製：bloom（手機上降解析度）
- try{const cp=new THREE.EffectComposer(R);cp.addPass(new THREE.RenderPass(scene,cam));const bl=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.45,.5,.88);cp.addPass(bl);D3.comp=cp;D3.bloom=bl}catch(e){}
+ try{const cp=new THREE.EffectComposer(R);cp.addPass(new THREE.RenderPass(scene,cam));const bl=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.38,.45,.9);cp.addPass(bl);D3.comp=cp;D3.bloom=bl}catch(e){}
  // 場景載入
  const L=new THREE.GLTFLoader();fetch(D3B+"arena_"+th+".json").then(r=>r.json()).then(meta=>{D3.meta=meta;const s=new THREE.Vector3(meta.sun[0],meta.sun[2],-meta.sun[1]).normalize();sun.position.copy(s.clone().multiplyScalar(-30));sun.target.position.set(0,0,0);rim.position.set(-s.x*-10,8,-s.z*-10);
   L.load(D3B+"arena_"+th+".glb",g=>{if(!D3||D3.th!=th)return;const tA=d3Tex(D3B+"arch_"+th+".webp",1),tF=d3Tex(D3B+"floor_"+th+".webp",1,1),tN=d3Tex(D3B+"floorn_"+th+".webp",0,1),tL=d3Tex(D3B+"lm_"+th+".webp",1);[tA,tL].forEach(t=>t.flipY=false);tF.flipY=tN.flipY=false;
@@ -96,7 +96,7 @@ function d3Glass(th){const P={dungeon:["#d8301a","#f0a020","#2050d0","#2a8a40","
 // 光柱、燭火、玫瑰窗光暈、灰塵
 function d3Props(meta){const sc=D3.scene,gl=d3GlowTex(),cc=new THREE.Color(...meta.candle),s=new THREE.Vector3(meta.sun[0],meta.sun[2],-meta.sun[1]).normalize();
  // 光柱：每扇窗沿著陽光方向拉出一個半透明體（加法混合、往地面漸淡）
- const shaftMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color(...meta.sunColor)},t:{value:0},k:{value:D3.th=="crimson"?.045:.05}},
+ const shaftMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color(...meta.sunColor)},t:{value:0},k:{value:D3.th=="crimson"?.028:.03}},
   vertexShader:"varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}",
   fragmentShader:"uniform vec3 c;uniform float t,k;varying vec2 vU;varying vec3 vW;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float e=smoothstep(0.,.25,vU.x)*smoothstep(1.,.75,vU.x);float l=smoothstep(0.,.12,vU.y)*mix(1.,.35,vU.y);float dust=.75+.5*n(vec2(vW.x*1.3+vW.z*.7,vW.y*1.6-t*.4));gl_FragColor=vec4(c*e*l*k*dust,1.);}"});D3.shaft=shaftMat;
  for(const w of meta.windows){if(w.side>0&&D3.th!="cosmic")continue;const top=new THREE.Vector3(w.x,w.z1-1.2,-w.y),bot=new THREE.Vector3(w.x,w.z0,-w.y),len=(w.z1-1.2)/Math.max(.2,-s.y)+.5,dir=s.clone().multiplyScalar(len);
@@ -107,7 +107,7 @@ function d3Props(meta){const sc=D3.scene,gl=d3GlowTex(),cc=new THREE.Color(...me
   g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));g.setIndex(I);const m=new THREE.Mesh(g,shaftMat);m.renderOrder=3;sc.add(m)}
  // 燭火：發光精靈＋小火焰
  const fm=new THREE.SpriteMaterial({map:gl,color:cc,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}),fm2=new THREE.SpriteMaterial({map:gl,color:new THREE.Color(1,.95,.8),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true});
- D3.flames=[];meta.flames.forEach((f,i)=>{const a=new THREE.Sprite(fm);a.position.set(f[0],f[2]+.05,-f[1]);a.scale.setScalar(.9);sc.add(a);const b=new THREE.Sprite(fm2);b.position.copy(a.position);b.scale.set(.12,.26,1);sc.add(b);D3.flames.push([a,b,Math.random()*9])});
+ D3.flames=[];meta.flames.forEach((f,i)=>{const a=new THREE.Sprite(fm);a.position.set(f[0],f[2]+.05,-f[1]);a.scale.setScalar(.5);sc.add(a);const b=new THREE.Sprite(fm2);b.position.copy(a.position);b.scale.set(.12,.26,1);sc.add(b);D3.flames.push([a,b,Math.random()*9])});
  // 幾盞會閃爍的燭光（實際照到角色）
  [[0,2.5,-14],[-6.9,2.6,-8*0],[6.9,2.6,0]].forEach(p=>{const l=new THREE.PointLight(cc,.9,9,2);l.position.set(...p);sc.add(l);D3.lit.push(l)});
  if(meta.rose){const r=new THREE.Sprite(new THREE.SpriteMaterial({map:gl,color:D3.th=="crimson"?0xff3030:D3.th=="cosmic"?0x9a6aff:0xffb060,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.28,fog:false}));r.position.set(0,meta.rose.z,-meta.rose.y+1.2);r.scale.setScalar(meta.rose.r*2.6);sc.add(r)}
@@ -116,7 +116,7 @@ function d3Props(meta){const sc=D3.scene,gl=d3GlowTex(),cc=new THREE.Color(...me
   for(let i=0;i<34;i++){const side=i%2?1:-1,y=R(-15,10),x=side*R(9.0,9.9),k=["crate","barrel","bones","broken","candles"][i%5];spots[k].push([x,y,R(.7,1.1),R(0,6.28)])}
   for(let i=0;i<8;i++)spots[i%2?"crate":"barrel"].push([R(-7,7),R(-15.6,-14.4),R(.8,1.1),R(0,6.28)]);
   for(const k in spots){const L=spots[k],im=new THREE.InstancedMesh(P[k],mt,L.length);L.forEach((q,i)=>im.setMatrixAt(i,atM(q[0],0,-q[1],0,q[3],0,q[2])));im.castShadow=true;im.receiveShadow=true;sc.add(im);
-   if(k=="candles")L.forEach(q=>{const a=new THREE.Sprite(fm);a.position.set(q[0],.95*q[2],-q[1]);a.scale.setScalar(1.3);sc.add(a);D3.flames.push([a,new THREE.Sprite(fm2),Math.random()*9])})}}}catch(e){console.error(e)}
+   if(k=="candles")L.forEach(q=>{const a=new THREE.Sprite(fm);a.position.set(q[0],.95*q[2],-q[1]);a.scale.setScalar(.75);sc.add(a);D3.flames.push([a,new THREE.Sprite(fm2),Math.random()*9])})}}}catch(e){console.error(e)}
  // 漂浮灰塵（光柱裡閃爍）
  const n=260,g=new THREE.BufferGeometry(),P=new Float32Array(n*3);for(let i=0;i<n;i++){P[i*3]=(Math.random()-.5)*20;P[i*3+1]=Math.random()*9;P[i*3+2]=(Math.random()-.5)*30}g.setAttribute("position",new THREE.BufferAttribute(P,3));
  D3.dust=new THREE.Points(g,new THREE.PointsMaterial({size:.06,map:gl,color:D3.th=="cosmic"?0xc8b0ff:0xffe0b0,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));sc.add(D3.dust)}
@@ -202,7 +202,7 @@ function d3ActorStep(A,o,dt,t,isB,face){if(!A||!A.ready)return;const st=isB?DU.b
  if(isB&&DU.b.ph==2&&Math.random()<.35)d3Emit(o.x+(Math.random()-.5)*2,o.y+(Math.random()-.5)*2,.2,DU.boss.col||"#f44",{sp:.4,up:2.5,g:-1.2,k:2,s:1.1,L:.9})}
 // ---------- 鏡頭：鎖定魔王的第三人稱 ----------
 function d3Cam(dt,t){const p=DU.p,b=DU.b,cam=D3.cam;let dx=p.x-b.x,dy=p.y-b.y,L=Math.hypot(dx,dy);if(L<.6){dx=D3.bx||0;dy=D3.by||-1;L=1}D3.bx=dx/L;D3.by=dy/L;
- const port=D3.h>D3.w,dist=port?8.2:6.6,hh=port?6.2:3.8,side=port?1.9:1.6,cx=p.x+dx/L*dist+dy/L*side,cy=p.y+dy/L*dist-dx/L*side;let X=Math.max(-9.6,Math.min(9.6,cx)),Y=Math.max(-15.6,Math.min(15.6,cy));
+ const port=D3.h>D3.w,dist=port?9.4:8.8,hh=port?7:5.4,side=port?1.6:1.4,cx=p.x+dx/L*dist+dy/L*side,cy=p.y+dy/L*dist-dx/L*side;let X=Math.max(-9.6,Math.min(9.6,cx)),Y=Math.max(-15.6,Math.min(15.6,cy));
  const tp=new THREE.Vector3(X,hh,-Y),tt=new THREE.Vector3(p.x+(b.x-p.x)*.42,1.5+(DU.boss.size||4)*.12,-(p.y+(b.y-p.y)*.42)),k=1-Math.exp(-dt*(DU.dark>0?3:5.5));
  D3.cp.lerp(tp,k);D3.ct.lerp(tt,k);cam.position.copy(D3.cp);if(DU.shake>0){const s=DU.shake*.35;cam.position.x+=(Math.random()-.5)*s;cam.position.y+=(Math.random()-.5)*s;cam.position.z+=(Math.random()-.5)*s}
  // 終極技時鏡頭拉近

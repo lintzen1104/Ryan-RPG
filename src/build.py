@@ -20,7 +20,7 @@ R=[('[20,50,100,200,400,898]','[20,50,100,200,400,ALL.length]',1),('收集 ${Obj
 ('const s=2.8*dt/1000','const s=1.9*dt/1000',1),
 ('if(e.tm>2000){e.st=0','if(e.tm>1500){e.st=0',1),
 ('Math.random()<.0003*dt*.06','Math.random()<.00005*dt*.06*(O3&&O3.hv?1:1)',1),
-('<head>','<head><script>window.GAME_VER=168;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script>',1),
+('<head>','<head><script>window.GAME_VER=169;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script>',1),
 ('i<2600&&n<50;i++','i<9000&&n<90;i++',1),
 ('const OWN=320,','const OWN=720,',1),
 ('for(let i=0;i<4500&&E.length<420;i++)','for(let i=0;i<19000&&E.length<1700;i++)',1),
