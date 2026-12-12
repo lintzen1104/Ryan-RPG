@@ -28,9 +28,18 @@ const TU=[
  {id:"da",when:()=>S=="da",t:"🌋 極巨大冒險",x:"連續挑戰極巨洞窟，每關可以選擇獎勵。血量只有一次機會，量力而為。",btn:"知道了"},
  {id:"fuse",when:()=>S=="fuse",t:"🧬 合體",x:"酋雷姆 Lv150 以上，加上一隻捷克羅姆或萊希拉姆，就能合體成暗黑／焰白酋雷姆；隨時可以分離。",btn:"知道了"},
  {id:"lm",when:()=>W()&&G.tu&&G.tu.heal,t:"📍 地標與座標",x:"左上角列出了「極巨大冒險洞窟」和「3D 競技場」的座標與距離，要等級夠才開放（🔒 表示等級不足）。自己走過去找找看，光柱在遠處也看得到！",tg:cvRect(8,60,260,30),btn:"知道了"},
- {id:"gim",when:()=>W()&&G.tu&&G.tu.lm&&typeof GM!="undefined"&&GM.some(g=>Math.hypot(g.x-OW.px,g.y-OW.py)<12),t:"🧩 地圖機關",x:"野外散落著各種機關：踩符文、限時光球、記憶石柱、挖土堆、許願泉、傳送石、點燈、追光靈、屬性問答、藏寶圖、守護者……名稱前有 🔒 代表要更高等級。完成後會在小地圖留下青綠色菱形標記。",btn:"知道了"}
-];
-window.owGiftFly=function(){const o=owMo?owMo():(G.ow=G.ow||{});o.mt=o.mt||[];if(!o.mt.includes(142))o.mt.push(142);o.rf=1;o.pk=o.pk||{};if(!o.pk[2])o.pk[2]=142;o.gf=1;try{owMsg("🦖 獲得飛行坐騎：化石翼龍！")}catch(e){}};
+ {id:"gim",when:()=>W()&&G.tu&&G.tu.lm&&typeof GM!="undefined"&&GM.some(g=>Math.hypot(g.x-OW.px,g.y-OW.py)<12),t:"🧩 地圖機關",x:"野外散落著各種機關：踩符文、限時光球、記憶石柱、挖土堆、許願泉、傳送石、點燈、追光靈、屬性問答、藏寶圖、守護者……名稱前有 🔒 代表要更高等級。完成後會在小地圖留下青綠色菱形標記。",btn:"知道了"},
+{id:"mount3",when:()=>W()&&G.tu&&G.tu.ride&&!(G.ow&&G.ow.m),t:"🐎 三種坐騎",x:"你有<b>陸、水、空</b>三種坐騎：🐎 陸行坐騎可以直接<b>翻越山脈</b>、🌊 水上坐騎可以<b>渡海</b>、🦖 飛行坐騎什麼都能越過。按「騎乘切換」會依序換騎；在 ☰ 選單的「騎乘抽獎」頁可以抽新坐騎、更換每一類出戰的坐騎。",btn:"知道了"},
+{id:"act",when:()=>W()&&document.querySelector("#actW")&&getComputedStyle(document.querySelector("#actW")).display!="none",t:"✋ 互動鈕",x:"靠近機關、地標、浮島時，左側會出現 ✋。按下去就能互動；附近沒有東西時，它會告訴你最近的機關在哪個方向。",tg:el("#actW"),btn:"知道了"},
+{id:"alt",when:()=>W()&&G.ow&&G.ow.m==2&&document.querySelector("#altW"),t:"⬆️ 飛行高度",x:"騎飛行坐騎時可以用 ⬆⬇ 調整高度（電腦：R／F）。天空中有 <b>7 座浮島</b>，飛到島的正下方、高度夠了就能降落挑戰，集滿天之印有最終試煉。",tg:el("#altW"),btn:"知道了"},
+{id:"sv",bt:1,when:()=>S=="battle"&&B&&B.sv&&document.querySelector(".mvgrid"),t:"⚔️ 回合制對戰",x:"點招式出手。招式卡上有屬性與威力，<b>效果絕佳</b>的屬性傷害 ×2。也可以換寶可夢、使用道具或丟球（野生寶可夢血越少越好抓）。",tg:el(".mvgrid"),btn:"知道了"},
+{id:"svaux",bt:1,when:()=>S=="battle"&&B&&B.sv&&document.querySelector("#btAux"),t:"⏩ 自動與加速",x:"<b>AUTO</b> 會自動挑最有效的招式，<b>×2</b> 讓戰鬥動畫變快。設定會記住。",tg:el("#btAux"),btn:"知道了"},
+{id:"box",when:()=>S=="box",t:"📦 隊伍與箱子",x:"這裡管理隊伍（最多 6 隻）與箱子。<b>隊伍第一隻</b>會在大世界跟著你、也是魔王對決的出戰角色。",btn:"知道了"},
+{id:"season",when:()=>S=="season",t:"🏆 賽季",x:"每季 28 天，有主題屬性與本季傳說。每天完成 3 個<b>每日研究</b>可拿通行證經驗與團體戰通行證；連續 7 天會觸發<b>突破相遇</b>。星之砂可以在商店換道具。",btn:"知道了"},
+{id:"saga",when:()=>S=="saga",t:"📜 主線：天裂紀元",x:"跟著章節目標推進主線，每章完成後回來這裡領獎勵。目前目標也會顯示在大世界左上角。",btn:"知道了"},
+{id:"colo",when:()=>S=="colossus",t:"⚔️ 魔王對決・神域巨像",x:"上方是<b>今日魔王</b>（普通／困難／惡夢，每天換，前 5 勝有獎勵）。下方是<b>神域巨像</b>：每隻一週開放 3 天、每天 2 次，打倒後可以收服；累積傷害里程碑會給「神域之證」，集滿 10 枚可以締結契約必定收服。",btn:"知道了"},
+{id:"gate",when:()=>S=="gate",t:"🌀 傳送門",x:"玩家等級 250 以上可以設定傳送門，站在想要的地點按「設定」，之後隨時傳送過去。",btn:"知道了"}
+];window.owGiftFly=function(){const o=owMo?owMo():(G.ow=G.ow||{});o.mt=o.mt||[];if(!o.mt.includes(142))o.mt.push(142);o.rf=1;o.pk=o.pk||{};if(!o.pk[2])o.pk[2]=142;o.gf=1;try{owMsg("🦖 獲得飛行坐騎：化石翼龍！")}catch(e){}};
 let cur=null,TR=null,TB=null,TA=null;
 function ensure(){if(TR)return;TR=document.createElement("div");TR.id="tuR";TB=document.createElement("div");TB.id="tuB";TA=document.createElement("div");TA.id="tuA";TA.textContent="👇";document.body.append(TR,TB,TA)}
 function hide(){if(TR){TR.remove();TB.remove();TA.remove();TR=TB=TA=null}cur=null}
@@ -47,8 +56,8 @@ function place(){if(!cur)return;const r=cur.tg?cur.tg():null;ensure();
 function show(s){cur=s;ensure();TB.innerHTML=`<b class=t>${s.t}</b>${s.x}<div class=r><button class=sk onclick="tuSkip()">跳過教學</button>${s.btn?`<button class=pri onclick="tuNext()">${s.btn}</button>`:""}</div>`;place()}
 setInterval(()=>{try{if(!G||!G.team||!G.team.length||(G.tu&&G.tu.off)||document.getElementById("gimOv")||(G.ow&&!(G.ow.sg&&G.ow.sg.p0))){if(cur)hide();return}
   if(cur){if(cur.done&&cur.done()){mark(cur.id);hide();return}if(cur.when&&!cur.when()&&!cur.keep){hide();return}if(cur.tg&&!cur.tg()&&!cur.btn){hide();return}place();return}
-  G.tu=G.tu||{};if(S=="battle"||S=="pvp")return;
-  for(const s of TU){if(G.tu[s.id])continue;if(s.when()&&(!s.tg||s.tg())){show(s);break}}}catch(e){}},350);
+  G.tu=G.tu||{};const inB=S=="battle"||S=="pvp";
+  for(const s of TU){if(G.tu[s.id]||(inB&&!s.bt))continue;if(s.when()&&(!s.tg||s.tg())){show(s);break}}}catch(e){}},350);
 window.addEventListener("resize",()=>{try{place()}catch(e){}});
 
 }

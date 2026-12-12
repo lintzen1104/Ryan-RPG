@@ -20,7 +20,7 @@ R=[('[20,50,100,200,400,898]','[20,50,100,200,400,ALL.length]',1),('收集 ${Obj
 ('const s=2.8*dt/1000','const s=1.9*dt/1000',1),
 ('if(e.tm>2000){e.st=0','if(e.tm>1500){e.st=0',1),
 ('Math.random()<.0003*dt*.06','Math.random()<.00005*dt*.06*(O3&&O3.hv?1:1)',1),
-('<head>','<head><script>window.GAME_VER=164;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script>',1),
+('<head>','<head><script>window.GAME_VER=165;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script>',1),
 ('i<2600&&n<50;i++','i<9000&&n<90;i++',1),
 ('const OWN=320,','const OWN=720,',1),
 ('for(let i=0;i<4500&&E.length<420;i++)','for(let i=0;i<19000&&E.length<1700;i++)',1),
@@ -29,7 +29,7 @@ R=[('[20,50,100,200,400,898]','[20,50,100,200,400,ALL.length]',1),('收集 ${Obj
 ('按住螢幕拖曳搖桿移動。碰到野生寶可夢開戰；','3D開放世界：左半螢幕拖曳移動、右半拖曳轉視角（電腦：WASD 移動、Q/E 轉視角、滾輪縮放、空白鍵投球、F 對戰、G 派出寶可夢、V 潛行）。點選野生寶可夢鎖定後可🎯投精靈球（潛行＋對方沒發現你時最好抓）或⚔️對戰，🐾可派出隊伍的寶可夢陪你；靠太近的野生寶可夢會警戒並追過來。',1)]
 R+=[('c=[30,30,55][k]','c=[20,20,40][k]',1),('攻擊加油　30%","owCheer(0)",r.ch<30)','攻擊加油　20%","owCheer(0)",r.ch<20)',1),('防禦加油　30%","owCheer(1)",r.ch<30)','防禦加油　20%","owCheer(1)",r.ch<20)',1),('回復加油　55%","owCheer(2)",r.ch<55)','回復加油　40%","owCheer(2)",r.ch<40)',1)]
 R+=[('OW.dir,OW.moving?(Math.floor(OW.an/140)%2?1:2):0),164,150-owRz(rd)+(OW.moving?-Math.abs(Math.sin(OW.an/140))*1.5:0)','OW.dir,OW.moving&&!rd?(Math.floor(OW.an/140)%2?1:2):0),164,150-owRz(rd)+(OW.moving&&!rd?-Math.abs(Math.sin(OW.an/140))*1.5:0)',1)]
-R+=[('spr=(id,fm,s)=>AU+(s?"shiny/":"")+fid(id,fm)+".png"','spr=(id,fm,s)=>(fm&&FM[fm-1]&&FM[fm-1].img)?FM[fm-1].img:AU+(s?"shiny/":"")+fid(id,fm)+".png"',1)]
+R+=[('spr=(id,fm,s)=>AU+(s?"shiny/":"")+fid(id,fm)+".png"','spr=(id,fm,s)=>(fm&&FM[fm-1]&&FM[fm-1].img)?FM[fm-1].img:((!fm&&typeof m3u=="function"&&m3u(id,s))||AU+(s?"shiny/":"")+fid(id,fm)+".png")',1)]
 for a,b,n in R:
     assert s.count(a)==n,(a[:50],s.count(a));s=s.replace(a,b)
 layers=[open('layers/'+f,encoding='utf8').read() for f in sys.argv[1:]]
