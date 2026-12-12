@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=172;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=173;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -7057,7 +7057,7 @@ const SG=[
  {t:"第五章　王者的覺醒",x:["天之印回到你手中的瞬間，大地震動了。各地出現了體型巨大的「擬王種」——被裂痕的力量扭曲的寶可夢。","牠們是天空崩落的前兆，也是試煉。只有擊敗王者的人，才有資格繼續收集天之印。"],g:"擊敗 1 隻擬王種，並取得 3 枚天之印",ok:()=>(G.ow.kq||0)>=1&&typeof islN=="function"&&islN()>=3,p:()=>`擬王種 ${Math.min(1,G.ow.kq||0)}/1・天之印 ${typeof islN=="function"?islN():0}/3`,rw:["祈願卷 ×1","星之砂 ×8000"],f:()=>{G.ow.wt=(G.ow.wt||0)+1;if(G.ss)G.ss.sd+=8000}},
  {t:"第六章　極巨之心",x:["博士翻遍了古籍，終於找到最後的線索：天空的裂痕，與地底深處那座「極巨大冒險洞窟」相連。","「洞窟裡的能量，正是撕裂天空的力量來源。」你必須集齊六枚天之印，才能壓制住裂痕核心的力量。"],g:"取得 6 枚天之印",ok:()=>typeof islN=="function"&&islN()>=6,p:()=>`${typeof islN=="function"?islN():0}/6`,rw:["$3,000,000","大師球 ×2"],f:()=>{G.money+=3000000;G.balls.m=(G.balls.m||0)+2}},
  {t:"終章　天裂紀元",x:["六枚天之印在你周圍旋轉，指向地圖正中央的上空——那裡漂著第七座島，「天裂核心」。","四隻傳說寶可夢守在裂痕的源頭。牠們不是敵人，而是被困在裂縫裡、等待有人來解放的天空守護者。","飛上去吧。這是屬於你的紀元。"],g:"通過天裂核心的最終試煉（第 7 枚天之印）",ok:()=>!!(G.ow.isl&&G.ow.isl.core),p:()=>G.ow.isl&&G.ow.isl.core?"完成":"未完成",rw:["稱號「天空的守護者」","祈願卷 ×3","大師球 ×3"],f:()=>{G.ow.wt=(G.ow.wt||0)+3;G.balls.m=(G.balls.m||0)+3;try{G.ss.ti=G.ss.ti||[];G.ss.ti.push("天空的守護者")}catch(e){}}}];
-const sgG=()=>(G.ow.sg=G.ow.sg||{c:{}});
+const sgG=()=>{const s=G.ow.sg=G.ow.sg||{c:{}};s.c=s.c||{};return s};
 function sgCur(){const s=sgG();for(let i=0;i<SG.length;i++)if(!s.c[i])return i;return SG.length}
 function sgClaim(i){const s=sgG();if(s.c[i]||!SG[i].ok()||sgCur()!=i)return;SG[i].f();s.c[i]=1;save();M=`🌌 ${SG[i].t} 完成！獲得：${SG[i].rw.join("、")}`;try{ssXp&&ssXp(600)}catch(e){}draw()}
 function sgStory(lines,title,done){const ov=document.createElement("div");ov.id="gimOv";ov.style.cssText="position:fixed;inset:0;z-index:96;background:radial-gradient(ellipse at 50% 0%,#3a2a6a,#05070f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;color:#e8e6ff;font-family:serif;text-align:center";document.body.appendChild(ov);let i=0;
@@ -8747,6 +8747,69 @@ function bdMonUi(u){const m=G.mons[u],b=bdG(),fl=bdFl(u),x=b.f[u]||0,nx=BD_FL[fl
 .bdRt{display:flex;gap:6px;align-items:center}.bdRt span{font-size:18px}.bdRt em{margin-left:auto;font-style:normal;color:#ffd27a;font-size:10px}.bdRm{font-weight:900;margin:4px 0;color:#fff}.bdRs{opacity:.75;font-size:11px}.bdRb{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;align-items:center}.bdRb button{font-size:11px;padding:4px 8px}
 .bdCm{display:flex;flex-direction:column;gap:8px}.bdQ{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#1b1828;border:1px solid #ffffff18}.bdQ.ok{border-color:#ffd27a;box-shadow:0 0 12px #ffd27a33}.bdQ.cl{opacity:.5}.bdQ>div{flex:1;min-width:0}.bdQ small{font-size:11px;opacity:.7;display:block}.bdQ select{max-width:42%;padding:6px;border-radius:8px;background:#26223a;color:#fff;border:1px solid #ffffff22}
 .bdT2{margin:14px 0 6px;font-weight:900;color:#ffe9b8}.bdRow{display:flex;gap:8px;margin:10px 0}`;document.head.appendChild(st)})();
+
+// ===== v173 主線第二部「王座之下」＋電影式劇情演出 =====
+// 第二部章節接在 SG 後面（索引 7 起），存檔沿用 G.ow.sg.c[i]。
+const SG2_BG=["bio/grass.webp","duel/dungeon.webp","bio/volcano.webp","duel/crimson.webp","bio/beach.webp","bio/crystal.webp","col/bg_gold.webp","duel/cosmic.webp","col/bg_purple.webp"];
+const sgRuin=id=>{try{return(G.ow.ru&&G.ow.ru.c&&G.ow.ru.c[id])||0}catch(e){return 0}};
+SG.push(
+ {t:"第二部・一　地底的王國",bg:1,x:["博士|天空縫好了……但裂痕並沒有真正消失。","博士|你看這張古地圖。天之印縫住的是天空，而真正撕開天空的東西——在地底。","旁白|大地上，五座沉睡千年的石門同時亮起了光。門後是古王國「艾瑟倫」的遺跡，每一座的最深處，都坐著一位「王」。","博士|那些王就是擬王種。牠們不是怪物，是古王國留下的守門人。打倒牠們，我們才能知道王國究竟封印了什麼。","旁白|最近的一座在北方的雪原——翠苔古殿。"],g:"攻略「翠苔古殿」（遺跡最深處擊敗擬王種）",ok:()=>sgRuin("moss")>=1,p:()=>sgRuin("moss")?"完成":"未完成",rw:["$1,000,000","📕 天賦書 ×5","★5 聖遺物 ×1"],f:()=>{G.money+=1000000;try{bdG().mat.bk+=5;bdRelic("moss",5)}catch(e){}}},
+ {t:"第二部・二　羈絆的形狀",bg:0,x:["旁白|翠苔古殿的王倒下時，石壁上浮現了一段古文。","古文|「王國的戰士從不獨自戰鬥。人與寶可夢的心意相連之時，力量才會甦醒。」","博士|艾瑟倫的戰士和夥伴之間，有一種叫做『羈絆』的契約。你和你的夥伴……也許也做得到。","旁白|翻開夥伴之書吧。陪牠們走路、一起戰鬥、餵牠們吃甜點，讓牠們的天賦覺醒。"],g:"任一夥伴好感度 Lv4，且任一天賦 Lv3",ok:()=>{try{const b=bdG();return Object.keys(b.f).some(u=>bdFl(u)>=4)&&Object.values(b.tl).some(t=>Math.max(...t)>=3)}catch(e){return false}},p:()=>{try{const b=bdG();const f=Math.max(1,...Object.keys(b.f).map(bdFl)),t=Math.max(1,...Object.values(b.tl).map(x=>Math.max(...x)));return`好感 ${Math.min(f,4)}/4・天賦 ${Math.min(t,3)}/3`}catch(e){return"-"}},rw:["🍰 甜點 ×10","⛏️ 聖遺物礦 ×20","祈願碎片 +0.5"],f:()=>{try{const b=bdG();b.mat.sw+=10;b.mat.ore+=20}catch(e){}G.ow.wf=Math.round(((G.ow.wf||0)+.5)*10)/10}},
+ {t:"第二部・三　熔心的誓約",bg:2,x:["旁白|南方的火山口裡，地脈之火千年不熄。熔心神殿是艾瑟倫鍛造武器的聖所。","？？？|「……又來了一個想打開王座的人。」","旁白|一個披著白袍的人站在神殿門口。他的胸前，刻著黎明的紋章。","白袍人|「我們『黎明教團』等了一千年。王座底下沉睡的神，會把這個充滿裂痕的世界重新寫過。你，就別擋路了。」","旁白|他轉身消失在火光裡。神殿深處，熔心之王的咆哮震動了整座山。"],g:"攻略「熔心神殿」",ok:()=>sgRuin("forge")>=1,p:()=>sgRuin("forge")?"完成":"未完成",rw:["$2,000,000","📕 天賦書 ×8","大師球 ×1"],f:()=>{G.money+=2000000;G.balls.m=(G.balls.m||0)+1;try{bdG().mat.bk+=8}catch(e){}}},
+ {t:"第二部・四　黎明教團",bg:3,x:["博士|黎明教團……我年輕時聽過這個名字。他們相信世界的裂痕是「神的呼吸」，要把沉睡的神喚醒。","博士|他們在各地放出了強大的魔物，想阻止任何人接近遺跡。","旁白|鎮民開始在告示板上貼出委託：「森林裡出現了發狂的魔王」「礦坑傳出巨響」……","博士|去吧。你的戰鬥，已經不只是為了自己了。"],g:"在魔王對決中擊敗 3 種不同的魔王",ok:()=>{try{return Object.keys(duG().best||{}).length>=3}catch(e){return false}},p:()=>{try{return Math.min(3,Object.keys(duG().best||{}).length)+"/3"}catch(e){return"0/3"}},rw:["星之砂 ×12000","祈願卷 ×1","★5 聖遺物 ×2"],f:()=>{if(G.ss)G.ss.sd+=12000;G.ow.wt=(G.ow.wt||0)+1;try{bdRelic(null,5);bdRelic(null,5)}catch(e){}}},
+ {t:"第二部・五　潮聲與晶光",bg:4,x:["旁白|西方的沉潮聖堂半沉在海中，東方的紫晶冥窟埋在星光結晶裡。兩座遺跡的王，守著王國最後的記憶。","古文|「我們把神分成了十一份，封進十一具巨像之中。天空的裂痕，是牢籠的鎖鏈。」","博士|十一具巨像……！那就是『神域巨像』。原來天空不是自己裂開的——是艾瑟倫人親手撕開，用來綁住神的。","白袍人|「現在你懂了吧？縫合天空的你，正在一點一點地解開那條鎖鏈。」"],g:"攻略「沉潮聖堂」與「紫晶冥窟」",ok:()=>sgRuin("tide")>=1&&sgRuin("amethyst")>=1,p:()=>`${(sgRuin("tide")?1:0)+(sgRuin("amethyst")?1:0)}/2`,rw:["$5,000,000","📕 天賦書 ×12","祈願卷 ×2"],f:()=>{G.money+=5000000;G.ow.wt=(G.ow.wt||0)+2;try{bdG().mat.bk+=12}catch(e){}}},
+ {t:"第二部・六　神域之門",bg:6,x:["旁白|天空中，十一具巨像開始一具接一具地醒來。每一具都承載著神的一部分力量，也承載著被囚禁千年的憤怒。","博士|如果黎明教團先讓巨像全部甦醒，神就會完整地回來。","博士|但如果有人能先擊敗巨像、和牠們締結契約……神的力量就會分散在你們的羈絆裡，再也無法合而為一。","旁白|神域之門已經打開。"],g:"擊敗任意一具神域巨像",ok:()=>{try{return Object.keys(G.ow.czw||{}).length>=1}catch(e){return false}},p:()=>`${Object.keys(G.ow.czw||{}).length}/1`,rw:["神域之證 ×3","星之砂 ×20000","大師球 ×2"],f:()=>{G.ow.czp=(G.ow.czp||0)+3;if(G.ss)G.ss.sd+=20000;G.balls.m=(G.balls.m||0)+2}},
+ {t:"第二部・終章　天穹王座",bg:7,x:["旁白|最後一座遺跡懸在裂痕的正下方——天穹遺構。王座就在那裡。","白袍人|「你來了。」他摘下兜帽。那是一張你在鎮上見過的臉——博士年輕時的照片裡，站在他身邊的那個人。","白袍人|「一千年前，艾瑟倫的最後一位王把神撕成十一份，自己坐上王座，化成了守門的王者。我只是想讓她……從那張王座上解脫。」","博士|……老朋友。王的心願從來不是解脫，是守護。","旁白|王座之上，天穹之王張開了雙翼。牠的眼神裡沒有憤怒，只有等待——等待一個能接下這份守護的人。","旁白|這一戰，屬於你和你的夥伴。"],g:"攻略「天穹遺構」",ok:()=>sgRuin("sky")>=1,p:()=>sgRuin("sky")?"完成":"未完成",rw:["稱號「王座的繼承者」","祈願卷 ×5","大師球 ×5","$20,000,000"],f:()=>{G.ow.wt=(G.ow.wt||0)+5;G.balls.m=(G.balls.m||0)+5;G.money+=20000000;try{G.ss.ti=G.ss.ti||[];G.ss.ti.push("王座的繼承者")}catch(e){}}}
+);
+// 第五章文字配合新設定（擬王種改棲息在遺跡）
+try{SG[4].x=["天之印回到你手中的瞬間，大地震動了。地圖上出現了發光的古代石門——那是沉睡在地底的遺跡。","遺跡最深處，坐著體型巨大的「擬王種」。牠們是天空崩落的前兆，也是試煉。只有擊敗王者的人，才有資格繼續收集天之印。"];SG[4].g="攻略任一遺跡擊敗擬王種，並取得 3 枚天之印"}catch(e){}
+// ---------- 電影式劇情：背景圖慢速推鏡、上下黑邊、說話者名牌、打字機文字 ----------
+sgStory=function(lines,title,done){const c=SG.find(x=>x.t==title),bg=SG2_BG[c&&c.bg!=null?c.bg:Math.abs([...String(title)].reduce((a,ch)=>a*31+ch.charCodeAt(0),7))%SG2_BG.length];
+ const ov=document.createElement("div");ov.id="gimOv";ov.className="sgC";ov.innerHTML=`<div class=sgBg style="background-image:url(${bg})"></div><div class=sgV></div><div class=sgBar></div><div class="sgBar b"></div><div class=sgTi>${title}</div><div class=sgBox><div class=sgWho></div><div class=sgTx></div><div class=sgNx>▼</div></div><button class=sgSk>略過 ▸▸</button><div class=sgPt></div>`;document.body.appendChild(ov);
+ const pt=ov.querySelector(".sgPt");for(let i=0;i<26;i++){const s=document.createElement("i");s.style.cssText=`left:${Math.random()*100}%;animation-delay:${-Math.random()*9}s;animation-duration:${7+Math.random()*7}s;opacity:${.3+Math.random()*.5}`;pt.appendChild(s)}
+ let i=0,typing=null,full="";const who=ov.querySelector(".sgWho"),tx=ov.querySelector(".sgTx");
+ const show=()=>{const L=String(lines[i]),k=L.indexOf("|");let w="",s=L;if(k>0&&k<8){w=L.slice(0,k);s=L.slice(k+1)}who.textContent=w&&w!="旁白"?w:"";who.style.display=w&&w!="旁白"?"":"none";tx.className="sgTx"+(w=="旁白"||!w?" nar":"")+(w=="古文"?" old":"");full=s;let n=0;clearInterval(typing);tx.textContent="";typing=setInterval(()=>{n+=2;tx.textContent=s.slice(0,n);if(n>=s.length){clearInterval(typing);typing=null}},28)};
+ const end=()=>{clearInterval(typing);ov.classList.add("out");setTimeout(()=>{ov.remove();done&&done()},450)};
+ ov.querySelector(".sgSk").onclick=e=>{e.stopPropagation();end()};
+ ov.onclick=()=>{if(typing){clearInterval(typing);typing=null;tx.textContent=full;return}i++;if(i>=lines.length)end();else show()};setTimeout(show,700)};
+// 主線頁：分成第一部／第二部
+{const _u=sagaUi;sagaUi=function(){let h=_u.apply(this,arguments);try{const k=h.indexOf(SG[7].t);if(k>0){const j=h.lastIndexOf("<div class=card",k);if(j>0)h=h.slice(0,j)+`<div class=sgPart><b>第二部　王座之下</b><small>地底的古王國、黎明教團、與被撕成十一份的神</small></div>`+h.slice(j)}}catch(e){}return h}}
+(function(){const st=document.createElement("style");st.textContent=`
+.sgC{position:fixed;inset:0;z-index:96;overflow:hidden;background:#000;color:#f2eee6;font-family:"Noto Serif TC","Songti TC",serif;animation:sgIn .7s ease}
+.sgC.out{animation:sgOut .45s ease forwards}@keyframes sgIn{from{opacity:0}}@keyframes sgOut{to{opacity:0}}
+.sgBg{position:absolute;inset:-6%;background:center/cover no-repeat;filter:brightness(.55) saturate(1.1);animation:sgKB 24s ease-in-out infinite alternate}
+@keyframes sgKB{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.sgV{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.75)),linear-gradient(transparent 50%,rgba(0,0,0,.8))}
+.sgBar{position:absolute;left:0;right:0;top:0;height:9vh;background:#000;animation:sgBr .8s ease}.sgBar.b{top:auto;bottom:0}@keyframes sgBr{from{height:0}}
+.sgTi{position:absolute;top:calc(9vh + 14px);left:0;right:0;text-align:center;font-size:14px;letter-spacing:6px;color:#e8d6a8;text-shadow:0 0 12px rgba(255,210,120,.6)}
+.sgTi::before,.sgTi::after{content:"";display:inline-block;width:40px;height:1px;background:linear-gradient(90deg,transparent,#e8d6a8);vertical-align:middle;margin:0 12px}.sgTi::after{transform:scaleX(-1)}
+.sgBox{position:absolute;left:50%;bottom:calc(9vh + 18px);transform:translateX(-50%);width:min(92vw,640px);min-height:120px;padding:18px 22px 22px;border-radius:6px;background:linear-gradient(180deg,rgba(12,12,20,.55),rgba(12,12,20,.85));border-top:1px solid rgba(232,214,168,.5);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.sgWho{position:absolute;top:-15px;left:18px;padding:3px 16px;font-size:14px;font-weight:900;letter-spacing:2px;color:#241a08;background:linear-gradient(90deg,#e8d6a8,#c8a868);border-radius:2px 12px 2px 12px}
+.sgTx{font-size:17px;line-height:1.85;min-height:3.6em}.sgTx.nar{font-style:normal;color:#d8d4e8;text-align:center}.sgTx.old{color:#e8d6a8;letter-spacing:2px;text-align:center;text-shadow:0 0 10px rgba(255,210,120,.5)}
+.sgNx{position:absolute;right:16px;bottom:8px;font-size:11px;color:#e8d6a8;animation:sgNx 1s ease-in-out infinite}@keyframes sgNx{50%{transform:translateY(3px);opacity:.4}}
+.sgSk{position:absolute;top:calc(9vh + 10px);right:14px;padding:5px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#ddd;font-size:12px;z-index:2}
+.sgPt i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffe9b8;box-shadow:0 0 6px #ffd27a;animation:sgP linear infinite}@keyframes sgP{to{transform:translateY(-110vh) translateX(30px)}}
+.sgPart{margin:18px 0 8px;padding:14px;border-radius:12px;text-align:center;background:linear-gradient(120deg,#3a2a10,#1a1426);border:1px solid #c8a868}.sgPart b{display:block;font:900 20px "Noto Serif TC",serif;letter-spacing:4px;color:#ffe9b8}.sgPart small{opacity:.75}`;document.head.appendChild(st)})();
+
+// ===== v173 海面：岸邊浪花、太陽反光碎光、波光；☰ 選單原神風（深色玻璃＋金框＋襯線標題） =====
+const SEA={k:"",L:[],F:[]};
+function seaScan(){const px=OW.px|0,py=OW.py|0,k=(px>>1)+","+(py>>1);if(SEA.k==k)return;SEA.k=k;SEA.L=[];SEA.F=[];const R=16,W=t=>t==2||t==3;
+ for(let y=py-R;y<=py+R;y++)for(let x=px-R;x<=px+R;x++){const t=owT(x,y);if(!W(t))continue;SEA.L.push([x,y,t]);for(const[dx,dy,e]of[[1,0,0],[-1,0,1],[0,1,2],[0,-1,3]]){const n=owT(x+dx,y+dy);if(!W(n)&&n!=null)SEA.F.push([x,y,e])}}}
+{const _fx=o3Fx;o3Fx=function(c,dt,t,night){_fx.apply(this,arguments);try{if(S!="world")return;seaScan();if(!SEA.L.length)return;const o={},dk=Math.min(1,night||0);c.save();
+ // 岸邊白浪：沿著水陸交界畫兩條會前後推移的泡沫線
+ c.lineCap="round";for(const[x,y,e]of SEA.F){const ph=Math.sin(t*1.6+x*.9+y*1.3),off=.12+.1*(ph*.5+.5),gy=o3G(x+.5,y+.5)+.04;let a,b;
+  if(e==0){a=[x+1-off,y];b=[x+1-off,y+1]}else if(e==1){a=[x+off,y];b=[x+off,y+1]}else if(e==2){a=[x,y+1-off];b=[x+1,y+1-off]}else{a=[x,y+off];b=[x+1,y+off]}
+  const A=o3P(a[0],gy,a[1],{}),Bp=o3P(b[0],gy,b[1],{});if(A.z<0||Bp.z<0||A.z>O3.fe)continue;const al=(.55+.3*ph)*(1-dk*.6)*(1-Math.min(1,A.z/O3.fe));c.strokeStyle=`rgba(255,255,255,${al})`;c.lineWidth=Math.max(1,.07*A.k);c.beginPath();c.moveTo(A.x,A.y);c.lineTo(Bp.x,Bp.y);c.stroke();
+  c.strokeStyle=`rgba(220,245,255,${al*.45})`;c.lineWidth=Math.max(1,.04*A.k);const o2=.32+.12*ph;let a2,b2;if(e==0){a2=[x+1-o2,y];b2=[x+1-o2,y+1]}else if(e==1){a2=[x+o2,y];b2=[x+o2,y+1]}else if(e==2){a2=[x,y+1-o2];b2=[x+1,y+1-o2]}else{a2=[x,y+o2];b2=[x+1,y+o2]}const C=o3P(a2[0],gy,a2[1],{}),D=o3P(b2[0],gy,b2[1],{});if(C.z>0&&D.z>0){c.beginPath();c.moveTo(C.x,C.y);c.lineTo(D.x,D.y);c.stroke()}}
+ // 波光：每格水面幾個閃爍的亮點（白天偏金色、夜晚偏月光藍）
+ c.globalCompositeOperation="lighter";const col=dk>.4?"180,210,255":"255,244,210";for(let i=0;i<SEA.L.length;i+=2){const[x,y]=SEA.L[i];const s=Math.sin(t*2.3+x*12.9898+y*78.233);if(s<.72)continue;const fx=x+((x*7+y*3)%10)/10,fy=y+((x*3+y*11)%10)/10,P=o3P(fx,o3G(fx,fy)+.05,fy,{});if(P.z<0||P.z>O3.fe*.8)continue;const a=(s-.72)/.28*(1-P.z/O3.fe),r=Math.max(1.2,.09*P.k);c.fillStyle=`rgba(${col},${a})`;c.beginPath();c.ellipse(P.x,P.y,r*2.2,r*.5,0,0,6.283);c.fill()}
+ c.restore()}catch(e){}}}
+(function(){const st=document.createElement("style");st.textContent=`
+.mnp{background:linear-gradient(170deg,rgba(26,24,36,.94),rgba(12,12,20,.96))!important;border:1px solid #c8a86a88!important;box-shadow:0 12px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,233,184,.08)!important;backdrop-filter:blur(8px)}
+.mnh{background:linear-gradient(90deg,rgba(70,58,40,.9),rgba(36,30,24,.9))!important;border:1px solid #8a7048!important;color:#f2e6cc!important;font-family:"Noto Serif TC","Songti TC",serif;letter-spacing:1px}
+.mnh .ic{filter:drop-shadow(0 0 6px rgba(255,210,120,.5))}
+.mns button{background:linear-gradient(180deg,#2a2634,#1c1a26)!important;border:1px solid #4a4256!important;color:#e8e0d0!important;border-radius:8px!important}
+.mns button:active{border-color:#ffd27a!important;box-shadow:0 0 12px rgba(255,210,120,.35)!important}`;document.head.appendChild(st)})();
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`
