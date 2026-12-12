@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=178;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=179;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -2893,7 +2893,7 @@ let owPut=(c,s,x,y,fl)=>{c.imageSmoothingEnabled=false;if(fl){c.save();c.transla
 const OWCS=[...OWOF.map((p,i)=>[["見習訓練家","藍帽旅人","森林少年","紫羅蘭","夜行者","海風少年"][i],i<4?"N":"R",p,0]),["森林旅人","R",["#2f7d4a","#c8e6a0","#4a3b2a","#a0522d","#f2c9a0"],0],["烈焰勇者","SR",["#ff6a2a","#2a2a2a","#5a1a1a","#ffcf3c","#f2c9a0"],"#ff7a30"],["冰雪貴族","SR",["#cfefff","#4a78c8","#2a3a66","#e8f4ff","#f6e0d0"],"#7fd8ff"],["雷電王者","SSR",["#ffe23c","#1a1a2e","#3a3a5a","#fff6a0","#e8c8a0"],"#fff04a"],["暗影君主","SSR",["#3a1a5a","#14102a","#1c1830","#b070ff","#d8c0e0"],"#b070ff"],["星穹冠軍","SSR",["#ffffff","#ffd34a","#5a3a9a","#ff9ad0","#f6dcc0"],"#ffd34a"]],
 OWRC={N:"#9aa7b8",R:"#6cf",SR:"#f6c",SSR:"#fc3"},OWGP=12000,OWMS=[["kt",20,7,"擊敗20名訓練家"],["kt",80,11,"擊敗80名訓練家"],["ic",30,8,"收集30個道具球"],["ic",100,10,"收集100個道具球"]],
 OWA={0:0,1:0,3:1,4:1,5:1,6:3,8:2,9:4,17:3},OWIM={},owTown=(x,y)=>Math.abs(x-OWN/2)<10&&Math.abs(y-OWN/2)<9,
-owFree=(x,y)=>[[-.28,-.2],[.28,-.2],[-.28,.25],[.28,.25]].every(([a,b])=>{const t=owT(Math.floor(x+a),Math.floor(y+b)),r=G.ow.m||0;return r==2||!OWB(t)||(r==1&&t==3)||(r==3&&t==7)});
+owFree=(x,y)=>[[-.28,-.2],[.28,-.2],[-.28,.25],[.28,.25]].every(([a,b])=>{const t=owT(Math.floor(x+a),Math.floor(y+b)),r=G.ow.m||0;return r==2||!OWB(t)||(r==1&&t==3)||(r==3&&t==7)||(window.exFree&&exFree(t,Math.floor(x+a),Math.floor(y+b)))});
 function owIm(id,s){const k=id+"_"+s;if(!OWIM[k]){const im=new Image();im.onerror=()=>ie(im,id,0,s);ie(im,id,0,s);OWIM[k]=im}return OWIM[k]}
 function owLos(x,y,a,b){const n=Math.ceil(Math.hypot(a-x,b-y)/.4);for(let i=1;i<n;i++)if(OWB(owT(Math.floor(x+(a-x)*i/n),Math.floor(y+(b-y)*i/n))))return false;return true}
 function owGive(i){const o=G.ow;if(o.cs.includes(i))return false;o.cs.push(i);return true}
@@ -4925,7 +4925,7 @@ function o3VH(i,j){const V=O3.V;i=o3cl(i,0,V-1);j=o3cl(j,0,V-1);return O3.hv[j*V
 function o3H(x,y){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,h=o3VH(i,j)*(1-a)*(1-b)+o3VH(i+1,j)*a*(1-b)+o3VH(i,j+1)*(1-a)*b+o3VH(i+1,j+1)*a*b;return h}
 function o3G(x,y){return Math.max(o3H(x,y),O3WL)}
 // ---------- 相機／投影 ----------
-function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6+(O3.alt||0):0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
+function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6+(O3.alt||0):0)+(O3.gl||0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
   let cx=px+Math.sin(O3.yaw)*cp*d,cz=py+Math.cos(O3.yaw)*cp*d,cy=gy+sp*d;cy=Math.max(cy,o3G(cx,cz)+.7);
   let fx=px-cx,fy=gy-cy,fz=py-cz;const l=Math.hypot(fx,fy,fz);fx/=l;fy/=l;fz/=l;let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz);rx/=rl;rz/=rl;
   O3.cam={x:cx,y:cy,z:cz,fx,fy,fz,rx,rz,ux:-rz*fy,uy:rz*fx-rx*fz,uz:rx*fy}}
@@ -5027,8 +5027,10 @@ function o3CloudLayer(c,x,y,w,h,t,night,seed){
 }
 function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=Math.min(.05,t-(O3.lt||t));O3.lt=t;O3.t=t;OW.dk=Math.max(0,Math.sin(Date.now()/1000/300*6.2832)-.2)*.55;if(O3.fixdk!=null)OW.dk=O3.fixdk;
   const dk=OW.dk,night=o3cl(dk/.55,0,1),sky=o3Sky(),px=OW.px,py=OW.py;o3Cam();O3.fs=O3.dist+3.5;O3.fe=O3.dist+O3R*.95;const cam=O3.cam,hor=W*.56-O3F*Math.tan(O3.pit)*.98;
-  // 天空
-  let g=c.createLinearGradient(0,0,0,Math.max(40,hor+30));g.addColorStop(0,o3Rgb(sky.top,1));g.addColorStop(1,o3Rgb(sky.hor,1));c.fillStyle=g;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);
+  const w3=window.W3&&W3.on;let g;
+  // 天空（v179：真 3D 地形開啟時由 three.js 畫天空／地形／水面，這裡只清空）
+  if(w3)c.clearRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);else{
+  g=c.createLinearGradient(0,0,0,Math.max(40,hor+30));g.addColorStop(0,o3Rgb(sky.top,1));g.addColorStop(1,o3Rgb(sky.hor,1));c.fillStyle=g;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);
   const sa=O3.yaw;if(night<.6){const sx=((-sa*160+W*.8)%(W*3)+W*3)%(W*3)-W;c.globalAlpha=.9*(1-night);g=c.createRadialGradient(sx,hor-50,0,sx,hor-50,90);g.addColorStop(0,"rgba(255,250,220,1)");g.addColorStop(.12,"rgba(255,240,170,.95)");g.addColorStop(.14,"rgba(255,235,160,.35)");g.addColorStop(1,"rgba(255,235,160,0)");c.fillStyle=g;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);c.globalAlpha=1}
   if(night>.2){c.fillStyle="#fff";for(let i=0;i<50;i++){const x=((owh(i,1,5)*W*3-sa*160)%(W*3)+W*3)%(W*3)-W*.5,y=owh(i,2,5)*Math.max(30,hor-20);c.globalAlpha=night*(.4+.5*Math.sin(t*2+i));c.fillRect(x,y,1.5,1.5)}c.globalAlpha=1}
   // layered volumetric clouds: near/far layers move at different speeds for parallax
@@ -5041,19 +5043,19 @@ function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=
   }c.globalAlpha=1;
   // 遠山剪影
   for(let L=0;L<2;L++){c.fillStyle=o3Rgb(o3Mix(sky.hor,[70,100,150],.35+L*.25),1-night*.55);c.beginPath();c.moveTo(0,hor+4);for(let x=0;x<=W;x+=8){const a=(x-W/2)/O3F+sa*(1+L*.3),h=(Math.sin(a*3.1+L*2)+Math.sin(a*7.3+L)*.5+Math.sin(a*1.3)*.7+1.4)*(10+L*8);c.lineTo(x,hor+4-h)}c.lineTo(W,hor+20);c.lineTo(0,hor+20);c.fill()}
-  g=c.createLinearGradient(0,hor-4,0,W);g.addColorStop(0,o3Rgb(sky.fog,1));g.addColorStop(.4,o3Rgb(sky.fog,.92));g.addColorStop(1,o3Rgb(sky.fog,.7));c.fillStyle=g;c.fillRect(0,hor+3,W,W-hor);
+  g=c.createLinearGradient(0,hor-4,0,W);g.addColorStop(0,o3Rgb(sky.fog,1));g.addColorStop(.4,o3Rgb(sky.fog,.92));g.addColorStop(1,o3Rgb(sky.fog,.7));c.fillStyle=g;c.fillRect(0,hor+3,W,W-hor);}
   // 地形
   const R=O3R,ix=Math.floor(px),iy=Math.floor(py),n=2*R+2,VX=o3Draw.VX||(o3Draw.VX=new Float32Array(n*n)),VY=o3Draw.VY||(o3Draw.VY=new Float32Array(n*n)),VZ=o3Draw.VZ||(o3Draw.VZ=new Float32Array(n*n)),VH=o3Draw.VH||(o3Draw.VH=new Float32Array(n*n));
   const o={},x0=ix-R,y0=iy-R,wv=O3.V;
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const gx=x0+i,gy=y0+j;let h=o3VH(gx,gy),wvx=gx>=0&&gy>=0&&gx<wv&&gy<wv&&O3.wat[gy*wv+gx];if(wvx||h<O3WL)h=O3WL+Math.sin(t*1.7+gx*.9+gy*.6)*.035+Math.sin(t*2.3-gx*.5+gy*1.1)*.025;const k=j*n+i;VH[k]=h;o3P(gx,h,gy,o);VX[k]=o.x;VY[k]=o.y;VZ[k]=o.z}
+  if(!w3)for(let j=0;j<n;j++)for(let i=0;i<n;i++){const gx=x0+i,gy=y0+j;let h=o3VH(gx,gy),wvx=gx>=0&&gy>=0&&gx<wv&&gy<wv&&O3.wat[gy*wv+gx];if(wvx||h<O3WL)h=O3WL+Math.sin(t*1.7+gx*.9+gy*.6)*.035+Math.sin(t*2.3-gx*.5+gy*1.1)*.025;const k=j*n+i;VH[k]=h;o3P(gx,h,gy,o);VX[k]=o.x;VY[k]=o.y;VZ[k]=o.z}
   const Kq=[],Zq=[],Tq=[];const push=(z,k,a)=>{Zq.push(z);Tq.push(k);Kq.push(a)};
   const fogC=sky.fog,fe=R-1.5,SUN=O3SUN,nm=1-night*.62;
-  for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,b=a+1,d=a+n,e=d+1;if(VZ[a]<0||VZ[b]<0||VZ[d]<0||VZ[e]<0)continue;const z=(VZ[a]+VZ[b]+VZ[d]+VZ[e])/4;if(z>O3.dist+R+6)continue;
+  if(!w3)for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,b=a+1,d=a+n,e=d+1;if(VZ[a]<0||VZ[b]<0||VZ[d]<0||VZ[e]<0)continue;const z=(VZ[a]+VZ[b]+VZ[d]+VZ[e])/4;if(z>O3.dist+R+6)continue;
     const mnx=Math.min(VX[a],VX[b],VX[d],VX[e]),mxx=Math.max(VX[a],VX[b],VX[d],VX[e]),mny=Math.min(VY[a],VY[b],VY[d],VY[e]);if(mxx<-10-O3X||mnx>W+10+O3X||mny>W+10+O3Y)continue;push(z,0,a|(i<<12)|(j<<20))}
   // 物件
   const tr=Math.floor(R*.92);for(let j=-tr;j<=tr;j++)for(let i=-tr;i<=tr;i++){const tx=ix+i,ty=iy+j;if(tx<0||ty<0||tx>=OWN||ty>=OWN)continue;if(i*i+j*j>tr*tr)continue;const tt=OW.T[ty*OWN+tx],h1=owh(tx,ty,41);let kind=0;
     if(tt==2)kind=1;else if((tt==0||tt==1)&&(h1<(tt==1?.42:.2)||h1>.975))kind=2;else if(tt>=11&&tt<=16&&tt%2==1||tt==19)kind=3;else if(tt==12||tt==14||tt==16)kind=4;else if(tt==18)kind=10;else if((tt==6||tt==8)&&h1<.16)kind=12;else if(tt==9&&h1<.3)kind=13;else if(tt==17&&h1<.12)kind=1;else if(tt==5&&h1<.05)kind=12;else if((tt==0||tt==1||tt==6||tt==8||tt==17||tt==5)&&h1>.5&&h1<.63&&window.o3BioId&&!kind)kind=15;else if(tt==7&&h1<.09)kind=12;else if(tt==10&&owTown(tx,ty)&&h1<.04)kind=2;
-    if(!kind)continue;const wx=tx+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,42)-.5)*.6),wy=ty+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,43)-.5)*.6);o3P(wx,o3G(wx,wy),wy,o);if(o.z<0)continue;if(o.x<-60-O3X||o.x>W+60+O3X)continue;push(o.z-(kind==3?.45:.0),kind,tx|(ty<<10))}
+    if(!kind||w3&&(kind==1||kind==2||kind==12))continue;const wx=tx+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,42)-.5)*.6),wy=ty+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,43)-.5)*.6);o3P(wx,o3G(wx,wy),wy,o);if(o.z<0)continue;if(o.x<-60-O3X||o.x>W+60+O3X)continue;push(o.z-(kind==3?.45:.0),kind,tx|(ty<<10))}
   if(window.o3SitePush)o3SitePush(push,o,px,py);
   // 實體
   const E=OW.E;for(const e of E){if(owGone(e))continue;const dx=e.x-px,dy=e.y-py;if(dx*dx+dy*dy>R*R*.8)continue;o3P(e.x,o3G(e.x,e.y),e.y,o);if(o.z>0)push(o.z,e.it?9:5,e)}
@@ -5090,7 +5092,7 @@ function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=
   o3Fx(c,dt,t,night);
   // 天氣
   if(O3.rain!==0&&owh(Math.floor(Date.now()/150000),0,5)<.25){c.fillStyle="rgba(20,30,60,.22)";c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);c.strokeStyle="rgba(200,225,255,.5)";c.lineWidth=1;c.beginPath();for(let i=0;i<70;i++){const x=(i*53+t*190)%W,y=(i*97+t*700)%W;c.moveTo(x,y);c.lineTo(x-2,y+10)}c.stroke()}
-  if(night>0){const gg=c.createRadialGradient(W/2,W*.55,40,W/2,W*.55,W*.75);gg.addColorStop(0,"rgba(6,12,40,"+night*.05+")");gg.addColorStop(1,"rgba(6,12,40,"+Math.min(.7,night*.9)+")");c.fillStyle=gg;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y)}
+  if(night>0){const gg=c.createRadialGradient(W/2,W*.55,40,W/2,W*.55,W*.75);gg.addColorStop(0,"rgba(6,12,40,"+night*.05+")");gg.addColorStop(1,"rgba(6,12,40,"+Math.min(.7,night*.9)*(w3?.55:1)+")");c.fillStyle=gg;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y)}
   const vg=c.createRadialGradient(W/2,W/2,W*.38,W/2,W/2,W*.78);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.45)");c.fillStyle=vg;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);
   o3HudX(c,t)}
 // 物件繪製
@@ -5150,7 +5152,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==17)o3Glint(c,a,t,night,fog);
   else if(k==11){const b=a,bp=b.pos,col=o3Ball(b.k)[0];o3P(bp[0],bp[1],bp[2],o);if(o.z<0)return;const r=Math.max(3,.2*o.k);c.save();c.translate(o.x,o.y);c.rotate(b.t*14);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(-r,-r*.1,r*2,r*.2);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.3,0,6.283);c.fill();c.restore();if(b.sh>0){c.fillStyle="rgba(255,255,255,"+b.sh+")";c.beginPath();c.arc(o.x,o.y,r*3,0,6.283);c.fill()}}}
 function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving&&!(G.ow.m),an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);
-  let lift=rd==2?1.5+(O3.alt||0)+Math.sin(t*3)*.12:0,rideH=0;
+  let lift=(rd==2?1.5+(O3.alt||0)+Math.sin(t*3)*.12:0)+(O3.gl||0)+(O3.clb||0),rideH=0;
   if(rd==2)o3Shadow(c,px,py,.55,.28);else o3Shadow(c,px,py,.45,.3);
   if(rd==1){const q=(t*1.5)%1;o3P(px,gy,py,o);if(o.z>0){c.strokeStyle="rgba(255,255,255,"+(.7-q*.6)+")";c.lineWidth=1.5;c.beginPath();c.ellipse(o.x,o.y,(.7+q*.8)*o.k,(.7+q*.8)*o.k*.38,0,0,6.283);c.stroke()}}
   if(cs[3]){o3P(px,gy+lift+.7,py,o);if(o.z>0){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,.9*o.k);g.addColorStop(0,cs[3]+"88");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,.9*o.k,0,6.283);c.fill()}}
@@ -8795,7 +8797,7 @@ sgStory=function(lines,title,done){const c=SG.find(x=>x.t==title),bg=SG2_BG[c&&c
 const SEA={k:"",L:[],F:[]};
 function seaScan(){const px=OW.px|0,py=OW.py|0,k=(px>>1)+","+(py>>1);if(SEA.k==k)return;SEA.k=k;SEA.L=[];SEA.F=[];const R=16,W=t=>t==2||t==3;
  for(let y=py-R;y<=py+R;y++)for(let x=px-R;x<=px+R;x++){const t=owT(x,y);if(!W(t))continue;SEA.L.push([x,y,t]);for(const[dx,dy,e]of[[1,0,0],[-1,0,1],[0,1,2],[0,-1,3]]){const n=owT(x+dx,y+dy);if(!W(n)&&n!=null)SEA.F.push([x,y,e])}}}
-{const _fx=o3Fx;o3Fx=function(c,dt,t,night){_fx.apply(this,arguments);try{if(S!="world")return;seaScan();if(!SEA.L.length)return;const o={},dk=Math.min(1,night||0);c.save();
+{const _fx=o3Fx;o3Fx=function(c,dt,t,night){_fx.apply(this,arguments);try{if(S!="world"||window.W3&&W3.on)return;seaScan();if(!SEA.L.length)return;const o={},dk=Math.min(1,night||0);c.save();
  // 岸邊白浪：沿著水陸交界畫兩條會前後推移的泡沫線
  c.lineCap="round";for(const[x,y,e]of SEA.F){const ph=Math.sin(t*1.6+x*.9+y*1.3),off=.12+.1*(ph*.5+.5),gy=o3G(x+.5,y+.5)+.04;let a,b;
   if(e==0){a=[x+1-off,y];b=[x+1-off,y+1]}else if(e==1){a=[x+off,y];b=[x+off,y+1]}else if(e==2){a=[x,y+1-off];b=[x+1,y+1-off]}else{a=[x,y+off];b=[x+1,y+off]}
@@ -9366,7 +9368,7 @@ function camLock(){if(CAM.lk){CAM.lk=null;camBtn();return}const t=(O3.tg&&OW.W.i
 // 按鈕：🎯 鎖定、💨 衝刺（按住）、⚙ 鏡頭設定；只在大世界顯示
 function camBtn(){const b=document.getElementById("camLk");if(b)b.classList.toggle("on",!!CAM.lk)}
 function camSet(){G.ow.cam=G.ow.cam||{};const o=G.ow.cam,ov=document.createElement("div");ov.id="camSetOv";const row=(k,n,d)=>`<label><input type=checkbox data-k=${k} ${o[k]!==0?"checked":""}> <b>${n}</b><br><small>${d}</small></label>`;
- ov.innerHTML=`<div class=cs><h3>🎥 鏡頭設定</h3>${row("auto","自動跟隨","移動時鏡頭慢慢轉到角色背後（手動轉鏡頭後 1.4 秒內不介入）")}${row("sm","平滑延遲","鏡頭稍微落後角色再追上，移動更柔順")}<p><small>操作：右半邊拖曳＝轉鏡頭、滾輪＝遠近、🎯／L 鍵＝鎖定、💨／Shift＝衝刺（消耗體力）</small></p><button class=bt>完成</button></div>`;
+ ov.innerHTML=`<div class=cs><h3>🎥 鏡頭設定</h3>${row("auto","自動跟隨","移動時鏡頭慢慢轉到角色背後（手動轉鏡頭後 1.4 秒內不介入）")}${row("sm","平滑延遲","鏡頭稍微落後角色再追上，移動更柔順")}${row("w3","真 3D 地形","遠景、陰影、水面反光、草隨風（舊手機若卡頓可關閉）")}<p><small>操作：右半邊拖曳＝轉鏡頭、滾輪＝遠近、🎯／L 鍵＝鎖定、💨／Shift＝衝刺（消耗體力）</small></p><button class=bt>完成</button></div>`;
  ov.onclick=e=>{if(e.target==ov||e.target.tagName=="BUTTON"){ov.querySelectorAll("input").forEach(i=>o[i.dataset.k]=i.checked?1:0);try{save()}catch(_){}ov.remove()}};document.body.appendChild(ov)}
 (function(){const st=document.createElement("style");st.textContent=`#camUi{position:fixed;right:8px;top:29%;z-index:40;display:none;flex-direction:column;gap:9px}
 #camUi button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,225,150,.7);background:radial-gradient(circle at 35% 30%,rgba(70,70,90,.85),rgba(14,16,26,.88));color:#fff;font-size:20px;line-height:1;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.45);touch-action:none;-webkit-user-select:none;user-select:none}
@@ -9383,6 +9385,261 @@ function camSet(){G.ow.cam=G.ow.cam||{};const o=G.ow.cam,ov=document.createEleme
  addEventListener("keydown",e=>{if(S!="world")return;if(e.key=="Shift"){O3.K=O3.K||{};O3.K.shift=1}if(e.key=="l"||e.key=="L")camLock()});
  addEventListener("keyup",e=>{if(e.key=="Shift"&&O3.K)O3.K.shift=0});
  setInterval(()=>{try{const on=S=="world"&&!!document.getElementById("wc")&&!document.querySelector(".mnp")&&!document.getElementById("gimOv");u.style.display=on?"flex":"none";if(!on){CAM.rk=0;CAM.lk=null}}catch(e){}},300)})();
+
+// ===== v179 B2＋B3：大世界真 3D（three.js r147）=====
+// 地圖 720×720 格（OWN），高度場 O3.hv（721² 頂點）。2D 畫布（#wc）保留所有角色／建築／HUD；three.js 畫布放在它下面，
+// 投影矩陣與 o3P() 完全一致（焦距 O3F、畫面中心 W/2、0.56W），所以 2D 的東西會剛好疊在 3D 地形上。
+// B2：地形分塊（24×24 格）、依距離 LOD（1/2/4 格一點＋裙邊避免裂縫）、可視距離 ~100–130 格；樹／岩石／草叢／花用 InstancedMesh 立牌批量繪製（每種貼圖一次 draw call）。
+// B3：草隨風（實例化草叢，靠近玩家會被推開）、水面（菲涅耳反射天空、太陽高光、淺灘透明、岸邊白沫）、天空（漸層＋太陽＋程序雲層＋星星）、
+//     太陽方向陰影（PCF 軟陰影，樹會投影）、日夜光線（依 OW.dk 循環：太陽／月光／半球光顏色）。
+// 設定：G.ow.w3===0 關閉（🎥 鏡頭設定裡切換），WebGL 失敗自動退回 2D。
+var W3=window.W3={on:0,st:0,err:0,C:24};
+function w3Pref(){try{return!(G.ow&&G.ow.cam&&G.ow.cam.w3===0)}catch(e){return true}}
+const W3LO=/iPhone|iPad|Android|Mobile/.test(navigator.userAgent)||(navigator.hardwareConcurrency||8)<=4;
+const W3Q={dr:W3LO?100:130,gr:W3LO?18:24,pr:W3LO?80:110,sh:W3LO?1024:2048,dpr:W3LO?1.5:2};
+function w3Init(){if(W3.st||W3.err)return;W3.st=1;d3Lib().then(()=>{try{w3Build()}catch(e){console.error("w3",e);W3.err=1}}).catch(e=>{W3.err=1})}
+// 噪聲（GLSL 共用）
+const W3N=`float w3h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float w3n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(w3h(i),w3h(i+vec2(1,0)),f.x),mix(w3h(i+vec2(0,1)),w3h(i+vec2(1,1)),f.x),f.y);}
+float w3f(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*w3n(p);p=p*2.03+17.1;a*=.5;}return s;}`;
+function w3TileCol(x,y){const N=OWN,tt=OW.T[y*N+x];let col=(O3OC[tt]||[90,160,80]).slice();const hv=(owv(x,y,3,4)-.5)*1.5+(owh(x,y,3)-.5)*.22,reg=owv(x,y,51,40)-.5;
+ if(tt==0||tt==1||tt==2){col[0]+=hv*16-reg*26;col[1]+=hv*20+reg*12;col[2]+=hv*10+reg*16;if(tt==2)col=col.map(v=>v*.86)}
+ if(window.o3BioCol&&(tt==0||tt==1||tt==2||tt==5||tt==6||tt==8||tt==17))col=o3BioCol(col,x,y,hv,tt,0);
+ else if(tt==3)col=[58,92,104];else if(tt==4)col=[196,184,140];
+ else if(tt==7){const hh=o3H(x+.5,y+.5);col=hh>3.6?o3Mix(col,[245,248,255],o3cl((hh-3.6)/1.2,0,1)):hh<1.2?o3Mix(col,[70,96,60],.55):o3Mix(col,[120,112,108],.2);col=col.map(v=>v+hv*22)}
+ else if(tt==17||tt==5||tt==10||tt==20||tt==21||tt==9)col=col.map((v,i)=>v+hv*(i==2?8:16));
+ else if(tt==18)col=o3Mix(col,[255,60,160],.35);
+ return col}
+function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
+ const R=new THREE.WebGLRenderer({antialias:!W3LO,powerPreference:"high-performance"});R.setPixelRatio(Math.min(devicePixelRatio||1,W3Q.dpr));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const cv=R.domElement;cv.id="w3cv";cv.style.cssText="position:absolute;pointer-events:none;z-index:0;display:none";
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.3,2400);sc.fog=new THREE.Fog(0xbcd6ec,40,W3Q.dr);
+ // ---- 地表顏色／高度貼圖 ----
+ const cd=new Uint8Array(N*N*4),hd=new Uint8Array(N*N*4);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,c=w3TileCol(x,y);cd[i]=o3cl(c[0],0,255);cd[i+1]=o3cl(c[1],0,255);cd[i+2]=o3cl(c[2],0,255);cd[i+3]=255;const h=w3VHt(x+.5,y+.5);hd[i]=o3cl((h+3)/12*255,0,255);hd[i+3]=255}
+ const ct=new THREE.DataTexture(cd,N,N);ct.encoding=THREE.sRGBEncoding;ct.magFilter=THREE.LinearFilter;ct.minFilter=THREE.LinearMipmapLinearFilter;ct.generateMipmaps=true;ct.needsUpdate=true;
+ const ht=new THREE.DataTexture(hd,N,N);ht.magFilter=ht.minFilter=THREE.LinearFilter;ht.needsUpdate=true;
+ const U={uT:{value:0},uPl:{value:new THREE.Vector2()},uCm:{value:new THREE.Vector2()},uNight:{value:0},uSun:{value:new THREE.Vector3(0,1,0)}};
+ // ---- 地形材質：顏色貼圖＋細節噪聲＋坡度岩石＋高處積雪＋岸邊濕沙 ----
+ const tm=new THREE.MeshLambertMaterial({map:ct,side:THREE.DoubleSide});
+ tm.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;varying vec3 vWN;").replace("#include <worldpos_vertex>","#include <worldpos_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normalize(objectNormal);");
+  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;varying vec3 vWN;\n"+W3N).replace("#include <map_fragment>",`#include <map_fragment>
+  {float n=w3f(vWP.xz*1.7),n2=w3n(vWP.xz*9.),n3=w3n(vWP.xz*.21);float sl=1.-vWN.y;
+   diffuseColor.rgb*=.84+.2*n+.1*n2+.08*(n3-.5);
+   float rk=smoothstep(.32,.58,sl+(n-.5)*.15)*step(${(O3WL+.05).toFixed(2)},vWP.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.39,.36)*(.75+.4*n2),rk*.85);
+   float sn=smoothstep(3.3,4.2,vWP.y+(n-.5)*.8)*(1.-smoothstep(.55,.8,sl));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.95,1.),sn);
+   float wt=1.-smoothstep(${O3WL.toFixed(2)},${(O3WL+.3).toFixed(2)},vWP.y);diffuseColor.rgb*=1.-.28*wt;}`)};
+ // ---- 分塊幾何 ----
+ const CN=Math.ceil(N/C),cache=new Map();
+ function chunkGeo(cx,cy,s){const x0=cx*C,y0=cy*C,n=C/s+1,nv=n*n+4*n,P=new Float32Array(nv*3),NO=new Float32Array(nv*3),UV=new Float32Array(nv*2),I=[];
+  const put=(k,i,j,dy)=>{const h=w3VH(i,j);P[k*3]=i;P[k*3+1]=h+dy;P[k*3+2]=j;const nx=w3VH(i-1,j)-w3VH(i+1,j),nz=w3VH(i,j-1)-w3VH(i,j+1),l=Math.hypot(nx,2,nz);NO[k*3]=nx/l;NO[k*3+1]=2/l;NO[k*3+2]=nz/l;UV[k*2]=i/N;UV[k*2+1]=j/N};
+  for(let b=0;b<n;b++)for(let a=0;a<n;a++)put(b*n+a,x0+a*s,y0+b*s,0);
+  for(let a=0;a<n-1;a++)for(let b=0;b<n-1;b++){const q=b*n+a;I.push(q,q+n,q+1,q+1,q+n,q+n+1)}
+  const ed=[[0,0,1,0],[0,n-1,1,0],[0,0,0,1],[n-1,0,0,1]];ed.forEach((E,e)=>{const base=n*n+e*n;for(let k=0;k<n;k++){const a=E[0]+E[2]*k,b=E[1]+E[3]*k;put(base+k,x0+a*s,y0+b*s,-2.2);if(k<n-1){const g0=b*n+a,g1=(E[1]+E[3]*(k+1))*n+E[0]+E[2]*(k+1);I.push(g0,base+k,g1,g1,base+k,base+k+1)}}});
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(P,3));g.setAttribute("normal",new THREE.BufferAttribute(NO,3));g.setAttribute("uv",new THREE.BufferAttribute(UV,2));g.setIndex(I);g.computeBoundingSphere();return g}
+ const deep=new Uint8Array(CN*CN);for(let cy=0;cy<CN;cy++)for(let cx=0;cx<CN;cx++){let all=1;for(let y=cy*C;y<Math.min(N,cy*C+C)&&all;y++)for(let x=cx*C;x<Math.min(N,cx*C+C);x++)if(OW.T[y*N+x]!=3){all=0;break}deep[cy*CN+cx]=all}
+ const tg=new THREE.Group();sc.add(tg);
+ // ---- 水面 ----
+ const wsz=W3Q.dr*2+60,wm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:Object.assign({uH:{value:ht},uSkyT:{value:new THREE.Color()},uSkyH:{value:new THREE.Color()},uFog:{value:new THREE.Color()},uFN:{value:40},uFF:{value:120}},U),
+  vertexShader:`varying vec3 vWP;void main(){vec4 w=modelMatrix*vec4(position,1.);vWP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`uniform sampler2D uH;uniform vec3 uSkyT,uSkyH,uFog,uSun;uniform float uT,uNight,uFN,uFF;uniform vec2 uPl;varying vec3 vWP;${W3N}
+  void main(){vec2 p=vWP.xz;float th=texture2D(uH,p/${N}.).r*12.-3.;bool out_=p.x<0.||p.y<0.||p.x>${N}.||p.y>${N}.;if(out_)th=-3.;float d=max(0.,${O3WL.toFixed(3)}-th);
+   vec2 q=p*.55;float e=.12;float a=w3f(q+vec2(uT*.13,uT*.07)),b=w3f(q*1.7-vec2(uT*.09,-uT*.11));
+   vec3 nrm=normalize(vec3((w3f(q+vec2(e,0)+uT*.1)-a)*2.2+(w3f(q*1.7+vec2(e,0)-uT*.1)-b)*1.4,1.,(w3f(q+vec2(0,e)+uT*.1)-a)*2.2+(w3f(q*1.7+vec2(0,e)-uT*.1)-b)*1.4));
+   vec3 V=normalize(cameraPosition-vWP);float fr=.04+.96*pow(1.-max(dot(nrm,V),0.),4.);vec3 Rf=reflect(-V,nrm);
+   vec3 sky=mix(uSkyH,uSkyT,smoothstep(0.,.5,Rf.y));
+   vec3 sh=vec3(.3,.86,.82),dp=vec3(.06,.34,.62);vec3 wc=mix(sh,dp,smoothstep(.05,.9,d));wc*=mix(1.,.28,uNight);
+   vec3 c=mix(wc,sky,fr*.75);float sp=pow(max(dot(Rf,uSun),0.),220.)*2.2*(1.-uNight*.7)+pow(max(dot(Rf,uSun),0.),24.)*.18*(1.-uNight);c+=vec3(1.,.95,.85)*sp;
+   float fm=1.-smoothstep(.02,.22,d);float rip=smoothstep(.55,1.,sin(d*38.-uT*2.6+w3n(p*3.)*3.)*.5+.5)*(1.-smoothstep(.04,.34,d));
+   float foam=clamp(fm*(.55+.45*w3n(p*6.+uT*.5))+rip*.6,0.,1.);c=mix(c,vec3(.95,.98,1.)*mix(1.,.45,uNight),foam*.85);
+   float al=mix(.55,.94,smoothstep(.02,.5,d));al=max(al,foam);
+   float fd=smoothstep(uFN,uFF,length(vWP-cameraPosition));c=mix(c,uFog,fd);gl_FragColor=vec4(c,max(al,fd));
+   #include <encodings_fragment>
+  }`});
+ const wp=new THREE.Mesh(new THREE.PlaneGeometry(wsz,wsz,1,1).rotateX(-Math.PI/2),wm);wp.position.y=O3WL;wp.renderOrder=2;sc.add(wp);
+ // ---- 天空（漸層＋太陽＋雲＋星）----
+ const skm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:Object.assign({uSkyT:wm.uniforms.uSkyT,uSkyH:wm.uniforms.uSkyH,uMoon:{value:new THREE.Vector3(0,1,0)}},U),
+  vertexShader:`varying vec3 vD;void main(){vD=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}`,
+  fragmentShader:`uniform vec3 uSkyT,uSkyH,uSun,uMoon;uniform float uT,uNight;varying vec3 vD;${W3N}
+  void main(){vec3 d=normalize(vD);float y=d.y;vec3 c=mix(uSkyH,uSkyT,smoothstep(-.02,.55,y));
+   float s=max(dot(d,uSun),0.);c+=vec3(1.,.85,.55)*(pow(s,8.)*.35+pow(s,64.)*.5)*(1.-uNight);c=mix(c,vec3(1.,.98,.9),smoothstep(.9975,.999,s)*(1.-uNight));
+   float m=max(dot(d,uMoon),0.);c=mix(c,vec3(.92,.95,1.),smoothstep(.9985,.9992,m)*uNight);c+=vec3(.4,.5,.8)*pow(m,30.)*.25*uNight;
+   if(y>0.){vec2 uv=d.xz/(y+.18);float cl=w3f(uv*1.6+vec2(uT*.012,uT*.006));cl=smoothstep(.48,.78,cl+w3n(uv*5.+uT*.02)*.12)*smoothstep(0.,.25,y);
+    vec3 cc=mix(vec3(1.,.99,.97),vec3(.32,.36,.5),uNight);float lit=.85+.25*pow(max(dot(d,uSun),0.),3.);c=mix(c,cc*lit,cl*.85);
+    float st=step(.9965,w3h(floor(d.xz/(y+.4)*260.)))*uNight*(1.-cl);c+=vec3(st)*(.6+.4*sin(uT*3.+d.x*90.));}
+   gl_FragColor=vec4(c,1.);
+   #include <encodings_fragment>
+  }`});
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(1000,32,16),skm);sky.renderOrder=-10;sky.frustumCulled=false;sc.add(sky);
+ // ---- 光 ----
+ const sun=new THREE.DirectionalLight(0xfff2dc,1.05);sun.castShadow=true;sun.shadow.mapSize.set(W3Q.sh,W3Q.sh);const S=sun.shadow.camera;S.left=S.bottom=-32;S.right=S.top=32;S.near=1;S.far=160;sun.shadow.bias=-.0008;sun.shadow.normalBias=.04;sc.add(sun);sc.add(sun.target);
+ const hemi=new THREE.HemisphereLight(0xcfe4ff,0x5a6a3a,.62);sc.add(hemi);const amb=new THREE.AmbientLight(0xffffff,.12);sc.add(amb);
+ // ---- 立牌（樹、岩石、草叢、花）：每種貼圖一個 InstancedMesh，圓柱式面向鏡頭，影子用同形狀的深度材質 ----
+ const tl=new THREE.TextureLoader(),PM={},bbVS=`vec4 ip=modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.);vec2 sc2=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
+  vec2 fd=cameraPosition.xz-ip.xz;fd=length(fd)<.001?vec2(0.,1.):normalize(fd);vec3 rt=vec3(fd.y,0.,-fd.x);
+  vec3 wpp=ip.xyz+rt*position.x*sc2.x+vec3(0.,position.y*sc2.y,0.);wpp.x+=sin(uT*1.3+ip.x*.7+ip.z*.3)*.06*position.y*sc2.y*uSw;wpp.z+=cos(uT*1.1+ip.x*.4)*.03*position.y*sc2.y*uSw;
+  vIP=ip.xyz;vec4 mvPosition=viewMatrix*vec4(wpp,1.);gl_Position=projectionMatrix*mvPosition;`;
+ function bbMat(n,sway){const t=tl.load(WP_B+n+".webp");t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
+  const inj=(sh,depth)=>{sh.uniforms.uT=U.uT;sh.uniforms.uSw={value:sway?1:0};sh.uniforms.uPl=U.uPl;sh.uniforms.uCm=U.uCm;
+   sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nuniform float uT,uSw;varying vec3 vIP;").replace("#include <project_vertex>",bbVS);
+   if(!depth)sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec2 uPl,uCm;varying vec3 vIP;").replace("#include <alphatest_fragment>",`#include <alphatest_fragment>
+    {vec2 ab=uPl-uCm;float L=dot(ab,ab);float k=L>0.?dot(vIP.xz-uCm,ab)/L:0.;vec2 cp=uCm+ab*clamp(k,0.,1.);if(k>.02&&k<.97&&length(vIP.xz-cp)<1.3&&mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.)discard;}`)};
+  const m=new THREE.MeshBasicMaterial({map:t,alphaTest:.5,side:THREE.DoubleSide});m.onBeforeCompile=sh=>inj(sh,0);
+  const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5});dm.onBeforeCompile=sh=>inj(sh,1);return[m,dm]}
+ const bbG=new THREE.PlaneGeometry(1,1).translate(0,.5,0);
+ function propMesh(n,cap){let P=PM[n];if(P&&P.cap>=cap)return P;if(P){sc.remove(P.m);P.m.dispose()}const sway=/tree|pine|autumn|sakura|swamp|snow|bush|flower/.test(n),[m,dm]=P?[P.mt,P.dm]:bbMat(n,sway),
+  me=new THREE.InstancedMesh(bbG,m,cap);me.customDepthMaterial=dm;me.castShadow=!/flower/.test(n);me.frustumCulled=false;me.count=0;sc.add(me);P=PM[n]={m:me,mt:m,dm,cap};return P}
+ // ---- 草叢（三片草葉交叉）----
+ const gg=(()=>{const P=[],Cc=[],I=[];for(let b=0;b<3;b++){const a=b*Math.PI/3+.3,ca=Math.cos(a),sa=Math.sin(a),o=P.length/3,pt=[[-.09,0],[.09,0],[-.05,.5],[.05,.5],[.012,1]];
+   pt.forEach(([u,v])=>{const lean=v*v*.18*(b-1);P.push(u*ca+lean*sa,v,u*sa-lean*ca);const k=.42+.7*v;Cc.push(k,k,k)});I.push(o,o+1,o+2,o+1,o+3,o+2,o+2,o+3,o+4)}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("color",new THREE.Float32BufferAttribute(Cc,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(P.map((_,i)=>i%3==1?1:0),3));g.setIndex(I);return g})();
+ const gm=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+ gm.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;sh.uniforms.uPl=U.uPl;sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nuniform float uT;uniform vec2 uPl;").replace("#include <begin_vertex>",`#include <begin_vertex>
+  {vec4 ip=instanceMatrix*vec4(0.,0.,0.,1.);float h=position.y;float w=sin(uT*1.9+ip.x*.31+ip.z*.23)*.65+sin(uT*3.3+ip.x*1.7+ip.z*.9)*.22+sin(uT*.7+ip.z*.11)*.3;
+   transformed.x+=w*.22*h*h;transformed.z+=w*.09*h*h;vec2 dp=ip.xz-uPl;float dl=length(dp);float pw=(1.-smoothstep(.15,1.25,dl))*h*h*.9;transformed.xz+=normalize(dp+vec2(1e-4))*pw/max(.2,length(instanceMatrix[0].xyz));transformed.y-=pw*.35;}`)};
+ const GCAP=W3LO?9000:16000,gi=new THREE.InstancedMesh(gg,gm,GCAP);gi.count=0;gi.receiveShadow=true;gi.frustumCulled=false;gi.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(GCAP*3),3);sc.add(gi);
+ Object.assign(W3,{R,cv,sc,cam,tm,cache,tg,deep,CN,wp,wm,sky,skm,sun,hemi,amb,U,PM,propMesh,gi,GCAP,cd,ok:1,chunkGeo,lastC:"",lastG:"",lastP:""});
+ W3.on=w3Pref()?1:0}
+// 頂點高度：水下的頂點壓到水面下，淺灘才看得到水
+function w3VH(i,j){const V=O3.V;i=o3cl(i,0,V-1);j=o3cl(j,0,V-1);const h=O3.hv[j*V+i];return O3.wat[j*V+i]?Math.min(h,O3WL-.26):h}
+function w3VHt(x,y){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;return w3VH(i,j)*(1-a)*(1-b)+w3VH(i+1,j)*a*(1-b)+w3VH(i,j+1)*(1-a)*b+w3VH(i+1,j+1)*a*b}
+// ---- 每幀：可見分塊／立牌／草叢重建（玩家移動才做）----
+function w3Chunks(px,py){const C=W3.C,CN=W3.CN,pcx=Math.floor(px/C),pcy=Math.floor(py/C),key=pcx+","+pcy+","+Math.round(O3.yaw*2);if(W3.lastC==key)return;W3.lastC=key;
+ const want=new Set(),DR=W3Q.dr+C,r=Math.ceil(DR/C);
+ for(let cy=pcy-r;cy<=pcy+r;cy++)for(let cx=pcx-r;cx<=pcx+r;cx++){if(cx<0||cy<0||cx>=CN||cy>=CN||W3.deep[cy*CN+cx])continue;const dx=(cx+.5)*C-px,dy=(cy+.5)*C-py,d=Math.hypot(dx,dy);if(d>DR)continue;
+  const s=d<44?1:d<84?2:4,k=cx+","+cy+","+s;want.add(k);let m=W3.cache.get(k);if(!m){m=new THREE.Mesh(W3.chunkGeo(cx,cy,s),W3.tm);m.receiveShadow=true;m.castShadow=s==1;m.userData.k=k;W3.cache.set(k,m)}m.userData.t=performance.now();if(m.parent!==W3.tg)W3.tg.add(m)}
+ for(const m of W3.tg.children.slice())if(!want.has(m.userData.k))W3.tg.remove(m);
+ if(W3.cache.size>700){const L=[...W3.cache.entries()].filter(e=>!e[1].parent).sort((a,b)=>a[1].userData.t-b[1].userData.t);for(let i=0;i<L.length-500;i++){L[i][1].geometry.dispose();W3.cache.delete(L[i][0])}}}
+function w3Props(px,py){const key=(px/8|0)+","+(py/8|0);if(W3.lastP==key)return;W3.lastP=key;const N=OWN,PR=W3Q.pr,ix=px|0,iy=py|0,L={},M=new THREE.Matrix4();
+ const add=(n,x,z,s)=>{const m=WP_M[n];if(!m)return;(L[n]||(L[n]=[])).push(x,o3G(x,z)-m[2]*s,z,m[0]*s,m[1]*s)};
+ for(let ty=Math.max(0,iy-PR);ty<Math.min(N,iy+PR);ty++)for(let tx=Math.max(0,ix-PR);tx<Math.min(N,ix+PR);tx++){const dx=tx-ix,dy=ty-iy;if(dx*dx+dy*dy>PR*PR)continue;const tt=OW.T[ty*N+tx];if(tt==3||tt==4)continue;const h1=owh(tx,ty,41);
+  if(tt==2||tt==17&&h1<.12){const h4=owh(tx,ty,44),kind=tt==17?"snow":(window.o3BioKind?o3BioKind(tx,ty):""),n=wpName(kind,h4);add(n,tx+.5+(owh(tx,ty,42)-.5)*.3,ty+.5+(owh(tx,ty,43)-.5)*.3,(.85+h4*.5)*(kind=="cactus"?.9:.82))}
+  else if((tt==0||tt==1)&&(h1>.975||h1<.06&&tt==0)){const x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;if(h1>.975)add("flower"+(owh(tx,ty,45)>.5?1:0),x,z,.5);else add("bush"+(owh(tx,ty,45)>.5?1:0),x,z,.62)}
+  else if(window.EX&&EX.rk[tx+","+ty]>Date.now())continue;else if((tt==6||tt==8)&&h1<.16||tt==5&&h1<.05||tt==7&&h1<.025){const h4=owh(tx,ty,44);add("rock"+(h4>.5?1:0),tx+.5+(owh(tx,ty,42)-.5)*.6,ty+.5+(owh(tx,ty,43)-.5)*.6,.45+h4*.7)}}
+ for(const n in W3.PM)W3.PM[n].m.count=0;
+ for(const n in L){const a=L[n],c=a.length/5,P=W3.propMesh(n,Math.ceil(c*1.3/64)*64);for(let i=0;i<c;i++){M.makeScale(a[i*5+3],a[i*5+4],1);M.setPosition(a[i*5],a[i*5+1],a[i*5+2]);P.m.setMatrixAt(i,M)}P.m.count=c;P.m.instanceMatrix.needsUpdate=true}}
+function w3Grass(px,py){const key=(px/3|0)+","+(py/3|0);if(W3.lastG==key)return;W3.lastG=key;const N=OWN,GR=W3Q.gr,ix=px|0,iy=py|0,M=new THREE.Matrix4(),gi=W3.gi,col=gi.instanceColor.array;let n=0;
+ for(let ty=Math.max(0,iy-GR);ty<Math.min(N,iy+GR)&&n<W3.GCAP;ty++)for(let tx=Math.max(0,ix-GR);tx<Math.min(N,ix+GR)&&n<W3.GCAP;tx++){const dx=tx-ix,dy=ty-iy;if(dx*dx+dy*dy>GR*GR)continue;const tt=OW.T[ty*N+tx];if(tt!=0&&tt!=1&&tt!=10)continue;if(window.EX&&EX.burn[tx+","+ty]>Date.now())continue;
+  const b=window.o3BioId?o3BioId(tx,ty):0;if(b==3||b==7||tt==10&&owTown&&owTown(tx,ty))continue;const cnt=tt==1?6:b==2?1:3,ci=(ty*N+tx)*4;
+  for(let k=0;k<cnt&&n<W3.GCAP;k++){const x=tx+owh(tx*7+k,ty,71),z=ty+owh(tx,ty*7+k,72),hh=(tt==1?.62:.36)*(.75+owh(tx+k,ty+k,73)*.6)*(b==2?.7:1),ww=.9+owh(tx,ty+k,74)*.5;
+   M.makeScale(ww,hh,ww);M.setPosition(x,o3G(x,z)-.02,z);gi.setMatrixAt(n,M);const v=.85+owh(tx+k,ty,75)*.3;col[n*3]=W3.cd[ci]/255*v*1.05;col[n*3+1]=W3.cd[ci+1]/255*v*1.08;col[n*3+2]=W3.cd[ci+2]/255*v;n++}}
+ for(let i=0;i<n*3;i++)col[i]=Math.pow(col[i],2.2);gi.count=n;gi.instanceMatrix.needsUpdate=true;gi.instanceColor.needsUpdate=true}
+// ---- 日夜 ----
+function w3Light(t){const U=W3.U,dk=OW.dk||0,night=o3cl(dk/.55,0,1),sky=o3Sky(),ph=Date.now()/1000/300*6.2832;let el=O3.fixdk!=null?(night>0?-.4:.75):-Math.sin(ph)+.25;const az=ph*.5+.6;
+ const se=Math.max(.22,el),sd=new THREE.Vector3(Math.cos(az)*Math.cos(se),Math.sin(se),Math.sin(az)*Math.cos(se)).normalize();
+ U.uNight.value=night;U.uT.value=t;const sv=el>0?sd:new THREE.Vector3(-sd.x,Math.max(.25,-el+.2),-sd.z).normalize();U.uSun.value.copy(el>0?sd:new THREE.Vector3(sd.x,el,sd.z).normalize());
+ W3.skm.uniforms.uMoon.value.set(-sd.x,Math.max(.3,-el),-sd.z).normalize();
+ const toC=a=>new THREE.Color(a[0]/255,a[1]/255,a[2]/255).convertSRGBToLinear();W3.wm.uniforms.uSkyT.value.copy(toC(sky.top));W3.wm.uniforms.uSkyH.value.copy(toC(sky.hor));W3.wm.uniforms.uFog.value.copy(toC(sky.fog));
+ W3.sc.fog.color.setRGB(sky.fog[0]/255,sky.fog[1]/255,sky.fog[2]/255);W3.sc.fog.near=W3Q.dr*.3;W3.sc.fog.far=W3Q.dr*.97;W3.wm.uniforms.uFN.value=W3.sc.fog.near;W3.wm.uniforms.uFF.value=W3.sc.fog.far;
+ const dusk=o3cl(1-Math.abs(el-.12)/.35,0,1)*(1-night);
+ W3.sun.color.setRGB(1,.95-dusk*.25,.86-dusk*.45).lerp(new THREE.Color(.55,.65,1),night);W3.sun.intensity=(1.1-night*.72)*(el>0||night>.5?1:.6);
+ W3.hemi.color.setRGB(.8,.88,1).lerp(new THREE.Color(.3,.36,.6),night);W3.hemi.groundColor.setRGB(.38,.42,.26).lerp(new THREE.Color(.1,.1,.18),night);W3.hemi.intensity=.62-night*.25;
+ const tint=1-night*.45;for(const n in W3.PM)W3.PM[n].mt.color.setRGB(tint*.98,tint,tint*(1+night*.25));
+ const px=OW.px,py=OW.py,gy=o3G(px,py);W3.sun.position.set(px+sv.x*70,gy+sv.y*70,py+sv.z*70);W3.sun.target.position.set(px,gy,py);W3.sun.target.updateMatrixWorld()}
+function w3Frame(tm){const cv=OW.cv;if(!W3.ok||!cv)return;const show=W3.on&&S=="world";const c3=W3.cv;if(!show){if(c3.style.display!="none")c3.style.display="none";return}
+ if(c3.parentNode!==cv.parentNode){cv.parentNode.insertBefore(c3,cv)}if(getComputedStyle(cv).position=="static")cv.style.position="relative";cv.style.zIndex=1;cv.style.background="transparent";
+ const w=cv.offsetWidth,h=cv.offsetHeight;if(!w||!h)return;c3.style.display="block";c3.style.left=cv.offsetLeft+"px";c3.style.top=cv.offsetTop+"px";c3.style.borderRadius=getComputedStyle(cv).borderRadius;
+ if(W3.w!=w||W3.h!=h){W3.w=w;W3.h=h;W3.R.setSize(w,h)}
+ // 相機：與 o3P 相同的投影
+ const c=O3.cam,F=O3F,Wd=O3W,Lw=Wd+2*O3X,Lh=Wd+2*O3Y,cx=O3X+Wd/2,cy=O3Y+Wd*.56,n=.3,cam=W3.cam;
+ cam.position.set(c.x,c.y,c.z);cam.up.set(0,1,0);cam.lookAt(c.x+c.fx,c.y+c.fy,c.z+c.fz);cam.updateMatrixWorld();
+ cam.projectionMatrix.makePerspective(-cx/F*n,(Lw-cx)/F*n,cy/F*n,-(Lh-cy)/F*n,n,2400);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+ const px=OW.px,py=OW.py;W3.U.uPl.value.set(px,py);W3.U.uCm.value.set(c.x,c.z);
+ w3Chunks(px,py);w3Props(px,py);w3Grass(px,py);w3Light(tm/1000);
+ W3.wp.position.set(Math.round(px),O3WL+Math.sin(tm/1000*1.2)*.02,Math.round(py));W3.sky.position.copy(cam.position);
+ W3.R.render(W3.sc,cam)}
+{const _d=o3Draw;o3Draw=function(tm){if(S=="world"&&!W3.st&&w3Pref())w3Init();if(W3.ok)W3.on=w3Pref()?1:0;const r=_d.apply(this,arguments);try{w3Frame(tm)}catch(e){console.error("w3f",e);W3.err=1;W3.on=0;W3.ok=0;try{W3.cv.style.display="none"}catch(x){}}return r}}
+// 離開大世界時藏起來
+setInterval(()=>{try{if(W3.cv&&S!="world")W3.cv.style.display="none"}catch(e){}},300);
+
+// ===== v179 B4：攀爬、滑翔、元素互動（大世界，步行時）=====
+// 攀爬：步行走進山（tile 7）就會攀爬（速度 ×0.55、消耗體力）；體力用完滑回最後站穩的位置。
+// 滑翔：站在高處（比周圍高 1.2 以上）或攀爬中，按 🪂（X 鍵）展開滑翔翼，緩慢下降、往前飛，可飛越水面與山；落在深水會回到岸上。
+// 元素互動：✨（C 鍵）依隊伍第一隻的屬性：火＝燒草（找到掉落物）、冰＝凍結水面成冰道、水＝澆灌（體力回滿、熄火）、草／蟲＝採集、
+//   電＝落雷麻痺最近的野生寶可夢、飛行／龍＝上升氣流（滑翔中升高，步行時直接起飛）、地面／岩石／格鬥／鋼＝碎石震地、其他＝感知最近的寶物。
+// 特效：真 3D 開著時用世界 vx 引擎（three 場景），否則畫在 2D 畫布上。存檔欄位：無（暫時狀態）。
+var EX=window.EX={gl:0,A:0,safe:null,frz:{},burn:{},rk:{},cd:0,sense:null,slide:null,msgT:0};
+const EX_TY={1:"fire",5:"ice",2:"water",3:"grow",11:"grow",4:"bolt",9:"gust",14:"gust",8:"quake",12:"quake",6:"quake",16:"quake"};
+const EX_IC={fire:["🔥","燒草"],ice:["❄️","冰道"],water:["💧","澆灌"],grow:["🌿","採集"],bolt:["⚡","落雷"],gust:["🌪️","氣流"],quake:["🪨","碎石"],sense:["🔮","感知"]};
+function exKind(){try{const m=G.mons[G.team[0]];const t=ty(m.id)[0];return EX_TY[t]||"sense"}catch(e){return"sense"}}
+function exType(){try{return ty(G.mons[G.team[0]].id)[0]}catch(e){return 0}}
+// 由 owFree（build.py R 注入）呼叫：t 擋路的格子還能不能走
+function exFree(t,tx,ty){if(EX.gl)return true;if(G.ow.m)return false;const k=tx+","+ty;if((t==3)&&EX.frz[k]>Date.now())return true;
+ if(t==7&&typeof CAM!="undefined"&&!CAM.ex&&CAM.st>0)return true;return false}
+function exT(x,y){return owT(Math.floor(x),Math.floor(y))}
+function exHigh(){const px=OW.px,py=OW.py,h=o3G(px,py);let mn=h;for(let a=0;a<8;a++){const q=a/8*6.283;mn=Math.min(mn,o3G(px+Math.cos(q)*3,py+Math.sin(q)*3))}return h-mn}
+function exCanGlide(){return S=="world"&&!G.ow.m&&!EX.gl&&(typeof CAM=="undefined"||CAM.st>8)&&(exT(OW.px,OW.py)==7||exHigh()>1.2)}
+function exToast(t){try{o3Toast(t)}catch(e){}}
+// ---- 世界特效引擎 ----
+function exE(){try{if(window.W3&&W3.on&&W3.sc&&W3.cam){const E=VXE.ow;if(E&&E.ad&&E.ad.sc===W3.sc)return E;if(E)vxClear(E);return vxEng("ow",Object.assign(vxThree(W3.sc,W3.cam,(x,y,h)=>new THREE.Vector3(x,o3G(x,y)+h,y),1),{al:.85}))}
+ const E=VXE.ow;if(E&&E.ad&&E.ad.draw)return E;if(E)vxClear(E);const o={};return vxEng("ow",vx2D((x,y,h)=>{o3P(x,o3G(x,y)+h,y,o);return{x:o.x,y:o.y,s:O3F/Math.max(.5,o.z),ok:o.z>.3}},1,.5))}catch(e){return null}}
+// ---- 滑翔 ----
+function exGlide(up){if(EX.gl){if(up){EX.A+=up;exUp()}return}if(!exCanGlide()&&!up)return;EX.gl=1;EX.A=o3G(OW.px,OW.py)+1.3+(up||0);O3.gl=1.3;EX.v0=performance.now();exToast("🪂 展開滑翔翼！搖桿控制方向");exBtn()}
+function exUp(){const E=exE();if(E){vxS(E,{p:"tornado",c:"#dff4ff",g:[OW.px,OW.py,0],sz:3.5,L:.9,b:1,a:.6,gr:[.6,1.1]});vxS(E,{p:"shock",c:"#ffffff",g:[OW.px,OW.py,0],sz:3,L:.5,gnd:1})}}
+function exLand(water){EX.gl=0;O3.gl=0;const t=exT(OW.px,OW.py);if(!owFree(OW.px,OW.py)){let best=null;for(let r=.5;r<=4&&!best;r+=.5)for(let a=0;a<12;a++){const q=a/12*6.283,x=OW.px+Math.cos(q)*r,y=OW.py+Math.sin(q)*r;if(owFree(x,y)&&exT(x,y)!=3){best=[x,y];break}}
+  if(best){OW.px=best[0];OW.py=best[1]}else if(EX.safe){OW.px=EX.safe[0];OW.py=EX.safe[1];exToast(t==3?"💦 掉進深水，回到岸邊":"回到安全的地方")}}else{const E=exE();if(E)vxS(E,{p:"smoke",c:"#e8e0d0",n:1,g:[OW.px,OW.py,.3],sz:1.6,L:.6,a:.5,gr:[.5,1.3]})}exBtn()}
+// ---- 元素互動 ----
+function exAct(){if(S!="world"||G.ow.m&&exKind()!="gust")return;const now=Date.now();if(EX.cd>now){exToast("元素能量恢復中…"+Math.ceil((EX.cd-now)/1000)+" 秒");return}EX.cd=now+5000;
+ const k=exKind(),t=exType(),E=exE(),px=OW.px,py=OW.py,fx=O3.fx||0,fy=O3.fy||1,cx=px+fx*2.2,cy=py+fy*2.2,N=OWN;let got=0;
+ const tiles=(x,y,r,f)=>{for(let j=Math.floor(y-r);j<=y+r;j++)for(let i=Math.floor(x-r);i<=x+r;i++){if(i<0||j<0||i>=N||j>=N)continue;if(Math.hypot(i+.5-x,j+.5-y)<=r)f(i,j,OW.T[j*N+i])}};
+ const near=(r)=>{let b=null,bd=r;for(const w of OW.W){const d=Math.hypot(w.x-px,w.y-py);if(d<bd){bd=d;b=w}}return b};
+ if(E&&k!="sense")vxCast(E,t,[px,py],.9);
+ if(k=="fire"){tiles(cx,cy,2.6,(i,j,tt)=>{if(tt==0||tt==1){EX.burn[i+","+j]=now+45000;if(tt==1&&Math.random()<.18)got+=200+Math.floor(Math.random()*400);if(E&&Math.random()<.35)vxS(E,{p:"flame",c:"#ff6a20",g:[i+.5,j+.5,0],sz:1.2,L:.9+Math.random()*.4,loop:1,b:1,gr:[.3,1]})}});if(E){vxImpact(E,1,[cx,cy,.6],1.4,0);vxS(E,{p:"smoke",c:"#3a2c26",n:1,g:[cx,cy,1.4],sz:3,L:1.6,a:.5,gr:[.5,1.4]})}
+  for(const k2 in EX.frz)if(Math.hypot(+k2.split(",")[0]+.5-cx,+k2.split(",")[1]+.5-cy)<3)delete EX.frz[k2];exRe("g");exToast(got?"🔥 燒開草叢，找到 $"+got:"🔥 草叢燒起來了（45 秒後長回）")}
+ else if(k=="ice"){let n=0;for(let s=0;s<=7;s++)tiles(px+fx*s*1.1,py+fy*s*1.1,1.4,(i,j,tt)=>{if(tt==3||tt==4){EX.frz[i+","+j]=now+30000;n++;if(E&&Math.random()<.4)vxS(E,{p:"spike",c:"#bfefff",g:[i+.5,j+.5,-.2],sz:.9,L:.7,b:1})}});if(E)vxImpact(E,5,[cx,cy,.4],1.3,0);exRe("i");exToast(n?"❄️ 水面結冰了，可以走過去（30 秒）":"❄️ 附近沒有水可以凍結")}
+ else if(k=="water"){if(typeof CAM!="undefined"){CAM.st=100;CAM.ex=0}tiles(cx,cy,3,(i,j)=>{delete EX.burn[i+","+j]});if(E){vxImpact(E,2,[cx,cy,.6],1.4,0);vxS(E,{p:"splash",c:"#9ad8ff",g:[cx,cy,0],sz:2.4,L:.7,b:1})}exRe("g");exToast("💧 澆灌大地：體力回滿、草地恢復")}
+ else if(k=="grow"){if(Math.random()<.6){got=150+Math.floor(Math.random()*350)}if(E){vxS(E,{p:"leaf",c:"#8aff6a",g:[cx,cy,1],sz:1.6,L:.8});vxImpact(E,3,[cx,cy,.5],1.2,0)}exToast(got?"🌿 採集到藥草，賣得 $"+got:"🌿 花草茂盛起來了")}
+ else if(k=="bolt"){const w=near(9);if(w){w.stun=now+7000;w.al=0;if(E){vxFly(E,"bolt",4,[w.x,w.y,7],[w.x,w.y,.4],.12,2.2,0,()=>vxImpact(E,4,[w.x,w.y,.6],1.5,1));}exToast("⚡ 落雷！"+(N&&w.f?"Lv"+w.f.L+" 的寶可夢麻痺了（7 秒）":""))}else{if(E)vxFly(E,"bolt",4,[cx,cy,7],[cx,cy,.3],.12,2,0,()=>vxImpact(E,4,[cx,cy,.5],1.2,0));exToast("⚡ 附近沒有目標")}}
+ else if(k=="gust"){if(G.ow.m){exToast("🌪️ 騎乘中無法使用");return}if(EX.gl){exGlide(2.4);exToast("🌪️ 上升氣流！")}else{EX.gl=0;exGlide(1.8);exUp();exToast("🌪️ 乘著氣流起飛！")}for(const w of OW.W){const d=Math.hypot(w.x-px,w.y-py);if(d<4&&d>.1){w.x+=(w.x-px)/d*1.5;w.y+=(w.y-py)/d*1.5}}}
+ else if(k=="quake"){tiles(cx,cy,3,(i,j,tt)=>{if(tt==5||tt==6||tt==7||tt==8){EX.rk[i+","+j]=now+60000;if(Math.random()<.12)got+=300+Math.floor(Math.random()*500)}});for(const w of OW.W)if(Math.hypot(w.x-px,w.y-py)<4.5){w.stun=now+3500;w.al=0}
+  if(E){vxS(E,{p:"crack",c:"#e0a048",g:[cx,cy,0],sz:4,L:1,gnd:1});vxImpact(E,8,[cx,cy,.4],1.6,1)}exRe("p");try{if(O3.fb)O3.fb.sh=.5}catch(e){}exToast(got?"🪨 碎石中找到礦石，賣得 $"+got:"🪨 大地震動，附近的寶可夢被震暈了")}
+ else{let b=null,bd=80;for(const e of OW.E){if(!e.it||owGone(e))continue;const d=Math.hypot(e.x-px,e.y-py);if(d<bd){bd=d;b=e}}if(b){EX.sense={x:b.x,y:b.y,u:now+9000};exToast("🔮 感知到寶物，在 "+Math.round(bd)+" 格外（光柱指引 9 秒）")}else exToast("🔮 附近感知不到寶物")}
+ if(got){G.money+=got;try{save()}catch(e){}}exBtn()}
+function exRe(w){try{if(!window.W3)return;if(w=="g")W3.lastG="";if(w=="p")W3.lastP="";if(w=="i")W3.iceK=""}catch(e){}}
+// ---- 每幀（接在 o3Pre 後）----
+{const _p=o3Pre;o3Pre=function(dt){const r=_p.apply(this,arguments);try{exStep(dt/1000)}catch(e){console.error("ex",e)}return r}}
+function exStep(s){if(S!="world")return;const now=Date.now(),px=OW.px,py=OW.py,tt=exT(px,py),C=typeof CAM!="undefined"?CAM:null;
+ for(const w of OW.W)if(w.stun>now){w.vx=0;w.vy=0;w.al=0}
+ if(EX.slide){const S2=EX.slide,k=Math.min(1,s*5);OW.px+=(S2[0]-OW.px)*k;OW.py+=(S2[1]-OW.py)*k;OW.j=null;if(Math.hypot(S2[0]-OW.px,S2[1]-OW.py)<.08)EX.slide=null;return}
+ if(EX.gl){const sink=(C&&C.st<=0)?3:.75;EX.A-=s*sink;let j=OW.j;if(!j){j={x:O3.fx||0,y:O3.fy||1}}else{const m=Math.hypot(j.x,j.y)||1;j={x:j.x/m,y:j.y/m}}OW.j={x:j.x*1.55,y:j.y*1.55};
+  if(C){C.st=Math.max(0,C.st-s*5);C.idle=0}const g=o3G(OW.px,OW.py);O3.gl=Math.max(0,EX.A-g);
+  if(Math.random()<s*20){const E=exE();if(E)vxS(E,{p:"beam",c:"#ffffff",beam:[[OW.px-j.x*.4+(Math.random()-.5),OW.py-j.y*.4,O3.gl+1.2+Math.random()],[OW.px-j.x*2.2,OW.py-j.y*2.2,O3.gl+1.2+Math.random()]],w:.05,L:.25,fo:.9,a:.7})}
+  if(O3.gl<=.04)exLand();return}
+ O3.gl=0;
+ // 攀爬
+ const onM=tt==7&&!G.ow.m;if(onM!=!!EX.cl){EX.cl=onM?1:0;exBtn();if(onM&&now-EX.msgT>8000){EX.msgT=now;exToast("🧗 攀爬中：消耗體力，用完會滑落")}}
+ if(onM){if(OW.j){OW.j={x:OW.j.x*.55,y:OW.j.y*.55};if(C){C.st=Math.max(0,C.st-s*13);C.idle=0;if(C.st<=0){C.ex=1;C.run=0}}if(Math.random()<s*6){const E=exE();if(E)vxS(E,{p:"smoke",c:"#c8beb0",n:1,g:[px,py,.2],sz:.6,L:.5,a:.4,gr:[.5,1.2]})}}
+  O3.clb=Math.abs(Math.sin(now/120))*.06*(OW.j?1:0);if(C&&C.ex&&EX.safe){EX.slide=EX.safe.slice();exToast("😵 體力耗盡，滑落下來了")}}
+ else{O3.clb=0;if(!G.ow.m&&tt!=3&&tt!=7&&tt!=2)EX.safe=[px,py]}
+ // 冰道過期而站在深水上 → 回岸
+ if(tt==3&&!G.ow.m&&!(EX.frz[Math.floor(px)+","+Math.floor(py)]>now)&&EX.safe){OW.px=EX.safe[0];OW.py=EX.safe[1];exToast("🧊 冰融化了，回到岸邊")}
+ if(Math.random()<s*2)exBtn()}
+// ---- 繪製：滑翔翼、冰道（沒有真 3D 時）、感知光柱、世界特效 ----
+{const _f=o3Fx;o3Fx=function(c,dt,t,night){const r=_f.apply(this,arguments);try{const now=Date.now(),o={},o2={};
+ const E=VXE.ow;if(E){vxStep(E,Math.min(.05,dt||.016));if(E.ad&&E.ad.draw)E.ad.draw(E,c)}
+ if(!(window.W3&&W3.on))for(const k in EX.frz){if(EX.frz[k]<now){delete EX.frz[k];continue}const[i,j]=k.split(",").map(Number);const P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(p=>o3P(p[0],O3WL+.03,p[1],{}));if(P.some(p=>p.z<0))continue;c.fillStyle="rgba(200,240,255,.78)";c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=1;c.beginPath();P.forEach((p,n)=>n?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.fill();c.stroke()}
+ if(EX.sense&&EX.sense.u>now){const S2=EX.sense;o3P(S2.x,o3G(S2.x,S2.y),S2.y,o);o3P(S2.x,o3G(S2.x,S2.y)+14,S2.y,o2);if(o.z>0&&o2.z>0){const w=Math.max(4,.5*o.k),g=c.createLinearGradient(0,o2.y,0,o.y);g.addColorStop(0,"rgba(200,140,255,0)");g.addColorStop(1,"rgba(220,170,255,.8)");c.fillStyle=g;c.globalAlpha=.6+.3*Math.sin(t*4);c.fillRect(o.x-w/2,o2.y,w,o.y-o2.y);c.globalAlpha=1}}
+ if(EX.gl){const gy=o3G(OW.px,OW.py)+O3.gl;o3P(OW.px,gy+2.35,OW.py,o);o3P(OW.px,gy+1.05,OW.py,o2);if(o.z>0){const k=o.k,w=1.9*k,h=.5*k,sw=Math.sin(t*2.2)*.06;c.save();c.translate(o.x,o.y);c.rotate(sw);
+  const g=c.createLinearGradient(-w/2,0,w/2,0);g.addColorStop(0,"#2a6ad8");g.addColorStop(.5,"#ffd25a");g.addColorStop(1,"#2a6ad8");c.fillStyle=g;c.strokeStyle="rgba(20,30,60,.85)";c.lineWidth=1.5;
+  c.beginPath();c.moveTo(-w/2,h*.4);c.quadraticCurveTo(0,-h*1.4,w/2,h*.4);c.quadraticCurveTo(0,-h*.35,-w/2,h*.4);c.fill();c.stroke();c.restore();
+  c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=.8;c.beginPath();c.moveTo(o.x-w*.45,o.y+h*.4);c.lineTo(o2.x,o2.y);c.moveTo(o.x+w*.45,o.y+h*.4);c.lineTo(o2.x,o2.y);c.moveTo(o.x,o.y-h*.1);c.lineTo(o2.x,o2.y);c.stroke()}}}catch(e){}return r}}
+// ---- 冰道（真 3D）----
+function exIce3(){if(!(window.W3&&W3.on&&W3.sc))return;const now=Date.now(),K=Object.keys(EX.frz).filter(k=>EX.frz[k]>now),key=K.join("|");if(W3.iceK===key)return;W3.iceK=key;
+ if(!W3.ice){W3.ice=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.1,1),new THREE.MeshLambertMaterial({color:0xcff2ff,transparent:true,opacity:.86,emissive:0x203848}),400);W3.ice.receiveShadow=true;W3.ice.frustumCulled=false;W3.sc.add(W3.ice)}
+ const M=new THREE.Matrix4();let n=0;for(const k of K){if(n>=400)break;const[i,j]=k.split(",").map(Number);M.makeScale(.98,1,.98);M.setPosition(i+.5,O3WL+.03,j+.5);W3.ice.setMatrixAt(n++,M)}W3.ice.count=n;W3.ice.instanceMatrix.needsUpdate=true}
+setInterval(()=>{try{exIce3();const now=Date.now();for(const k in EX.burn)if(EX.burn[k]<now){delete EX.burn[k];exRe("g")}for(const k in EX.rk)if(EX.rk[k]<now){delete EX.rk[k];exRe("p")}}catch(e){}},500);
+// ---- 按鈕 ----
+(function(){const st=document.createElement("style");st.textContent=`#exUi{position:fixed;right:62px;top:29%;z-index:40;display:none;flex-direction:column;gap:9px}
+#exUi button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(160,230,255,.75);background:radial-gradient(circle at 35% 30%,rgba(50,80,110,.88),rgba(10,16,28,.9));color:#fff;font-size:19px;line-height:1;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.45);position:relative;touch-action:none}
+#exUi button small{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:9px;white-space:nowrap;color:#dff;text-shadow:0 1px 2px #000}
+#exUi button.cd{opacity:.5}#exUi button.on{border-color:#ffd25a;box-shadow:0 0 12px #ffb020}`;document.head.appendChild(st)})();
+function exBtn(){let u=document.getElementById("exUi");if(!u){u=document.createElement("div");u.id="exUi";u.innerHTML='<button id=exGl title="滑翔 (X)">🪂<small>滑翔</small></button><button id=exEl title="元素互動 (C)">✨<small>元素</small></button>';document.body.appendChild(u);
+  u.querySelector("#exGl").onclick=()=>{if(EX.gl){exLand(exT(OW.px,OW.py)==3)}else exGlide()};u.querySelector("#exEl").onclick=()=>exAct()}
+ const show=S=="world"&&!document.querySelector(".mnp")&&!document.getElementById("gimOv");u.style.display=show?"flex":"none";if(!show)return;
+ const g=u.querySelector("#exGl");g.style.display=(EX.gl||exCanGlide())?"block":"none";g.classList.toggle("on",!!EX.gl);g.querySelector("small").textContent=EX.gl?"收起":"滑翔";
+ const k=exKind(),e=u.querySelector("#exEl");e.firstChild.textContent=EX_IC[k][0];e.querySelector("small").textContent=EX_IC[k][1];e.classList.toggle("cd",EX.cd>Date.now())}
+setInterval(()=>{try{exBtn()}catch(e){}},400);
+addEventListener("keydown",e=>{if(S!="world")return;if(e.key=="x"||e.key=="X"){if(EX.gl)exLand(exT(OW.px,OW.py)==3);else exGlide()}else if(e.key=="c"||e.key=="C")exAct()});
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

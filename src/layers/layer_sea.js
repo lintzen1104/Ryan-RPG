@@ -2,7 +2,7 @@
 const SEA={k:"",L:[],F:[]};
 function seaScan(){const px=OW.px|0,py=OW.py|0,k=(px>>1)+","+(py>>1);if(SEA.k==k)return;SEA.k=k;SEA.L=[];SEA.F=[];const R=16,W=t=>t==2||t==3;
  for(let y=py-R;y<=py+R;y++)for(let x=px-R;x<=px+R;x++){const t=owT(x,y);if(!W(t))continue;SEA.L.push([x,y,t]);for(const[dx,dy,e]of[[1,0,0],[-1,0,1],[0,1,2],[0,-1,3]]){const n=owT(x+dx,y+dy);if(!W(n)&&n!=null)SEA.F.push([x,y,e])}}}
-{const _fx=o3Fx;o3Fx=function(c,dt,t,night){_fx.apply(this,arguments);try{if(S!="world")return;seaScan();if(!SEA.L.length)return;const o={},dk=Math.min(1,night||0);c.save();
+{const _fx=o3Fx;o3Fx=function(c,dt,t,night){_fx.apply(this,arguments);try{if(S!="world"||window.W3&&W3.on)return;seaScan();if(!SEA.L.length)return;const o={},dk=Math.min(1,night||0);c.save();
  // 岸邊白浪：沿著水陸交界畫兩條會前後推移的泡沫線
  c.lineCap="round";for(const[x,y,e]of SEA.F){const ph=Math.sin(t*1.6+x*.9+y*1.3),off=.12+.1*(ph*.5+.5),gy=o3G(x+.5,y+.5)+.04;let a,b;
   if(e==0){a=[x+1-off,y];b=[x+1-off,y+1]}else if(e==1){a=[x+off,y];b=[x+off,y+1]}else if(e==2){a=[x,y+1-off];b=[x+1,y+1-off]}else{a=[x,y+off];b=[x+1,y+off]}

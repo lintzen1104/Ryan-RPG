@@ -20,7 +20,7 @@ function o3VH(i,j){const V=O3.V;i=o3cl(i,0,V-1);j=o3cl(j,0,V-1);return O3.hv[j*V
 function o3H(x,y){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,h=o3VH(i,j)*(1-a)*(1-b)+o3VH(i+1,j)*a*(1-b)+o3VH(i,j+1)*(1-a)*b+o3VH(i+1,j+1)*a*b;return h}
 function o3G(x,y){return Math.max(o3H(x,y),O3WL)}
 // ---------- 相機／投影 ----------
-function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6+(O3.alt||0):0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
+function o3Cam(){const px=OW.px,py=OW.py,gy=o3G(px,py)+((G.ow.m==2)?1.6+(O3.alt||0):0)+(O3.gl||0)+.95,cp=Math.cos(O3.pit),sp=Math.sin(O3.pit),d=O3.dist;
   let cx=px+Math.sin(O3.yaw)*cp*d,cz=py+Math.cos(O3.yaw)*cp*d,cy=gy+sp*d;cy=Math.max(cy,o3G(cx,cz)+.7);
   let fx=px-cx,fy=gy-cy,fz=py-cz;const l=Math.hypot(fx,fy,fz);fx/=l;fy/=l;fz/=l;let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz);rx/=rl;rz/=rl;
   O3.cam={x:cx,y:cy,z:cz,fx,fy,fz,rx,rz,ux:-rz*fy,uy:rz*fx-rx*fz,uz:rx*fy}}
@@ -122,8 +122,10 @@ function o3CloudLayer(c,x,y,w,h,t,night,seed){
 }
 function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=Math.min(.05,t-(O3.lt||t));O3.lt=t;O3.t=t;OW.dk=Math.max(0,Math.sin(Date.now()/1000/300*6.2832)-.2)*.55;if(O3.fixdk!=null)OW.dk=O3.fixdk;
   const dk=OW.dk,night=o3cl(dk/.55,0,1),sky=o3Sky(),px=OW.px,py=OW.py;o3Cam();O3.fs=O3.dist+3.5;O3.fe=O3.dist+O3R*.95;const cam=O3.cam,hor=W*.56-O3F*Math.tan(O3.pit)*.98;
-  // 天空
-  let g=c.createLinearGradient(0,0,0,Math.max(40,hor+30));g.addColorStop(0,o3Rgb(sky.top,1));g.addColorStop(1,o3Rgb(sky.hor,1));c.fillStyle=g;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);
+  const w3=window.W3&&W3.on;let g;
+  // 天空（v179：真 3D 地形開啟時由 three.js 畫天空／地形／水面，這裡只清空）
+  if(w3)c.clearRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);else{
+  g=c.createLinearGradient(0,0,0,Math.max(40,hor+30));g.addColorStop(0,o3Rgb(sky.top,1));g.addColorStop(1,o3Rgb(sky.hor,1));c.fillStyle=g;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);
   const sa=O3.yaw;if(night<.6){const sx=((-sa*160+W*.8)%(W*3)+W*3)%(W*3)-W;c.globalAlpha=.9*(1-night);g=c.createRadialGradient(sx,hor-50,0,sx,hor-50,90);g.addColorStop(0,"rgba(255,250,220,1)");g.addColorStop(.12,"rgba(255,240,170,.95)");g.addColorStop(.14,"rgba(255,235,160,.35)");g.addColorStop(1,"rgba(255,235,160,0)");c.fillStyle=g;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);c.globalAlpha=1}
   if(night>.2){c.fillStyle="#fff";for(let i=0;i<50;i++){const x=((owh(i,1,5)*W*3-sa*160)%(W*3)+W*3)%(W*3)-W*.5,y=owh(i,2,5)*Math.max(30,hor-20);c.globalAlpha=night*(.4+.5*Math.sin(t*2+i));c.fillRect(x,y,1.5,1.5)}c.globalAlpha=1}
   // layered volumetric clouds: near/far layers move at different speeds for parallax
@@ -136,19 +138,19 @@ function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=
   }c.globalAlpha=1;
   // 遠山剪影
   for(let L=0;L<2;L++){c.fillStyle=o3Rgb(o3Mix(sky.hor,[70,100,150],.35+L*.25),1-night*.55);c.beginPath();c.moveTo(0,hor+4);for(let x=0;x<=W;x+=8){const a=(x-W/2)/O3F+sa*(1+L*.3),h=(Math.sin(a*3.1+L*2)+Math.sin(a*7.3+L)*.5+Math.sin(a*1.3)*.7+1.4)*(10+L*8);c.lineTo(x,hor+4-h)}c.lineTo(W,hor+20);c.lineTo(0,hor+20);c.fill()}
-  g=c.createLinearGradient(0,hor-4,0,W);g.addColorStop(0,o3Rgb(sky.fog,1));g.addColorStop(.4,o3Rgb(sky.fog,.92));g.addColorStop(1,o3Rgb(sky.fog,.7));c.fillStyle=g;c.fillRect(0,hor+3,W,W-hor);
+  g=c.createLinearGradient(0,hor-4,0,W);g.addColorStop(0,o3Rgb(sky.fog,1));g.addColorStop(.4,o3Rgb(sky.fog,.92));g.addColorStop(1,o3Rgb(sky.fog,.7));c.fillStyle=g;c.fillRect(0,hor+3,W,W-hor);}
   // 地形
   const R=O3R,ix=Math.floor(px),iy=Math.floor(py),n=2*R+2,VX=o3Draw.VX||(o3Draw.VX=new Float32Array(n*n)),VY=o3Draw.VY||(o3Draw.VY=new Float32Array(n*n)),VZ=o3Draw.VZ||(o3Draw.VZ=new Float32Array(n*n)),VH=o3Draw.VH||(o3Draw.VH=new Float32Array(n*n));
   const o={},x0=ix-R,y0=iy-R,wv=O3.V;
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const gx=x0+i,gy=y0+j;let h=o3VH(gx,gy),wvx=gx>=0&&gy>=0&&gx<wv&&gy<wv&&O3.wat[gy*wv+gx];if(wvx||h<O3WL)h=O3WL+Math.sin(t*1.7+gx*.9+gy*.6)*.035+Math.sin(t*2.3-gx*.5+gy*1.1)*.025;const k=j*n+i;VH[k]=h;o3P(gx,h,gy,o);VX[k]=o.x;VY[k]=o.y;VZ[k]=o.z}
+  if(!w3)for(let j=0;j<n;j++)for(let i=0;i<n;i++){const gx=x0+i,gy=y0+j;let h=o3VH(gx,gy),wvx=gx>=0&&gy>=0&&gx<wv&&gy<wv&&O3.wat[gy*wv+gx];if(wvx||h<O3WL)h=O3WL+Math.sin(t*1.7+gx*.9+gy*.6)*.035+Math.sin(t*2.3-gx*.5+gy*1.1)*.025;const k=j*n+i;VH[k]=h;o3P(gx,h,gy,o);VX[k]=o.x;VY[k]=o.y;VZ[k]=o.z}
   const Kq=[],Zq=[],Tq=[];const push=(z,k,a)=>{Zq.push(z);Tq.push(k);Kq.push(a)};
   const fogC=sky.fog,fe=R-1.5,SUN=O3SUN,nm=1-night*.62;
-  for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,b=a+1,d=a+n,e=d+1;if(VZ[a]<0||VZ[b]<0||VZ[d]<0||VZ[e]<0)continue;const z=(VZ[a]+VZ[b]+VZ[d]+VZ[e])/4;if(z>O3.dist+R+6)continue;
+  if(!w3)for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,b=a+1,d=a+n,e=d+1;if(VZ[a]<0||VZ[b]<0||VZ[d]<0||VZ[e]<0)continue;const z=(VZ[a]+VZ[b]+VZ[d]+VZ[e])/4;if(z>O3.dist+R+6)continue;
     const mnx=Math.min(VX[a],VX[b],VX[d],VX[e]),mxx=Math.max(VX[a],VX[b],VX[d],VX[e]),mny=Math.min(VY[a],VY[b],VY[d],VY[e]);if(mxx<-10-O3X||mnx>W+10+O3X||mny>W+10+O3Y)continue;push(z,0,a|(i<<12)|(j<<20))}
   // 物件
   const tr=Math.floor(R*.92);for(let j=-tr;j<=tr;j++)for(let i=-tr;i<=tr;i++){const tx=ix+i,ty=iy+j;if(tx<0||ty<0||tx>=OWN||ty>=OWN)continue;if(i*i+j*j>tr*tr)continue;const tt=OW.T[ty*OWN+tx],h1=owh(tx,ty,41);let kind=0;
     if(tt==2)kind=1;else if((tt==0||tt==1)&&(h1<(tt==1?.42:.2)||h1>.975))kind=2;else if(tt>=11&&tt<=16&&tt%2==1||tt==19)kind=3;else if(tt==12||tt==14||tt==16)kind=4;else if(tt==18)kind=10;else if((tt==6||tt==8)&&h1<.16)kind=12;else if(tt==9&&h1<.3)kind=13;else if(tt==17&&h1<.12)kind=1;else if(tt==5&&h1<.05)kind=12;else if((tt==0||tt==1||tt==6||tt==8||tt==17||tt==5)&&h1>.5&&h1<.63&&window.o3BioId&&!kind)kind=15;else if(tt==7&&h1<.09)kind=12;else if(tt==10&&owTown(tx,ty)&&h1<.04)kind=2;
-    if(!kind)continue;const wx=tx+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,42)-.5)*.6),wy=ty+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,43)-.5)*.6);o3P(wx,o3G(wx,wy),wy,o);if(o.z<0)continue;if(o.x<-60-O3X||o.x>W+60+O3X)continue;push(o.z-(kind==3?.45:.0),kind,tx|(ty<<10))}
+    if(!kind||w3&&(kind==1||kind==2||kind==12))continue;const wx=tx+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,42)-.5)*.6),wy=ty+.5+(kind==3||kind==4||kind==10?0:(owh(tx,ty,43)-.5)*.6);o3P(wx,o3G(wx,wy),wy,o);if(o.z<0)continue;if(o.x<-60-O3X||o.x>W+60+O3X)continue;push(o.z-(kind==3?.45:.0),kind,tx|(ty<<10))}
   if(window.o3SitePush)o3SitePush(push,o,px,py);
   // 實體
   const E=OW.E;for(const e of E){if(owGone(e))continue;const dx=e.x-px,dy=e.y-py;if(dx*dx+dy*dy>R*R*.8)continue;o3P(e.x,o3G(e.x,e.y),e.y,o);if(o.z>0)push(o.z,e.it?9:5,e)}
@@ -185,7 +187,7 @@ function o3Draw(tm){const c=OW.cx;if(!c||!O3.hv)return;const W=O3W,t=tm/1000,dt=
   o3Fx(c,dt,t,night);
   // 天氣
   if(O3.rain!==0&&owh(Math.floor(Date.now()/150000),0,5)<.25){c.fillStyle="rgba(20,30,60,.22)";c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);c.strokeStyle="rgba(200,225,255,.5)";c.lineWidth=1;c.beginPath();for(let i=0;i<70;i++){const x=(i*53+t*190)%W,y=(i*97+t*700)%W;c.moveTo(x,y);c.lineTo(x-2,y+10)}c.stroke()}
-  if(night>0){const gg=c.createRadialGradient(W/2,W*.55,40,W/2,W*.55,W*.75);gg.addColorStop(0,"rgba(6,12,40,"+night*.05+")");gg.addColorStop(1,"rgba(6,12,40,"+Math.min(.7,night*.9)+")");c.fillStyle=gg;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y)}
+  if(night>0){const gg=c.createRadialGradient(W/2,W*.55,40,W/2,W*.55,W*.75);gg.addColorStop(0,"rgba(6,12,40,"+night*.05+")");gg.addColorStop(1,"rgba(6,12,40,"+Math.min(.7,night*.9)*(w3?.55:1)+")");c.fillStyle=gg;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y)}
   const vg=c.createRadialGradient(W/2,W/2,W*.38,W/2,W/2,W*.78);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.45)");c.fillStyle=vg;c.fillRect(-O3X,-O3Y,W+2*O3X,W+2*O3Y);
   o3HudX(c,t)}
 // 物件繪製
@@ -245,7 +247,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==17)o3Glint(c,a,t,night,fog);
   else if(k==11){const b=a,bp=b.pos,col=o3Ball(b.k)[0];o3P(bp[0],bp[1],bp[2],o);if(o.z<0)return;const r=Math.max(3,.2*o.k);c.save();c.translate(o.x,o.y);c.rotate(b.t*14);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(-r,-r*.1,r*2,r*.2);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.3,0,6.283);c.fill();c.restore();if(b.sh>0){c.fillStyle="rgba(255,255,255,"+b.sh+")";c.beginPath();c.arc(o.x,o.y,r*3,0,6.283);c.fill()}}}
 function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving&&!(G.ow.m),an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);
-  let lift=rd==2?1.5+(O3.alt||0)+Math.sin(t*3)*.12:0,rideH=0;
+  let lift=(rd==2?1.5+(O3.alt||0)+Math.sin(t*3)*.12:0)+(O3.gl||0)+(O3.clb||0),rideH=0;
   if(rd==2)o3Shadow(c,px,py,.55,.28);else o3Shadow(c,px,py,.45,.3);
   if(rd==1){const q=(t*1.5)%1;o3P(px,gy,py,o);if(o.z>0){c.strokeStyle="rgba(255,255,255,"+(.7-q*.6)+")";c.lineWidth=1.5;c.beginPath();c.ellipse(o.x,o.y,(.7+q*.8)*o.k,(.7+q*.8)*o.k*.38,0,0,6.283);c.stroke()}}
   if(cs[3]){o3P(px,gy+lift+.7,py,o);if(o.z>0){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,.9*o.k);g.addColorStop(0,cs[3]+"88");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,.9*o.k,0,6.283);c.fill()}}

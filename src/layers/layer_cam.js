@@ -33,7 +33,7 @@ function camLock(){if(CAM.lk){CAM.lk=null;camBtn();return}const t=(O3.tg&&OW.W.i
 // 按鈕：🎯 鎖定、💨 衝刺（按住）、⚙ 鏡頭設定；只在大世界顯示
 function camBtn(){const b=document.getElementById("camLk");if(b)b.classList.toggle("on",!!CAM.lk)}
 function camSet(){G.ow.cam=G.ow.cam||{};const o=G.ow.cam,ov=document.createElement("div");ov.id="camSetOv";const row=(k,n,d)=>`<label><input type=checkbox data-k=${k} ${o[k]!==0?"checked":""}> <b>${n}</b><br><small>${d}</small></label>`;
- ov.innerHTML=`<div class=cs><h3>🎥 鏡頭設定</h3>${row("auto","自動跟隨","移動時鏡頭慢慢轉到角色背後（手動轉鏡頭後 1.4 秒內不介入）")}${row("sm","平滑延遲","鏡頭稍微落後角色再追上，移動更柔順")}<p><small>操作：右半邊拖曳＝轉鏡頭、滾輪＝遠近、🎯／L 鍵＝鎖定、💨／Shift＝衝刺（消耗體力）</small></p><button class=bt>完成</button></div>`;
+ ov.innerHTML=`<div class=cs><h3>🎥 鏡頭設定</h3>${row("auto","自動跟隨","移動時鏡頭慢慢轉到角色背後（手動轉鏡頭後 1.4 秒內不介入）")}${row("sm","平滑延遲","鏡頭稍微落後角色再追上，移動更柔順")}${row("w3","真 3D 地形","遠景、陰影、水面反光、草隨風（舊手機若卡頓可關閉）")}<p><small>操作：右半邊拖曳＝轉鏡頭、滾輪＝遠近、🎯／L 鍵＝鎖定、💨／Shift＝衝刺（消耗體力）</small></p><button class=bt>完成</button></div>`;
  ov.onclick=e=>{if(e.target==ov||e.target.tagName=="BUTTON"){ov.querySelectorAll("input").forEach(i=>o[i.dataset.k]=i.checked?1:0);try{save()}catch(_){}ov.remove()}};document.body.appendChild(ov)}
 (function(){const st=document.createElement("style");st.textContent=`#camUi{position:fixed;right:8px;top:29%;z-index:40;display:none;flex-direction:column;gap:9px}
 #camUi button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,225,150,.7);background:radial-gradient(circle at 35% 30%,rgba(70,70,90,.85),rgba(14,16,26,.88));color:#fff;font-size:20px;line-height:1;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.45);touch-action:none;-webkit-user-select:none;user-select:none}
