@@ -41,7 +41,7 @@ function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
   {float n=w3f(vWP.xz*1.7),n2=w3n(vWP.xz*9.),n3=w3n(vWP.xz*.21);float sl=1.-vWN.y;
    diffuseColor.rgb*=.84+.2*n+.1*n2+.08*(n3-.5);
    float rk=smoothstep(.32,.58,sl+(n-.5)*.15)*step(${(O3WL+.05).toFixed(2)},vWP.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.39,.36)*(.75+.4*n2),rk*.85);
-   float sn=smoothstep(3.3,4.2,vWP.y+(n-.5)*.8)*(1.-smoothstep(.55,.8,sl));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.95,1.),sn);
+   float sn=smoothstep(3.3,4.2,vWP.y+(n-.5)*.8)*(1.-smoothstep(.55,.8,sl));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.79,.86)*(.9+.12*n2),sn*.92);
    float wt=1.-smoothstep(${O3WL.toFixed(2)},${(O3WL+.3).toFixed(2)},vWP.y);diffuseColor.rgb*=1.-.28*wt;}`)};
  // ---- 分塊幾何 ----
  const CN=Math.ceil(N/C),cache=new Map();

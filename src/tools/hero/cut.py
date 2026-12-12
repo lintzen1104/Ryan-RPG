@@ -37,7 +37,7 @@ for i, (fn, V) in enumerate(T):
         X0, X1, Y0, Y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
         al = cv2.GaussianBlur(mask * 255, (3, 3), 0)[Y0:Y1, X0:X1]; out = np.dstack([rgb[Y0:Y1, x0 + X0:x0 + X1], al])
         if fl: out = out[:, ::-1]
-        H = 512; Wd = int(round(out.shape[1] * H / out.shape[0])); out = cv2.resize(out, (Wd, H), interpolation=cv2.INTER_AREA); out[out[..., 3] < 14] = 0
+        H = min(1024, out.shape[0]); Wd = int(round(out.shape[1] * H / out.shape[0])); out = cv2.resize(out, (Wd, H), interpolation=cv2.INTER_AREA); out[out[..., 3] < 14] = 0
         name = v if v[0] != "w" else "w" + v[1]
         cv2.imwrite(f"{OUT}/h{i}_{name}.webp", out, [cv2.IMWRITE_WEBP_QUALITY, 90])
         if v == "f":  # 頭像
