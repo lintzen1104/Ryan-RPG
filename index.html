@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=186;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=187;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -7852,7 +7852,7 @@ function svM3Fail(e,id,back,s){e.onerror=null;e.classList.remove("m3");e.classLi
 img.m3card{image-rendering:auto}`;document.head.appendChild(st)}
 // ===== 箱子裡的「🧊 3D」：360° 檢視寶可夢 3D 模型（拖曳旋轉、雙指／滾輪縮放、播放動作） =====
 function m3View(u){const m=G.mons[u];if(!m)return;const ov=document.createElement("div");ov.id="m3V";ov.innerHTML=`<canvas></canvas><div class=hd><b>${nm(m)}</b>　Lv${m.L}${m.s?" ✨":""}<br><small>${ty(m.id).map(t=>TCN[t]).join(" · ")}</small></div><div class=an></div><button class=x>✕</button><div class=ld>載入 3D 模型中…</div>`;document.body.appendChild(ov);
- const close=()=>{V.run=0;try{V.R&&V.R.dispose()}catch(e){}ov.remove()};ov.querySelector(".x").onclick=close;const V={run:1,yaw:.5,pit:.18,dist:4.2};
+ const close=()=>{V.run=0;try{V.R&&V.R.dispose();V.R&&V.R.forceContextLoss()}catch(e){}ov.remove()};ov.querySelector(".x").onclick=close;const V={run:1,yaw:.5,pit:.18,dist:4.2};
  d3Lib().then(()=>d3Model(m.id,!!m.s)).then(g=>{if(!V.run)return;const cv=ov.querySelector("canvas"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});V.R=R;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.05,100);sc.add(new THREE.HemisphereLight(0xdfe8ff,0x40302a,1.2));const key=new THREE.DirectionalLight(0xfff0dd,2.2);key.position.set(3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);sc.add(key);const rim=new THREE.DirectionalLight(0x9ab8ff,1.6);rim.position.set(-4,3,-4);sc.add(rim);
   const o=(THREE.SkeletonUtils?THREE.SkeletonUtils.clone(g.scene):g.scene.clone(true));o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.frustumCulled=false}});const Af={};V.h=d3Fit(Af,o,g.animations,1.6,1);sc.add(o);
@@ -10324,6 +10324,103 @@ function pkVis(root,h){if(!root||root.userData.pv)return;root.userData.pv=1;cons
 {const _s=w3ObjStep;w3ObjStep=function(tm){const r=_s.apply(this,arguments);try{for(const k of["mount","comp"]){const A=typeof W3A!="undefined"&&W3A[k];const R=A&&(A.root||A.g);if(A&&A.ok&&R&&!R.userData.pv)pkVis(R,A.h||1.5)}}catch(e){}return r}}
 // 橫向對戰
 {const _l=sv3Loop;sv3Loop=function(){try{for(const k in SV3.A){const A=SV3.A[k];if(A&&A.ok&&A.root&&!A.root.userData.pv)pkVis(A.root,A.H||A.h||1)}}catch(e){}return _l.apply(this,arguments)}}
+
+// ===== v187 魔王對決：魂系／法師角色（像極巨大冒險一樣用租借角色，不用自己的寶可夢）=====
+// 模型：duelc/<key>.glb（src/tools/duelchar/build.py，Blender 程序化建模：盔甲／長袍／武器零件綁骨頭，16 個動作）
+// 玩家職業 DUC（開打前三選一，記在 G.ow.duc）；魔王 DUBC（每日魔王依難度、遺跡王依遺跡；神域巨像維持原本設計圖）。
+const DUC={
+ knight:{n:"誓約騎士",ic:"🛡️",ty:16,col:"#9fd0ff",d:"長劍＋鳶盾・近戰重擊・格擋窗口加長",sk:[["盾牌衝撞",16,100],["聖光十字斬",17,115]],ult:"聖劍裁決",hp:1.3,atk:1,par:1.5,a:{s1:"thrust",s2:"skill"}},
+ mage:{n:"星詠法師",ic:"🔮",ty:10,col:"#b8a0ff",d:"法杖・全遠程法術・爆發最高、體力較低",sk:[["爆炎火球",1,105],["冰霜新星",5,115]],ult:"星墜天殞",hp:.85,atk:1.2,a:{s1:"cast",s2:"cast"}},
+ rogue:{n:"影刃獵人",ic:"🗡️",ty:15,col:"#9affd8",d:"雙短刀・高速連斬・閃避距離長、冷卻短",sk:[["影縛連斬",15,100],["毒霧侵蝕",7,105]],ult:"千影亂舞",hp:1,atk:1.05,cd:.8,a:{s1:"skill",s2:"cast"}}};
+const DUBC={
+ reaper:{n:"血月死神",ty:[15,7],col:"#ff3a5a",mag:0,mv:[["血月迴斬",15,115],["死神突進",15,110],["收割橫掃",7,110],["血月新星",15,135]]},
+ lich:{n:"虛空巫妖",ty:[13,10],col:"#5aff9a",mag:1,mv:[["虛空隕星",13,120],["死靈冰霜",5,110],["靈魂鎖鏈",13,105],["冥界新星",10,140]]},
+ ashen:{n:"灰燼王 艾瑟倫",ty:[15,13],col:"#ff6a2a",mag:0,mv:[["灰燼大劈斬",15,125],["焚城突刺",1,115],["王之橫掃",13,115],["黑焰新星",15,145]]}};
+const DCL={C:{},on:1};
+function dcLoad(k){return DCL.C[k]||(DCL.C[k]=new Promise((ok,no)=>new THREE.GLTFLoader().load("duelc/"+k+".glb",ok,undefined,no)))}
+// ---- 開打前選職業 ----
+function dcPick(o){const ov=document.createElement("div");ov.id="dcPick";const bk=o.cz?null:dcBossKey(o),B=bk?DUBC[bk]:null;
+ ov.innerHTML=`<div class=dcT>選擇你的職業</div><div class=dcS>魔王對決使用租借角色（不使用自己的寶可夢）${B?`<br>對手：<b style="color:${B.col}">${B.n}</b>`:""}</div><div class=dcR>${Object.entries(DUC).map(([k,c])=>`<div class="dcC${(G.ow.duc||"knight")==k?" on":""}" data-k=${k}><div class=dcI>${c.ic}</div><b style="color:${c.col}">${c.n}</b><small>${c.d}</small><i>技1 ${c.sk[0][0]}・技2 ${c.sk[1][0]}<br>極 ${c.ult}</i></div>`).join("")}</div><button class=dcX>取消</button>`;
+ document.body.appendChild(ov);ov.querySelectorAll(".dcC").forEach(e=>e.onclick=()=>{G.ow.duc=e.dataset.k;ov.remove();try{save&&save()}catch(x){}duelStart(Object.assign({},o,{_cls:1}))});ov.querySelector(".dcX").onclick=()=>ov.remove()}
+(function(){const s=document.createElement("style");s.textContent=`#dcPick{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 30%,#1c1a30,#05060c);color:#eee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:'Noto Serif TC',serif;padding:12px}
+#dcPick .dcT{font:700 24px Cinzel,'Noto Serif TC',serif;letter-spacing:.2em;color:#f0dca8;text-shadow:0 0 12px #c9a24a}#dcPick .dcS{font-size:13px;opacity:.85;text-align:center}
+#dcPick .dcR{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#dcPick .dcC{width:min(30vw,170px);border:1px solid #6a5a3a;border-radius:10px;padding:10px 8px;background:linear-gradient(170deg,#24223a,#0e0e1a);display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;cursor:pointer;box-shadow:0 6px 16px #000a}
+#dcPick .dcC.on{border-color:#f0d080;box-shadow:0 0 16px #c9a24a88}#dcPick .dcI{font-size:34px}#dcPick small{font-size:11px;opacity:.8}#dcPick i{font-size:10.5px;color:#cfc4a0;font-style:normal}
+#dcPick .dcX{margin-top:6px;background:#2a2a36;color:#ddd;border:1px solid #555;border-radius:8px;padding:6px 18px}`;document.head.appendChild(s)})();
+function dcBossKey(o){if(o.cz)return null;const d=o.d||{};if(d.tier=="擬王種"){const L=["reaper","lich","ashen"];return L[Math.abs((o.ruin|0)+(d.id|0))%3]}const r=d.rw||1;return r>=3?"ashen":r>=2?"lich":"reaper"}
+{const _s=duelStart;duelStart=function(o){o=o||{};if(!o._cls&&DCL.on&&!window.DC_AUTO){dcPick(o);return}
+ const r=_s.apply(this,arguments);try{if(!DU)return r;const k=G.ow.duc||"knight",C=DUC[k];DU.cls=Object.assign({k},C);DU.meR=DU.me;DU.me=dcProxy(DU.me,k);
+  DU.sk=[C.sk[0].slice(),C.sk[1].slice(),C.sk[0].slice()];const p=DU.p;if(p&&p.max){p.max=Math.round(p.max*C.hp);p.hp=p.max}
+  const bk=dcBossKey(o);if(bk){const B=DUBC[bk],b=DU.boss;b.cls=bk;b.n=B.n;b.ty=B.ty.slice();b.col=B.col;b.mv=B.mv.map(m=>m.slice());b.img=null;b.fm=0;b.size=Math.max(b.size,4.4)}}catch(e){console.error("dc",e)}return r}}
+// 名字／屬性改成職業：DU.me 換成 Proxy（id→同屬性的代表編號、fm→職業名的形態），寫入照樣寫回真正的寶可夢；結算前換回本體
+const DCF={};function dcFid(t){if(DCF[t])return DCF[t];const c=t.toString(36);for(let i=1;i<=TS.length;i++)if(TS[i-1]===c)return DCF[t]=i;for(let i=1;i<=TS.length;i++)if(TS[i-1][0]===c)return DCF[t]=i;return 1}
+function dcFm(k){const C=DUC[k];if(C.fmi)return C.fmi;FM.push({id:dcFid(C.ty),k:"dc",n:C.n,img:null});return C.fmi=FM.length}
+function dcProxy(me,k){const C=DUC[k],fid=dcFid(C.ty),fmi=dcFm(k);return new Proxy(me,{get:(t,p)=>p==="id"?fid:p==="fm"?fmi:(p==="s"||p==="sh"||p==="dx"||p==="rb"||p==="al")?0:p==="__real"?t:t[p],set:(t,p,v)=>{t[p]=v;return true}})}
+{const _e=duEnd;duEnd=function(){try{if(DU&&DU.meR)DU.me=DU.meR}catch(e){}return _e.apply(this,arguments)}}
+const DCI={};function dcIcon(k){if(DCI[k])return DCI[k];const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d"),C=DUC[k];const g=x.createRadialGradient(48,40,6,48,48,48);g.addColorStop(0,"#3a3456");g.addColorStop(1,"#0c0b16");x.fillStyle=g;x.fillRect(0,0,96,96);x.font="56px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(C.ic,48,52);c.naturalWidth=96;c.naturalHeight=96;c.complete=true;return DCI[k]=c}
+{const _o=owIm;owIm=function(id,s,fm){if(fm&&FM[fm-1]&&FM[fm-1].k=="dc"){const k=Object.keys(DUC).find(x=>DUC[x].fmi==fm);if(k)return dcIcon(k)}return _o.apply(this,arguments)}}
+// 職業數值：攻擊倍率、冷卻、格擋窗口
+{const _h=duHitB;duHitB=function(d,t,big,ult){if(DU&&DU.cls)d*=DU.cls.atk||1;return _h.call(this,d,t,big,ult)}}
+// ---- 3D 角色 ----
+{const _a=d3Actor;d3Actor=function(m,h,isB){const k=isB?(DU.boss&&DU.boss.cls):(DU.cls&&DU.cls.k);if(!k)return _a.apply(this,arguments);
+ const A={m,h:isB?h:2.15,isB,root:new THREE.Group(),ready:0,mats:[],yaw:isB?Math.PI:0,cur:null,fl:0,hov:0,cls:k};D3.scene.add(A.root);
+ dcLoad(k).then(g=>{if(!D3||D3.A[isB?1:0]!==A)return;const o=THREE.SkeletonUtils?THREE.SkeletonUtils.clone(g.scene):g.scene.clone(true);
+  o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=false;n.frustumCulled=false;const c=n.material.clone();c.envMapIntensity=.8;A.mats.push(c);n.material=c}});
+  const bb=new THREE.Box3().setFromObject(o),hh=Math.max(.5,bb.max.y-Math.min(0,bb.min.y)),sc=A.h/hh;o.scale.setScalar(sc);
+  A.body=new THREE.Group();A.body.add(o);A.root.add(A.body);A.H=A.h;A.cm=new THREE.AnimationMixer(o);A.ca={};
+  for(const c of g.animations){const a=A.cm.clipAction(c);A.ca[c.name]=a}dcPlay(A,"idle",0);A.ready=1}).catch(e=>{console.warn("dc",e);if(D3&&D3.A[isB?1:0]===A){D3.scene.remove(A.root);const B=_a(m,isB?h:2.6,isB);D3.A[isB?1:0]=B}});
+ return A}}
+const DC_ONCE={atk1:1,atk2:1,atk3:1,cast:1,skill:1,ult:1,dodge:1,block:1,dmg:1,die:1,slam:1,sweep:1,thrust:1};
+function dcPlay(A,k,fade,sp){const a=A.ca&&A.ca[k];if(!a)return;if(A.ck===k&&!DC_ONCE[k])return;const p=A.ca[A.ck];a.reset();a.enabled=true;a.setEffectiveWeight(1);a.timeScale=sp||1;
+ if(DC_ONCE[k]){a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true;A.busy=a.getClip().duration/(sp||1)}else{a.setLoop(THREE.LoopRepeat);A.busy=0}a.play();if(p&&p!==a)p.crossFadeTo(a,fade==null?.1:fade,false);A.ck=k}
+function dcReq(i,k,sp){try{const A=D3&&D3.A[i];if(A&&A.cls&&A.ready)dcPlay(A,k,.06,sp)}catch(e){}}
+// 招式動作
+{const _f=duAtk;duAtk=function(){const p=DU.p,c0=p.acd;const r=_f.apply(this,arguments);if(p.acd>0&&c0<=0)dcReq(0,["atk1","atk2","atk3"][p.combo]||"atk1",1.25);return r}}
+{const _f=duSkill;duSkill=function(i){const p=DU.p,c0=p["s"+i];const r=_f.apply(this,arguments);if(p["s"+i]>0&&!(c0>0))dcReq(0,(DU.cls&&DU.cls.a["s"+i])||"cast",1.1);return r}}
+{const _f=duUlt;duUlt=function(){const u=DU.p.ult;const r=_f.apply(this,arguments);if(u>=100&&DU.p.ult<100)dcReq(0,"ult",.9);return r}}
+{const _f=duDash;duDash=function(){const c=DU.p.dcd;const r=_f.apply(this,arguments);if(DU.p.dcd>0&&!(c>0))dcReq(0,"dodge",1.3);return r}}
+{const _f=duParry;duParry=function(){const c=DU.p.pcd;const r=_f.apply(this,arguments);if(DU.p.pcd>0&&!(c>0)){dcReq(0,"block",1);if(DU.cls&&DU.cls.par)DU.p.par*=DU.cls.par}return r}}
+// 冷卻：影刃獵人技能冷卻 ×0.8
+{const _f=duSkill;duSkill=function(i){const r=_f.apply(this,arguments);try{if(DU.cls&&DU.cls.cd&&DU.p["s"+i]>0&&!DU.p["_cd"+i]){DU.p["s"+i]*=DU.cls.cd;DU.p["_cd"+i]=1;setTimeout(()=>{if(DU&&DU.p)DU.p["_cd"+i]=0},400)}}catch(e){}return r}}
+// 身體動作庫（整隻翻滾／旋轉）不套在人形角色上，改由骨架動作負責
+if(typeof mvPlay=="function"){const _m=mvPlay;mvPlay=function(A){if(A&&A.cls)return null;return _m.apply(this,arguments)}}
+// 每幀：依狀態切換動作
+{const _st=d3ActorStep;d3ActorStep=function(A,o,dt,t,isB){const r=_st.apply(this,arguments);try{if(!A||!A.cls||!A.ready)return r;
+  if(A.body){A.body.scale.set(1,1,1);A.body.position.z=0;A.body.rotation.x*=.3}
+  const hs=DU.hs>0?.1:1;A.cm.update(dt*hs);if(A.busy>0){A.busy-=dt*hs;if(A.busy>0)return r}
+  let k="idle";
+  if(isB){const b=DU.b,B2=DU.boss;if(B2.hp<=0)k="die";else if(b.st=="tele")k="wind";else if(b.st=="stag")k="dmg";else if(b.st=="chase"&&Math.hypot(DU.p.x-b.x,DU.p.y-b.y)>3.2)k="run";
+   if(b.st!==A.lst){if(A.lst=="tele"&&b.st=="rec"){const sh=b.atk&&b.atk.sh,mag=DUBC[A.cls]&&DUBC[A.cls].mag;k=mag?(sh=="nova"?"ult":"cast"):(sh=="line"||sh=="charge")?"thrust":(sh=="cone"||sh=="ring")?"sweep":sh=="nova"?"ult":"slam";A.lst=b.st;dcPlay(A,k,.05);return r}A.lst=b.st}
+   if(b.flash>.1&&k=="run"&&!A.busy){}}
+  else{const p=DU.p;if(p.hp<=0)k="die";else if(p.hurt>.2&&A.ck!="dmg"){dcPlay(A,"dmg",.05,1.2);return r}else if(p.mv&&p.dash<=0)k="run"}
+  if(k=="die"){if(A.ck!="die")dcPlay(A,"die",.1);return r}
+  if(A.ck!==k)dcPlay(A,k,.15)}catch(e){}return r}}
+// 2D 立牌備援：職業角色用圖示
+
+// ===== v187 修正：打完對戰畫面變黑（WebGL 環境遺失）、騎乘時角色變回舊版 =====
+// 黑畫面原因：每場魔王對決／3D 競技場／3D 檢視都 new 一個 WebGLRenderer，結束時只 dispose()，GPU 環境（context）沒有真的釋放；
+// 手機瀏覽器同時可用的環境數量很少，累積幾場後最舊的「大世界」環境會被系統收回 → 回到地圖整片黑。
+// 修正：①結束時 forceContextLoss() 立刻釋放；②大世界／橫向對戰畫布監看 context lost，遺失就換新 renderer（場景、模型沿用，資源自動重新上傳）。
+function glFree(R){try{R&&R.dispose()}catch(e){}try{R&&R.forceContextLoss()}catch(e){}}
+{const _k=d3Kill;d3Kill=function(){const R=typeof D3!="undefined"&&D3&&D3.R;const r=_k.apply(this,arguments);if(R)glFree(R);return r}}
+{const _k=atKill;atKill=function(){const R=typeof AT!="undefined"&&AT&&AT.R;const r=_k.apply(this,arguments);if(R)glFree(R);return r}}
+function w3Renew(){try{const o=W3.R,old=W3.cv;if(!o||!old)return;const R=new THREE.WebGLRenderer({antialias:!W3LO,powerPreference:"high-performance"});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,W3Q.dpr));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=o.toneMapping;R.toneMappingExposure=o.toneMappingExposure;R._hq=1;
+ const cv=R.domElement;cv.id="w3cv";cv.style.cssText=old.style.cssText;if(old.parentNode)old.parentNode.replaceChild(cv,old);W3.R=R;W3.cv=cv;W3.w=0;W3.h=0;W3.lastC="";
+ glw(cv);try{o.dispose()}catch(e){}console.warn("w3: renderer renewed")}catch(e){console.error("w3Renew",e);W3.on=0}}
+function glw(cv){if(!cv||cv._glw)return;cv._glw=1;cv.addEventListener("webglcontextlost",e=>{e.preventDefault();cv._lost=performance.now()});cv.addEventListener("webglcontextrestored",()=>{cv._lost=0})}
+setInterval(()=>{try{if(window.W3&&W3.R&&W3.cv){glw(W3.cv);const L=W3.R.getContext().isContextLost();if(L&&(!W3.cv._lost||performance.now()-W3.cv._lost>700))w3Renew()}
+ if(typeof SV3!="undefined"&&SV3.R&&SV3.R.getContext().isContextLost()){const c=SV3.cv;SV3.R=null;if(c)c.remove();SV3.cv=null}}catch(e){}},600);
+// ---- 騎乘：永遠用新角色（3D），不再退回舊版 2D 騎乘圖 ----
+{const _p=o3Player;o3Player=function(c,t){try{if(window.W3&&W3.on&&typeof heroSel=="function"&&heroSel()&&!(typeof akOn=="function"&&akOn()))return}catch(e){}return _p.apply(this,arguments)}}
+// 坐騎模型還沒載好或沒有 3D 模型時：坐騎用 3D 渲染圖立牌暫代，主角照樣坐上去
+const MFB={m:null,id:0};
+function mfbStep(){const rd=G.ow.m||0;if(!(rd&&heroSel()&&!W3O.mountOk)){if(MFB.m)MFB.m.visible=false;return null}
+ const mt=MT.find(x=>x[0]==G.ow.ma);if(!mt){if(MFB.m)MFB.m.visible=false;return null}
+ if(!MFB.m){const g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);MFB.m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({transparent:true,alphaTest:.3,side:THREE.DoubleSide}));W3.sc.add(MFB.m)}
+ if(MFB.id!==mt[0]){const im=owIm(mt[0],0,0);if(im&&im.complete&&im.naturalWidth){const t=new THREE.Texture(im);t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;MFB.m.material.map=t;MFB.m.material.needsUpdate=true;MFB.id=mt[0];MFB.ar=im.naturalWidth/im.naturalHeight}else return null}
+ const H=rd==2?2:1.7,lift=rd==2?1.5+(O3.alt||0):0,px=OW.px,py=OW.py,gy=o3G(px,py),c=W3.cam.position;MFB.m.scale.set(H*(MFB.ar||1),H,1);MFB.m.position.set(px,gy+lift,py);MFB.m.rotation.set(0,Math.atan2(c.x-px,c.z-py),0);MFB.m.visible=true;return gy+lift+H*.62}
+{const _s=h3Step;h3Step=function(tm){const r=_s.apply(this,arguments);try{const seat=mfbStep();const R=H3.R;if(seat!=null&&R&&String(G.ow.hr)==R.k.split("_")[0]){R.g.visible=true;const Hh=1.75*.92;R.g.position.set(OW.px,seat-.44*Hh+.05,OW.py);R.g.scale.setScalar(Hh);R.g.rotation.set(0,Math.atan2(O3.fx||0,O3.fy||1),0);if(R.cur!="ride")h3Play(R,"ride",.15);R.mx.update(1/60)}}catch(e){}return r}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

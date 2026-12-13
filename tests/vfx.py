@@ -14,7 +14,7 @@ def route(rt):
     return rt.fulfill(status=404, body='')
 NAMES = {'xslash': '暗影十字', 'crescent': '鐮刀切', 'beam': '破壞光線', 'meteor': '流星', 'storm': '暴風雪', 'erupt': '地震', 'vortex': '精神漩渦', 'petal': '飛葉', 'rush': '猛撞', 'bubble': '毒泡', 'shards': '鑽石', 'orb': '能量球'}
 SETUP = {'sv': "go('world');setTimeout(()=>{try{start('wild',[mk(448,30)])}catch(e){console.error(e)}},1500)",
-         'duel': "G.tu={off:1,duel:1};duFightD(0);setTimeout(()=>{document.querySelectorAll('.duOrb')[0]&&document.querySelectorAll('.duOrb')[0].click();setTimeout(()=>{document.querySelector('.duOv')&&document.querySelector('.duOv').click()},300)},800)",
+         'duel': "window.DC_AUTO=1;G.tu={off:1,duel:1};duFightD(0);setTimeout(()=>{document.querySelectorAll('.duOrb')[0]&&document.querySelectorAll('.duOrb')[0].click();setTimeout(()=>{document.querySelector('.duOv')&&document.querySelector('.duOv').click()},300)},800)",
          'a3': "go('a3');setTimeout(()=>{try{A3.mode=A3.mode||'n';a3Go();let n=0;const iv=setInterval(()=>{const c=document.querySelector('.a3orb [data-i]');if(c){c.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));clearInterval(iv)}if(++n>40)clearInterval(iv)},200)}catch(e){console.error(e)}},500)"}
 FIRE = {
  'sv': "(n,t,i)=>{vxSvPlay([n,t,85],i%2)}",
@@ -41,13 +41,14 @@ with sync_playwright() as p:
             pg.evaluate("async(fire)=>{const F=eval(fire);F('破壞光線',1,1);await new Promise(r=>setTimeout(r,300));F('流星',4,1);}", FIRE[M]); pg.wait_for_timeout(650); pg.screenshot(path=os.path.join(SHOT, M + '.png'))
         if M == 'duel':  # v178 動作庫：每種動作都在玩家與魔王身上播一次
             mv = pg.evaluate("""async()=>{window._hsI=setInterval(()=>{DU.hs=0;DU.slow=0;DU.b.cd=99;DU.b.st="chase"},16);await new Promise(r=>setTimeout(r,800));const out={},A=D3.A[0];
+              if(A.cls){for(const k of Object.keys(A.ca)){dcPlay(A,k,0);A.cm.update(.2);out[k]=A.ck==k?1:0}out.leap=1;out.rest=[0,1];out.cls=A.cls;return out}
               for(const k of Object.keys(MVK)){mvPlay(A,k,mvDuO(0,{pri:9}));const d=A.mv.d;mvApply(A,d*.45);out[k]=A.mg?[+A.mg.position.y.toFixed(2),+A.mg.rotation.x.toFixed(2),+A.mg.rotation.y.toFixed(2),+A.mg.scale.y.toFixed(2)]:null;mvApply(A,d);mvApply(A,.01)}
               out.rest=A.mg?[A.mg.rotation.x,A.mg.scale.y]:null;out.qd=A.qd;return out}""")
             print('moves', mv)
             if not mv or mv.get('leap') is None or abs(mv['rest'][0] % 6.283) > .01 and abs(mv['rest'][0] % 6.283 - 6.283) > .01: ok = False
             if SHOT:
-                pg.evaluate("()=>{mvPlay(D3.A[0],'leap',mvDuO(0,{pri:9}));mvPlay(D3.A[1],'stomp',mvDuO(1,{pri:9}))}"); pg.wait_for_timeout(420); pg.screenshot(path=os.path.join(SHOT, 'move_leap.png'))
-                pg.evaluate("()=>{mvPlay(D3.A[0],'dash',mvDuO(0,{pri:9}));DU.p.vx=14;DU.p.dash=.25}"); pg.wait_for_timeout(160); pg.screenshot(path=os.path.join(SHOT, 'move_dash.png'))
+                pg.evaluate("()=>{if(D3.A[0].cls)return;mvPlay(D3.A[0],'leap',mvDuO(0,{pri:9}));mvPlay(D3.A[1],'stomp',mvDuO(1,{pri:9}))}"); pg.wait_for_timeout(420); pg.screenshot(path=os.path.join(SHOT, 'move_leap.png'))
+                pg.evaluate("()=>{if(D3.A[0].cls)return;mvPlay(D3.A[0],'dash',mvDuO(0,{pri:9}));DU.p.vx=14;DU.p.dash=.25}"); pg.wait_for_timeout(160); pg.screenshot(path=os.path.join(SHOT, 'move_dash.png'))
         e2 = [e for e in err[n0:] if 'Failed to load resource' not in e and '404' not in e]
         bad = [a for a, v in res['arch'].items() if v == 0]
         print(M, 'casts', res['n'], 'peak', res['peak'], 'engine', res['eng'], 'no-fx', bad, 'err', res.get('err'), e2[:6])

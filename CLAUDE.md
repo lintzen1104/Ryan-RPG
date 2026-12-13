@@ -345,3 +345,9 @@
 - `layer_pkvis.js`：寶可夢描邊＋邊緣光（`pkVis`：大世界野生／坐騎／夥伴、橫向對戰）；大小依進化階段 `pkSize`；野生停下時保持原方向（警戒或 7 格內才看玩家）。橫向對戰我方改成背對鏡頭朝右前（`Math.PI-.45`，原本朝左後）。
 - **第二批特效素材** `vfx/fx3.webp`＋`layer_vfxdata3.js`（`src/tools/vfx2/pack3.py`：VFX Free Pack 的 Worm／Tentacles／PowerChords／Kabooms／FastPixelFire／DitheredFire／Constellation＋Ashen Wilds 其餘 14 種）。`layer_vfx4.js`：`VX4` 18 屬性專屬層（命中 h／大招 big／起手 c），包裝 vxImpact／vxCast／vxUlt，三種戰鬥都套用；特效實例上限 150→210。
 - Higgsfield 連接器目前是唯讀版（不能生成），所以沒用到。
+
+## v187（魔王對決換成魂系／法師角色、黑畫面、騎乘舊圖）
+- **魔王對決租借角色**（像極巨大冒險，不用自己的寶可夢）：`duelc/<key>.glb`（`src/tools/duelchar/build.py ROOT [keys]`，Blender 程序化建模：盔甲／長袍／兜帽／披風／武器零件以 bone parent 綁在 21 根骨頭上，關節用 `limb()` 兩點錐柱保證相接；16 個動作 idle run atk1 atk2 atk3 cast skill ult dodge block dmg die wind slam sweep thrust）。玩家：knight 誓約騎士（長劍＋鳶盾）、mage 星詠法師（法杖）、rogue 影刃獵人（雙短刀）；魔王：reaper 血月死神（鐮刀）、lich 虛空巫妖、ashen 灰燼王 艾瑟倫（大劍）。
+- `layer_duelcls.js`：`duelStart` 包裝先跳職業選擇 `#dcPick`（記在新欄位 `G.ow.duc`；測試用 `window.DC_AUTO=1` 略過）。`DUC` 職業（屬性、技1／技2 名稱決定 layer_skills 打法、生命／攻擊倍率、騎士格擋窗口 ×1.5、獵人冷卻 ×0.8）；`DUBC` 魔王（名字、屬性、4 招）：每日魔王依難度 rw 1/2/3 → 死神／巫妖／灰燼王，遺跡王依遺跡輪替，**神域巨像維持原設計圖**。`ty`／`nm` 在 base 是 const，不能覆寫 → `DU.me` 換成 Proxy（id→同屬性代表編號、fm→職業名的 FM 形態 k:"dc"，寫入照樣寫回本體），`duEnd` 前換回本體 `DU.meR`（經驗／進化不受影響）。`d3Actor` 包裝載入職業模型（AnimationMixer `A.cm`／`A.ca`），`d3ActorStep` 包裝依狀態切換動作（玩家：攻擊三段／技能／終極／閃避翻滾／格擋／受擊；魔王：蓄力 wind → 依範圍形狀 thrust／sweep／slam／ult，巫妖施法），`mvPlay` 對人形角色停用。
+- **打完對戰畫面變黑**：每場魔王對決／競技場／3D 檢視都 new WebGLRenderer，只 dispose 沒釋放 GPU 環境，手機上累積後大世界的環境被系統收回。`layer_v187.js`：`d3Kill`／`atKill`／3D 檢視關閉時 `forceContextLoss()`；每 0.6 秒檢查大世界／橫向對戰的 context，遺失就 `w3Renew()` 換新 renderer（場景沿用）。
+- **騎乘變回舊圖**：坐騎 3D 模型載入中／沒有模型時 `W3O.mountOk=0` → 舊 2D o3Player 會畫舊版騎乘圖。現在選了角色就永遠不畫 2D 主角；坐騎沒有 3D 時用 m3 渲染圖立牌 `MFB` 暫代，主角 3D 照樣坐上去（ride 動作）。

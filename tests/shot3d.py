@@ -47,7 +47,7 @@ with sync_playwright() as p:
         'box': "G.tu={off:1};go('box')",
         'm3v': "window.D3NOPOSE=%s;const m=newMon(+(window.ID||%s),40);m3View(m.u)" % (os.environ.get('NF','0'), os.environ.get('ID','6')),
     }[MODE]
-    pg.evaluate("()=>{try{G.dex=G.dex||{};G.mgv=1;G.ow=G.ow||{};G.ow.sg=Object.assign(G.ow.sg||{},{p0:1});if(!G.team.length){const m=newMon(6,40);G.team=[m.u]}" + setup + "}catch(e){console.error(e)}}")
+    pg.evaluate("()=>{try{window.DC_AUTO=1;if(window.DCC_K)G.ow=G.ow||{};G.dex=G.dex||{};G.mgv=1;G.ow=G.ow||{};G.ow.sg=Object.assign(G.ow.sg||{},{p0:1});if(!G.team.length){const m=newMon(6,40);G.team=[m.u]}" + setup + "}catch(e){console.error(e)}}")
     if os.environ.get('JS'): pg.wait_for_timeout(2500); pg.evaluate("()=>{try{" + os.environ['JS'] + "}catch(e){console.error(e)}}")
     if os.environ.get('ZI'): pg.wait_for_timeout(5000); pg.evaluate("()=>{if(A3.run)A3.run.zi=%s}" % os.environ['ZI'])
     pg.wait_for_timeout(int(SEC * 1000))
