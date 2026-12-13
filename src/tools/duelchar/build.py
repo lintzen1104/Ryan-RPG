@@ -388,4 +388,5 @@ def build(key):
     bpy.ops.export_scene.gltf(filepath=fn, export_format="GLB", use_selection=True, export_animations=True, export_animation_mode="NLA_TRACKS", export_apply=True, export_yup=True)
     print(key, os.path.getsize(fn), len(PARTS))
 
-for k in (ONLY or ["knight", "mage", "rogue", "ashen", "lich", "reaper"]): build(k)
+if __name__ == "__main__":
+    for k in (ONLY or ["knight", "mage", "rogue", "ashen", "lich", "reaper"]): build(k)

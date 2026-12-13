@@ -351,3 +351,11 @@
 - `layer_duelcls.js`：`duelStart` 包裝先跳職業選擇 `#dcPick`（記在新欄位 `G.ow.duc`；測試用 `window.DC_AUTO=1` 略過）。`DUC` 職業（屬性、技1／技2 名稱決定 layer_skills 打法、生命／攻擊倍率、騎士格擋窗口 ×1.5、獵人冷卻 ×0.8）；`DUBC` 魔王（名字、屬性、4 招）：每日魔王依難度 rw 1/2/3 → 死神／巫妖／灰燼王，遺跡王依遺跡輪替，**神域巨像維持原設計圖**。`ty`／`nm` 在 base 是 const，不能覆寫 → `DU.me` 換成 Proxy（id→同屬性代表編號、fm→職業名的 FM 形態 k:"dc"，寫入照樣寫回本體），`duEnd` 前換回本體 `DU.meR`（經驗／進化不受影響）。`d3Actor` 包裝載入職業模型（AnimationMixer `A.cm`／`A.ca`），`d3ActorStep` 包裝依狀態切換動作（玩家：攻擊三段／技能／終極／閃避翻滾／格擋／受擊；魔王：蓄力 wind → 依範圍形狀 thrust／sweep／slam／ult，巫妖施法），`mvPlay` 對人形角色停用。
 - **打完對戰畫面變黑**：每場魔王對決／競技場／3D 檢視都 new WebGLRenderer，只 dispose 沒釋放 GPU 環境，手機上累積後大世界的環境被系統收回。`layer_v187.js`：`d3Kill`／`atKill`／3D 檢視關閉時 `forceContextLoss()`；每 0.6 秒檢查大世界／橫向對戰的 context，遺失就 `w3Renew()` 換新 renderer（場景沿用）。
 - **騎乘變回舊圖**：坐騎 3D 模型載入中／沒有模型時 `W3O.mountOk=0` → 舊 2D o3Player 會畫舊版騎乘圖。現在選了角色就永遠不畫 2D 主角；坐騎沒有 3D 時用 m3 渲染圖立牌 `MFB` 暫代，主角 3D 照樣坐上去（ride 動作）。
+
+## v188（魔王對決改成租借寶可夢）
+- 使用者說明「魂系角色也是寶可夢」→ v187 的人形騎士／法師模型移除（`duelc/` 只留寶可夢）。`src/tools/duelchar/build.py` 留著當動作庫（`base_pose`／`anims`），`__main__` 才會建人形。
+- **租借寶可夢**（`layer_duelcls.js` 改寫，`G.ow.duc`）：艾路雷朵（魂系劍士）、仆刀將軍（魂系將軍）、沙奈朵（法師）、超夢（法師）。`DU.me` Proxy 只把 id 換成租借的（名字、屬性、頭像、模型都自然跟著），結算前換回本體。
+  - 艾路雷朵／沙奈朵原模型沒有動作：`src/tools/duelchar/pkanim.py ROOT 解碼.glb 鍵 體型` 在 Blender 依骨頭名（LArm/LForeArm/LThigh/Spine1/Head…）K 16 個動作 → `duelc/pgallade.glb`、`pgardevoir.glb`。注意這批模型的綁定姿勢是躺著的、靠節點旋轉／縮放（2.54）站起來：一律以匯入後的姿勢為基準疊加，且**每根骨頭都要 K 旋轉／位置／縮放**，否則匯出後會躺下或腿變短。T 字手臂用 `qcorr` 先放下。
+  - 超夢、仆刀將軍有原版遊戲動作（attack01/02、rangeattack01/02、roar01…）：`d3Fit` 包裝記下全部片段 `A.an`，`dcClip(A,名稱)` 在攻擊三段／技能／終極時播對應片段。
+- **魔王也是寶可夢**：每日魔王依難度 rw 1/2/3 → 堅盾劍怪 681／仆刀將軍 983／騎拉帝納 487，遺跡王輪替；神域巨像不變。魔王預警時播 roar01、出招依範圍形狀播 attack／rangeattack（有片段的模型）。
+- 測試：模型改從使用者的 assets-main 供應（`GLBDIR=.../assets-main/assets-main/models/opt/`），draco 解碼器 `/tmp/cdn/draco` → three 套件的 `examples/js/libs/draco/gltf`。
