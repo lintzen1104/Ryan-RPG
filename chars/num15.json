@@ -1,0 +1,158 @@
+{
+ "fps": 30,
+ "clips": {
+  "Angry": {
+   "frames": 576,
+   "dur": 19.167
+  },
+  "Cast": {
+   "frames": 129,
+   "dur": 4.267
+  },
+  "ClimbDown": {
+   "frames": 61,
+   "dur": 2.0
+  },
+  "ClimbIdle": {
+   "frames": 60,
+   "dur": 1.967
+  },
+  "ClimbUp": {
+   "frames": 25,
+   "dur": 0.8
+  },
+  "Dodge": {
+   "frames": 44,
+   "dur": 1.433
+  },
+  "Fall": {
+   "frames": 33,
+   "dur": 1.067
+  },
+  "FallLoop": {
+   "frames": 17,
+   "dur": 0.533
+  },
+  "HangIdle": {
+   "frames": 71,
+   "dur": 2.333
+  },
+  "HangShimmy": {
+   "frames": 36,
+   "dur": 1.167
+  },
+  "HardLand": {
+   "frames": 61,
+   "dur": 2.0
+  },
+  "Hit": {
+   "frames": 70,
+   "dur": 2.3
+  },
+  "Idle": {
+   "frames": 251,
+   "dur": 8.333
+  },
+  "JumpAir": {
+   "frames": 19,
+   "dur": 0.6
+  },
+  "JumpStart": {
+   "frames": 6,
+   "dur": 0.167
+  },
+  "Kick": {
+   "frames": 51,
+   "dur": 1.667
+  },
+  "Land": {
+   "frames": 11,
+   "dur": 0.333
+  },
+  "LandHeavy": {
+   "frames": 19,
+   "dur": 0.6
+  },
+  "LookAround": {
+   "frames": 189,
+   "dur": 6.267
+  },
+  "Nod": {
+   "frames": 79,
+   "dur": 2.6
+  },
+  "Punch": {
+   "frames": 31,
+   "dur": 1.0
+  },
+  "Ride": {
+   "frames": 31,
+   "dur": 1.0
+  },
+  "Roll": {
+   "frames": 72,
+   "dur": 2.367
+  },
+  "Run": {
+   "frames": 22,
+   "dur": 0.7,
+   "stride_speed": 4.801
+  },
+  "Shrug": {
+   "frames": 61,
+   "dur": 2.0
+  },
+  "Sprint": {
+   "frames": 17,
+   "dur": 0.533,
+   "stride_speed": 5.366
+  },
+  "StartWalk": {
+   "frames": 57,
+   "dur": 1.867,
+   "stride_speed": 0.426
+  },
+  "StopWalk": {
+   "frames": 113,
+   "dur": 3.733,
+   "stride_speed": 1.342
+  },
+  "Swim": {
+   "frames": 91,
+   "dur": 3.0
+  },
+  "Talk": {
+   "frames": 114,
+   "dur": 3.767
+  },
+  "Talk2": {
+   "frames": 156,
+   "dur": 5.167
+  },
+  "Throw": {
+   "frames": 67,
+   "dur": 2.2
+  },
+  "TurnL": {
+   "frames": 29,
+   "dur": 0.933
+  },
+  "TurnR": {
+   "frames": 29,
+   "dur": 0.933
+  },
+  "Victory": {
+   "frames": 44,
+   "dur": 1.433
+  },
+  "Walk": {
+   "frames": 32,
+   "dur": 1.033,
+   "stride_speed": 1.788
+  },
+  "Wave": {
+   "frames": 17,
+   "dur": 0.533
+  }
+ }
+}
