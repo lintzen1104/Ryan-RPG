@@ -32,7 +32,8 @@ function n12Load(){if(N12.p)return N12.p;
   // 頭部追蹤用骨頭
   const bone={};sc.traverse(n=>{if(n.isBone)bone[n.name.replace("mixamorig","").replace(":","")]=n});
   // 模型 1 單位高 → 世界尺度：stride_speed(公尺/秒) × (身高世界單位 / 模型公尺高)
-  return{g,lean,mx,act,dur,mesh,M,h,bone}})}
+  let restF=.045;try{sc.updateMatrixWorld(true);const fp=bone.LeftFoot.getWorldPosition(new THREE.Vector3());restF=fp.y}catch(e){}
+  return{g,lean,mx,act,dur,mesh,M,h,bone,restF}})}
 // ---- 權重（每幀以目標值平滑逼近，避免瞬間跳變）----
 function n12W(R,name,w){const a=R.act[name];if(a)a.setEffectiveWeight(Math.max(0,Math.min(1,w)))}
 function n12One(name,sp){const R=N12.R;if(!R||!R.act[name])return;const a=R.act[name];a.reset();a.timeScale=sp||1;a.setEffectiveWeight(0);a.play();
@@ -100,6 +101,8 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  for(const n in R.act){if(T&&n==T.n)continue;if(!/^(Idle|Walk|Run|Sprint|Ride|FallLoop|ClimbUp|ClimbIdle|JumpAir)$/.test(n))R.act[n].setEffectiveWeight(0)}
  const kk=1-tw;n12W(R,"Idle",W.i*kk);n12W(R,"Walk",W.w*kk);n12W(R,"Run",W.r*kk);n12W(R,"Sprint",W.s*kk);n12W(R,"Ride",W.Ride*kk);n12W(R,"FallLoop",W.FallLoop*kk);n12W(R,"ClimbUp",W.ClimbUp*kk);n12W(R,"ClimbIdle",W.ClimbIdle*kk);n12W(R,"JumpAir",W.JumpAir*kk);
  R.mx.update(dt);
+ // 腳部 IK（規範 3.11-一）：依兩腳下方的實際地面高度，骨盆降到較低那腳、另一腳以兩段骨 IK 收腿，避免懸空／穿地
+ try{if(base=="loco"&&!N12.top&&!N12.air)n12FootIK(R,dt);else N12.ikp=(N12.ikp||0)*Math.max(0,1-dt*8)}catch(e){}
  // 視線：站著時頭微微轉向鏡頭方向附近的玩家感興趣方向（規範 3.11-五，限制角度）
  try{const hb=R.bone.Head;if(hb&&base=="loco"&&v<.3&&!T){const cy=Math.atan2(-Math.sin(O3.yaw||0),-Math.cos(O3.yaw||0));let a=cy-N12.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));a=Math.max(-.5,Math.min(.5,a));N12.hy=(N12.hy||0)+(a*.6-(N12.hy||0))*Math.min(1,dt*3)}else N12.hy=(N12.hy||0)*Math.max(0,1-dt*5);if(hb&&Math.abs(N12.hy)>.002)hb.rotateY(N12.hy)}catch(e){}
  try{const n=W3.U.uNight.value,kc=1-n*.45;const U=R.mesh&&R.mesh.material.userData.U;if(U)U.uTint.value.setRGB(kc,kc,kc*(1+n*.2))}catch(e){}
@@ -117,3 +120,24 @@ setInterval(()=>{try{const ov=document.getElementById("heroOv");if(!ov||document
  b.onclick=()=>{G.ow.pc=n12On()?0:1;lb();try{save()}catch(e){}};ov.insertBefore(b,ov.firstChild)}catch(e){}},400);
 // 開遊戲就預先下載 num12（不等進大世界）
 {const pre=setInterval(()=>{try{if(window.THREE&&THREE.GLTFLoader&&n12On()){clearInterval(pre);n12Load().catch(()=>{})}}catch(e){}},500)}
+
+let _q1=null,_q2=null;
+function n12RotW(b,from,to){if(!_q1){_q1=new THREE.Quaternion();_q2=new THREE.Quaternion()}if(from.lengthSq()<1e-10||to.lengthSq()<1e-10)return;_q1.setFromUnitVectors(from.clone().normalize(),to.clone().normalize());
+ b.getWorldQuaternion(_q2);const pq=new THREE.Quaternion();b.parent.getWorldQuaternion(pq);b.quaternion.copy(pq.invert().multiply(_q1).multiply(_q2));b.updateMatrixWorld(true)}
+function n12FootIK(R,dt){const B=R.bone;if(!B.LeftUpLeg||!B.LeftFoot)return;R.g.updateMatrixWorld(true);
+ const root=R.g.position.y,L={};
+ for(const sd of["Left","Right"]){const a=B[sd+"Foot"].getWorldPosition(new THREE.Vector3());L[sd]={a,dg:o3G(a.x,a.z)-o3G(OW.px,OW.py),h:a.y-root}}
+ const rest=(R.restF||.045)*R.g.scale.y;
+ // 骨盆下降量（只往下，平滑）
+ const want=Math.min(0,L.Left.dg,L.Right.dg);N12.ikp=(N12.ikp||0)+(want-(N12.ikp||0))*Math.min(1,dt*10);
+ R.g.position.y+=N12.ikp;R.g.updateMatrixWorld(true);
+ for(const sd of["Left","Right"]){const up=B[sd+"UpLeg"],kn=B[sd+"Leg"],ft=B[sd+"Foot"];
+  const hip=up.getWorldPosition(new THREE.Vector3()),knee=kn.getWorldPosition(new THREE.Vector3()),ank=ft.getWorldPosition(new THREE.Vector3());
+  // 腳越接近地面越受 IK 影響（擺動中的腳不拉）
+  const lift=L[sd].h-rest,w=Math.max(0,Math.min(1,1-lift/.18));const dy=(L[sd].dg-N12.ikp)*w;if(Math.abs(dy)<.004)continue;
+  const tgt=ank.clone();tgt.y+=dy;const a=hip.distanceTo(knee),b=knee.distanceTo(ank);let d=hip.distanceTo(tgt);d=Math.max(Math.abs(a-b)+1e-3,Math.min(a+b-1e-3,d));
+  const dir=tgt.clone().sub(hip).normalize(),along=(a*a-b*b+d*d)/(2*d),hh=Math.sqrt(Math.max(0,a*a-along*along));
+  const pole=knee.clone().sub(hip);pole.sub(dir.clone().multiplyScalar(pole.dot(dir)));if(pole.lengthSq()<1e-8)pole.set(0,0,1).applyQuaternion(R.g.quaternion);pole.normalize();
+  const nk=hip.clone().add(dir.clone().multiplyScalar(along)).add(pole.multiplyScalar(hh)),na=hip.clone().add(dir.clone().multiplyScalar(d));
+  n12RotW(up,knee.clone().sub(hip),nk.clone().sub(hip));
+  const k2=kn.getWorldPosition(new THREE.Vector3()),a2=ft.getWorldPosition(new THREE.Vector3());n12RotW(kn,a2.clone().sub(k2),na.clone().sub(k2))}}

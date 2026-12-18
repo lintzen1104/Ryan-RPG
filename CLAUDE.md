@@ -403,3 +403,7 @@
   - 訓練家減量：`npcKeep(e)` 依 id 雜湊保留 30%（`NPC_KEEP`），每次載入對 `OW.E` 原地過濾（`OW.E._thin`）；`owGone` 是 base 區塊內 const 無法覆寫。注意 `OW` 是 const，**不在 window 上**（要用 `typeof OW`）。
   - 名牌「⚔ 野生訓練家」：canvas Sprite（depthTest 關、16 格內淡入），`NP3.m.delete` 包裝時一併移除。
   - 路人 `PSB`：起始城鎮 4 位＋前 6 個村落各 1 位（npcboy／npcgirl），狀態 idle／walk（在出生點 6.5 格內找可走點，步速依 stride_speed）／greet（玩家 3 格內停下轉身揮手→說話，DOM 對話泡泡 `.psbB`，同時只顯示一個）。40 格外卸載。
+
+## v194（腳部 IK）
+- `layer_num12.js` `n12FootIK`：地面行走／待機時（非跳躍、攀爬、騎乘、一次性動作），量兩腳腳踝下方地面 `o3G` 與角色中心地面的差 dg；骨盆往下移到較低那腳（`N12.ikp` 平滑、只往下）；另一腳以兩段骨解析 IK（保留目前膝蓋朝向當極向量）把腳踝抬到地面＋綁定腳踝高度（`R.restF`，載入時量）。擺動中的腳（離地 >.18）不受影響。`n12RotW` 用世界旋轉差換算成骨頭本地四元數。
+- 注意：layer 最上層不能 `new THREE.*`（three 是之後才從 CDN 載入），否則整個 layer 之後的程式都不會執行。
