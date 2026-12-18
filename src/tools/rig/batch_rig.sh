@@ -1,6 +1,6 @@
 #!/bin/bash
 cd /home/claude/rig; mkdir -p b/out
-for id in num1 num6 num7 num8 num9 num10 num11 num13 num14 num15 num16 num17 num18 num19 num20 num21; do
+for id in ${IDS:-num5}; do
   while [ ! -f b/$id.blend ] || ! grep -q "^$id " b/prep.done; do sleep 15; done
   [ -f b/out/$id.glb ] && continue
   L=b/$id.rig.log; : > $L

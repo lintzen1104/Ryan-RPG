@@ -390,3 +390,9 @@
 - `chars/registry.json`（`src/tools/rig/mkreg.py` 產生）：每個角色 id、名稱、model／meta、三視圖、骨架類型、動畫組、抓骨來源、驗證狀態 `rig`（pass／fix／fail）、protagonist、npc、interact。新增角色＝放 GLB＋json 再加一筆。
 - `layer_chars3d.js`（接在 layer_num12 後）：`crReg()`、`crLoad(id)`（只載 rig=="pass"；快取）、`crInst(R)`（SkeletonUtils.clone）、`crPlay`、`crToon`（共用卡通材質＋描邊）。**覆寫 `np3Step`**：訓練家 NPC 改用 npcboy／npcgirl（依 id 雜湊挑選），待機隨機起始時間與速度（不同步）、6 格內轉身＋頭先轉（限 ±50°）、第一次走近 5 格揮手、2.5 格內說話動作；`o3Obj` 包裝改以 registry 有 NPC 為前提收集 k==5。
 - 批次抓骨（`src/tools/rig/`）：`batch_prep.sh`／`prep2.py`（bmesh 焊接、關閉復原、兩段減面，省記憶體）；超大檔（num5 795 萬面，Blender FBX 匯入器會爆 7GB）用 `fbx2blend_bands.py`：自寫 FBX 二進位讀取 `fbxbin.py`（numpy）→ 焊接 → 依高度切 5 段各自減面（切口頂點鎖住）→ 合併焊回。`autojoint.py`：以 num12 關節比例為範本依身高／手臂展幅縮放，肩用身體比例、手腕用實測截面、手肘沿連線、手掌依手臂角度旋轉，膝／踝／脊椎用截面中心修正；`checkj.sh` 產生關節疊圖。`rig12.py` 加孤立碎塊補權重（最近有權重頂點複製）。`fixw.py`：離腿骨軸線 .07–.13（身高比例）以上的頂點（裙擺／披風／長髮）腿權重轉給髖部，保留 25%（`me["fixw"]` 防重複）。`batch_rig.sh`：autojoint→rig→retarget→ground→author→ground→export→驗證圖 `sheet_<id>.jpg`。
+
+## v192（output/ 全部 23 個角色抓骨完成）
+- `chars/<id>.glb/.json`：npcboy、npcgirl（3 萬面、1024 貼圖）、num1–21（5 萬面、2048 貼圖；num12 6 萬面）。全部 Mixamo 41 骨、37 個動作，`chars/registry.json` 全部 rig="pass"。報告 `docs/RIG_REPORT.md`、驗證圖 `docs/rig/<id>.jpg`。
+- 目前遊戲裡實際用到：num12（主角）、npcboy／npcgirl（訓練家 NPC）。其他角色等劇情設計確認後（規範 9.8）再放進場景。
+- 特殊處理：num5（795 萬面）→ `fbx2blend_bands.py`；熱擴散在原網格與 1.2cm 體素替身都失敗 → `rig12.py` 備援改 `VOX=0.03` 體素替身＋資料傳遞；手關節人工 `src/tools/rig/j5.json`；`armfix.py ID .33 .85`（肩外側、腰以上頂點歸手臂鏈，修袖尖卡在胸前）。
+- 記憶體：雲端 7GB，前處理與抓骨不要同時跑大檔；>150MB 的 FBX 用 prep2.py 或 fbx2blend_bands.py。

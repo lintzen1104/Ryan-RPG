@@ -45,6 +45,29 @@ bpy.ops.object.select_all(action='DESELECT')
 me.select_set(True); arm.select_set(True); bpy.context.view_layer.objects.active=arm
 bpy.ops.object.parent_set(type='ARMATURE_AUTO')
 empty=[v.index for v in me.data.vertices if len(v.groups)==0]
+if len(empty)>len(me.data.vertices)*0.3:
+    # 備援：體素重建封閉替身 → 熱擴散 → 權重傳回原網格
+    print("PROXY fallback")
+    me.vertex_groups.clear()
+    for m in list(me.modifiers): me.modifiers.remove(m)
+    bpy.ops.object.select_all(action='DESELECT')
+    px=me.copy(); px.data=me.data.copy(); bpy.context.scene.collection.objects.link(px); px.parent=None; px.modifiers.clear()
+    px.matrix_world=me.matrix_world.copy()
+    bpy.context.view_layer.objects.active=px; px.select_set(True)
+    rm=px.modifiers.new("v",'REMESH'); rm.mode='VOXEL'; rm.voxel_size=float(__import__('os').environ.get('VOX','0.012')); bpy.ops.object.modifier_apply(modifier="v")
+    print("PROXY verts",len(px.data.vertices))
+    bpy.ops.object.select_all(action='DESELECT'); px.select_set(True); arm.select_set(True); bpy.context.view_layer.objects.active=arm
+    bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    pe=sum(1 for v in px.data.vertices if len(v.groups)==0); print("PROXY unweighted",pe)
+    for g in px.vertex_groups: me.vertex_groups.new(name=g.name)
+    dt=me.modifiers.new("dt",'DATA_TRANSFER'); dt.object=px; dt.use_vert_data=True; dt.data_types_verts={'VGROUP_WEIGHTS'}; dt.vert_mapping='POLYINTERP_NEAREST'
+    dt.layers_vgroup_select_src='ALL'; dt.layers_vgroup_select_dst='NAME'
+    bpy.ops.object.select_all(action='DESELECT'); me.select_set(True); bpy.context.view_layer.objects.active=me
+    bpy.ops.object.modifier_apply(modifier="dt")
+    bpy.data.objects.remove(px)
+    if not any(m.type=='ARMATURE' for m in me.modifiers):
+        am=me.modifiers.new("Armature",'ARMATURE'); am.object=arm
+    empty=[v.index for v in me.data.vertices if len(v.groups)==0]
 n0=len(empty)
 if 0<n0<len(me.data.vertices)*0.03:
     from mathutils import kdtree
