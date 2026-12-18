@@ -413,3 +413,7 @@
 - 著色器 `n12SwayVS`：skinning 後 `transformed += uSway*aSway² + 微風正弦*aSway²*uWind`（描邊材質同步）。`n12SwayStep`：世界速度轉模型本地（朝 +z），目標＝往運動反方向拖（x .02、z .06 × 速度）＋轉彎外甩（−轉向率×.02）＋跳躍上下延遲，阻尼彈簧 k55／c7.5（會回彈），上限 .17×身高；風力隨速度增加。
 - NPC／路人（`crToon`）也有 aSway 與微風（共用材質，`uSwT` 在 np3Step 推進），不含速度拖曳。
 - 注意 three r147 的 BufferAttribute 沒有 `getComponent`，用 `.array[i*itemSize+k]`。
+
+## 劇情設計文件（規範 9.8 第一步，尚待使用者確認）
+- `docs/story/STORY_DESIGN_v1.md`（線上 Claude Doc 的匯出副本）：《星脈紀》4 卷＋序章＋24 章、23 個模型的角色分配（num21 司辰＝師父／黎明之主、num10 玄焰＝對手、num16 霜燼、num15 赤縛、num1 緋鴉、num13 魅瞳、num5 瞬詠…）、影子寶可夢起源、角色任務、伏筆表、缺少資源（末代王模型、原初之神外形、BGM）。
+- **確認前不可寫進遊戲資料。**確認後依 9.8 逐章細化。
