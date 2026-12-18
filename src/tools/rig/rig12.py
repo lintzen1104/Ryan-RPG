@@ -1,0 +1,49 @@
+import bpy, sys, json, math, mathutils
+from mathutils import Vector
+blend, mixfbx, jfile, out = sys.argv[-4:]
+J=json.load(open(jfile))
+bpy.ops.wm.open_mainfile(filepath=blend)
+me=[o for o in bpy.data.objects if o.type=='MESH'][0]
+dz=J.get("dz",0)
+me.location.z+=dz
+bpy.context.view_layer.objects.active=me; me.select_set(True)
+bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+bpy.ops.import_scene.fbx(filepath=mixfbx)
+arm=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]
+for a in list(bpy.data.actions): bpy.data.actions.remove(a)
+arm.animation_data_clear()
+for pb in arm.pose.bones:
+    pb.location=(0,0,0); pb.rotation_quaternion=(1,0,0,0); pb.rotation_euler=(0,0,0); pb.scale=(1,1,1)
+bpy.ops.object.select_all(action='DESELECT'); arm.select_set(True); bpy.context.view_layer.objects.active=arm
+bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+bpy.ops.object.mode_set(mode='EDIT')
+eb=arm.data.edit_bones
+P={k:Vector(v)+Vector((0,0,dz)) for k,v in J["j"].items()}
+def mir(k): return k.replace("Left","Right")
+for k in list(P):
+    if "Left" in k: v=P[k]; P[mir(k)]=Vector((-v.x,v.y,v.z))
+# store old rolls via z-axis then set head/tail
+for b in eb:
+    n=b.name.replace("mixamorig:","")
+    if n in P: 
+        za=b.z_axis.copy(); b.head=P[n]
+        # tail = child's head
+        ch=[c for c in b.children if c.name.replace("mixamorig:","") in P]
+        if ch: b.tail=P[ch[0].name.replace("mixamorig:","")]
+        b.align_roll(za)
+for b in eb:
+    n=b.name.replace("mixamorig:","")
+    if n.endswith("_End") or n.endswith("4"):
+        par=b.parent; d=(par.tail-par.head)
+        b.head=par.tail; b.tail=par.tail+d*0.6
+for b in eb:
+    if b.name.endswith("Thumb4") or b.name.endswith("Index4") or b.name.endswith("_End"):
+        b.use_deform=False
+bpy.ops.object.mode_set(mode='OBJECT')
+arm.name="num12_rig"
+bpy.ops.object.select_all(action='DESELECT')
+me.select_set(True); arm.select_set(True); bpy.context.view_layer.objects.active=arm
+bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+empty=[v.index for v in me.data.vertices if len(v.groups)==0]
+print("UNWEIGHTED",len(empty),len(me.data.vertices))
+bpy.ops.wm.save_as_mainfile(filepath=out,compress=True)

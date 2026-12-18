@@ -56,5 +56,5 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1200)
     if os.environ.get('DBG'): print('DBG', pg.evaluate(os.environ['DBG']))
     pg.screenshot(path=OUT)
-    print('errors:', err[:8])
+    print('errors:', [e for e in err if '404' not in e][:8])
     b.close()

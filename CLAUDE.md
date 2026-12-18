@@ -359,3 +359,23 @@
   - 超夢、仆刀將軍有原版遊戲動作（attack01/02、rangeattack01/02、roar01…）：`d3Fit` 包裝記下全部片段 `A.an`，`dcClip(A,名稱)` 在攻擊三段／技能／終極時播對應片段。
 - **魔王也是寶可夢**：每日魔王依難度 rw 1/2/3 → 堅盾劍怪 681／仆刀將軍 983／騎拉帝納 487，遺跡王輪替；神域巨像不變。魔王預警時播 roar01、出招依範圍形狀播 attack／rangeattack（有片段的模型）。
 - 測試：模型改從使用者的 assets-main 供應（`GLBDIR=.../assets-main/assets-main/models/opt/`），draco 解碼器 `/tmp/cdn/draco` → three 套件的 `examples/js/libs/draco/gltf`。
+
+## v189（規範 v3.1 Phase 1-A 起步：主角 num12 正式抓骨＋動作系統）
+- 使用者素材在本機 `pokeatomic/`（不是 git repo）：`output/`（num1–21、npcboy、npcgirl 共 23 個未綁骨 FBX，AI 生成、每個 40–300 MB、4K 底色＋法線貼圖）、`picture3d/`（同名三視圖 PNG）、`mixamo/`（28 個 Mixamo 動作檔＋已綁骨的 num6.fbx）、`legendary_pokemon_artwork/`（規範寫 pokelegend/）、特效包。
+- 抓骨流程 `src/tools/rig/`（雲端 `pip install bpy` 即可，不需本機 Blender）：
+  1. `prep.py SRC.fbx OUT.blend 60000`：匯入 → **焊接頂點**（FBX 依 UV 接縫拆成上千塊，不焊會無法蒙皮且關節裂開）→ 減面。
+  2. `grid.py`/`top.py`＋`ov.py`：正／側／俯視格線圖，人工讀關節中心 → `j12.json`（只寫左側，右側鏡像；dz＝腳底歸零位移）。
+  3. `rig12.py`：借 Mixamo 動作檔的 41 骨架（名稱／層級／骨軸與 Mixamo 一致），移到關節位置、保留原骨軸 roll → Blender 熱擴散自動權重（焊接後封閉網格才會成功）。手指：模型四指相連，只做拇指 3 節＋合併手指鏈 3 節（規範「模型本身沒有分指」例外）。
+  4. `retarget.py RIG OUT anims.json`：世界空間旋轉差重定向（不受骨長／roll 差影響），髖位移依腿長比例縮放，根位移去除（`inplace`；`"zero"`＝完全去掉水平），記錄原地速度。
+  5. `ground.py`：每個動作對地（接觸幀腳底＝綁定姿勢腳底高度）；`noground` 的（懸掛、踩水、攀爬、滯空）不動。
+  6. `author.py`：自製動作（兩段骨 IK 算蹲伏膝角、腳掌留地）：JumpStart／JumpAir／FallLoop／Land／LandHeavy／Ride／Victory。
+  7. `export.py`：貼圖縮 2048、WebP、全部動作匯出 GLB；量出走／跑／衝刺實際步速 `stride_speed`（公尺/秒）寫進 json。
+  8. 驗證：`pose.py`（極限彎曲）、`animshot.py`（動畫格）。
+- `chars/num12.glb`（6.7 MB，6 萬面，35 個動作）＋`chars/num12.json`。
+- `layer_num12.js`（接在 layer_v187 後）：`G.ow.pc`（新欄位；未設定＝主角 num12，0＝舊 8 位角色模型；角色頁頂端有切換鈕）。啟用時完全取代舊主角流程（仍呼叫 mfbStep 坐騎替身、np3Step NPC）。
+  - 卡通材質（保留底色＋法線貼圖，**要複製 GLTF 的 normalScale**，否則光照反轉發白）＋邊緣光＋反向外殼描邊、夜晚降亮。
+  - 走／跑／衝刺速度混合：權重依實測速度，三個循環共用相位 `N12.ph`、依步速推進（腳不滑）；權重每幀平滑（起步／停步）；轉彎朝內傾斜、跑快前傾；站久隨機待機小動作（LookAround/Shrug/Nod）；站著時頭轉向鏡頭方向（限角）。
+  - 跳躍（新）：空白鍵／「跳」鈕（✋ 上方）→ JumpStart（蹲伏）→ 起跳 jv=5.2、重力 15 → JumpAir／FallLoop → 依落下速度 Land／LandHeavy。只影響模型高度。
+  - 攀爬：ClimbDown 倒播＝往上爬；騎乘 Ride；滑翔暫用 FallLoop（規範要求之後改為飛行坐騎接應）；丟球 Throw。
+- 測試：`tests/shot3d.py` 錯誤列表濾掉 404；three r147 由 `/tmp/cdn/three`（`npm pack three@0.147.0` 解壓）供應。
+- 尚未做：其餘 22 個 output/ 模型抓骨、腳部 IK（斜坡）、彈簧骨骼（披風／頭髮）、表情（模型無 blend shape）。
