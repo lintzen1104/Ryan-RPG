@@ -16,14 +16,16 @@ function n12Load(){if(N12.p)return N12.p;
    // 動漫風：卡通分層光（保留底色貼圖與法線貼圖）＋邊緣光＋夜晚降亮
    const U={uTint:{value:new THREE.Color(1,1,1)}};
    const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(m.map){m.map.anisotropy=8}if(o.normalScale)m.normalScale.copy(o.normalScale);
-   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.fragmentShader="uniform vec3 uTint;\n"+s.fragmentShader
+   const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:0},uWind:{value:1}};U.SW=SWU;
+   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;\n"+s.fragmentShader
     .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
     .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*.05+vec3(.85,.9,1.)*rim*.12;")};
    m.customProgramCacheKey=()=>"n12m";m.userData.U=U;mesh.material=m;
    // 賽璐珞描邊（反向外殼，跟著骨架動）
    const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});
-   om.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*.0075;")};om.customProgramCacheKey=()=>"n12o";
+   om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU);s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*.0075;");n12SwayVS(s)};om.customProgramCacheKey=()=>"n12o";
    const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale)}
+  try{if(mesh)n12SwayAttr(mesh)}catch(e){console.warn('sway',e)}
   const mx=new THREE.AnimationMixer(sc),act={},dur={};
   for(const c of gl.animations){const a=mx.clipAction(c);dur[c.name]=c.duration;
    if(N12ONE[c.name]||c.name=="JumpStart"){a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true}
@@ -63,7 +65,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  N12.lp0=[px,py];N12.cl=climb;N12.slope=slope;
  {let up=0;if(!climb&&!rd&&!gl&&OW.moving){const fl=Math.hypot(O3.fx||0,O3.fy||1)||1,ux=(O3.fx||0)/fl,uy=(O3.fy||1)/fl,sl=(o3G(px+ux*.3,py+uy*.3)-o3G(px-ux*.3,py-uy*.3))/.6;up=Math.max(-.06,Math.min(.14,sl*.12))}N12.upT=up}
  // 實際移動速度（世界單位/秒，平滑）
- if(N12.lp&&dt>0){const d=Math.hypot(px-N12.lp[0],py-N12.lp[1]);const vv=d>3?0:d/dt;N12.v+=(vv-N12.v)*Math.min(1,dt*10)}N12.lp=[px,py];
+ if(N12.lp&&dt>0){const d=Math.hypot(px-N12.lp[0],py-N12.lp[1]);if(d<3){N12.vx=(N12.vx||0)+((px-N12.lp[0])/dt-(N12.vx||0))*Math.min(1,dt*10);N12.vz=(N12.vz||0)+((py-N12.lp[1])/dt-(N12.vz||0))*Math.min(1,dt*10)}const vv=d>3?0:d/dt;N12.v+=(vv-N12.v)*Math.min(1,dt*10)}N12.lp=[px,py];
  const v=OW.moving||N12.v>.15?N12.v:N12.v*Math.max(0,1-dt*8);
  // 跳躍物理（只影響模型高度，邏輯位置不變）
  if(N12.air){N12.jv-=15*dt;N12.jy+=N12.jv*dt;if(N12.jy<=0){const hv=-N12.jv;N12.jy=0;N12.air=0;N12.jv=0;n12One(hv>7.5?"LandHeavy":"Land",hv>7.5?1.15:1.25)}}
@@ -73,7 +75,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  // 朝向（平滑）＋轉彎時朝內側傾斜（規範 3.11-一）
  const fx=O3.fx||0,fy=O3.fy||1,down=climb&&along<0,want=climb?Math.atan2(gx,gy):Math.atan2(fx,fy),y0=N12.yaw==null?want:N12.yaw;let dy=want-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
  const turn=dy*Math.min(1,dt*(v>.2?10:6));N12.yaw=y0+turn;R.g.rotation.set(0,N12.yaw,0);
- const yr=dt>0?turn/dt:0,leanT=Math.max(-.2,Math.min(.2,-yr*Math.min(v,5)*.022));N12.lean+=(leanT-N12.lean)*Math.min(1,dt*6);R.lean.rotation.z=N12.lean;
+ const yr=dt>0?turn/dt:0;N12.yr=yr;const _l0=0,leanT=Math.max(-.2,Math.min(.2,-yr*Math.min(v,5)*.022));N12.lean+=(leanT-N12.lean)*Math.min(1,dt*6);R.lean.rotation.z=N12.lean;
  // 跑快時微微前傾；攀爬時身體貼向坡面（與坡面平行，最多傾 45°）
  const pitT=climb?Math.max(0,Math.min(.72,Math.PI/2-Math.atan(slope))):(Math.min(.1,v*.016)+(N12.upT||0))*(N12.air?0:1);N12.pit=(N12.pit||0)+(pitT-(N12.pit||0))*Math.min(1,dt*8);R.lean.rotation.x=N12.pit;
  // ---- 狀態 ----
@@ -101,6 +103,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  for(const n in R.act){if(T&&n==T.n)continue;if(!/^(Idle|Walk|Run|Sprint|Ride|FallLoop|ClimbUp|ClimbIdle|JumpAir)$/.test(n))R.act[n].setEffectiveWeight(0)}
  const kk=1-tw;n12W(R,"Idle",W.i*kk);n12W(R,"Walk",W.w*kk);n12W(R,"Run",W.r*kk);n12W(R,"Sprint",W.s*kk);n12W(R,"Ride",W.Ride*kk);n12W(R,"FallLoop",W.FallLoop*kk);n12W(R,"ClimbUp",W.ClimbUp*kk);n12W(R,"ClimbIdle",W.ClimbIdle*kk);n12W(R,"JumpAir",W.JumpAir*kk);
  R.mx.update(dt);
+ try{const wv=N12.lp?[(N12.vx||0),(N12.vz||0)]:[0,0];n12SwayStep(R,Math.max(1e-3,dt),wv[0],wv[1],N12.air?N12.jv:0)}catch(e){}
  // 腳部 IK（規範 3.11-一）：依兩腳下方的實際地面高度，骨盆降到較低那腳、另一腳以兩段骨 IK 收腿，避免懸空／穿地
  try{if(base=="loco"&&!N12.top&&!N12.air)n12FootIK(R,dt);else N12.ikp=(N12.ikp||0)*Math.max(0,1-dt*8)}catch(e){}
  // 視線：站著時頭微微轉向鏡頭方向附近的玩家感興趣方向（規範 3.11-五，限制角度）
@@ -141,3 +144,30 @@ function n12FootIK(R,dt){const B=R.bone;if(!B.LeftUpLeg||!B.LeftFoot)return;R.g.
   const nk=hip.clone().add(dir.clone().multiplyScalar(along)).add(pole.multiplyScalar(hh)),na=hip.clone().add(dir.clone().multiplyScalar(d));
   n12RotW(up,knee.clone().sub(hip),nk.clone().sub(hip));
   const k2=kn.getWorldPosition(new THREE.Vector3()),a2=ft.getWorldPosition(new THREE.Vector3());n12RotW(kn,a2.clone().sub(k2),na.clone().sub(k2))}}
+
+// ---- 次要動態（等效彈簧）：布料／頭髮頂點依蒙皮權重自動判定，著色器內加阻尼彈簧位移 ----
+function n12SwayVS(s){s.vertexShader="attribute float aSway;uniform vec3 uSway;uniform float uSwT,uWind;\n"+s.vertexShader.replace("#include <skinning_vertex>",
+ "#include <skinning_vertex>\nfloat sw=aSway*aSway;transformed+=uSway*sw+vec3(sin(uSwT*1.9+transformed.y*5.+transformed.x*3.)*.018,0.,cos(uSwT*1.4+transformed.y*4.)*.014)*sw*uWind;")}
+function n12SwayAttr(mesh){const g=mesh.geometry,P=g.attributes.position,bones=mesh.skeleton.bones,inv=mesh.skeleton.boneInverses;
+ const bp=n=>{const i=bones.findIndex(b=>b.name.replace(/mixamorig:?/,"")==n);if(i<0)return null;const m=inv[i].clone().invert();return new THREE.Vector3().setFromMatrixPosition(m)};
+ g.computeBoundingBox();const y0=g.boundingBox.min.y,h=g.boundingBox.max.y-y0,sc=h/1.9;
+ const seg=[],add=(a,b)=>{const A=bp(a),B=bp(b);if(A&&B)seg.push([A,B])};
+ for(const sd of["Left","Right"]){add(sd+"UpLeg",sd+"Leg");add(sd+"Leg",sd+"Foot");add(sd+"Arm",sd+"ForeArm");add(sd+"ForeArm",sd+"Hand")}
+ const legN=4;add("Hips","Spine2");add("Spine2","Neck");
+ const hip=bp("Hips"),neck=bp("Neck"),hipY=hip?hip.y:y0+.5*h,neckY=neck?neck.y:y0+.83*h;
+ const a=new Float32Array(P.count),v=new THREE.Vector3(),t=new THREE.Vector3(),ab=new THREE.Vector3();
+ const sd=(p,A,B)=>{ab.subVectors(B,A);const k=Math.max(0,Math.min(1,t.subVectors(p,A).dot(ab)/ab.lengthSq()));return p.distanceTo(t.copy(A).addScaledVector(ab,k))};
+ const sm=(x,e0,e1)=>{const q=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return q*q*(3-2*q)};
+ for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);let d=1e9;for(const[A,B]of seg)d=Math.min(d,sd(v,A,B));
+  let c=0;
+  if(v.y<hipY+.05*sc)c=sm(d,.06*sc,.15*sc)*Math.max(.25,Math.min(1,(hipY-v.y)/(.35*h)+.3));            // 裙擺／披風下段
+  else if(v.y<neckY)c=sm(d,.1*sc,.2*sc)*.55*Math.min(1,(neckY-v.y)/(.25*h));                             // 背後長髮／披風上段
+  a[i]=c}
+ g.setAttribute("aSway",new THREE.BufferAttribute(a,1));mesh.userData.swayH=h}
+function n12SwayStep(R,dt,vx,vz,vy){const U=R.mesh&&R.mesh.material.userData.U;if(!U||!U.SW)return;const S=N12.sw||(N12.sw={x:new THREE.Vector3(),v:new THREE.Vector3()});
+ // 世界速度轉到模型本地（模型朝 +z）
+ const c=Math.cos(-N12.yaw||0),sn=Math.sin(-N12.yaw||0),lx=vx*c+vz*sn,lz=-vx*sn+vz*c,h=(R.mesh.userData.swayH||1.9);
+ const tgt=new THREE.Vector3(-lx*.02,-vy*.025+Math.min(.04,Math.hypot(lx,lz)*.01),-lz*.06).multiplyScalar(h/1.9);
+ tgt.x+=-(N12.yr||0)*.02*h;if(tgt.length()>.17*h)tgt.setLength(.17*h);
+ const k=55,cdmp=7.5;const acc=tgt.clone().sub(S.x).multiplyScalar(k).sub(S.v.clone().multiplyScalar(cdmp));S.v.addScaledVector(acc,dt);S.x.addScaledVector(S.v,dt);
+ U.SW.uSway.value.copy(S.x);U.SW.uSwT.value+=dt;U.SW.uWind.value=1+Math.min(1.5,Math.hypot(lx,lz)*.2)}

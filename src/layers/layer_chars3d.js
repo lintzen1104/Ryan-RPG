@@ -7,10 +7,11 @@ function crGet(id){return(CR.list||[]).find(c=>c.id==id)}
 // 共用：卡通材質（保留底色＋法線貼圖）＋邊緣光＋描邊。回傳材質的 uTint 供夜晚降亮
 function crToon(mesh,ow){const o=mesh.material,grad=(window.H3&&H3.grad)||null,U={uTint:{value:new THREE.Color(1,1,1)}};
  const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(o.normalScale)m.normalScale.copy(o.normalScale);if(m.map)m.map.anisotropy=8;
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.fragmentShader="uniform vec3 uTint;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
+ const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:Math.random()*10},uWind:{value:1}};U.SW=SWU;try{n12SwayAttr(mesh)}catch(e){}
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU);if(mesh.geometry.attributes.aSway)n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
   .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*.05+vec3(.85,.9,1.)*rim*.12;")};
  m.customProgramCacheKey=()=>"crm";m.userData.U=U;mesh.material=m;
- const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*"+(ow||.0075).toFixed(4)+";")};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
+ const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU);s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*"+(ow||.0075).toFixed(4)+";");if(mesh.geometry.attributes.aSway)n12SwayVS(s)};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
  const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale);return U}
 // 載入一次（快取），之後每個實例用 SkeletonUtils.clone
 function crLoad(id){if(CR.C[id])return CR.C[id];
@@ -45,7 +46,7 @@ function np3Step(dt){if(!window.W3||!W3.sc)return;const now=performance.now();le
   // 頭先轉向玩家（剩下的角度由頭補，限制 ±50°）
   const hb=I.bone.Head;if(hb&&look){let a=Math.atan2(OW.px-e.x,OW.py-e.y)-N.cy;a=Math.atan2(Math.sin(a),Math.cos(a));a=Math.max(-.85,Math.min(.85,a));N.hy=(N.hy||0)+(a-(N.hy||0))*Math.min(1,dt*6)}else N.hy=(N.hy||0)*Math.max(0,1-dt*4);
   if(hb&&Math.abs(N.hy||0)>.002)hb.rotateY(N.hy);
-  try{const nn=W3.U.uNight.value,kc=1-nn*.45;if(I.R.U)I.R.U.uTint.value.setRGB(kc,kc,kc*(1+nn*.2))}catch(e){}}}
+  try{const nn=W3.U.uNight.value,kc=1-nn*.45;if(I.R.U){I.R.U.uTint.value.setRGB(kc,kc,kc*(1+nn*.2));I.R.U.SW.uSwT.value+=dt*.5}}catch(e){}}}
 // NP3 由 o3Obj 收集（layer_hero3d）。舊的 H3META 前提改為 registry 已載入
 {const _o=o3Obj;o3Obj=function(c,k,a){if(k==5&&a&&!a.rare&&window.W3&&W3.on&&THREE.SkeletonUtils&&CR.list&&CR.list.some(x=>x.npc&&x.rig=="pass")){NP3.m.has(a)?NP3.m.get(a).seen=performance.now():NP3.m.set(a,{seen:performance.now()});return}return _o.apply(this,arguments)}}
 setTimeout(()=>{try{crReg()}catch(e){}},1500);
