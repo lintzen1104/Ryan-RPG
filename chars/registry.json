@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "chars": [
+  {
+   "id": "num12",
+   "name": "主角",
+   "model": "chars/num12.glb",
+   "meta": "chars/num12.json",
+   "sheet": "picture3d/num12.png",
+   "skeleton": "Humanoid",
+   "anim": "humanoid35",
+   "src": "output",
+   "rig": "pass",
+   "protagonist": true,
+   "npc": false,
+   "interact": false,
+   "scenes": [
+    "world"
+   ]
+  },
+  {
+   "id": "npcboy",
+   "name": "村民（男）",
+   "model": "chars/npcboy.glb",
+   "meta": "chars/npcboy.json",
+   "sheet": "picture3d/npcboy.png",
+   "skeleton": "Humanoid",
+   "anim": "humanoid35",
+   "src": "output",
+   "rig": "pass",
+   "note": "",
+   "protagonist": false,
+   "npc": true,
+   "interact": true,
+   "scenes": [
+    "world"
+   ]
+  },
+  {
+   "id": "npcgirl",
+   "name": "村民（女）",
+   "model": "chars/npcgirl.glb",
+   "meta": "chars/npcgirl.json",
+   "sheet": "picture3d/npcgirl.png",
+   "skeleton": "Humanoid",
+   "anim": "humanoid35",
+   "src": "output",
+   "rig": "pass",
+   "note": "",
+   "protagonist": false,
+   "npc": true,
+   "interact": true,
+   "scenes": [
+    "world"
+   ]
+  }
+ ]
+}

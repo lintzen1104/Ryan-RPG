@@ -45,5 +45,17 @@ bpy.ops.object.select_all(action='DESELECT')
 me.select_set(True); arm.select_set(True); bpy.context.view_layer.objects.active=arm
 bpy.ops.object.parent_set(type='ARMATURE_AUTO')
 empty=[v.index for v in me.data.vertices if len(v.groups)==0]
+n0=len(empty)
+if 0<n0<len(me.data.vertices)*0.03:
+    from mathutils import kdtree
+    W=[v for v in me.data.vertices if len(v.groups)>0]
+    kd=kdtree.KDTree(len(W))
+    for i,v in enumerate(W): kd.insert(v.co,i)
+    kd.balance()
+    for idx in empty:
+        co,i,d=kd.find(me.data.vertices[idx].co); src=W[i]
+        for g in src.groups: me.vertex_groups[g.group].add([idx],g.weight,'REPLACE')
+    print("FIXED_ISLANDS",n0)
+    empty=[]
 print("UNWEIGHTED",len(empty),len(me.data.vertices))
 bpy.ops.wm.save_as_mainfile(filepath=out,compress=True)

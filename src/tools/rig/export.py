@@ -2,7 +2,9 @@ import bpy, sys, json, statistics
 blend,out=sys.argv[-2],sys.argv[-1]
 bpy.ops.wm.open_mainfile(filepath=blend)
 arm=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; me=[o for o in bpy.data.objects if o.type=='MESH'][0]
-arm.name="num12"; me.name="num12_body"
+import os
+CID=os.environ.get("CID","num12"); TEX=int(os.environ.get("TEX","2048"))
+arm.name=CID; me.name=CID+"_body"
 P=arm.pose.bones; sc=bpy.context.scene; sc.render.fps=30
 meta={"fps":30,"clips":{}}
 for act in [a for a in bpy.data.actions]:
@@ -25,7 +27,7 @@ for act in [a for a in bpy.data.actions]:
 arm.animation_data.action=None
 for pb in P: pb.location=(0,0,0); pb.rotation_quaternion=(1,0,0,0)
 for im in bpy.data.images:
-    if im.size[0]>2048: im.scale(2048,2048)
+    if im.size[0]>TEX: im.scale(TEX,TEX)
 # push every action to NLA so exporter includes all
 for a in bpy.data.actions: a.use_fake_user=True
 bpy.ops.object.select_all(action='DESELECT'); arm.select_set(True); me.select_set(True)

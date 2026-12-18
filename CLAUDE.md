@@ -385,3 +385,8 @@
 - `layer_num12.js` 攀爬：山地格（tile 7）且地形梯度 >.45 才算攀爬；一律面向上坡（梯度方向），身體依坡度前傾貼坡（最多 .5 rad）；ClimbUp 相位依移動距離推進，往下坡移動時倒放；停住 ClimbIdle。
 - 跳躍：JumpStart 150ms 後起跳（jv 5.4），落下速度 >7.5 用重落地。
 - num12 開遊戲就預先下載；載入中不再顯示舊主角立牌。
+
+## v191（CharacterRegistry、NPC 正式 3D 模型、批次抓骨工具）
+- `chars/registry.json`（`src/tools/rig/mkreg.py` 產生）：每個角色 id、名稱、model／meta、三視圖、骨架類型、動畫組、抓骨來源、驗證狀態 `rig`（pass／fix／fail）、protagonist、npc、interact。新增角色＝放 GLB＋json 再加一筆。
+- `layer_chars3d.js`（接在 layer_num12 後）：`crReg()`、`crLoad(id)`（只載 rig=="pass"；快取）、`crInst(R)`（SkeletonUtils.clone）、`crPlay`、`crToon`（共用卡通材質＋描邊）。**覆寫 `np3Step`**：訓練家 NPC 改用 npcboy／npcgirl（依 id 雜湊挑選），待機隨機起始時間與速度（不同步）、6 格內轉身＋頭先轉（限 ±50°）、第一次走近 5 格揮手、2.5 格內說話動作；`o3Obj` 包裝改以 registry 有 NPC 為前提收集 k==5。
+- 批次抓骨（`src/tools/rig/`）：`batch_prep.sh`／`prep2.py`（bmesh 焊接、關閉復原、兩段減面，省記憶體）；超大檔（num5 795 萬面，Blender FBX 匯入器會爆 7GB）用 `fbx2blend_bands.py`：自寫 FBX 二進位讀取 `fbxbin.py`（numpy）→ 焊接 → 依高度切 5 段各自減面（切口頂點鎖住）→ 合併焊回。`autojoint.py`：以 num12 關節比例為範本依身高／手臂展幅縮放，肩用身體比例、手腕用實測截面、手肘沿連線、手掌依手臂角度旋轉，膝／踝／脊椎用截面中心修正；`checkj.sh` 產生關節疊圖。`rig12.py` 加孤立碎塊補權重（最近有權重頂點複製）。`fixw.py`：離腿骨軸線 .07–.13（身高比例）以上的頂點（裙擺／披風／長髮）腿權重轉給髖部，保留 25%（`me["fixw"]` 防重複）。`batch_rig.sh`：autojoint→rig→retarget→ground→author→ground→export→驗證圖 `sheet_<id>.jpg`。
