@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=192;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=193;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -10469,9 +10469,10 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  const t=tm/1000,dt=Math.min(.05,Math.max(0,t-(N12.lt||t)));N12.lt=t;
  const px=OW.px,py=OW.py,rd=G.ow.m||0,gl=window.EX&&EX.gl,tt=owT(Math.floor(px),Math.floor(py)),H=1.75*(rd?.92:1);
  // 攀爬：山地格且坡夠陡才算（原神：只有陡壁才攀爬）；量面向方向的坡度
- let climb=false,slope=0,gx=0,gy=0,along=1;if(tt==7&&!rd&&!gl&&!N12.air){gx=(o3G(px+.3,py)-o3G(px-.3,py))/.6;gy=(o3G(px,py+.3)-o3G(px,py-.3))/.6;slope=Math.hypot(gx,gy);climb=slope>.45;
+ let climb=false,slope=0,gx=0,gy=0,along=1;if(tt==7&&!rd&&!gl&&!N12.air){gx=(o3G(px+.3,py)-o3G(px-.3,py))/.6;gy=(o3G(px,py+.3)-o3G(px,py-.3))/.6;slope=Math.hypot(gx,gy);climb=slope>(N12.cl?.85:1.0);
   if(N12.lp0){const mx=px-N12.lp0[0],my=py-N12.lp0[1];if(Math.hypot(mx,my)>1e-4)along=Math.sign(mx*gx+my*gy)||1}}
  N12.lp0=[px,py];N12.cl=climb;N12.slope=slope;
+ {let up=0;if(!climb&&!rd&&!gl&&OW.moving){const fl=Math.hypot(O3.fx||0,O3.fy||1)||1,ux=(O3.fx||0)/fl,uy=(O3.fy||1)/fl,sl=(o3G(px+ux*.3,py+uy*.3)-o3G(px-ux*.3,py-uy*.3))/.6;up=Math.max(-.06,Math.min(.14,sl*.12))}N12.upT=up}
  // 實際移動速度（世界單位/秒，平滑）
  if(N12.lp&&dt>0){const d=Math.hypot(px-N12.lp[0],py-N12.lp[1]);const vv=d>3?0:d/dt;N12.v+=(vv-N12.v)*Math.min(1,dt*10)}N12.lp=[px,py];
  const v=OW.moving||N12.v>.15?N12.v:N12.v*Math.max(0,1-dt*8);
@@ -10485,7 +10486,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  const turn=dy*Math.min(1,dt*(v>.2?10:6));N12.yaw=y0+turn;R.g.rotation.set(0,N12.yaw,0);
  const yr=dt>0?turn/dt:0,leanT=Math.max(-.2,Math.min(.2,-yr*Math.min(v,5)*.022));N12.lean+=(leanT-N12.lean)*Math.min(1,dt*6);R.lean.rotation.z=N12.lean;
  // 跑快時微微前傾；攀爬時身體貼向坡面（與坡面平行，最多傾 45°）
- const pitT=climb?Math.max(.1,Math.min(.5,(Math.PI/2-Math.atan(slope))*.6)):Math.min(.1,v*.016)*(N12.air?0:1);N12.pit=(N12.pit||0)+(pitT-(N12.pit||0))*Math.min(1,dt*8);R.lean.rotation.x=N12.pit;
+ const pitT=climb?Math.max(0,Math.min(.72,Math.PI/2-Math.atan(slope))):(Math.min(.1,v*.016)+(N12.upT||0))*(N12.air?0:1);N12.pit=(N12.pit||0)+(pitT-(N12.pit||0))*Math.min(1,dt*8);R.lean.rotation.x=N12.pit;
  // ---- 狀態 ----
  const k=H/R.h,vw=(R.M.clips.Walk.stride_speed||1.69)*k,vr=(R.M.clips.Run.stride_speed||4.34)*k,vs=((R.M.clips.Sprint||{}).stride_speed||5.2)*k;
  const th=performance.now()-(typeof TH!="undefined"?TH.t:-1e9);
@@ -10580,6 +10581,47 @@ function np3Step(dt){if(!window.W3||!W3.sc)return;const now=performance.now();le
 // NP3 由 o3Obj 收集（layer_hero3d）。舊的 H3META 前提改為 registry 已載入
 {const _o=o3Obj;o3Obj=function(c,k,a){if(k==5&&a&&!a.rare&&window.W3&&W3.on&&THREE.SkeletonUtils&&CR.list&&CR.list.some(x=>x.npc&&x.rig=="pass")){NP3.m.has(a)?NP3.m.get(a).seen=performance.now():NP3.m.set(a,{seen:performance.now()});return}return _o.apply(this,arguments)}}
 setTimeout(()=>{try{crReg()}catch(e){}},1500);
+// ---------- v193：野生訓練家減量＋名牌、路人 ----------
+// 訓練家原本約 280 個（owEnts 每 3 個實體 2 個）。依 id 固定雜湊只保留約 3 成；ID 不變，已擊敗紀錄 G.ow.d 不受影響。
+const NPC_KEEP=.3;
+function npcKeep(e){if(e.it||e.ch||e.rare||e.id>=1000)return true;const h=((e.id*2654435761)>>>0)%1000;return h<NPC_KEEP*1000}
+setInterval(()=>{try{if(typeof OW!="undefined"&&OW.E&&!OW.E._thin){const k=OW.E.filter(npcKeep);OW.E.splice(0,OW.E.length,...k);OW.E._thin=1}}catch(e){}},400);
+// 名牌：canvas 貼圖的 Sprite（深色底、金框、劍標）
+function npcTag(txt,col){const c=document.createElement("canvas");c.width=256;c.height=64;const x=c.getContext("2d");
+ x.fillStyle="rgba(18,22,40,.78)";x.strokeStyle=col||"#e8c87a";x.lineWidth=3;const r=16;x.beginPath();x.moveTo(r,4);x.arcTo(252,4,252,60,r);x.arcTo(252,60,4,60,r);x.arcTo(4,60,4,4,r);x.arcTo(4,4,252,4,r);x.closePath();x.fill();x.stroke();
+ x.font="700 30px 'Noto Serif TC',serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff3d6";x.fillText(txt,128,34);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=999;sp.scale.set(2.3,.58,1);return sp}
+{const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{for(const[e,N]of NP3.m){const I=N.I;if(!I)continue;
+ if(!N.tag){N.tag=npcTag("⚔ 野生訓練家");W3.sc.add(N.tag)}const d=Math.hypot(OW.px-e.x,OW.py-e.y);N.tag.visible=I.g.parent&&d<16;N.tag.position.set(e.x,I.g.position.y+2.25,e.y);N.tag.material.opacity=Math.max(0,Math.min(1,(16-d)/4))}
+ for(const[e,N]of NPCR.gone)if(N.tag){W3.sc.remove(N.tag)}NPCR.gone.clear()}catch(err){}}}
+NPCR.gone=new Map();
+{const _d=NP3.m.delete.bind(NP3.m);NP3.m.delete=k=>{const N=NP3.m.get(k);if(N)NPCR.gone.set(k,N);return _d(k)}}
+// 路人：起始城鎮 4 人＋每個村落 1 人（最多 10），在附近可走的地方散步、停下休息；玩家靠近會停下、轉向、揮手並冒出一句話
+const PSB={L:null,lines:["今天天氣真好呢。","聽說北邊的山上有發光的晶石……","最近野生寶可夢好像變多了。","你也是旅行者嗎？路上小心喔。","村子後面的遺跡，晚上會傳出聲音。","我家的寶可夢最喜歡曬太陽了。","商店的傷藥又漲價了……","你看過天空中的浮島嗎？"]};
+function psbInit(){if(PSB.L||typeof OW=="undefined"||!OW.T||!CR.list)return;const L=[],c=OWN/2;const ok=(x,y)=>{try{return owFree(x,y)&&owT(Math.floor(x),Math.floor(y))!=7}catch(e){return false}};
+ const add=(cx,cy,n,seed)=>{for(let k=0,t=0;k<n&&t<60;t++){const a=owh(seed,t,31)*6.283,r=3+owh(seed,t,37)*7,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(ok(x,y)){L.push({x,y,hx:x,hy:y,id:L.length,yaw:a,st:"idle",t:1+owh(seed,t,41)*3,ok});k++}}};
+ add(c+.5,c+.5,4,7);try{(window.VIL||[]).slice(0,6).forEach((v,i)=>{const h=v.h&&v.h[0];if(h)add(h[0]+h[2]/2,h[1]+h[3]+1.5,1,100+i)})}catch(e){}
+ PSB.L=L}
+function psbStep(dt){psbInit();if(!PSB.L||!window.W3||!W3.sc)return;const ids=(CR.list||[]).filter(c=>c.npc&&c.rig=="pass").map(c=>c.id);if(!ids.length)return;
+ for(const P of PSB.L){const d=Math.hypot(OW.px-P.x,OW.py-P.y);
+  if(d>40){if(P.I){W3.sc.remove(P.I.g);P.I=null;P.ld=0}if(P.bub){P.bub.remove();P.bub=null}continue}
+  if(!P.I){if(!P.ld){P.ld=1;crLoad(ids[(P.id+1)%ids.length]).then(R=>{const I=crInst(R);I.g.scale.setScalar(1.7);P.I=I;W3.sc.add(I.g);crPlay(I,"Idle",0);I.act.Idle.time=Math.random()*3}).catch(()=>{})}continue}
+  const I=P.I,R=I.R,k=1.7/R.h,vw=((R.M.clips.Walk||{}).stride_speed||1.6)*k;
+  // 狀態機：idle（停留）→ walk（往隨機目標）；玩家 3 格內＝greet
+  if(d<3){if(P.st!="greet"){P.st="greet";crPlay(I,"Wave",.25,true);P.gt=performance.now();psbSay(P)}}
+  else if(P.st=="greet"&&d>4.5){P.st="idle";P.t=1.5;crPlay(I,"Idle",.35)}
+  if(P.st=="greet"){const want=Math.atan2(OW.px-P.x,OW.py-P.y);let dd=want-P.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));P.yaw+=dd*Math.min(1,dt*4);if(I.cur=="Wave"&&performance.now()-P.gt>1800)crPlay(I,"Talk",.35)}
+  else if(P.st=="idle"){P.t-=dt;if(P.t<=0){for(let i=0;i<8;i++){const a=Math.random()*6.283,r=1.5+Math.random()*5,x=P.hx+Math.cos(a)*r,y=P.hy+Math.sin(a)*r;if(P.ok(x,y)){P.tx=x;P.ty=y;P.st="walk";crPlay(I,"Walk",.3);break}}if(P.st!="walk")P.t=2}}
+  else if(P.st=="walk"){const dx=P.tx-P.x,dy=P.ty-P.y,l=Math.hypot(dx,dy),sp=vw*.85;
+   if(l<.15){P.st="idle";P.t=2+Math.random()*4;crPlay(I,"Idle",.35)}else{const nx=P.x+dx/l*sp*dt,ny=P.y+dy/l*sp*dt;if(P.ok(nx,ny)){P.x=nx;P.y=ny}else{P.st="idle";P.t=1;crPlay(I,"Idle",.3)}
+    const want=Math.atan2(dx,dy);let dd=want-P.yaw;dd=Math.atan2(Math.sin(dd),Math.cos(dd));P.yaw+=dd*Math.min(1,dt*5);if(I.act.Walk)I.act.Walk.timeScale=(sp/vw)}}
+  I.g.position.set(P.x,o3G(P.x,P.y),P.y);I.g.rotation.y=P.yaw;I.mx.update(dt);
+  try{const nn=W3.U.uNight.value,kc=1-nn*.45;if(R.U)R.U.uTint.value.setRGB(kc,kc,kc*(1+nn*.2))}catch(e){}
+  if(P.bub){const v=new THREE.Vector3(P.x,I.g.position.y+2.1,P.y).project(W3.cam),cv=W3.R.domElement.getBoundingClientRect();
+   if(v.z>1||performance.now()-P.bt>4500){P.bub.remove();P.bub=null}else{P.bub.style.left=(cv.left+(v.x*.5+.5)*cv.width)+"px";P.bub.style.top=(cv.top+(-v.y*.5+.5)*cv.height)+"px"}}}}
+function psbSay(P){for(const Q of PSB.L||[])if(Q.bub){Q.bub.remove();Q.bub=null}const b=document.createElement("div");b.className="psbB";b.textContent=PSB.lines[(P.id*3+((performance.now()/9000)|0))%PSB.lines.length];document.body.appendChild(b);P.bub=b;P.bt=performance.now();
+ if(!document.getElementById("psbS")){const s=document.createElement("style");s.id="psbS";s.textContent=".psbB{position:fixed;transform:translate(-50%,-100%);max-width:62vw;padding:7px 12px;border-radius:12px;background:rgba(255,250,238,.95);color:#2a2433;font:600 13px 'Noto Serif TC',serif;border:1.5px solid #c9a95e;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:25;pointer-events:none;animation:psbIn .25s ease-out}.psbB::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(255,250,238,.95);border-bottom:0}@keyframes psbIn{from{opacity:0;transform:translate(-50%,-80%)}}";document.head.appendChild(s)}}
+{const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{if(S=="world")psbStep(dt);else if(PSB.L)for(const P of PSB.L)if(P.bub){P.bub.remove();P.bub=null}}catch(e){console.error("psb",e)}}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

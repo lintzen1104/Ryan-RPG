@@ -396,3 +396,10 @@
 - 目前遊戲裡實際用到：num12（主角）、npcboy／npcgirl（訓練家 NPC）。其他角色等劇情設計確認後（規範 9.8）再放進場景。
 - 特殊處理：num5（795 萬面）→ `fbx2blend_bands.py`；熱擴散在原網格與 1.2cm 體素替身都失敗 → `rig12.py` 備援改 `VOX=0.03` 體素替身＋資料傳遞；手關節人工 `src/tools/rig/j5.json`；`armfix.py ID .33 .85`（肩外側、腰以上頂點歸手臂鏈，修袖尖卡在胸前）。
 - 記憶體：雲端 7GB，前處理與抓骨不要同時跑大檔；>150MB 的 FBX 用 prep2.py 或 fbx2blend_bands.py。
+
+## v193（攀爬只在陡壁、訓練家減量＋名牌、路人）
+- `layer_num12.js` 攀爬門檻：地形梯度 >1.0（約 45°，已在攀爬時 >.85 才放開，避免邊界抖動）；攀爬時身體與壁面平行（π/2−atan(坡度)，上限 .72 rad）。緩坡只走路，上坡微前傾 `N12.upT`。山地格約 22% 超過門檻。
+- `layer_chars3d.js`：
+  - 訓練家減量：`npcKeep(e)` 依 id 雜湊保留 30%（`NPC_KEEP`），每次載入對 `OW.E` 原地過濾（`OW.E._thin`）；`owGone` 是 base 區塊內 const 無法覆寫。注意 `OW` 是 const，**不在 window 上**（要用 `typeof OW`）。
+  - 名牌「⚔ 野生訓練家」：canvas Sprite（depthTest 關、16 格內淡入），`NP3.m.delete` 包裝時一併移除。
+  - 路人 `PSB`：起始城鎮 4 位＋前 6 個村落各 1 位（npcboy／npcgirl），狀態 idle／walk（在出生點 6.5 格內找可走點，步速依 stride_speed）／greet（玩家 3 格內停下轉身揮手→說話，DOM 對話泡泡 `.psbB`，同時只顯示一個）。40 格外卸載。
