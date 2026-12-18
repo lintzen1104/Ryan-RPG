@@ -379,3 +379,9 @@
   - 攀爬：ClimbDown 倒播＝往上爬；騎乘 Ride；滑翔暫用 FallLoop（規範要求之後改為飛行坐騎接應）；丟球 Throw。
 - 測試：`tests/shot3d.py` 錯誤列表濾掉 404；three r147 由 `/tmp/cdn/three`（`npm pack three@0.147.0` 解壓）供應。
 - 尚未做：其餘 22 個 output/ 模型抓骨、腳部 IK（斜坡）、彈簧骨骼（披風／頭髮）、表情（模型無 blend shape）。
+
+## v190（攀爬、跳躍改成原神風，不用 Mixamo 參考）
+- `src/tools/rig/author.py` 重做：JumpStart（預備只 2 幀、輕快起跳）、JumpAir（前膝抬起、後腿收、手自然張開）、FallLoop（雙手往兩側張開、腿微彎下垂）、Land（短促緩衝）、LandHeavy；新增 ClimbUp（手交替高舉抓壁、另一手胸前抓握、膝交替上頂）、ClimbIdle（雙手抓壁、呼吸）。Mixamo 的 ClimbDown 不再使用。
+- `layer_num12.js` 攀爬：山地格（tile 7）且地形梯度 >.45 才算攀爬；一律面向上坡（梯度方向），身體依坡度前傾貼坡（最多 .5 rad）；ClimbUp 相位依移動距離推進，往下坡移動時倒放；停住 ClimbIdle。
+- 跳躍：JumpStart 150ms 後起跳（jv 5.4），落下速度 >7.5 用重落地。
+- num12 開遊戲就預先下載；載入中不再顯示舊主角立牌。

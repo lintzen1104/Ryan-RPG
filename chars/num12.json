@@ -13,6 +13,14 @@
    "frames": 61,
    "dur": 2.0
   },
+  "ClimbIdle": {
+   "frames": 60,
+   "dur": 1.967
+  },
+  "ClimbUp": {
+   "frames": 25,
+   "dur": 0.8
+  },
   "Dodge": {
    "frames": 44,
    "dur": 1.433
@@ -22,8 +30,8 @@
    "dur": 1.067
   },
   "FallLoop": {
-   "frames": 25,
-   "dur": 0.8
+   "frames": 17,
+   "dur": 0.533
   },
   "HangIdle": {
    "frames": 71,
@@ -46,24 +54,24 @@
    "dur": 8.333
   },
   "JumpAir": {
-   "frames": 21,
-   "dur": 0.667
+   "frames": 19,
+   "dur": 0.6
   },
   "JumpStart": {
-   "frames": 13,
-   "dur": 0.4
+   "frames": 6,
+   "dur": 0.167
   },
   "Kick": {
    "frames": 51,
    "dur": 1.667
   },
   "Land": {
-   "frames": 16,
-   "dur": 0.5
+   "frames": 11,
+   "dur": 0.333
   },
   "LandHeavy": {
-   "frames": 24,
-   "dur": 0.767
+   "frames": 19,
+   "dur": 0.6
   },
   "LookAround": {
    "frames": 189,
@@ -88,7 +96,7 @@
   "Run": {
    "frames": 22,
    "dur": 0.7,
-   "stride_speed": 4.341
+   "stride_speed": 4.342
   },
   "Shrug": {
    "frames": 61,
@@ -97,7 +105,7 @@
   "Sprint": {
    "frames": 17,
    "dur": 0.533,
-   "stride_speed": 5.221
+   "stride_speed": 5.22
   },
   "StartWalk": {
    "frames": 57,
