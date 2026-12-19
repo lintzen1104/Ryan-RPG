@@ -222,3 +222,7 @@ Object.assign(SXS,{
   {k:"talk",who:"rg_dojo",m:"npcboy",at:"v10b",g:"回去挑戰館主",scene:"r12c"}],rw:R(700000,1,T("霞谷擂台覇者"))});}
 // 地點／朝向也能用委託人 id（自動對到 q_<任務>_<id> 演員）
 {const _a=sxAt;sxAt=function(a){if(typeof a=="string"&&a!="pc"&&!SXR.act[a]&&!SXA[a]){const k=Object.keys(SXR.act).find(k=>k.startsWith("q_")&&k.endsWith("_"+a));if(k)a=k}return _a.call(this,a)}}
+// 主線村落場景的基準點也移到空地（周圍 r 格沒有建築），避免鏡頭卡進房子（v206）
+function sxOpen(p,R){const BT=[11,13,15,19],ok=(x,y)=>{for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){if(BT.includes(owT(Math.floor(x+dx),Math.floor(y+dy))))return false}return true};
+ if(ok(p.x,p.y))return p;for(let r=1;r<=16;r++)for(let a=0;a<24;a++){const x=p.x+Math.cos(a/24*6.283)*r,y=p.y+Math.sin(a/24*6.283)*r;if(ok(x,y)){const q=sxFree(x,y);if(q&&ok(q.x,q.y))return q}}return p}
+{const C={};for(const k of["vil","fest"]){const f=SXA[k];if(!f)continue;SXA[k]=function(){if(C[k])return C[k];const p=f.apply(this,arguments);if(typeof OW=="undefined"||!OW.T)return p;return C[k]=sxOpen(p,4)}}}

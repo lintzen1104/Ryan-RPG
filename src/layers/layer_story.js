@@ -48,7 +48,7 @@ function sxActStep(dt){const tt=performance.now()/1000;for(const k in SXR.act){c
   if(A.mark&&!SXR.on){if(!A.tag){A.tag=npcTag("！","#ffd75e");A.tag.scale.set(.75,.75,1);W3.sc.add(A.tag)}A.tag.visible=true;A.tag.position.set(A.x,I.g.position.y+2.15+Math.sin(performance.now()/300)*.06,A.y)}else if(A.tag)A.tag.visible=false}}
 function sxTurn(a,b,k){let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));return a+d*Math.min(1,k)}
 // ---------- 鏡頭 ----------
-function sxPos(who){if(who=="pc"){const y=o3G(OW.px,OW.py);return{x:OW.px,y,z:OW.py,yaw:(window.N12&&N12.yaw)||0}}const A=SXR.act[who];if(A)return{x:A.x,y:o3G(A.x,A.y),z:A.y,yaw:A.yaw};const p=sxAt(who);return{x:p.x,y:o3G(p.x,p.y),z:p.y,yaw:0}}
+function sxPos(who){if(who=="pc"){const y=o3G(OW.px,OW.py);return{x:OW.px,y,z:OW.py,yaw:(typeof N12!="undefined"&&N12.yaw)||0}}const A=SXR.act[who];if(A)return{x:A.x,y:o3G(A.x,A.y),z:A.y,yaw:A.yaw};const p=sxAt(who);return{x:p.x,y:o3G(p.x,p.y),z:p.y,yaw:0}}
 function sxShot0(c,vr){const V=(x,y,z)=>new THREE.Vector3(x,y,z);let p,t;vr=vr||0;
  if(c.shot=="close"){const a=sxPos(c.who),f=V(Math.sin(a.yaw),0,Math.cos(a.yaw)),r=V(f.z,0,-f.x),sd=c.side||1;p=V(a.x,a.y+1.58,a.z).addScaledVector(f,c.d||1.75).addScaledVector(r,.42*sd*(vr&1?-1:1));if(vr>=2){const q=f.clone().applyAxisAngle(V(0,1,0),vr==2?.7:-.7);p=V(a.x,a.y+1.58,a.z).addScaledVector(q,c.d||1.75)}t=V(a.x,a.y+1.47,a.z).addScaledVector(r,-.08*sd)}
  else if(c.shot=="two"){const a=sxPos(c.a),b=sxPos(c.b),m=V((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),d=V(b.x-a.x,0,b.z-a.z),L=Math.max(.6,d.length());d.normalize();let n=V(-d.z,0,d.x);if(c.side)n.multiplyScalar(c.side);else if(SXR.cc){const q=SXR.cc.p.clone().sub(m);if(q.dot(n)<0)n.multiplyScalar(-1)}if(vr&1)n.multiplyScalar(-1);if(vr>=2)n.applyAxisAngle(V(0,1,0),vr==2?.6:-.6);p=m.clone().addScaledVector(n,Math.max(2.4,L*1.35)+(c.d||0)).add(V(0,1.45,0));t=m.clone().add(V(0,1.25,0))}
@@ -56,17 +56,24 @@ function sxShot0(c,vr){const V=(x,y,z)=>new THREE.Vector3(x,y,z);let p,t;vr=vr||
  else if(c.shot=="sky"){const a=sxPos(c.at||"pc"),yw=c.yaw!=null?c.yaw:a.yaw+Math.PI;p=V(a.x,a.y+1.5,a.z).add(V(Math.sin(yw)*2.6,0,Math.cos(yw)*2.6));t=V(a.x,a.y+1.5,a.z).add(V(-Math.sin(yw)*6,9,-Math.cos(yw)*6))}
  else{const a=sxPos(c.at||"pc"),yw=c.yaw!=null?c.yaw+(c.orb?(performance.now()/1000-SXR.orb0)*c.orb:0):.6,d=c.dist||12,h=c.h||6;p=V(a.x+Math.sin(yw)*d,a.y+h,a.z+Math.cos(yw)*d);t=V(a.x,a.y+(c.th||1.2),a.z)}
  return{p,t}}
-function sxObst(p,t){try{const B={11:1,13:1,15:1,19:1},d=p.clone().sub(t),L=d.length();for(let k=.4;k<L+1.2;k+=.25){const q=t.clone().addScaledVector(d,k/L);const tx=Math.floor(q.x),tz=Math.floor(q.z);if((B[owT(tx,tz)]&&q.y<o3G(q.x,q.z)+3.4)||q.y<o3G(q.x,q.z)+.25)return k/L}}catch(e){}return 9}
+function sxObst(p,t){try{{let gm=-99;for(let i=0;i<8;i++){const an=i*.785;for(const r of[.5,1.1])gm=Math.max(gm,o3G(p.x+Math.cos(an)*r,p.z+Math.sin(an)*r))}if(p.y<gm+.45)return .35}const B={11:1,13:1,15:1,19:1},d=p.clone().sub(t),L=d.length();for(let k=.4;k<L+1.2;k+=.25){const q=t.clone().addScaledVector(d,k/L);const tx=Math.floor(q.x),tz=Math.floor(q.z);if((B[owT(tx,tz)]&&q.y<o3G(q.x,q.z)+3.4)||q.y<o3G(q.x,q.z)+.25)return k/L}}catch(e){}return 9}
 function sxShot(c){let best=null,bk=-1,bv=0;const n=c._v!=null?1:(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;
  for(let i=0;i<n;i++){const v=c._v!=null?c._v:((c.vr||0)^i);const s=sxShot0(c,v);const k=sxObst(s.p,s.t);if(k>=9){best=s;bk=k;bv=v;break}if(k>bk){bk=k;best=s;bv=v}}best.v=bv;
- const p=best.p,t=best.t;if(c._k){p.copy(t.clone().addScaledVector(p.clone().sub(t),c._k))}if(bk<9){const d=p.clone().sub(t);p.copy(t.clone().addScaledVector(d,Math.max(.3,bk-.12)))}
+ const p=best.p,t=best.t;if(c._up)p.y+=c._up;if(c._k){p.copy(t.clone().addScaledVector(p.clone().sub(t),c._k))}if(bk<9){const d=p.clone().sub(t);p.copy(t.clone().addScaledVector(d,Math.max(.3,bk-.12)))}
  try{p.y=Math.max(p.y,o3G(p.x,p.z)+.45)}catch(e){}return{p,t,v:bv}}
-function sxRayK(p,t){try{if(!window.W3||!W3.sc)return 1;const d=p.clone().sub(t),L=d.length();if(L<.3)return 1;const R=SXR.rc||(SXR.rc=new THREE.Raycaster());R.set(t,d.normalize());R.far=L+.4;
+function sxRayK(p,t){try{if(!window.W3||!W3.sc)return 1;const d=p.clone().sub(t),L=d.length();if(L<.3)return 1;const R=SXR.rc||(SXR.rc=new THREE.Raycaster());R.set(t,d.normalize());R.far=L+.4;R.camera=W3.cam;
  const L2=[];W3.sc.children.forEach(o=>{if(o.visible&&!o.isPoints&&!o.isSprite&&!(o.userData&&o.userData.base))L2.push(o)});
- const hit=R.intersectObjects(L2,true).find(h=>h.object.isMesh&&!h.object.isSkinnedMesh&&h.object.visible&&!(h.object.material&&((h.object.material.transparent&&(h.object.material.opacity==null||h.object.material.opacity<.45))||h.object.material.side===THREE.BackSide||h.object.material.blending===THREE.AdditiveBlending))&&!(h.object.geometry&&h.object.geometry.boundingSphere&&h.object.geometry.boundingSphere.radius>400));
+ const hit=R.intersectObjects(L2,true).find(h=>h.object.isMesh&&h.distance>.6&&h.point.y>o3G(h.point.x,h.point.z)+.9&&!h.object.isSkinnedMesh&&h.object.visible&&!(h.object.material&&((h.object.material.transparent&&(h.object.material.opacity==null||h.object.material.opacity<.45))||h.object.material.side===THREE.BackSide||h.object.material.blending===THREE.AdditiveBlending))&&!(h.object.geometry&&h.object.geometry.boundingSphere&&h.object.geometry.boundingSphere.radius>400));
  return hit?Math.max(.15,(hit.distance-.35)/L):1}catch(e){return 1}}
+function sxTreeK(p,t){try{if(!window.W3||!W3.PM)return 1;const d=p.clone().sub(t),L=d.length();if(L<.3)return 1;let best=1;const x0=Math.min(p.x,t.x)-3,x1=Math.max(p.x,t.x)+3,z0=Math.min(p.z,t.z)-3,z1=Math.max(p.z,t.z)+3;
+ for(const n in W3.PM){if(!/tree|pine|autumn|sakura|swamp|snow|cactus|crystal|volc|pillar/.test(n))continue;const m=W3.PM[n].m;if(!m||!m.visible)continue;const a=m.instanceMatrix.array;
+  for(let i=0;i<m.count;i++){const o=i*16,x=a[o+12],y=a[o+13],z=a[o+14];if(x<x0||x>x1||z<z0||z>z1)continue;const w=Math.hypot(a[o],a[o+1],a[o+2]),h=Math.hypot(a[o+4],a[o+5],a[o+6]),r=w*.36;
+   for(let k=.08;k<=1.02;k+=.04){const qx=t.x+d.x*k,qy=t.y+d.y*k,qz=t.z+d.z*k;if(qy<y+h*.12||qy>y+h*.98)continue;if(Math.hypot(qx-x,qz-z)<r+.25){if(k<best)best=k;break}}}}
+ return best<1?Math.max(.12,best-.08):1}catch(e){return 1}}
 function sxCam(c,cut){c=Object.assign({},c);c._v=null;SXR.ct=c;SXR.orb0=performance.now()/1000;
- if(!c.orb){const n=(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;let bv=0,bk=-1;for(let i=0;i<n;i++){const v=(c.vr||0)^i,q=sxShot0(c,v),k=Math.min(sxRayK(q.p,q.t),sxObst(q.p,q.t)>=9?1:sxObst(q.p,q.t));if(k>bk+.05){bk=k;bv=v}if(k>=1)break}c._v=bv;c._k=bk<1?bk:null}
+ if(!c.orb){const n=(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;let bv=0,bk=-1;for(let i=0;i<n;i++){const v=(c.vr||0)^i,q=sxShot0(c,v),k=Math.min(sxRayK(q.p,q.t),sxObst(q.p,q.t)>=9?1:sxObst(q.p,q.t));if(k>bk+.05){bk=k;bv=v}if(k>=1)break}c._v=bv;c._k=bk<1?bk:null;
+  {const q=sxShot0(c,bv),L=q.p.distanceTo(q.t);if(bk<1&&bk*L<1.3){let bu=0,bk2=bk;for(const up of[1.2,2.4]){for(let i=0;i<n;i++){const v=(c.vr||0)^i,q2=sxShot0(c,v);q2.p.y+=up;const L2=q2.p.distanceTo(q2.t),k=Math.min(sxRayK(q2.p,q2.t),sxObst(q2.p,q2.t)>=9?1:sxObst(q2.p,q2.t));if(k*L2>bk2*L+.4){bk2=k;bu=up;c._v=v;if(k>=1)break}}if(bk2>=1)break}
+   if(bu){c._up=bu;c._k=bk2<1?bk2:null}const q3=sxShot0(c,c._v);q3.p.y+=c._up||0;const L3=q3.p.distanceTo(q3.t);if(c._k&&c._k*L3<1.1)c._k=Math.min(1,1.1/L3)}}}
  const s=sxShot(c);if(c._v==null)c._v=s.v;if(cut||!SXR.cc||SXR.skip)SXR.cc={p:s.p.clone(),t:s.t.clone()}}
 function sxCamStep(dt){if(!SXR.ct||!SXR.cc)return;const s=sxShot(SXR.ct),k=Math.min(1,dt*(SXR.ct.sp||2.6));SXR.cc.p.lerp(s.p,k);SXR.cc.t.lerp(s.t,k)}
 {const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);if(!SXR.on||!SXR.cc)return;const p=SXR.cc.p.clone(),t=SXR.cc.t;if(SXR.shake>0){const a=SXR.shake*.12;p.x+=(Math.random()-.5)*a;p.y+=(Math.random()-.5)*a;p.z+=(Math.random()-.5)*a}
@@ -219,3 +226,6 @@ function sxReview(){sxCss();let r=document.getElementById("sxRv");if(!r){r=docum
  r.innerHTML=h;r.style.display="block";document.getElementById("sxRvX").onclick=()=>r.style.display="none";r.querySelectorAll(".it").forEach(e=>e.onclick=()=>{r.style.display="none";const P=[OW.px,OW.py];sxScene(e.dataset.id,{replay:1}).then(()=>{OW.px=P[0];OW.py=P[1]})})}
 
 window.mGo2=function(){try{if(S!="world")go("world")}catch(e){}setTimeout(()=>{try{sxReview()}catch(e){}},200)};
+
+// 演出時：鏡頭與拍攝目標之間的樹整棵隱藏（範圍加寬、含鏡頭正後方），平常恢復成玩家周圍的半透明
+{const _p=w3Props;w3Props=function(){try{const U=W3.U;if(U.uDw){if(SXR.on&&SXR.cc){const t=SXR.cc.t;U.uPl.value.set(t.x,t.z);U.uDw.value=2.6;U.uDk.value=-.35;U.uDf.value=1}else{U.uDw.value=1.3;U.uDk.value=.02;U.uDf.value=0}}}catch(e){}return _p.apply(this,arguments)}}

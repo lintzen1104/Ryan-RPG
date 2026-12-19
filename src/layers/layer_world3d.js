@@ -94,10 +94,10 @@ function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
   vec3 wpp=ip.xyz+rt*position.x*sc2.x+vec3(0.,position.y*sc2.y,0.);wpp.x+=sin(uT*1.3+ip.x*.7+ip.z*.3)*.06*position.y*sc2.y*uSw;wpp.z+=cos(uT*1.1+ip.x*.4)*.03*position.y*sc2.y*uSw;
   vIP=ip.xyz;vec4 mvPosition=viewMatrix*vec4(wpp,1.);gl_Position=projectionMatrix*mvPosition;`;
  function bbMat(n,sway){const t=tl.load(WP_B+n+".webp");t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
-  const inj=(sh,depth)=>{sh.uniforms.uT=U.uT;sh.uniforms.uSw={value:sway?1:0};sh.uniforms.uPl=U.uPl;sh.uniforms.uCm=U.uCm;
+  const inj=(sh,depth)=>{sh.uniforms.uT=U.uT;sh.uniforms.uSw={value:sway?1:0};sh.uniforms.uPl=U.uPl;sh.uniforms.uCm=U.uCm;sh.uniforms.uDw=U.uDw||(U.uDw={value:1.3});sh.uniforms.uDk=U.uDk||(U.uDk={value:.02});sh.uniforms.uDf=U.uDf||(U.uDf={value:0});
    sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nuniform float uT,uSw;varying vec3 vIP;").replace("#include <project_vertex>",bbVS);
-   if(!depth)sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec2 uPl,uCm;varying vec3 vIP;").replace("#include <alphatest_fragment>",`#include <alphatest_fragment>
-    {vec2 ab=uPl-uCm;float L=dot(ab,ab);float k=L>0.?dot(vIP.xz-uCm,ab)/L:0.;vec2 cp=uCm+ab*clamp(k,0.,1.);if(k>.02&&k<.97&&length(vIP.xz-cp)<1.3&&mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.)discard;}`)};
+   if(!depth)sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec2 uPl,uCm;uniform float uDw,uDk,uDf;varying vec3 vIP;").replace("#include <alphatest_fragment>",`#include <alphatest_fragment>
+    {vec2 ab=uPl-uCm;float L=dot(ab,ab);float k=L>0.?dot(vIP.xz-uCm,ab)/L:0.;vec2 cp=uCm+ab*clamp(k,0.,1.);if(k>uDk&&k<.97&&length(vIP.xz-cp)<uDw&&(uDf>.5||mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.))discard;}`)};
   const m=new THREE.MeshBasicMaterial({map:t,alphaTest:.5,side:THREE.DoubleSide});m.onBeforeCompile=sh=>inj(sh,0);
   const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5});dm.onBeforeCompile=sh=>inj(sh,1);return[m,dm]}
  const bbG=new THREE.PlaneGeometry(1,1).translate(0,.5,0);

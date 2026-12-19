@@ -478,3 +478,14 @@
   - 地點 `SXA.v<i>`（村內）／`v<i>b`／`v<i>o`（往外 16 格郊外）／`v<i>o2`／`v3vp`（楓林村最近觀景點）；`F` 會找 3 格內沒有建築格的空地（避免鏡頭卡進房子），結果快取。
   - 引擎新增：talk 步驟 `need()`／`ng`（條件未達時只顯示提示，例如要有水屬性寶可夢）；sqGivers 支援 `m`；sxAt 包裝讓地點／朝向可以寫委託人 id。#sqTalk 只在大世界、非演出時可按。
   - 日誌標題改「◆ 委託（同伴・地區）」。測試：12 條全通過。
+
+## v206（日文配音稿、劇情鏡頭修正）
+- **日文台詞**：`docs/voice/ja/*.tsv`（檔名＼t日文），`tests/voicelist.py` 會合併進 `docs/voice/lines.tsv` 第 6 欄（目前 972/972 句）。名字／專有名詞對照 `docs/voice/ja_names.tsv`（新增台詞時照這張表）。**內含完整劇情，不要給使用者看。**
+- 劇情鏡頭（layer_story.js）：
+  - `sxRayK` 之前在場景有巢狀 Sprite（名牌）時直接丟例外、被當成「沒有遮擋」→ 補 `R.camera=W3.cam`；並忽略離目標 0.6 內、離地 0.9 以下的命中（草叢）。
+  - `sxObst` 加鏡頭周圍地形檢查（0.5／1.1 格圓周最高地面 +0.45）。
+  - 4 個角度都被擋且拉近後 <1.3 m → 試著把鏡頭抬高 1.2／2.4（`c._up`）；拉近後最少 1.1 m（不再鑽進角色頭裡）。
+  - 演出時 `w3Props` 包裝把樹木立牌的 dither 目標換成鏡頭目標、範圍 2.6、含鏡頭正後方、整棵隱藏（layer_world3d.js 新 uniform `uDw/uDk/uDf`）。
+  - `sxPos("pc")` 的 yaw 原本用 `window.N12`（永遠 undefined）→ 改 `typeof N12`。
+  - `sxOpen(p,R)`（layer_region.js）：主線 `SXA.vil`／`SXA.fest` 基準點移到周圍 4 格沒有建築的空地。
+- 測試注意：swiftshader 只有個位數 fps，`sxCamStep` 的 dt 上限 0.05，截圖常抓到鏡頭移動中途，判斷遮擋要看 `SXR.ct`／`sxShot` 而不是只看截圖。
