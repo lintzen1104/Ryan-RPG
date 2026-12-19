@@ -455,3 +455,11 @@
 - `sxFree` 避開傳送錨點（`WPT` 2.6 格內），演員不會站在錨點的巨大晶體上。
 - 演出中每幀依 `W3.on` 切換 body.sx3（隱藏 2D 畫布 HUD），避免 3D 剛啟用時 HUD 露出。
 - 注意：`RK` 是 base 已有的全域，測試別拿來用。
+
+## v203（配音／背景音樂系統：日文配音＋繁體中文字幕）
+- 使用者指定：**配音是日文、字幕繁體中文**。`layer_voice.js`（接在 layer_ik2 後）：
+  - 配音檔 `voice/ja/<場景>/<第幾句 say 三位數>.mp3`、旁白 `voice/ja/<場景>/n<三位數>.mp3`；say/narr 可寫 `vo:"路徑"` 覆寫。播放時背景音樂壓到 35%，下一句或場景結束就停。
+  - 背景音樂：步驟 `{bgm:"名稱"}`→`bgm/<名稱>.mp3` 循環、1.2 秒淡出／1.5 秒淡入；`{bgm:null}` 停；場景結束回到章節 `C.bgm`。
+  - **只播 `voice/index.json`／`bgm/index.json` 清單內的檔案**（沒有清單就完全不發請求，避免 GitHub Pages 一堆 404）。放檔案後跑 `python3 src/tools/voice/index.py`。
+  - 音量 `G.ow.snd={vo,bgm,se}`（新欄位），對話框右上「🔊」設定面板。
+  - 台詞清單：`python3 tests/voicelist.py` → `docs/voice/lines.tsv`（712 句：檔名、場景、說話者、中文、風格、日文〔待填〕）。**內含完整劇情，不要給使用者看**（他不想被暴雷）。
