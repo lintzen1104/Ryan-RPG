@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=201;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=202;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -10691,7 +10691,7 @@ function sxSave(){try{save()}catch(e){}}
 setInterval(()=>{try{if(G&&G.ow){G.ow.sg=G.ow.sg||{c:{}};G.ow.sg.p0=1}}catch(e){}},1500);
 {const _h=owHud;owHud=function(c,tm){if(SXR.on)return;const sg=G.ow&&G.ow.sg;try{if(G.ow)G.ow.sg=null;return _h.apply(this,arguments)}finally{if(G.ow)G.ow.sg=sg}}}
 // ---------- 地點 ----------
-function sxFree(x,y){const ok=(a,b)=>{try{return owFree(a,b)&&owT(Math.floor(a),Math.floor(b))!=7}catch(e){return false}};if(ok(x,y))return{x,y};
+function sxFree(x,y){const wp=(a,b)=>{try{if(typeof WPT=="undefined"||!WPT)return false;for(const w of WPT)if(Math.hypot(w.x-a,w.y-b)<2.6)return true}catch(e){}return false},ok=(a,b)=>{try{return owFree(a,b)&&owT(Math.floor(a),Math.floor(b))!=7&&!wp(a,b)}catch(e){return false}};if(ok(x,y))return{x,y};
  for(let r=1;r<14;r++)for(let k=0;k<24;k++){const a=k/24*6.283,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(ok(X,Y))return{x:Math.floor(X)+.5,y:Math.floor(Y)+.5}}return{x,y}}
 function sxAt(a){if(!a)return{x:OW.px,y:OW.py};if(typeof a=="string"){if(a=="pc")return{x:OW.px,y:OW.py};if(SXR.act[a])return{x:SXR.act[a].x,y:SXR.act[a].y};const f=SXA[a];return f?f():{x:OW.px,y:OW.py}}
  if(typeof a=="function")return a();if(a.rel){const b=sxAt(a.rel);return sxFree(b.x+(a.dx||0),b.y+(a.dy||0))}return a}
@@ -10739,9 +10739,15 @@ function sxShot0(c,vr){const V=(x,y,z)=>new THREE.Vector3(x,y,z);let p,t;vr=vr||
 function sxObst(p,t){try{const B={11:1,13:1,15:1,19:1},d=p.clone().sub(t),L=d.length();for(let k=.4;k<L+1.2;k+=.25){const q=t.clone().addScaledVector(d,k/L);const tx=Math.floor(q.x),tz=Math.floor(q.z);if((B[owT(tx,tz)]&&q.y<o3G(q.x,q.z)+3.4)||q.y<o3G(q.x,q.z)+.25)return k/L}}catch(e){}return 9}
 function sxShot(c){let best=null,bk=-1,bv=0;const n=c._v!=null?1:(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;
  for(let i=0;i<n;i++){const v=c._v!=null?c._v:((c.vr||0)^i);const s=sxShot0(c,v);const k=sxObst(s.p,s.t);if(k>=9){best=s;bk=k;bv=v;break}if(k>bk){bk=k;best=s;bv=v}}best.v=bv;
- const p=best.p,t=best.t;if(bk<9){const d=p.clone().sub(t);p.copy(t.clone().addScaledVector(d,Math.max(.3,bk-.12)))}
+ const p=best.p,t=best.t;if(c._k){p.copy(t.clone().addScaledVector(p.clone().sub(t),c._k))}if(bk<9){const d=p.clone().sub(t);p.copy(t.clone().addScaledVector(d,Math.max(.3,bk-.12)))}
  try{p.y=Math.max(p.y,o3G(p.x,p.z)+.45)}catch(e){}return{p,t,v:bv}}
-function sxCam(c,cut){c=Object.assign({},c);c._v=null;SXR.ct=c;SXR.orb0=performance.now()/1000;const s=sxShot(c);c._v=s.v;if(cut||!SXR.cc||SXR.skip)SXR.cc={p:s.p.clone(),t:s.t.clone()}}
+function sxRayK(p,t){try{if(!window.W3||!W3.sc)return 1;const d=p.clone().sub(t),L=d.length();if(L<.3)return 1;const R=SXR.rc||(SXR.rc=new THREE.Raycaster());R.set(t,d.normalize());R.far=L+.4;
+ const L2=[];W3.sc.children.forEach(o=>{if(o.visible&&!o.isPoints&&!o.isSprite&&!(o.userData&&o.userData.base))L2.push(o)});
+ const hit=R.intersectObjects(L2,true).find(h=>h.object.isMesh&&!h.object.isSkinnedMesh&&h.object.visible&&!(h.object.material&&((h.object.material.transparent&&(h.object.material.opacity==null||h.object.material.opacity<.45))||h.object.material.side===THREE.BackSide||h.object.material.blending===THREE.AdditiveBlending))&&!(h.object.geometry&&h.object.geometry.boundingSphere&&h.object.geometry.boundingSphere.radius>400));
+ return hit?Math.max(.15,(hit.distance-.35)/L):1}catch(e){return 1}}
+function sxCam(c,cut){c=Object.assign({},c);c._v=null;SXR.ct=c;SXR.orb0=performance.now()/1000;
+ if(!c.orb){const n=(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;let bv=0,bk=-1;for(let i=0;i<n;i++){const v=(c.vr||0)^i,q=sxShot0(c,v),k=Math.min(sxRayK(q.p,q.t),sxObst(q.p,q.t)>=9?1:sxObst(q.p,q.t));if(k>bk+.05){bk=k;bv=v}if(k>=1)break}c._v=bv;c._k=bk<1?bk:null}
+ const s=sxShot(c);if(c._v==null)c._v=s.v;if(cut||!SXR.cc||SXR.skip)SXR.cc={p:s.p.clone(),t:s.t.clone()}}
 function sxCamStep(dt){if(!SXR.ct||!SXR.cc)return;const s=sxShot(SXR.ct),k=Math.min(1,dt*(SXR.ct.sp||2.6));SXR.cc.p.lerp(s.p,k);SXR.cc.t.lerp(s.t,k)}
 {const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);if(!SXR.on||!SXR.cc)return;const p=SXR.cc.p.clone(),t=SXR.cc.t;if(SXR.shake>0){const a=SXR.shake*.12;p.x+=(Math.random()-.5)*a;p.y+=(Math.random()-.5)*a;p.z+=(Math.random()-.5)*a}
  let fx=t.x-p.x,fy=t.y-p.y,fz=t.z-p.z;const l=Math.hypot(fx,fy,fz)||1;fx/=l;fy/=l;fz/=l;let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;
@@ -10885,7 +10891,7 @@ function sxMark(){if(!window.W3||!W3.sc)return;const g=sxGoal(),st=sxStepNow();l
   const d=new THREE.Mesh(new THREE.OctahedronGeometry(.32),new THREE.MeshBasicMaterial({color:0xffe9a8}));d.position.y=2.6;M.add(d);M.userData.d=d;W3.sc.add(M)}
  const vis=!!(g&&g.at&&!SXR.on&&S=="world"&&st&&st.k!="talk");M.visible=vis;if(!vis)return;const p=sxAt(g.at);M.position.set(p.x,o3G(p.x,p.y),p.y);M.userData.d.rotation.y+=.03;M.userData.d.position.y=2.6+Math.sin(performance.now()/400)*.15}
 // 每幀（掛在 np3Step 上：大世界每幀都會呼叫）
-{const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{if(S!="world")return;sxActStep(dt);if(SXR.on){sxCamStep(dt);O3.joy={x:0,y:0};O3.js=null}sxCrack();sxCrackStep();sxMark()}catch(e){console.error("sxf",e)}}}
+{const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{if(S!="world")return;sxActStep(dt);if(SXR.on){document.body.classList.toggle("sx3",!!(window.W3&&W3.on));sxCamStep(dt);O3.joy={x:0,y:0};O3.js=null}sxCrack();sxCrackStep();sxMark()}catch(e){console.error("sxf",e)}}}
 setInterval(()=>{try{if(typeof SXC=="undefined")return;sxHud();sxTalkBtn()}catch(e){}},250);
 // 劇情回顧（點任務追蹤開啟）：已看過的場景可重播（戰鬥略過）
 function sxReview(){sxCss();let r=document.getElementById("sxRv");if(!r){r=document.createElement("div");r.id="sxRv";document.body.appendChild(r)}const s=sxG();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#e8c87a;letter-spacing:3px">✦ 星脈紀・劇情回顧</b><span class="sxB" id="sxRvX">關閉</span></div>`;

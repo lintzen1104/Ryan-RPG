@@ -449,3 +449,9 @@
 
 ## v201（NPC／路人／劇情角色腳部 IK）
 - `layer_ik2.js`（接在 layer_fall 後）：`ikFeet(I,cx,cz,S,dt)` 通用版兩段骨 IK（演算法同 v194 `n12FootIK`，用 `n12RotW`）。綁定腳踝高度 `S.rf` 在第一次兩腳高度差 <3cm 時量。包裝 np3Step（在劇情 sxActStep 之後）：訓練家 NP3、路人 PSB.L（玩家 22 格內，最多 14 個）、劇情演員 SXR.act 全部。測試：斜坡 0.87 上兩腳踝都在各自地面上 0.08（＝綁定高度）。
+
+## v202（劇情鏡頭不再被 3D 地標擋住）
+- `layer_story.js`：`sxRayK(p,t)` 在每個鏡頭開始時（sxCam，不是每幀）從目標往鏡頭對 W3 場景打 Raycaster（略過蒙皮角色、點／Sprite、加法混合、透明度 <.45、背面材質的天空、半徑 >400 的物件），close／two／over 試 4 種變化挑最通透的，存 `c._v`／`c._k`（被擋就拉近到擋住物前）。
+- `sxFree` 避開傳送錨點（`WPT` 2.6 格內），演員不會站在錨點的巨大晶體上。
+- 演出中每幀依 `W3.on` 切換 body.sx3（隱藏 2D 畫布 HUD），避免 3D 剛啟用時 HUD 露出。
+- 注意：`RK` 是 base 已有的全域，測試別拿來用。
