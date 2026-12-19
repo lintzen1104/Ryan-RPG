@@ -446,3 +446,6 @@
 - `layer_fall.js`（接在 layer_shadow 後）：`exCanGlide` 永遠 false（🪂／X 不再出現）；`exGlide(up)`（飛行／龍屬性 ✨ 上升氣流）改成 `fallCatch("draft")` 直接騎上飛行坐騎。
 - 斷崖：每幀比較腳下地面高度 `FALL.g0-g`，一幀落差 >1.4（且不在攀爬）→ `N12.air=1`、`N12.jy=落差`，模型從原高度依重力落下（FallLoop／重落地）。總落差 >3 且下落 0.38 秒後、或在空中再按「跳」（`n12Jump` 包裝，離地 >1.1）→ `fallCatch`：找飛行坐騎（`o.pk[2]`，沒有就第一隻 MT 類別 2）→ `owMount`、`O3.alt` 保留高度、旋風特效、「🪽 ○○ 接住了你！」。沒有飛行坐騎就照樣落地。冷卻 1.5 秒；騎乘中／演出中不偵測。
 - 注意：`N12` 是 const，**不在 window 上**，要用 `typeof N12`。測試：/tmp/fall2.py（設 `FALL.g0=o3G+4` 模擬斷崖）。
+
+## v201（NPC／路人／劇情角色腳部 IK）
+- `layer_ik2.js`（接在 layer_fall 後）：`ikFeet(I,cx,cz,S,dt)` 通用版兩段骨 IK（演算法同 v194 `n12FootIK`，用 `n12RotW`）。綁定腳踝高度 `S.rf` 在第一次兩腳高度差 <3cm 時量。包裝 np3Step（在劇情 sxActStep 之後）：訓練家 NP3、路人 PSB.L（玩家 22 格內，最多 14 個）、劇情演員 SXR.act 全部。測試：斜坡 0.87 上兩腳踝都在各自地面上 0.08（＝綁定高度）。
