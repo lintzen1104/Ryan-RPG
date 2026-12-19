@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=203;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=204;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -12408,6 +12408,402 @@ function sxSndUi(){const o=document.getElementById("sxOv");if(!o)return;let p=do
 setInterval(()=>{try{const t=document.getElementById("sxTop");if(t&&!document.getElementById("sxVoB")){const b=document.createElement("span");b.className="sxB";b.id="sxVoB";b.textContent="🔊";b.onclick=e=>{e.stopPropagation();sxSndUi()};t.insertBefore(b,t.firstChild)}}catch(e){}},800);
 // 台詞清單（給配音／翻譯用）：[檔名, 場景, 說話者, 中文台詞, 風格]
 function sxVoList(){const out=[];for(const id in SXS){let i=0,n=0;for(const st of SXS[id]){if(st.say){i++;const who=st.say,name=st.nm||(who=="pc"?"（主角）":SXN[who]||who);out.push([st.vo||id+"/"+String(i).padStart(3,"0"),id,name,String(st.t).replace(/\{P\}/g,"｛主角名｝"),st.style||""])}else if(st.narr){n++;out.push([st.vo||id+"/n"+String(n).padStart(3,"0"),id,"（旁白）",String(st.narr).replace(/\{P\}/g,"｛主角名｝"),"narr"])}}}return out}
+
+// ===== v204 同伴專屬任務（支線）系統 =====
+// 任務表 SQKL（layer_sidequest_data.js）：{id,t 標題,who 委託人,at 委託地點,un:()=>是否解鎖,steps:[...],rw:()=>{}}
+// 步驟與主線相同：talk／go／fight／scene／ruin（引擎共用 sxScene、sxBattle、sxSpawn、sxAt）。第一步固定是 talk（接任務）。
+// 存檔：G.ow.sx.q[id]={s 步驟,d 完成}；G.ow.sx.aq＝追蹤中的支線。演員鍵一律加前綴「q_」，不和主線演員衝突。
+const SQK={tk:0,act:{},talkOk:null,cool:0,mk:null};
+function sqG(){const s=sxG();s.q=s.q||{};return s}
+function sqList(){return typeof SQKL!="undefined"?SQKL:[]}
+function sqState(id){const s=sqG();return s.q[id]||null}
+function sqAvail(Q){try{return!sqState(Q.id)&&Q.un()}catch(e){return false}}
+function sqCur(){const s=sqG();const Q=sqList().find(x=>x.id==s.aq);if(!Q)return null;const st=s.q[Q.id];if(!st||st.d)return null;return{Q,st,step:Q.steps[st.s]}}
+function sqKey(Q,who){return"q_"+Q.id+"_"+who}
+function sqAdv(Q){const s=sqG(),st=s.q[Q.id];st.s++;SQK.talkOk=null;if(st.s>=Q.steps.length){st.d=1;if(s.aq==Q.id)s.aq=null;try{Q.rw&&Q.rw()}catch(e){}try{gnQuest("◆ "+Q.t+"　完成")}catch(e){}for(const k in SXR.act)if(k.startsWith("q_"+Q.id+"_"))sxDespawn(k);
+  const nx=sqList().find(x=>s.q[x.id]&&!s.q[x.id].d);if(nx)s.aq=nx.id}sxSave()}
+// 委託人：未接的可接任務，委託人站在委託地點（玩家 45 格內才生成），頭上藍色「？」
+function sqGivers(){const near=(p,r)=>Math.hypot(p.x-OW.px,p.y-OW.py)<r;
+ for(const Q of sqList()){const k=sqKey(Q,Q.who),av=sqAvail(Q)||(sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk");let p=null;try{const step=sqCur()&&sqCur().Q==Q?sqCur().step:Q.steps[0];p=sxAt(step.at||Q.at)}catch(e){}
+  const wantWho=sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk"?sqCur().step.who:Q.who,wk=sqKey(Q,wantWho);
+  if(av&&p&&near(p,45)){if(!SXR.act[wk])sxSpawn({who:wantWho,k:wk,at:p,face:"pc"});else{SXR.act[wk].face="pc"}}
+  else{for(const kk in SXR.act)if(kk.startsWith("q_"+Q.id+"_")&&!SXR.busy){const A=SXR.act[kk];if(!av||Math.hypot(A.x-OW.px,A.y-OW.py)>60)sxDespawn(kk)}}}}
+function sqTag(){if(!window.W3||!W3.sc)return;const t=performance.now()/300;for(const k in SXR.act){if(!k.startsWith("q_"))continue;const A=SXR.act[k];if(!A.I)continue;if(!A.qt){A.qt=npcTag("◆","#8fd3ff");A.qt.scale.set(.75,.75,1);W3.sc.add(A.qt);const _d=sxDespawn}A.qt.visible=!SXR.on;A.qt.position.set(A.x,A.I.g.position.y+2.15+Math.sin(t)*.06,A.y)}}
+{const _d=sxDespawn;sxDespawn=function(key){const A=SXR.act[key];if(A&&A.qt)W3.sc.remove(A.qt);return _d.apply(this,arguments)}}
+// 每 400ms：處理追蹤中的支線（主線忙碌時不動）
+async function sqTick(){if(SQK.tk||SXR.tk||SXR.busy||SXR.on||S!="world"||performance.now()<SQK.cool)return;SQK.tk=1;try{await sqTick0()}finally{SQK.tk=0}}
+async function sqTick0(){sqGivers();
+ // 接任務：靠近任何可接任務的委託人
+ SQK.talkOk=null;for(const Q of sqList()){if(!sqAvail(Q))continue;const A=SXR.act[sqKey(Q,Q.who)];if(A&&Math.hypot(A.x-OW.px,A.y-OW.py)<2.4){SQK.talkOk={Q,step:Q.steps[0],start:1};break}}
+ const c=sqCur();if(!c)return;const{Q,step}=c;if(!step)return;
+ if(step.k=="scene"){if(await sxScene(step.id))sqAdv(Q);else SQK.cool=performance.now()+8000;return}
+ if(step.k=="ruin"){try{const r=RU[step.ruin];if(r&&ruG().c&&ruG().c[r.id]){if(!step.done||await sxScene(step.done))sqAdv(Q)}}catch(e){}return}
+ if(step.k=="talk"){const A=SXR.act[sqKey(Q,step.who)];if(A&&Math.hypot(A.x-OW.px,A.y-OW.py)<2.4&&!SQK.talkOk)SQK.talkOk={Q,step};return}
+ const p=sxAt(step.at),d=Math.hypot(p.x-OW.px,p.y-OW.py);if(d>(step.r||3))return;
+ if(step.k=="go"){if(!step.scene||await sxScene(step.scene))sqAdv(Q);else SQK.cool=performance.now()+8000}
+ else if(step.k=="fight"){if(step.pre&&!sxG().seen[step.pre])await sxScene(step.pre);const r=await sxBattle(step);if(r=="win"){if(step.post)await sxScene(step.post);sqAdv(Q)}else{try{owMsg("這一戰沒能撐住……整理好隊伍再來。")}catch(e){}SQK.cool=performance.now()+8000}}}
+setInterval(()=>{try{if(typeof OW!="undefined"&&OW.T&&window.W3&&W3.sc&&typeof SQKL!="undefined")sqTick()}catch(e){console.error("sq",e)}},400);
+// 對話鈕（主線的💬優先；支線用藍色鈕）
+function sqTalkBtn(){sxCss();let b=document.getElementById("sqTalk");if(!b){b=document.createElement("div");b.id="sqTalk";b.style.cssText="position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:31;padding:9px 22px;border-radius:22px;border:1.5px solid #8fd3ff;background:rgba(10,20,36,.9);color:#e6f5ff;font:700 15px 'Noto Serif TC',serif;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)";document.body.appendChild(b);
+  b.onclick=async()=>{const o=SQK.talkOk;if(!o||SQK.tk||SXR.busy||SXR.tk)return;SQK.tk=1;b.style.display="none";try{const s=sqG();if(o.start){s.q[o.Q.id]={s:0};s.aq=o.Q.id;try{gnQuest("◆ 接受委託　"+o.Q.t)}catch(e){}}
+   if(await sxScene(o.step.scene))sqAdv(o.Q);else if(o.start){delete s.q[o.Q.id];if(s.aq==o.Q.id)s.aq=null}}finally{SQK.tk=0;SQK.talkOk=null}}}
+ const mainBusy=document.getElementById("sxTalk")&&document.getElementById("sxTalk").style.display=="block";const o=SQK.talkOk;
+ b.style.display=o&&!mainBusy&&!SXR.on&&S=="world"&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv,#sqJ")?"block":"none";if(o)b.textContent="◆ "+(SXN[o.step.who]||"對話")+(o.start?"（委託）":"")}
+// 任務追蹤：主線框下方加一行支線目標
+function sqGoalTxt(){const c=sqCur();if(!c||!c.step)return null;const st=c.step;let g=st.g||"";if(st.k=="talk"&&!g)g="與"+(SXN[st.who]||"")+"談話";let dist="";try{const p=sxAt(st.at);if(p){const d=Math.hypot(p.x-OW.px,p.y-OW.py);dist=Math.round(d)+" m"}}catch(e){}return{t:c.Q.t,g,dist}}
+function sqHud(){let q=document.getElementById("sqQ");if(!q){q=document.createElement("div");q.id="sqQ";q.style.cssText="position:fixed;left:10px;z-index:30;max-width:230px;padding:6px 12px 7px;border-left:3px solid #8fd3ff;background:linear-gradient(90deg,rgba(8,14,26,.78),rgba(8,14,26,0));color:#e6f5ff;font:600 12px 'Noto Serif TC',serif;cursor:pointer;display:none";document.body.appendChild(q);q.onclick=sqJournal}
+ const m=document.getElementById("sxQ"),g=sqGoalTxt(),av=sqList().filter(sqAvail).length,show=S=="world"&&!SXR.on&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv,#migOv,#sqJ")&&(g||av);q.style.display=show?"block":"none";if(!show)return;
+ const top=m&&m.style.display=="block"?m.getBoundingClientRect().bottom+6:184;q.style.top=top+"px";
+ q.innerHTML=g?`<div style="color:#8fd3ff;font-size:10.5px;letter-spacing:1px">◆ ${g.t}</div><div style="margin-top:2px;line-height:1.4">${sxTx(g.g)}</div>${g.dist?`<div style="color:#b9c3dd;font-size:10.5px">${g.dist}</div>`:""}`:`<div style="color:#8fd3ff;font-size:11px">◆ 有 ${av} 個同伴委託可以接</div>`}
+setInterval(()=>{try{if(typeof SQKL=="undefined")return;sqHud();sqTalkBtn();sqTag()}catch(e){}},250);
+// 支線目標光柱（藍色，主線光柱是金色）
+function sqMark(){if(!window.W3||!W3.sc)return;const c=sqCur();let M=SQK.mk;if(!M){M=SQK.mk=new THREE.Mesh(new THREE.CylinderGeometry(.3,.5,22,16,1,true),new THREE.MeshBasicMaterial({color:0x8fd3ff,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));W3.sc.add(M)}
+ const vis=!!(c&&c.step&&c.step.k!="talk"&&c.step.at&&!SXR.on&&S=="world");M.visible=vis;if(!vis)return;const p=sxAt(c.step.at);M.position.set(p.x,o3G(p.x,p.y)+11,p.y)}
+{const _n=np3Step;np3Step=function(dt){const r=_n.apply(this,arguments);try{if(S=="world")sqMark()}catch(e){}return r}}
+// 委託手冊
+function sqJournal(){sxCss();let r=document.getElementById("sqJ");if(r){r.remove();return}r=document.createElement("div");r.id="sqJ";r.style.cssText="position:fixed;inset:8vh 7vw;z-index:430;background:rgba(8,12,24,.96);border:1px solid #8fd3ff;border-radius:14px;padding:18px;color:#e6f5ff;overflow:auto;font-family:'Noto Serif TC',serif";
+ const s=sqG();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#8fd3ff;letter-spacing:3px">◆ 同伴委託</b><span class="sxB" id="sqJX">關閉</span></div>`;
+ const row=(Q,state,extra)=>`<div class="it" data-id="${Q.id}" style="padding:9px 12px;margin:6px 0;border-radius:10px;background:${s.aq==Q.id?"rgba(143,211,255,.18)":"rgba(255,255,255,.05)"};cursor:pointer"><b>${Q.t}</b>　<span style="font-size:11px;color:#b9c3dd">${state}</span>${extra||""}</div>`;
+ const L=sqList(),prog=L.filter(Q=>s.q[Q.id]&&!s.q[Q.id].d),av=L.filter(sqAvail),dn=L.filter(Q=>s.q[Q.id]&&s.q[Q.id].d),lock=L.filter(Q=>!s.q[Q.id]&&!sqAvail(Q));
+ if(prog.length)h+=`<div style="margin-top:12px;color:#ffd75e">進行中（點一下切換追蹤）</div>`+prog.map(Q=>row(Q,s.aq==Q.id?"追蹤中":"",`<div style="font-size:12px;margin-top:3px;color:#cfe3f5">${sxTx(Q.steps[s.q[Q.id].s].g||("與"+(SXN[Q.steps[s.q[Q.id].s].who]||"")+"談話"))}</div>`)).join("");
+ if(av.length)h+=`<div style="margin-top:12px;color:#8fd3ff">可以接（去找委託人）</div>`+av.map(Q=>row(Q,"委託人："+(SXN[Q.who]||""))).join("");
+ if(dn.length)h+=`<div style="margin-top:12px;color:#9be3a6">已完成</div>`+dn.map(Q=>row(Q,"✔")).join("");
+ if(lock.length)h+=`<div style="margin-top:12px;color:#7d8699">尚未解鎖：${lock.length} 個（隨主線推進解鎖）</div>`;
+ r.innerHTML=h;document.body.appendChild(r);document.getElementById("sqJX").onclick=()=>r.remove();
+ r.querySelectorAll(".it").forEach(e=>e.onclick=()=>{const id=e.dataset.id;if(s.q[id]&&!s.q[id].d){s.aq=id;sxSave();r.remove();sqJournal()}})}
+// ☰ 選單：「主線：星脈紀」旁加入委託手冊（掛在劇情回顧的標題列）
+{const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvQ")){const b=document.createElement("span");b.className="sxB";b.id="sxRvQ";b.textContent="◆ 同伴委託";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";sqJournal()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
+
+// ===== v204 同伴委託劇本（13 條，各 3–4 段）=====
+const sqDn=id=>()=>{try{return!!sxG().dn[id]}catch(e){return false}};
+const sqRw=(m,wf,o)=>()=>{G.money+=m;if(wf)G.ow.wf=Math.round(((G.ow.wf||0)+wf)*10)/10;try{if(o)o()}catch(e){}try{gnItem(`$${m.toLocaleString()}${wf?`・祈願碎片 +${wf}`:""}`)}catch(e){}};
+const sqTitle=t=>()=>{try{G.ss=G.ss||{};G.ss.ti=G.ss.ti||[];if(!G.ss.ti.includes(t))G.ss.ti.push(t);gnItem("稱號：「"+t+"」")}catch(e){}};
+// 額外地點
+{const F=(x,y)=>sxFree(x,y),off=(k,dx,dy)=>()=>{const p=SXA[k]();return F(p.x+dx,p.y+dy)},C=()=>({x:OWN/2,y:OWN/2});
+ SXA.kidA=()=>F(C().x-3.6,C().y+3.2);SXA.kidB=()=>F(C().x-4.6,C().y+4.6);SXA.kidC=()=>F(C().x-2.4,C().y+5.4);SXA.patrol=()=>F(C().x+.5,C().y-12);
+ SXA.vil2=()=>{try{const c=C(),v=VIL.slice().sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y));const w=v[2]||v[0];return F(w.x+1,w.y+1)}catch(e){return F(C().x+40,C().y-40)}};
+ SXA.vil3=()=>{try{const c=C(),v=VIL.slice().sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y));const w=v[4]||v[1]||v[0];return F(w.x+1,w.y+1)}catch(e){return F(C().x-50,C().y-30)}};
+ SXA.vil4=()=>{try{const c=C(),v=VIL.slice().sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y));const w=v[6]||v[3]||v[0];return F(w.x+1,w.y+1)}catch(e){return F(C().x+60,C().y+40)}};
+ SXA.grove=off("forestEdge",-6,5);SXA.grove2=off("forestEdge",5,-6);SXA.cache=off("road",-10,8);SXA.reef=off("coast",4,6);SXA.archive=off("snow",-6,10);SXA.labR=off("lab",-3,-3);SXA.cult=()=>SXA.vil4();}
+// ---------- 場景 ----------
+Object.assign(SXS,{
+ q_tl1:[{spawn:{who:"num19",k:"q_tl_num19",at:"tlA",face:"pc"}},{cam:{shot:"two",a:"pc",b:"q_tl_num19"},cut:1},{fade:0,d:.4},
+  {say:"num19",t:"{P}！來得正好，我需要你幫忙。",anim:"wave",to:"pc"},
+  {say:"num19",t:"鎮上的孩子們說，他們也想當巡禮者。天空裂開以後，大家都很怕，可是沒有人想躲在家裡。",to:"pc"},
+  {say:"num19",t:"所以我想組一支「晨鐘巡邏隊」。你可以幫我訓練他們嗎？三個小鬼，就在噴水池西邊。",to:"pc",anim:"talk2"}],
+ q_tl2:[{spawn:[{k:"q_tl_k1",m:"npcboy",at:"kidA",face:"pc"},{k:"q_tl_k2",m:"npcgirl",at:"kidB",face:"pc"},{k:"q_tl_k3",m:"npcboy",at:"kidC",face:"pc"}]},{cam:{shot:"two",a:"pc",b:"q_tl_k2"},cut:1},{fade:0,d:.4},
+  {say:"q_tl_k1",nm:"小傑",t:"你就是聽得見寶可夢說話的那個人？好厲害！",anim:"wave",to:"pc"},
+  {say:"q_tl_k2",nm:"小鈴",t:"天朗哥哥說，巡邏隊第一課是「跟寶可夢一起作戰」。我們準備好了！",to:"pc"},
+  {say:"q_tl_k3",nm:"阿樹",t:"不要手下留情喔！",anim:"punch",to:"pc"},
+  {battle:{foes:[[16,-3,1],[19,-3,1],[10,-2,1]],msg:"🛡 晨鐘巡邏隊的孩子們想跟你練習！"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"q_tl_k1"},cut:1},{fade:0,d:.5},
+  {say:"q_tl_k1",nm:"小傑",t:"輸了……可是好好玩！",anim:"shrug",to:"pc"},
+  {say:"pc",t:"你們的寶可夢剛剛一直看著你們。那就是最重要的事。"},
+  {say:"q_tl_k2",nm:"小鈴",t:"我們去鎮北的路口巡邏！天朗哥哥說那裡最常有野生寶可夢迷路！",anim:"wave",to:"pc"},
+  {despawn:["q_tl_k1","q_tl_k2","q_tl_k3"]}],
+ q_tl3:[{spawn:[{k:"q_tl_num19",who:"num19",at:"patrol",face:"pc"},{k:"q_tl_k1",m:"npcboy",at:{rel:"patrol",dx:2,dy:1},face:"q_tl_num19"},{k:"q_tl_k2",m:"npcgirl",at:{rel:"patrol",dx:-2,dy:1},face:"q_tl_num19"}]},{cam:{shot:"two",a:"pc",b:"q_tl_num19"},cut:1},{fade:0,d:.4},
+  {say:"num19",nm:"天朗",t:"……你知道我為什麼一直想贏你嗎？",to:"pc",k:"q_tl_num19"},
+  {say:"pc",t:"因為你不服輸？"},
+  {say:"num19",nm:"天朗",t:"那也是啦。……小時候，鎮上的大人都說你是「撿來的孩子」。我想，只要我比你強，就能一直站在你前面替你擋著。",to:"pc"},
+  {say:"num19",nm:"天朗",t:"結果你越走越遠，我只好越跑越快。哈，說出來好丟臉。",anim:"shrug",to:"pc"},
+  {say:"pc",t:"……謝謝你，天朗。"},
+  {say:"num19",nm:"天朗",t:"笨蛋，不用謝。晨鐘巡邏隊從今天開始成立！隊長是我，名譽教官是你！",anim:"victory",to:"pc"}],
+ q_fy1:[{cam:{shot:"two",a:"pc",b:"q_fy_num6"},cut:1},{fade:0,d:.4},
+  {say:"num6",t:"{P}。森林恢復平靜了，可是有件事我一直放在心上。",to:"pc"},
+  {say:"num6",t:"被影化過的孩子們，有些忘了自己的名字。守人一族的規矩是——每隻在森林出生的寶可夢，都要由守人給一個名字。",to:"pc"},
+  {say:"num6",t:"森林深處有兩群孩子還在發抖。你能陪我去，替牠們把名字找回來嗎？",to:"pc",anim:"nod"}],
+ q_fy2:[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},
+  {say:"heart",nm:"小小的聲音",t:"……名字……我的名字……好像是風的聲音……",style:"heart"},
+  {say:"pc",t:"（風的聲音……「颯」。牠想要的，是這個。）",style:"inner"},
+  {narr:"你輕聲叫出那個名字。牠抬起頭，蹭了蹭你的手。",ms:3000},{fx:"light",at:"pc"}],
+ q_fy3:[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},
+  {say:"heart",nm:"小小的聲音",t:"……我們……是一起的……一起的名字……",style:"heart"},
+  {narr:"三隻小寶可夢擠在一起。你替牠們取了同一個姓，三個不同的名字。",ms:3200},{fx:"light",at:"pc"}],
+ q_fy4:[{cam:{shot:"two",a:"pc",b:"q_fy_num6"},cut:1},{fade:0,d:.4},
+  {say:"num6",t:"……謝謝。孩子們都記住自己了。",to:"pc",anim:"nod"},
+  {say:"num6",t:"守人一族為什麼要替寶可夢取名字，你知道嗎？",to:"pc"},
+  {say:"num6",t:"八百年前，艾瑟倫和森林有一個約定：人替寶可夢記住名字，寶可夢替人記住森林。只要名字還在，森林就不會忘記人。",to:"pc"},
+  {say:"num6",t:"……你也是。你替那麼多孩子記住了名字。森林不會忘記你的。",to:"pc"}],
+ q_my1:[{cam:{shot:"two",a:"pc",b:"q_my_num9"},cut:1},{fade:0,d:.4},
+  {say:"num9",t:"喂，{P}。有空嗎？我有一件私事。",to:"pc",anim:"shrug"},
+  {say:"num9",t:"盜賊團解散那天，我們有一樣東西從來沒賣掉。一顆舊精靈球。團裡的規矩是，誰都不准賣它。",to:"pc"},
+  {say:"num9",t:"它藏在商路西邊的老藏寶點。最近有人在那附近晃——我猜是她。",to:"pc",anim:"look"},
+  {say:"pc",t:"她？"},
+  {say:"num9",t:"緋鴉。以前的搭檔。……走吧，路上再說。",to:"pc"}],
+ q_my2:[{spawn:[{who:"num1",k:"q_my_num1",at:"cache",face:"pc"},{who:"num9",k:"q_my_num9",at:{rel:"cache",dx:-2.4,dy:2},face:"q_my_num1"}]},{cam:{shot:"close",who:"q_my_num1"},cut:1},{fade:0,d:.4},
+  {say:"num1",nm:"緋鴉",t:"啊啦。果然是你，墨鴉。還帶了聽心人。",to:"q_my_num9",anim:"shrug"},
+  {say:"num9",nm:"墨鴉",t:"那顆球不是你的。也不是我的。是大家的。",to:"q_my_num1"},
+  {say:"num1",nm:"緋鴉",t:"大家？早就沒有「大家」了。解散那天，是你先走的。",to:"q_my_num9",anim:"angry"},
+  {say:"num1",nm:"緋鴉",t:"想要就來拿。跟以前一樣。",to:"pc",anim:"punch"},
+  {battle:{foes:[[461,3,1.6],[571,4,1.8]],msg:"🪶 掩燈人・緋鴉 擋在藏寶點前！"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"q_my_num9",b:"q_my_num1"},cut:1},{fade:0,d:.5},
+  {say:"num1",nm:"緋鴉",t:"……哼。拿去吧。",to:"q_my_num9"},
+  {say:"num1",nm:"緋鴉",t:"那顆球裡什麼都沒有，你知道吧？從一開始就是空的。",to:"q_my_num9"},
+  {say:"num9",nm:"墨鴉",t:"我知道。當年我們說好，等有一天找到真正想守護的東西，再一起把它裝進去。",to:"q_my_num1"},
+  {say:"num1",nm:"緋鴉",t:"……笨蛋。",to:"q_my_num9",style:"inner"},
+  {fx:"flash"},{despawn:"q_my_num1"}],
+ q_my3:[{cam:{shot:"two",a:"pc",b:"q_my_num9"},cut:1},{fade:0,d:.4},
+  {say:"num9",t:"……這顆球，給你吧。",to:"pc"},
+  {say:"pc",t:"可是這是你們的——"},
+  {say:"num9",t:"我想守護的東西，已經找到了。就是你們這群人。",to:"pc",anim:"shrug"},
+  {say:"num9",t:"至於她……總有一天，她也會找到的。到時候，我會把空位留給她。",to:"pc",anim:"look"}],
+ q_ty1:[{cam:{shot:"two",a:"pc",b:"q_ty_num3"},cut:1},{fade:0,d:.4},
+  {say:"num3",t:"{P}，我想重走一次繼承儀式。",to:"pc"},
+  {say:"num3",t:"以前那次，是家裡逼我走的。我一邊走一邊哭，連自己在發什麼誓都不知道。",to:"pc",anim:"look"},
+  {say:"num3",t:"這一次，我想自己選。……你可以在旁邊看著嗎？就一下下。",to:"pc"}],
+ q_ty2:[{spawn:{who:"num3",k:"q_ty_num3",at:"vsh2",face:"pc"}},{cam:{shot:"close",who:"q_ty_num3"},cut:1},{fade:0,d:.5},
+  {narr:"火山口的岩漿映紅了天空。桃夜跪在石台前，把一束紅蓮花放進火裡。",ms:3400},
+  {say:"num3",t:"熔心之火在上。我，桃夜，不為家族，不為債——",to:"pc",anim:"cast"},
+  {say:"num3",t:"只為了那些和我一樣，想自己選擇的人與寶可夢，守護這把火。",to:"pc"},
+  {fx:"light",at:"q_ty_num3"},{shake:.6,d:1},
+  {say:"heart",nm:"熔心之火",t:"……收到了……這一次……是真心的……",style:"heart"},
+  {battle:{foes:[[324,4,1.8],[467,5,2]],msg:"🔥 熔心之火的試煉：守護者現身！"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"q_ty_num3"},cut:1},{fade:0,d:.5},
+  {say:"num3",t:"……過了。我真的過了。",to:"pc",anim:"victory"}],
+ q_ty3:[{cam:{shot:"two",a:"pc",b:"q_ty_num3"},cut:1},{fade:0,d:.4},
+  {say:"num3",t:"謝謝你陪我。還有……有件事我一直沒說。",to:"pc"},
+  {say:"num3",t:"我們家欠教團的債，是我奶奶那一代借的。為了治一場瘟疫，她拿神殿的星核去換了藥。",to:"pc",anim:"look"},
+  {say:"num3",t:"藥救了整個村子。可是從那天起，巫女家就被綁住了。……我不怪她。換作是我，也會這樣做吧。",to:"pc"},
+  {say:"num3",t:"所以我才想守住這把火。不是為了還債，是為了讓下一代不用再做那種選擇。",to:"pc",anim:"nod"}],
+ q_hl1:[{cam:{shot:"two",a:"pc",b:"q_hl_num14"},cut:1},{fade:0,d:.4},
+  {say:"num14",t:"……{P}。有件事想請你幫忙。不要笑。",to:"pc"},
+  {say:"pc",t:"我不笑。"},
+  {say:"num14",t:"我有一句話，想對巫女大人說。說了好幾年，一次都沒說出口。",to:"pc",anim:"look"},
+  {say:"num14",t:"你……可以先陪我練習嗎？去海邊。那裡沒有人。",to:"pc"}],
+ q_hl2:[{spawn:{who:"num14",k:"q_hl_num14",at:"reef",face:"pc"}},{cam:{shot:"close",who:"q_hl_num14"},cut:1},{fade:0,d:.5},
+  {narr:"浪一次一次打上岩礁。紅蓮握著劍柄，像是準備上戰場。",ms:3000},
+  {say:"num14",t:"巫女大人……我……",to:"pc"},
+  {say:"num14",t:"……不行。換個方式。我們打一場，打完我就說得出口。",to:"pc",anim:"punch"},
+  {battle:{foes:[[679,4,1.6],[680,5,1.8],[681,6,2]],msg:"⚔ 護殿劍士・紅蓮 想用劍說話"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"q_hl_num14"},cut:1},{fade:0,d:.5},
+  {say:"num14",t:"……我是被巫女大人的奶奶撿回神殿的。那年我七歲，什麼都不會，只會拿樹枝亂揮。",to:"pc"},
+  {say:"num14",t:"巫女大人那時候五歲。她把自己的飯分給我，說「你就當我的劍吧」。……我就當了十年。",to:"pc"},
+  {say:"num14",t:"好。我想好要說什麼了。",to:"pc",anim:"nod"}],
+ q_hl3:[{spawn:[{who:"num14",k:"q_hl_num14",at:"ruin1c",face:"q_hl_num3"},{who:"num3",k:"q_hl_num3",at:"ruin1b",face:"q_hl_num14"}]},{cam:{shot:"two",a:"q_hl_num14",b:"q_hl_num3"},cut:1},{fade:0,d:.5},
+  {say:"num14",t:"巫女大人。",to:"q_hl_num3"},
+  {say:"num3",nm:"桃夜",t:"嗯？怎麼了，紅蓮？臉好紅喔。",to:"q_hl_num14",anim:"look"},
+  {say:"num14",t:"……謝謝你，那天把飯分給我。",to:"q_hl_num3"},
+  {say:"num3",nm:"桃夜",t:"……",to:"q_hl_num14"},
+  {say:"num3",nm:"桃夜",t:"笨蛋，就這句？你準備了十年就這句？",to:"q_hl_num14",anim:"shrug"},
+  {say:"num3",nm:"桃夜",t:"……不客氣。以後也請多指教，我的劍。",to:"q_hl_num14",anim:"nod"},
+  {cam:{shot:"close",who:"pc"},d:.6},{say:"pc",t:"（……好像不只是這句話的意思。不過，這樣就夠了。）",style:"inner"}],
+ q_zy1:[{cam:{shot:"two",a:"pc",b:"q_zy_num20"},cut:1},{fade:0,d:.4},
+  {say:"num20",t:"喲，英雄。要不要陪我做一件很無聊、但很重要的事？",to:"pc",anim:"wave"},
+  {say:"num20",t:"各村的祭典舞，以前都有舞譜。這幾十年失傳了一大半。我想把它們收集回來。",to:"pc"},
+  {say:"num20",t:"情報說有三個村子還記得一部分。幫我跑一趟吧？",to:"pc",anim:"talk2"}],
+ q_zy2:[{spawn:{k:"q_zy_e1",m:"npcgirl",at:"vil2",face:"pc"}},{cam:{shot:"two",a:"pc",b:"q_zy_e1"},cut:1},{fade:0,d:.4},
+  {say:"q_zy_e1",nm:"村裡的老奶奶",t:"祭典舞？哎呀，好久沒人問了。第一段是這樣的——雙手往天上舉，像在接住星星。",to:"pc",anim:"wave"},
+  {say:"q_zy_e1",nm:"村裡的老奶奶",t:"我奶奶說，跳這段的時候，寶可夢會跟著一起抬頭。",to:"pc"},{despawn:"q_zy_e1"}],
+ q_zy3:[{spawn:{k:"q_zy_e2",m:"npcboy",at:"vil3",face:"pc"}},{cam:{shot:"two",a:"pc",b:"q_zy_e2"},cut:1},{fade:0,d:.4},
+  {say:"q_zy_e2",nm:"村裡的老爺爺",t:"舞譜？我只記得中間那段。兩個人背對背轉圈，一個是人，一個是寶可夢。",to:"pc"},
+  {say:"q_zy_e2",nm:"村裡的老爺爺",t:"小時候覺得奇怪，為什麼要背對背？後來才懂——是在模仿兩張王座。",to:"pc",anim:"nod"},{despawn:"q_zy_e2"}],
+ q_zy4:[{cam:{shot:"two",a:"pc",b:"q_zy_num20"},cut:1},{fade:0,d:.4},
+  {say:"num20",t:"……接住星星、背對背轉圈。我把三個村子的片段拼起來了。",to:"pc"},
+  {say:"num20",t:"你知道嗎？拼完以後，這根本不是舞。這是艾瑟倫的共鳴術。古時候的人，用跳舞的方式跟星核說話。",to:"pc",anim:"look"},
+  {say:"num20",t:"所以祭典的時候寶可夢才會跑出來看。牠們不是在看舞，是在回答。",to:"pc"},
+  {say:"num20",t:"明年的祭典，我要把整支舞跳完。……到時候，你也要來喔。",to:"pc",anim:"victory"}],
+ q_cx1:[{cam:{shot:"two",a:"pc",b:"q_cx_num17"},cut:1},{fade:0,d:.4},
+  {say:"num17",t:"{P}，你淨化影爐的時候，我在旁邊看著。我一直在想……",to:"pc"},
+  {say:"num17",t:"水之祭司的淨化法，要花一整年。你一瞬間就做到了。我是不是……一點用都沒有？",to:"pc",anim:"look"},
+  {say:"num17",t:"海裡還有一隻強化影子。這次，我想自己試試看。你可以只在旁邊看嗎？",to:"pc"}],
+ q_cx2:[{spawn:{who:"num17",k:"q_cx_num17",at:"reef",face:"reef"}},{cam:{shot:"close",who:"q_cx_num17"},cut:1},{fade:0,d:.5},
+  {say:"num17",t:"潮騷啊，聽我唱——",to:"pc",anim:"cast"},
+  {fx:"pulse",n:2},{shake:.6,d:1},
+  {say:"heart",nm:"海裡的聲音",t:"……吵……好吵……走開……！",style:"heart"},
+  {say:"num17",t:"不行……牠不肯聽……{P}，幫我讓牠安靜一下！",to:"pc",anim:"hit"},
+  {battle:{foes:[[130,6,2.6]],shadow:1,msg:"🌊 強化影子・暴鯉龍 從海中竄出！"}},
+  {fade:1,d:.3},{cam:{shot:"close",who:"q_cx_num17"},cut:1},{fade:0,d:.5},
+  {say:"num17",t:"……好，現在。潮騷啊，再聽我一次。",to:"pc",anim:"cast"},
+  {narr:"澄汐的歌聲很輕，像退潮。黑火一點一點地從水面散開。",ms:3400},{fx:"light",at:"q_cx_num17"},
+  {say:"num17",t:"……成功了。不是一瞬間，可是成功了。",to:"pc",anim:"victory"}],
+ q_cx3:[{cam:{shot:"two",a:"pc",b:"q_cx_num17"},cut:1},{fade:0,d:.4},
+  {say:"num17",t:"我懂了。你的淨化是「叫醒」，我的淨化是「哄睡」。",to:"pc"},
+  {say:"num17",t:"有些孩子需要被叫醒，有些孩子只是需要好好睡一覺。兩種都需要。",to:"pc",anim:"nod"},
+  {say:"num17",t:"我會把這首歌教給其他祭司。以後，淨化影子的不會只有你一個人了。",to:"pc"}],
+ q_jy1:[{cam:{shot:"two",a:"pc",b:"q_jy_num18"},cut:1},{fade:0,d:.4},
+  {say:"num18",t:"……我知道你們都不想看到我。我也不打算求原諒。",to:"pc",anim:"look"},
+  {say:"num18",t:"但我是商人。商人會算帳。教團這些年的錢，都是透過金曜商會流到各地的。帳簿在我腦子裡。",to:"pc"},
+  {say:"num18",t:"我要把這張網拆掉。一個人做不到。……這一次，不收錢。",to:"pc"}],
+ q_jy2:[{spawn:[{k:"q_jy_g1",m:"npcboy",at:"cult",face:"pc"},{k:"q_jy_g2",m:"npcboy",at:{rel:"cult",dx:2,dy:1},face:"pc"}]},{cam:{shot:"two",a:"pc",b:"q_jy_g1"},cut:1},{fade:0,d:.4},
+  {say:"q_jy_g1",nm:"教團的收款人",t:"這裡是商會的倉庫，閒雜人等不准進來！",anim:"angry",to:"pc"},
+  {battle:{foes:[[110,7,1.8],[89,7,1.8],[454,8,2]],msg:"💰 教團的收款人擋住了倉庫！"}},
+  {fade:1,d:.3},{fade:0,d:.4},
+  {narr:"倉庫裡堆滿了箱子。每一個箱子上都貼著不同村子的名字，和一筆寫著「捐獻」的金額。",ms:3600},{despawn:["q_jy_g1","q_jy_g2"]}],
+ q_jy3:[{cam:{shot:"two",a:"pc",b:"q_jy_num18"},cut:1},{fade:0,d:.4},
+  {say:"num18",t:"……資金網斷了。各地的「捐獻」會退回給村子。",to:"pc"},
+  {say:"num18",t:"教團不是用刀收買人心的，是用錢和承諾。修橋、治病、蓋學校——然後說「天空要塌了，跟著我們才有活路」。",to:"pc"},
+  {say:"num18",t:"我信了，因為那是一筆好生意。……現在我才知道，有些東西不該拿來做生意。",to:"pc",anim:"look"}],
+ q_sl1:[{cam:{shot:"two",a:"pc",b:"q_sl_num8"},cut:1},{fade:0,d:.4},
+  {say:"num8",t:"{P}。王族的書上，天裂只寫了一行：「天怒，王殉國」。",to:"pc"},
+  {say:"num8",t:"我想知道，那時候的普通人是怎麼看的。王室把他們的記錄全抹掉了，可是雪原的老檔案館或許還有剩。",to:"pc"},
+  {say:"num8",t:"陪我去找吧。……我不怕知道最壞的答案。",to:"pc",anim:"nod"}],
+ q_sl2:[{spawn:{who:"num8",k:"q_sl_num8",at:"archive",face:"pc"}},{cam:{shot:"close",who:"q_sl_num8"},cut:1},{fade:0,d:.5},
+  {narr:"檔案館只剩半面牆。牆裡夾著一疊被冰凍住的紙，字跡是一個麵包師傅的日記。",ms:3600},
+  {say:"num8",t:"「今天王又說，再等等，寶可夢那邊就會點頭。可是孩子們已經三天沒吃東西了。」",to:"pc",style:"inner"},
+  {say:"num8",t:"「我不怪王。他是個好人，只是太愛我們了。愛到等不下去。」",to:"pc",style:"inner"},
+  {say:"num8",t:"「如果天真的裂開，我希望之後的人記得：我們不恨誰。我們只是太餓了。」",to:"pc",style:"inner"},
+  {wait:1},
+  {fx:"pulse",n:2},
+  {say:"heart",nm:"冰下的聲音",t:"……餓……好冷……",style:"heart"},
+  {battle:{foes:[[478,8,2],[473,9,2.2]],shadow:1,msg:"❄ 守著檔案館的影子寶可夢！"}}],
+ q_sl3:[{cam:{shot:"two",a:"pc",b:"q_sl_num8"},cut:1},{fade:0,d:.4},
+  {say:"num8",t:"……他們不恨誰。",to:"pc",anim:"look"},
+  {say:"num8",t:"我一直以為，王族的罪是「驕傲」。原來不是。是太害怕失去，才做錯了選擇。",to:"pc"},
+  {say:"num8",t:"我要把這本日記帶回去，放在王族的書旁邊。兩個版本都要留下來。",to:"pc",anim:"nod"},
+  {say:"num8",t:"……謝謝你陪我，{P}。",to:"pc"}],
+ q_yl1:[{cam:{shot:"two",a:"pc",b:"q_yl_num4"},cut:1},{fade:0,d:.4},
+  {say:"num4",t:"{P}……我想回研究所一次。",to:"pc",anim:"look"},
+  {say:"num4",t:"那裡應該還有我小時候的記錄。我想知道，在我變成「07」之前，我是什麼樣的孩子。",to:"pc"},
+  {say:"num4",t:"一個人去會怕。……你可以陪我嗎？",to:"pc"}],
+ q_yl2:[{spawn:{who:"num4",k:"q_yl_num4",at:"labR",face:"pc"}},{cam:{shot:"close",who:"q_yl_num4"},cut:1},{fade:0,d:.5},
+  {narr:"資料室的櫃子大多被燒過。最底層有一個鐵盒，上面貼著一張兒童畫：兩個火柴人牽著手，旁邊寫著歪歪扭扭的字。",ms:4200},
+  {say:"num4",t:"「我和哥哥」……這是我畫的。",to:"pc",style:"inner"},
+  {say:"num4",t:"盒子裡有一張紀錄：「受試者會在夜間呼喚一個名字，原因不明」。……我叫的，是哥哥的名字。",to:"pc"},
+  {fx:"pulse",n:2},{battle:{foes:[[82,9,2],[462,10,2.4]],msg:"🔬 研究所殘存的警備系統啟動了！"}}],
+ q_yl3:[{cam:{shot:"two",a:"pc",b:"q_yl_num4"},cut:1},{fade:0,d:.4},
+  {say:"num4",t:"在被抓走以前，我是個很愛畫畫、很愛哭的小孩。",to:"pc"},
+  {say:"num4",t:"現在還是很愛哭。……可是我想，愛畫畫這一點，我要把它撿回來。",to:"pc",anim:"nod"},
+  {say:"num4",t:"下次畫一張新的。三個火柴人。不，好多好多個。",to:"pc",anim:"victory"}],
+ q_ys1:[{cam:{shot:"two",a:"pc",b:"q_ys_num7"},cut:1},{fade:0,d:.4},
+  {say:"num7",t:"{P}，我想請你幫我做一件事：改寫我的論文。",to:"pc"},
+  {say:"num7",t:"那些數據本來是用來「讓楔子打得更深」。可是反過來讀，它也記錄了「楔子在哪裡最脆弱」。",to:"pc"},
+  {say:"num7",t:"如果能把它改成淨化用的方法，祭司們就能更快救回影子。我需要實測數據——幫我和兩群影子打一場。",to:"pc",anim:"talk2"}],
+ q_ys2:[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"num7",nm:"銀紗（通訊）",t:"記錄開始。注意楔子的位置……在胸口偏左。",to:"pc",col:"#d8d8e8"}],
+ q_ys3:[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"num7",nm:"銀紗（通訊）",t:"第二組。這次在尾巴根部——楔子的位置因屬性不同而改變。很好的數據。",to:"pc",col:"#d8d8e8"}],
+ q_ys4:[{cam:{shot:"two",a:"pc",b:"q_ys_num7"},cut:1},{fade:0,d:.4},
+  {say:"num7",t:"……完成了。新的淨化儀式，時間可以縮短到原本的十分之一。",to:"pc",anim:"nod"},
+  {say:"num7",t:"我寫的第一篇論文，讓很多孩子受苦。這一篇，我想讓它救更多孩子。",to:"pc"},
+  {say:"num7",t:"作者欄……我想放兩個名字。我的，和夜鈴的。她才是真正的「研究者」。",to:"pc"}],
+ q_bw1:[{cam:{shot:"two",a:"pc",b:"q_bw_num11"},cut:1},{fade:0,d:.4},
+  {say:"num11",t:"{P}。我想帶你去一個地方。教團普通信徒住的村子。",to:"pc"},
+  {say:"num11",t:"你只見過教團的幹部。可是教團裡大部分的人，只是普通的農夫、商人、母親。",to:"pc"},
+  {say:"num11",t:"我想讓你看看，他們為什麼會相信。……也想讓他們看看你。",to:"pc",anim:"nod"}],
+ q_bw2:[{spawn:[{k:"q_bw_v1",m:"npcgirl",at:"vil4",face:"pc"},{k:"q_bw_v2",m:"npcboy",at:{rel:"vil4",dx:2.4,dy:.6},face:"pc"},{who:"num11",k:"q_bw_num11",at:{rel:"vil4",dx:-2.2,dy:1},face:"q_bw_v1"}]},{cam:{shot:"two",a:"pc",b:"q_bw_v1"},cut:1},{fade:0,d:.4},
+  {say:"q_bw_v1",nm:"村裡的母親",t:"白葦司祭……還有這位是……",to:"q_bw_num11"},
+  {say:"q_bw_v1",nm:"村裡的母親",t:"十五年前的小天裂，我失去了丈夫。那時候只有教團的人來幫我們，送糧食、蓋房子。",to:"pc"},
+  {say:"q_bw_v2",nm:"村裡的農夫",t:"天空每天都在裂。教主大人說他有辦法。我們沒有別的辦法，只能相信。",to:"pc",anim:"shrug"},
+  {say:"pc",t:"……我不會跟你們說，你們信錯了。"},
+  {say:"pc",t:"可是我想讓你們知道，還有另一種辦法。不用燒掉任何人的辦法。"},
+  {say:"q_bw_v1",nm:"村裡的母親",t:"……如果真的有那種辦法，我也想看看。",to:"pc",anim:"nod"},{despawn:["q_bw_v1","q_bw_v2"]}],
+ q_bw3:[{cam:{shot:"two",a:"pc",b:"q_bw_num11"},cut:1},{fade:0,d:.4},
+  {say:"num11",t:"……你沒有說他們錯。",to:"pc"},
+  {say:"num11",t:"教團之所以能吸引那麼多人，不是因為教主會說謊。是因為他在大家最害怕的時候，第一個伸出了手。",to:"pc"},
+  {say:"num11",t:"所以，要讓大家離開教團，不能只是打倒教主。要比他更早伸出手。",to:"pc",anim:"nod"},
+  {say:"num11",t:"我會留在這個村子。教團欠他們的，我替教團還。",to:"pc"}],
+ q_xy1:[{cam:{shot:"two",a:"pc",b:"q_xy_num10"},cut:1},{fade:0,d:.4},
+  {say:"num10",t:"見習生。不，{P}。",to:"pc"},
+  {say:"num10",t:"上一次在天穹打，我的火被教團的封印壓著。那不算數。",to:"pc",anim:"shrug"},
+  {say:"num10",t:"去試煉場。這一次，用我真正的火跟你打一場。沒有師父看著，沒有天空要塌。只有我們兩個。",to:"pc",anim:"punch"}],
+ q_xy2:[{spawn:{who:"num10",k:"q_xy_num10",at:"arenaB",face:"pc"}},{cam:{shot:"two",a:"pc",b:"q_xy_num10"},cut:1},{fade:0,d:.6},
+  {say:"num10",t:"……小時候，你記得嗎？你第一次來師父家，躲在門後面不敢出來。",to:"pc"},
+  {say:"num10",t:"我把我的小火馬借給你抱。你抱著牠哭了一整晚，牠的火把你的眼淚都烤乾了。",to:"pc"},
+  {say:"num10",t:"從那天起我就在想：這個小鬼，總有一天會比我強。……我討厭那種預感。",to:"pc",anim:"shrug"},
+  {say:"num10",t:"來吧！讓我確認那個預感，是不是對的！",to:"pc",anim:"punch"},
+  {battle:{foes:[[59,20,3],[392,21,3],[6,22,3.4],[38,22,3]],msg:"🔥 宿命的同門・玄焰（全力）"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"q_xy_num10"},cut:1},{fade:0,d:.6},
+  {say:"num10",t:"……哈哈。果然是對的。",to:"pc",anim:"victory"},
+  {say:"num10",t:"不過，下次是我贏。一直到我們都變成老頭子，都要繼續比下去。說好了。",to:"pc"}]});
+// ---------- 任務表 ----------
+const SQKL=[
+ {id:"tl",t:"天朗「晨鐘的守衛」",who:"num19",at:"tlA",un:sqDn("c6"),steps:[
+  {k:"talk",who:"num19",at:"tlA",scene:"q_tl1"},
+  {k:"go",at:"kidA",r:3,g:"去噴水池西邊找巡邏隊的孩子們",scene:"q_tl2"},
+  {k:"go",at:"patrol",r:3.5,g:"到鎮北路口和天朗會合",scene:"q_tl3"}],rw:sqRw(200000,.5,sqTitle("晨鐘巡邏隊教官"))},
+ {id:"fy",t:"翡月「木靈的名字」",who:"num6",at:{rel:"forestEdge",dx:-1,dy:-1},un:sqDn("c6"),steps:[
+  {k:"talk",who:"num6",at:{rel:"forestEdge",dx:-1,dy:-1},scene:"q_fy1"},
+  {k:"go",at:"grove",r:3,g:"去森林深處，替孩子們找回名字（1/2）",scene:"q_fy2"},
+  {k:"go",at:"grove2",r:3,g:"去森林深處，替孩子們找回名字（2/2）",scene:"q_fy3"},
+  {k:"talk",who:"num6",at:{rel:"forestEdge",dx:-1,dy:-1},g:"回到森林入口找翡月",scene:"q_fy4"}],rw:sqRw(200000,.5,sqTitle("森林的命名者"))},
+ {id:"ty",t:"桃夜「紅蓮之誓」",who:"num3",at:"ruin1d",un:sqDn("c9"),steps:[
+  {k:"talk",who:"num3",at:"ruin1d",scene:"q_ty1"},
+  {k:"go",at:"vsh2",r:3.5,g:"陪桃夜到火山口的石台",scene:"q_ty2"},
+  {k:"talk",who:"num3",at:"ruin1d",g:"回到熔心神殿",scene:"q_ty3"}],rw:sqRw(400000,.6,sqTitle("熔心見證者"))},
+ {id:"my",t:"墨鴉「不賣的東西」",who:"num9",at:"roadD",un:sqDn("c11"),steps:[
+  {k:"talk",who:"num9",at:"roadD",scene:"q_my1"},
+  {k:"go",at:"cache",r:3.5,g:"前往商路西邊的老藏寶點",scene:"q_my2"},
+  {k:"talk",who:"num9",at:"roadD",g:"回商路找墨鴉",scene:"q_my3"}],rw:sqRw(450000,.6,()=>{G.balls.m=(G.balls.m||0)+1;try{gnItem("大師球 ×1")}catch(e){}})},
+ {id:"hl",t:"紅蓮「一句話」",who:"num14",at:"ruin1c",un:sqDn("c12"),steps:[
+  {k:"talk",who:"num14",at:"ruin1c",scene:"q_hl1"},
+  {k:"go",at:"reef",r:3.5,g:"陪紅蓮去海邊的岩礁",scene:"q_hl2"},
+  {k:"go",at:"ruin1",r:4,g:"回熔心神殿，看紅蓮把話說出口",scene:"q_hl3"}],rw:sqRw(450000,.6)},
+ {id:"cx",t:"澄汐「潮騷的歌」",who:"num17",at:"coastD",un:sqDn("c12"),steps:[
+  {k:"talk",who:"num17",at:"coastD",scene:"q_cx1"},
+  {k:"go",at:"reef",r:3.5,g:"陪澄汐到海邊岩礁",scene:"q_cx2"},
+  {k:"talk",who:"num17",at:"coastD",g:"回海岸找澄汐",scene:"q_cx3"}],rw:sqRw(500000,.7,sqTitle("潮騷的聽眾"))},
+ {id:"sl",t:"霜璃「王家之罪」",who:"num8",at:"riftD",un:sqDn("c17"),steps:[
+  {k:"talk",who:"num8",at:"riftD",scene:"q_sl1"},
+  {k:"go",at:"archive",r:3.5,g:"前往雪原的老檔案館",scene:"q_sl2"},
+  {k:"talk",who:"num8",at:"riftD",g:"回小天裂遺址找霜璃",scene:"q_sl3"}],rw:sqRw(900000,1)},
+ {id:"zy",t:"朱音「最後一支舞」",who:"num20",at:"festD",un:sqDn("c18"),steps:[
+  {k:"talk",who:"num20",at:"festD",scene:"q_zy1"},
+  {k:"go",at:"vil2",r:4,g:"去附近的村子收集舞譜（1/2）",scene:"q_zy2"},
+  {k:"go",at:"vil3",r:4,g:"去附近的村子收集舞譜（2/2）",scene:"q_zy3"},
+  {k:"talk",who:"num20",at:"festD",g:"回祭典的村子找朱音",scene:"q_zy4"}],rw:sqRw(900000,1,sqTitle("星祭之舞"))},
+ {id:"yl",t:"夜鈴「實驗體 07」",who:"num4",at:"snowB",un:sqDn("c18"),steps:[
+  {k:"talk",who:"num4",at:"snowB",scene:"q_yl1"},
+  {k:"go",at:"labR",r:3.5,g:"陪夜鈴回到研究所的資料室",scene:"q_yl2"},
+  {k:"talk",who:"num4",at:"snowB",g:"回雪原找夜鈴",scene:"q_yl3"}],rw:sqRw(1000000,1)},
+ {id:"ys",t:"銀紗「改寫的論文」",who:"num7",at:"labB",un:sqDn("c18"),steps:[
+  {k:"talk",who:"num7",at:"labB",scene:"q_ys1"},
+  {k:"fight",at:"ssh1",r:3.5,g:"收集淨化數據（1/2）",pre:"q_ys2",foes:[[459,10,2],[361,10,2]],shadow:1,msg:"🔬 記錄中：影子寶可夢！"},
+  {k:"fight",at:"ssh2",r:3.5,g:"收集淨化數據（2/2）",pre:"q_ys3",foes:[[215,11,2.2],[124,11,2.2]],shadow:1,msg:"🔬 記錄中：影子寶可夢！"},
+  {k:"talk",who:"num7",at:"labB",g:"回研究所找銀紗",scene:"q_ys4"}],rw:sqRw(1000000,1,()=>{G.ow.wt=(G.ow.wt||0)+1;try{gnItem("祈願卷 ×1")}catch(e){}})},
+ {id:"jy",t:"金曜「賬簿」",who:"num18",at:"roadD",un:sqDn("c20"),steps:[
+  {k:"talk",who:"num18",at:"roadD",scene:"q_jy1"},
+  {k:"go",at:"cult",r:4,g:"前往商會的祕密倉庫",scene:"q_jy2"},
+  {k:"talk",who:"num18",at:"roadD",g:"回商路找金曜",scene:"q_jy3"}],rw:sqRw(3000000,1)},
+ {id:"bw",t:"白葦「黎明之前」",who:"num11",at:"isl4g",un:sqDn("c20"),steps:[
+  {k:"talk",who:"num11",at:"isl4g",scene:"q_bw1"},
+  {k:"go",at:"vil4",r:4,g:"和白葦一起去教團信徒的村子",scene:"q_bw2"},
+  {k:"talk",who:"num11",at:{rel:"vil4",dx:-2.2,dy:1},g:"和白葦談談",scene:"q_bw3"}],rw:sqRw(2500000,1.5,sqTitle("先伸出手的人"))},
+ {id:"xy",t:"玄焰「第二次對決」",who:"num10",at:"plazaE",un:sqDn("c25"),steps:[
+  {k:"talk",who:"num10",at:"plazaE",scene:"q_xy1"},
+  {k:"go",at:"arena",r:4,g:"前往試煉場（3D 競技場）",scene:"q_xy2"}],rw:sqRw(8000000,3,()=>{sqTitle("宿命的同門")();G.ow.wt=(G.ow.wt||0)+3})}];
+// 場景裡演員鍵：委託人用 sqKey(Q,who)＝"q_<id>_<who>"；say 的 who 用模型 id 時，對應演員改用 k 欄位
+// （sxSay 以 who 找演員；這裡讓 who 同時對到 q_ 演員：說話時若沒有該 who 的演員，就找 q_*_who）
+{const _s=sxSay;sxSay=function(st){if(st&&st.say&&!SXR.act[st.say]){const k=Object.keys(SXR.act).find(k=>k.startsWith("q_")&&k.endsWith("_"+st.say));if(k)st=Object.assign({},st,{say:k,nm:st.nm||SXN[st.say]||st.say,col:st.col||SXCOL[st.say]})}if(st&&st.to&&!SXR.act[st.to]&&st.to!="pc"){const k=Object.keys(SXR.act).find(k=>k.startsWith("q_")&&k.endsWith("_"+st.to));if(k)st=Object.assign({},st,{to:k})}return _s.call(this,st)}}
+// 鏡頭目標也允許用模型 id 指到 q_ 演員
+{const _p=sxPos;sxPos=function(who){if(who&&who!="pc"&&!SXR.act[who]&&typeof who=="string"){const k=Object.keys(SXR.act).find(k=>k.startsWith("q_")&&k.endsWith("_"+who));if(k)who=k}return _p.call(this,who)}}
+
+// ===== v204 歷史碎片：機關、觀景點是艾瑟倫的星脈節點與記錄裝置，第一次解開就讀到一段古代記錄 =====
+// 存檔 G.ow.lore={n:已取得數,seen:{gm:數,vp:數}}（新欄位）。碎片依序取得；內容依主線進度分級，未到的顯示「記憶太模糊」。
+const LORE=[
+ [0,"星脈","大地底下流著看不見的河，古人稱之為星脈。草木、風、寶可夢的心跳，都從這條河裡汲水。"],
+ [0,"巡禮者","最早的巡禮者不帶武器，只帶一支筆與一盞燈。他們的工作是把每一個節點的聲音記下來。"],
+ [0,"星燈","星燈的燈芯是曬乾的燈草，浸過節點旁的泉水。點燈不是為了照明，而是讓星脈知道「這裡有人」。"],
+ [0,"兩張王座","艾瑟倫的議事廳有兩張王座，一張給人，一張給寶可夢。兩張王座的扶手刻著同一句話：「先聽，再開口。」"],
+ [0,"共鳴","古籍記載：能聽見星核的人，百人之中不到一個。王族的血裡帶著這份力量，但並非每一代都會醒。"],
+ [1,"守人一族","森林守人與艾瑟倫訂約：人替寶可夢記住名字，寶可夢替人記住森林。違約的那一年，森林會變得很安靜。"],
+ [1,"縛心之楔","楔子是黑曜石磨成的，裡面封著一點點影界之火。古王國的法典把製楔列為最重的罪，與弒王同等。"],
+ [1,"翠苔古殿","古殿的壁畫裡，有一位女子手持銀針，針尾牽著一條光做的線。畫的旁邊寫著：「縫補者」。"],
+ [2,"熔心之火","火山下的火據說從未熄滅。巫女每年把一朵紅蓮投進火裡，那不是祭品，是回信。"],
+ [2,"沉潮聖堂","聖堂在漲潮時沉入海中，退潮時浮起。祭司們相信，海浪每一次退去，都會帶走一點悲傷。"],
+ [2,"祭典舞","各村的祭典舞看起來不同，但都有「舉手接星」與「背對背轉圈」兩個動作。學者至今爭論它們的來源。"],
+ [2,"影爐","古代並沒有「影爐」這個詞。最早的記錄，出現在十五年前一份被燒掉一半的商會帳簿裡。"],
+ [3,"小天裂","十五年前，北方的天空裂開過一道小口。那一夜，三個村子被雪埋住。倖存者說，雪是黑色的。"],
+ [3,"冰封王都","雪原北端的冰層下有一座城。探險者說，城裡的時鐘全都停在同一個時刻。"],
+ [3,"王族的書","王族史書關於天裂只有一行字：「天怒，王殉國。」同一頁的邊緣，有被刀刮掉的痕跡。"],
+ [3,"麵包師傅","雪原檔案館的殘頁上，有人用炭筆寫著：「我們不恨誰。我們只是太餓了。」"],
+ [3,"十一","古王國的曆法一年有十一個月。每個月以一位守護之靈命名，最後一個月沒有名字。"],
+ [4,"天之印","七座浮島上的天之印，是同一位縫補者在七個夜晚完成的。第八個夜晚的記錄是空白的。"],
+ [4,"影界","影界不是地獄。古書形容它是「被忘記的東西去的地方」，就像抽屜最深處。"],
+ [4,"名字","有一位祭司寫道：影子寶可夢最先失去的不是力氣，而是名字。所以淨化的第一步，永遠是呼喚。"],
+ [4,"巨像","大地各處沉睡著十一具巨像。牧羊人說，巨像翻身的時候，羊群會同時朝同一個方向抬頭。"],
+ [4,"黎明","黎明教團的經典第一頁寫著：「我們不信神，我們信明天。」這句話，原本是巡禮者的格言。"],
+ [5,"縫補者的信","「給撿到這枚印章的人：針只是一根針。要怎麼縫，由你決定。——S」"],
+ [5,"點頭","古籍最後一頁：「那一年，寶可夢的王座沒有點頭，不是因為拒絕，而是因為還在想。王沒有等。」"],
+ [5,"晨鐘","晨鐘鎮的鐘聲，據說是仿照星脈的脈動調音的。鎮民說，鐘響時，連最兇的寶可夢都會停下來聽。"]];
+function loG(){G.ow.lore=G.ow.lore||{n:0,seen:null};return G.ow.lore}
+function loStage(){try{const c=sxG().c;return c>=19?5:c>=13?4:c>=7?3:c>=4?2:c>=1?1:0}catch(e){return 0}}
+function loCount(){const gm=G.ow.gm?Object.keys(G.ow.gm).filter(k=>G.ow.gm[k]).length:0,vp=G.ow.vp?Object.keys(G.ow.vp).filter(k=>G.ow.vp[k]).length:0;return{gm,vp}}
+setInterval(()=>{try{if(typeof G=="undefined"||!G.ow)return;const L=loG(),c=loCount();if(!L.seen){L.seen=c;L.n=Math.min(LORE.length,c.gm+c.vp);return}
+ const add=Math.max(0,c.gm-L.seen.gm)+Math.max(0,c.vp-L.seen.vp);L.seen=c;if(!add)return;
+ for(let i=0;i<add&&L.n<LORE.length;i++){L.n++;const f=LORE[L.n-1];try{gnItem("📜 歷史碎片 "+L.n+"／"+LORE.length+"：「"+f[1]+"」")}catch(e){}}try{save()}catch(e){}}catch(e){}},2000);
+function loUi(){sxCss();let r=document.getElementById("loUi");if(r){r.remove();return}r=document.createElement("div");r.id="loUi";r.style.cssText="position:fixed;inset:8vh 7vw;z-index:430;background:rgba(18,14,8,.96);border:1px solid #e8c87a;border-radius:14px;padding:18px;color:#f3e6c4;overflow:auto;font-family:'Noto Serif TC',serif";
+ const L=loG(),st=loStage();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#e8c87a;letter-spacing:3px">📜 歷史碎片　${L.n}／${LORE.length}</b><span class="sxB" id="loX">關閉</span></div><div style="font-size:12px;color:#b9a888;margin:6px 0 10px">解開地圖上的機關或第一次登上觀景點，就能讀到一段古代記錄。</div>`;
+ LORE.forEach((f,i)=>{const got=i<L.n;h+=`<div style="padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,${got?.06:.02})"><b style="color:${got?"#e8c87a":"#6d6455"}">${got?"〔"+f[1]+"〕":"〔？？？〕"}</b><div style="font-size:13px;line-height:1.7;margin-top:3px;color:${got?"#f3e6c4":"#6d6455"}">${got?(f[0]<=st?f[2]:"……記憶太模糊。主線推進後，或許能讀懂。"):"尚未取得"}</div></div>`});
+ r.innerHTML=h;document.body.appendChild(r);document.getElementById("loX").onclick=()=>r.remove()}
+{const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvL")){const b=document.createElement("span");b.className="sxB";b.id="sxRvL";b.textContent="📜 歷史碎片";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";loUi()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

@@ -463,3 +463,12 @@
   - **只播 `voice/index.json`／`bgm/index.json` 清單內的檔案**（沒有清單就完全不發請求，避免 GitHub Pages 一堆 404）。放檔案後跑 `python3 src/tools/voice/index.py`。
   - 音量 `G.ow.snd={vo,bgm,se}`（新欄位），對話框右上「🔊」設定面板。
   - 台詞清單：`python3 tests/voicelist.py` → `docs/voice/lines.tsv`（712 句：檔名、場景、說話者、中文、風格、日文〔待填〕）。**內含完整劇情，不要給使用者看**（他不想被暴雷）。
+
+## v204 同伴委託＋歷史碎片
+- `layer_sidequest.js`（引擎）＋`layer_sidequest_data.js`（13 條同伴委託劇本，場景 id 以 `q_` 開頭，存在 SXS）。
+  - 表 `SQKL`（不要用 SQ/SQL，SQ 與 base 撞名）；狀態 `G.ow.sx.q[id]={s,d}`，追蹤中 `G.ow.sx.aq`。
+  - 解鎖條件 `un()`，多半是 `sxG().dn.cN`。步驟 k：talk / go / fight（pre 場景＋foes）/ scene。
+  - 委託人演員鍵 `q_<id>_<模型>`；sxSay / sxPos 會把模型 id 自動對到 q_ 演員。
+  - 藍色 ◆ 標記、#sqTalk 按鈕、#sqQ 追蹤列；劇情回顧裡有「◆ 同伴委託」日誌。
+  - 測試：`SQ=1 AUTO=1 PRE=... python3 tests/story.py OUT ...`（13 條全通過）。
+- `layer_lore.js`：歷史碎片 25 則，`G.ow.lore={n,seen}`。每解開一個機關（G.ow.gm）或觀景點（G.ow.vp）取得下一則；舊存檔第一次載入時依已解數量補發。內容依主線章節分級顯示，劇情回顧裡有「📜 歷史碎片」。

@@ -52,6 +52,14 @@ with sync_playwright() as p:
         if not st['on']:
             idle += 1
             if os.environ.get('AUTO'):
+                if os.environ.get('SQ'):
+                    g = pg.evaluate("""()=>{try{const b=document.getElementById('sqTalk');if(b&&b.style.display=='block'){b.click();return 'sqtalk'}
+                      const c=sqCur();let p=null,w='';if(c&&c.step){const st=c.step;w=c.Q.id+':'+st.k;if(st.k=='talk'){const A=SXR.act[sqKey(c.Q,st.who)];p=A?{x:A.x,y:A.y}:sxAt(st.at)}else p=sxAt(st.at)}
+                      else{const Q=sqList().find(sqAvail);if(!Q)return 'none';w=Q.id+':giver';const A=SXR.act[sqKey(Q,Q.who)];p=A?{x:A.x,y:A.y}:sxAt(Q.at)}
+                      OW.px=p.x+.8;OW.py=p.y+.8;try{N12.lp=null}catch(e){}return 'go '+w}catch(e){return 'err '+e}}""")
+                    if idle % 5 == 1: print('auto', g, flush=True)
+                    if g == 'none': break
+                    continue
                 g = pg.evaluate("""()=>{try{const st=sxStepNow();if(!st)return 'none';if(st.k=='ruin'){const r=RU[st.ruin];const g=ruG();g.c=g.c||{};g.c[r.id]=1;return 'ruin'}
                   const g=sxGoal();if(!g||!g.at)return 'nogoal '+st.k;const p=sxAt(g.at);OW.px=p.x+.6;OW.py=p.y+.6;try{N12.lp=null}catch(e){}
                   const b=document.getElementById('sxTalk');if(b&&b.style.display=='block'){b.click();return 'talk'}return 'go '+st.k+' '+Math.round(p.x)+','+Math.round(p.y)}catch(e){return 'err '+e}}""")
