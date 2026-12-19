@@ -14,8 +14,8 @@ function sqAdv(Q){const s=sqG(),st=s.q[Q.id];st.s++;SQK.talkOk=null;if(st.s>=Q.s
 // 委託人：未接的可接任務，委託人站在委託地點（玩家 45 格內才生成），頭上藍色「？」
 function sqGivers(){const near=(p,r)=>Math.hypot(p.x-OW.px,p.y-OW.py)<r;
  for(const Q of sqList()){const k=sqKey(Q,Q.who),av=sqAvail(Q)||(sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk");let p=null;try{const step=sqCur()&&sqCur().Q==Q?sqCur().step:Q.steps[0];p=sxAt(step.at||Q.at)}catch(e){}
-  const wantWho=sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk"?sqCur().step.who:Q.who,wk=sqKey(Q,wantWho);
-  if(av&&p&&near(p,45)){if(!SXR.act[wk])sxSpawn({who:wantWho,k:wk,at:p,face:"pc"});else{SXR.act[wk].face="pc"}}
+  const cs=sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk"?sqCur().step:null,wantWho=cs?cs.who:Q.who,wk=sqKey(Q,wantWho),wm=(cs&&cs.m)||(wantWho==Q.who?Q.m:null);
+  if(av&&p&&near(p,45)){if(!SXR.act[wk])sxSpawn(wm?{who:wantWho,m:wm,k:wk,at:p,face:"pc"}:{who:wantWho,k:wk,at:p,face:"pc"});else{SXR.act[wk].face="pc"}}
   else{for(const kk in SXR.act)if(kk.startsWith("q_"+Q.id+"_")&&!SXR.busy){const A=SXR.act[kk];if(!av||Math.hypot(A.x-OW.px,A.y-OW.py)>60)sxDespawn(kk)}}}}
 function sqTag(){if(!window.W3||!W3.sc)return;const t=performance.now()/300;for(const k in SXR.act){if(!k.startsWith("q_"))continue;const A=SXR.act[k];if(!A.I)continue;if(!A.qt){A.qt=npcTag("◆","#8fd3ff");A.qt.scale.set(.75,.75,1);W3.sc.add(A.qt);const _d=sxDespawn}A.qt.visible=!SXR.on;A.qt.position.set(A.x,A.I.g.position.y+2.15+Math.sin(t)*.06,A.y)}}
 {const _d=sxDespawn;sxDespawn=function(key){const A=SXR.act[key];if(A&&A.qt)W3.sc.remove(A.qt);return _d.apply(this,arguments)}}
@@ -27,14 +27,14 @@ async function sqTick0(){sqGivers();
  const c=sqCur();if(!c)return;const{Q,step}=c;if(!step)return;
  if(step.k=="scene"){if(await sxScene(step.id))sqAdv(Q);else SQK.cool=performance.now()+8000;return}
  if(step.k=="ruin"){try{const r=RU[step.ruin];if(r&&ruG().c&&ruG().c[r.id]){if(!step.done||await sxScene(step.done))sqAdv(Q)}}catch(e){}return}
- if(step.k=="talk"){const A=SXR.act[sqKey(Q,step.who)];if(A&&Math.hypot(A.x-OW.px,A.y-OW.py)<2.4&&!SQK.talkOk)SQK.talkOk={Q,step};return}
+ if(step.k=="talk"){const A=SXR.act[sqKey(Q,step.who)];if(A&&Math.hypot(A.x-OW.px,A.y-OW.py)<2.4&&!SQK.talkOk){let ok=true;try{ok=!step.need||step.need()}catch(e){}if(ok)SQK.talkOk={Q,step};else if(performance.now()>(SQK.ncool||0)){SQK.ncool=performance.now()+9000;try{owMsg("◆ "+(SXN[step.who]||"")+"："+(step.ng||"準備好了再來找我吧。"))}catch(e){}}}return}
  const p=sxAt(step.at),d=Math.hypot(p.x-OW.px,p.y-OW.py);if(d>(step.r||3))return;
  if(step.k=="go"){if(!step.scene||await sxScene(step.scene))sqAdv(Q);else SQK.cool=performance.now()+8000}
  else if(step.k=="fight"){if(step.pre&&!sxG().seen[step.pre])await sxScene(step.pre);const r=await sxBattle(step);if(r=="win"){if(step.post)await sxScene(step.post);sqAdv(Q)}else{try{owMsg("這一戰沒能撐住……整理好隊伍再來。")}catch(e){}SQK.cool=performance.now()+8000}}}
 setInterval(()=>{try{if(typeof OW!="undefined"&&OW.T&&window.W3&&W3.sc&&typeof SQKL!="undefined")sqTick()}catch(e){console.error("sq",e)}},400);
 // 對話鈕（主線的💬優先；支線用藍色鈕）
 function sqTalkBtn(){sxCss();let b=document.getElementById("sqTalk");if(!b){b=document.createElement("div");b.id="sqTalk";b.style.cssText="position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:31;padding:9px 22px;border-radius:22px;border:1.5px solid #8fd3ff;background:rgba(10,20,36,.9);color:#e6f5ff;font:700 15px 'Noto Serif TC',serif;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)";document.body.appendChild(b);
-  b.onclick=async()=>{const o=SQK.talkOk;if(!o||SQK.tk||SXR.busy||SXR.tk)return;SQK.tk=1;b.style.display="none";try{const s=sqG();if(o.start){s.q[o.Q.id]={s:0};s.aq=o.Q.id;try{gnQuest("◆ 接受委託　"+o.Q.t)}catch(e){}}
+  b.onclick=async()=>{const o=SQK.talkOk;if(!o||S!="world"||SXR.on||SQK.tk||SXR.busy||SXR.tk)return;SQK.tk=1;b.style.display="none";try{const s=sqG();if(o.start){s.q[o.Q.id]={s:0};s.aq=o.Q.id;try{gnQuest("◆ 接受委託　"+o.Q.t)}catch(e){}}
    if(await sxScene(o.step.scene))sqAdv(o.Q);else if(o.start){delete s.q[o.Q.id];if(s.aq==o.Q.id)s.aq=null}}finally{SQK.tk=0;SQK.talkOk=null}}}
  const mainBusy=document.getElementById("sxTalk")&&document.getElementById("sxTalk").style.display=="block";const o=SQK.talkOk;
  b.style.display=o&&!mainBusy&&!SXR.on&&S=="world"&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv,#sqJ")?"block":"none";if(o)b.textContent="◆ "+(SXN[o.step.who]||"對話")+(o.start?"（委託）":"")}
@@ -51,7 +51,7 @@ function sqMark(){if(!window.W3||!W3.sc)return;const c=sqCur();let M=SQK.mk;if(!
 {const _n=np3Step;np3Step=function(dt){const r=_n.apply(this,arguments);try{if(S=="world")sqMark()}catch(e){}return r}}
 // 委託手冊
 function sqJournal(){sxCss();let r=document.getElementById("sqJ");if(r){r.remove();return}r=document.createElement("div");r.id="sqJ";r.style.cssText="position:fixed;inset:8vh 7vw;z-index:430;background:rgba(8,12,24,.96);border:1px solid #8fd3ff;border-radius:14px;padding:18px;color:#e6f5ff;overflow:auto;font-family:'Noto Serif TC',serif";
- const s=sqG();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#8fd3ff;letter-spacing:3px">◆ 同伴委託</b><span class="sxB" id="sqJX">關閉</span></div>`;
+ const s=sqG();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#8fd3ff;letter-spacing:3px">◆ 委託（同伴・地區）</b><span class="sxB" id="sqJX">關閉</span></div>`;
  const row=(Q,state,extra)=>`<div class="it" data-id="${Q.id}" style="padding:9px 12px;margin:6px 0;border-radius:10px;background:${s.aq==Q.id?"rgba(143,211,255,.18)":"rgba(255,255,255,.05)"};cursor:pointer"><b>${Q.t}</b>　<span style="font-size:11px;color:#b9c3dd">${state}</span>${extra||""}</div>`;
  const L=sqList(),prog=L.filter(Q=>s.q[Q.id]&&!s.q[Q.id].d),av=L.filter(sqAvail),dn=L.filter(Q=>s.q[Q.id]&&s.q[Q.id].d),lock=L.filter(Q=>!s.q[Q.id]&&!sqAvail(Q));
  if(prog.length)h+=`<div style="margin-top:12px;color:#ffd75e">進行中（點一下切換追蹤）</div>`+prog.map(Q=>row(Q,s.aq==Q.id?"追蹤中":"",`<div style="font-size:12px;margin-top:3px;color:#cfe3f5">${sxTx(Q.steps[s.q[Q.id].s].g||("與"+(SXN[Q.steps[s.q[Q.id].s].who]||"")+"談話"))}</div>`)).join("");
@@ -61,4 +61,4 @@ function sqJournal(){sxCss();let r=document.getElementById("sqJ");if(r){r.remove
  r.innerHTML=h;document.body.appendChild(r);document.getElementById("sqJX").onclick=()=>r.remove();
  r.querySelectorAll(".it").forEach(e=>e.onclick=()=>{const id=e.dataset.id;if(s.q[id]&&!s.q[id].d){s.aq=id;sxSave();r.remove();sqJournal()}})}
 // ☰ 選單：「主線：星脈紀」旁加入委託手冊（掛在劇情回顧的標題列）
-{const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvQ")){const b=document.createElement("span");b.className="sxB";b.id="sxRvQ";b.textContent="◆ 同伴委託";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";sqJournal()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
+{const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvQ")){const b=document.createElement("span");b.className="sxB";b.id="sxRvQ";b.textContent="◆ 委託";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";sqJournal()};x.parentNode.insertBefore(b,x)}}catch(e){}}}

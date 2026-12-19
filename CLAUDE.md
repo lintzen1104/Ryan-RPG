@@ -469,6 +469,12 @@
   - 表 `SQKL`（不要用 SQ/SQL，SQ 與 base 撞名）；狀態 `G.ow.sx.q[id]={s,d}`，追蹤中 `G.ow.sx.aq`。
   - 解鎖條件 `un()`，多半是 `sxG().dn.cN`。步驟 k：talk / go / fight（pre 場景＋foes）/ scene。
   - 委託人演員鍵 `q_<id>_<模型>`；sxSay / sxPos 會把模型 id 自動對到 q_ 演員。
-  - 藍色 ◆ 標記、#sqTalk 按鈕、#sqQ 追蹤列；劇情回顧裡有「◆ 同伴委託」日誌。
+  - 藍色 ◆ 標記、#sqTalk 按鈕、#sqQ 追蹤列；劇情回顧裡有「◆ 委託」日誌。
   - 測試：`SQ=1 AUTO=1 PRE=... python3 tests/story.py OUT ...`（13 條全通過）。
 - `layer_lore.js`：歷史碎片 25 則，`G.ow.lore={n,seen}`。每解開一個機關（G.ow.gm）或觀景點（G.ow.vp）取得下一則；舊存檔第一次載入時依已解數量補發。內容依主線章節分級顯示，劇情回顧裡有「📜 歷史碎片」。
+
+## v205 地區委託
+- `layer_region.js`（接在 layer_lore 後）：12 個村落（`VIL[i].n`）各一條地區委託，id `r1`–`r12`，推入 `SQKL`，場景 `r<N><a/b/c>`。委託人是 npcboy／npcgirl，用唯一 id `rg_*`（名字在 SXN），任務／步驟的 `m` 欄位指定模型。
+  - 地點 `SXA.v<i>`（村內）／`v<i>b`／`v<i>o`（往外 16 格郊外）／`v<i>o2`／`v3vp`（楓林村最近觀景點）；`F` 會找 3 格內沒有建築格的空地（避免鏡頭卡進房子），結果快取。
+  - 引擎新增：talk 步驟 `need()`／`ng`（條件未達時只顯示提示，例如要有水屬性寶可夢）；sqGivers 支援 `m`；sxAt 包裝讓地點／朝向可以寫委託人 id。#sqTalk 只在大世界、非演出時可按。
+  - 日誌標題改「◆ 委託（同伴・地區）」。測試：12 條全通過。

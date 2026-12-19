@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=204;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=205;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -12425,8 +12425,8 @@ function sqAdv(Q){const s=sqG(),st=s.q[Q.id];st.s++;SQK.talkOk=null;if(st.s>=Q.s
 // 委託人：未接的可接任務，委託人站在委託地點（玩家 45 格內才生成），頭上藍色「？」
 function sqGivers(){const near=(p,r)=>Math.hypot(p.x-OW.px,p.y-OW.py)<r;
  for(const Q of sqList()){const k=sqKey(Q,Q.who),av=sqAvail(Q)||(sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk");let p=null;try{const step=sqCur()&&sqCur().Q==Q?sqCur().step:Q.steps[0];p=sxAt(step.at||Q.at)}catch(e){}
-  const wantWho=sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk"?sqCur().step.who:Q.who,wk=sqKey(Q,wantWho);
-  if(av&&p&&near(p,45)){if(!SXR.act[wk])sxSpawn({who:wantWho,k:wk,at:p,face:"pc"});else{SXR.act[wk].face="pc"}}
+  const cs=sqCur()&&sqCur().Q==Q&&sqCur().step.k=="talk"?sqCur().step:null,wantWho=cs?cs.who:Q.who,wk=sqKey(Q,wantWho),wm=(cs&&cs.m)||(wantWho==Q.who?Q.m:null);
+  if(av&&p&&near(p,45)){if(!SXR.act[wk])sxSpawn(wm?{who:wantWho,m:wm,k:wk,at:p,face:"pc"}:{who:wantWho,k:wk,at:p,face:"pc"});else{SXR.act[wk].face="pc"}}
   else{for(const kk in SXR.act)if(kk.startsWith("q_"+Q.id+"_")&&!SXR.busy){const A=SXR.act[kk];if(!av||Math.hypot(A.x-OW.px,A.y-OW.py)>60)sxDespawn(kk)}}}}
 function sqTag(){if(!window.W3||!W3.sc)return;const t=performance.now()/300;for(const k in SXR.act){if(!k.startsWith("q_"))continue;const A=SXR.act[k];if(!A.I)continue;if(!A.qt){A.qt=npcTag("◆","#8fd3ff");A.qt.scale.set(.75,.75,1);W3.sc.add(A.qt);const _d=sxDespawn}A.qt.visible=!SXR.on;A.qt.position.set(A.x,A.I.g.position.y+2.15+Math.sin(t)*.06,A.y)}}
 {const _d=sxDespawn;sxDespawn=function(key){const A=SXR.act[key];if(A&&A.qt)W3.sc.remove(A.qt);return _d.apply(this,arguments)}}
@@ -12438,14 +12438,14 @@ async function sqTick0(){sqGivers();
  const c=sqCur();if(!c)return;const{Q,step}=c;if(!step)return;
  if(step.k=="scene"){if(await sxScene(step.id))sqAdv(Q);else SQK.cool=performance.now()+8000;return}
  if(step.k=="ruin"){try{const r=RU[step.ruin];if(r&&ruG().c&&ruG().c[r.id]){if(!step.done||await sxScene(step.done))sqAdv(Q)}}catch(e){}return}
- if(step.k=="talk"){const A=SXR.act[sqKey(Q,step.who)];if(A&&Math.hypot(A.x-OW.px,A.y-OW.py)<2.4&&!SQK.talkOk)SQK.talkOk={Q,step};return}
+ if(step.k=="talk"){const A=SXR.act[sqKey(Q,step.who)];if(A&&Math.hypot(A.x-OW.px,A.y-OW.py)<2.4&&!SQK.talkOk){let ok=true;try{ok=!step.need||step.need()}catch(e){}if(ok)SQK.talkOk={Q,step};else if(performance.now()>(SQK.ncool||0)){SQK.ncool=performance.now()+9000;try{owMsg("◆ "+(SXN[step.who]||"")+"："+(step.ng||"準備好了再來找我吧。"))}catch(e){}}}return}
  const p=sxAt(step.at),d=Math.hypot(p.x-OW.px,p.y-OW.py);if(d>(step.r||3))return;
  if(step.k=="go"){if(!step.scene||await sxScene(step.scene))sqAdv(Q);else SQK.cool=performance.now()+8000}
  else if(step.k=="fight"){if(step.pre&&!sxG().seen[step.pre])await sxScene(step.pre);const r=await sxBattle(step);if(r=="win"){if(step.post)await sxScene(step.post);sqAdv(Q)}else{try{owMsg("這一戰沒能撐住……整理好隊伍再來。")}catch(e){}SQK.cool=performance.now()+8000}}}
 setInterval(()=>{try{if(typeof OW!="undefined"&&OW.T&&window.W3&&W3.sc&&typeof SQKL!="undefined")sqTick()}catch(e){console.error("sq",e)}},400);
 // 對話鈕（主線的💬優先；支線用藍色鈕）
 function sqTalkBtn(){sxCss();let b=document.getElementById("sqTalk");if(!b){b=document.createElement("div");b.id="sqTalk";b.style.cssText="position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:31;padding:9px 22px;border-radius:22px;border:1.5px solid #8fd3ff;background:rgba(10,20,36,.9);color:#e6f5ff;font:700 15px 'Noto Serif TC',serif;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)";document.body.appendChild(b);
-  b.onclick=async()=>{const o=SQK.talkOk;if(!o||SQK.tk||SXR.busy||SXR.tk)return;SQK.tk=1;b.style.display="none";try{const s=sqG();if(o.start){s.q[o.Q.id]={s:0};s.aq=o.Q.id;try{gnQuest("◆ 接受委託　"+o.Q.t)}catch(e){}}
+  b.onclick=async()=>{const o=SQK.talkOk;if(!o||S!="world"||SXR.on||SQK.tk||SXR.busy||SXR.tk)return;SQK.tk=1;b.style.display="none";try{const s=sqG();if(o.start){s.q[o.Q.id]={s:0};s.aq=o.Q.id;try{gnQuest("◆ 接受委託　"+o.Q.t)}catch(e){}}
    if(await sxScene(o.step.scene))sqAdv(o.Q);else if(o.start){delete s.q[o.Q.id];if(s.aq==o.Q.id)s.aq=null}}finally{SQK.tk=0;SQK.talkOk=null}}}
  const mainBusy=document.getElementById("sxTalk")&&document.getElementById("sxTalk").style.display=="block";const o=SQK.talkOk;
  b.style.display=o&&!mainBusy&&!SXR.on&&S=="world"&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv,#sqJ")?"block":"none";if(o)b.textContent="◆ "+(SXN[o.step.who]||"對話")+(o.start?"（委託）":"")}
@@ -12462,7 +12462,7 @@ function sqMark(){if(!window.W3||!W3.sc)return;const c=sqCur();let M=SQK.mk;if(!
 {const _n=np3Step;np3Step=function(dt){const r=_n.apply(this,arguments);try{if(S=="world")sqMark()}catch(e){}return r}}
 // 委託手冊
 function sqJournal(){sxCss();let r=document.getElementById("sqJ");if(r){r.remove();return}r=document.createElement("div");r.id="sqJ";r.style.cssText="position:fixed;inset:8vh 7vw;z-index:430;background:rgba(8,12,24,.96);border:1px solid #8fd3ff;border-radius:14px;padding:18px;color:#e6f5ff;overflow:auto;font-family:'Noto Serif TC',serif";
- const s=sqG();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#8fd3ff;letter-spacing:3px">◆ 同伴委託</b><span class="sxB" id="sqJX">關閉</span></div>`;
+ const s=sqG();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#8fd3ff;letter-spacing:3px">◆ 委託（同伴・地區）</b><span class="sxB" id="sqJX">關閉</span></div>`;
  const row=(Q,state,extra)=>`<div class="it" data-id="${Q.id}" style="padding:9px 12px;margin:6px 0;border-radius:10px;background:${s.aq==Q.id?"rgba(143,211,255,.18)":"rgba(255,255,255,.05)"};cursor:pointer"><b>${Q.t}</b>　<span style="font-size:11px;color:#b9c3dd">${state}</span>${extra||""}</div>`;
  const L=sqList(),prog=L.filter(Q=>s.q[Q.id]&&!s.q[Q.id].d),av=L.filter(sqAvail),dn=L.filter(Q=>s.q[Q.id]&&s.q[Q.id].d),lock=L.filter(Q=>!s.q[Q.id]&&!sqAvail(Q));
  if(prog.length)h+=`<div style="margin-top:12px;color:#ffd75e">進行中（點一下切換追蹤）</div>`+prog.map(Q=>row(Q,s.aq==Q.id?"追蹤中":"",`<div style="font-size:12px;margin-top:3px;color:#cfe3f5">${sxTx(Q.steps[s.q[Q.id].s].g||("與"+(SXN[Q.steps[s.q[Q.id].s].who]||"")+"談話"))}</div>`)).join("");
@@ -12472,7 +12472,7 @@ function sqJournal(){sxCss();let r=document.getElementById("sqJ");if(r){r.remove
  r.innerHTML=h;document.body.appendChild(r);document.getElementById("sqJX").onclick=()=>r.remove();
  r.querySelectorAll(".it").forEach(e=>e.onclick=()=>{const id=e.dataset.id;if(s.q[id]&&!s.q[id].d){s.aq=id;sxSave();r.remove();sqJournal()}})}
 // ☰ 選單：「主線：星脈紀」旁加入委託手冊（掛在劇情回顧的標題列）
-{const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvQ")){const b=document.createElement("span");b.className="sxB";b.id="sxRvQ";b.textContent="◆ 同伴委託";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";sqJournal()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
+{const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvQ")){const b=document.createElement("span");b.className="sxB";b.id="sxRvQ";b.textContent="◆ 委託";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";sqJournal()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
 
 // ===== v204 同伴委託劇本（13 條，各 3–4 段）=====
 const sqDn=id=>()=>{try{return!!sxG().dn[id]}catch(e){return false}};
@@ -12804,6 +12804,231 @@ function loUi(){sxCss();let r=document.getElementById("loUi");if(r){r.remove();r
  LORE.forEach((f,i)=>{const got=i<L.n;h+=`<div style="padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,${got?.06:.02})"><b style="color:${got?"#e8c87a":"#6d6455"}">${got?"〔"+f[1]+"〕":"〔？？？〕"}</b><div style="font-size:13px;line-height:1.7;margin-top:3px;color:${got?"#f3e6c4":"#6d6455"}">${got?(f[0]<=st?f[2]:"……記憶太模糊。主線推進後，或許能讀懂。"):"尚未取得"}</div></div>`});
  r.innerHTML=h;document.body.appendChild(r);document.getElementById("loX").onclick=()=>r.remove()}
 {const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvL")){const b=document.createElement("span");b.className="sxB";b.id="sxRvL";b.textContent="📜 歷史碎片";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";loUi()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
+
+// ===== v205 地區委託：12 個村莊各一條在地小故事（沿用 layer_sidequest 引擎，id 以 r 開頭）=====
+{const vByN=n=>{try{return VIL.find(v=>v.n==n)}catch(e){return null}},BT=[11,13,15,19],
+  open=(x,y)=>{for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const t=owT(Math.floor(x+dx),Math.floor(y+dy));if(BT.includes(t))return false}return true},
+  RC={},F=(x,y)=>{const k=Math.round(x)+","+Math.round(y);if(RC[k])return RC[k];let b=null;
+   for(let r=0;r<=14&&!b;r++)for(let a=0;a<16&&!b;a++){const px=x+Math.cos(a/16*6.283)*r,py=y+Math.sin(a/16*6.283)*r;if(open(px,py)){const q=sxFree(px,py);if(q&&open(q.x,q.y))b=q}if(!r)break}
+   return RC[k]=b||sxFree(x,y)};
+ // 村子中心、村口、郊外（往離地圖中心的方向 16 格）
+ const VN=["風車村","晨霧村","石橋村","楓林村","湖畔村","星落村","鈴蘭村","古井村","蒼松村","銀穗村","霞谷村","燈籠村"];
+ VN.forEach((n,i)=>{const c=()=>{const v=vByN(n);return v?{x:v.x,y:v.y}:{x:OWN/2+60*Math.cos(i),y:OWN/2+60*Math.sin(i)}};
+  SXA["v"+i]=()=>{const p=c();return F(p.x+1.5,p.y+2.5)};
+  SXA["v"+i+"b"]=()=>{const p=c();return F(p.x-1.5,p.y+3.2)};
+  SXA["v"+i+"o"]=()=>{const p=c(),dx=p.x-OWN/2,dy=p.y-OWN/2,L=Math.hypot(dx,dy)||1;return F(p.x+dx/L*16,p.y+dy/L*16)};
+  SXA["v"+i+"o2"]=()=>{const p=c(),dx=p.x-OWN/2,dy=p.y-OWN/2,L=Math.hypot(dx,dy)||1;return F(p.x-dy/L*15,p.y+dx/L*15)}});
+ // 楓林村最近的觀景點
+ SXA.v3vp=()=>{try{const v=vByN("楓林村"),L=vpList().slice().sort((a,b)=>Math.hypot(a.x-v.x,a.y-v.y)-Math.hypot(b.x-v.x,b.y-v.y));if(L.length)return F(L[0].x+2,L[0].y+2)}catch(e){}return SXA.v3o()};
+ Object.assign(SXN,{rg_pine:"蒼松村的小雪",rg_well:"古井村的井守爺爺",rg_lamp:"燈籠匠・阿燭",rg_lamp2:"霞谷村的點燈人",rg_farm:"銀穗村的農夫",rg_lake:"湖畔村的阿湖",rg_paint:"楓林村的畫家",rg_bridge:"石橋村的木匠",rg_mill:"風車村的磨坊主人",rg_star:"星落村的觀星人",rg_fog:"晨霧村的婆婆",rg_post:"鈴蘭村的郵差",rg_post2:"銀穗村的老奶奶",rg_dojo:"霞谷村的館主"});}
+const rgHas=ids=>{try{for(const u in G.mons)if(ids.includes(G.mons[u].id))return true}catch(e){}return false};
+const RG_WATER=[7,8,9,54,55,60,61,62,72,73,79,80,86,87,90,91,98,99,116,117,118,119,120,121,129,130,131,134,158,159,160,183,184,186,194,195,199,211,222,223,224,226,230,258,259,260,270,271,272,278,279,283,318,319,320,321,339,340,341,342,349,350,363,364,365,366,367,368,369,370,393,394,395,400,418,419,422,423,456,457,458,489,490,501,502,503,515,516,535,536,537,550,564,565,580,581,592,593,594,647,656,657,658,686,687,688,689,690,691,692,693,728,729,730];
+Object.assign(SXS,{
+ r1a:[{cam:{shot:"two",a:"pc",b:"rg_pine"},cut:1},{fade:0,d:.4},
+  {say:"rg_pine",t:"大哥哥……你有看到一隻白白的、小小的雪童子嗎？",to:"pc",anim:"look"},
+  {say:"rg_pine",t:"牠叫「湯圓」。今天早上去村外的松林撿松果，就沒有回來了……",to:"pc"},
+  {say:"rg_pine",t:"湯圓很怕黑，也很怕兇兇的寶可夢。拜託你，幫我找找牠！",to:"pc",anim:"wave"}],
+ r1b:[{spawn:{pk:361,k:"rg_yuan",at:"v8o",h:.8}},{cam:{shot:"close",who:"rg_yuan"},cut:1},{fade:0,d:.4},
+  {fx:"pulse",n:2},{say:"heart",nm:"小小的聲音",t:"……好可怕……不要過來……小雪……小雪在哪裡……",style:"heart"},
+  {say:"pc",t:"（是湯圓。牠被什麼東西圍住了。）",style:"inner"},
+  {battle:{foes:[[215,1,1.2],[215,1,1.2]],shadow:1,msg:"🌲 影化的狃拉 包圍了湯圓！"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"rg_yuan"},cut:1},{fade:0,d:.4},
+  {say:"heart",nm:"湯圓",t:"……你，是小雪的朋友嗎？……我想回家。",style:"heart"},
+  {narr:"湯圓抱著一顆松果，跳上你的肩膀。",ms:2600},{despawn:"rg_yuan"}],
+ r1c:[{cam:{shot:"two",a:"pc",b:"rg_pine"},cut:1},{fade:0,d:.4},{spawn:{pk:361,k:"rg_yuan",at:{rel:"rg_pine",dx:.8,dy:.6},h:.8}},
+  {say:"rg_pine",t:"湯圓！！",to:"rg_yuan",anim:"victory"},
+  {say:"rg_pine",t:"你這個笨蛋，害我哭了一整個早上……咦？這顆松果……是要給我的嗎？",to:"rg_yuan"},
+  {say:"rg_pine",t:"謝謝你，大哥哥。這是我存的零用錢，還有……湯圓說，這顆最大的松果也給你。",to:"pc",anim:"wave"},{despawn:"rg_yuan"}],
+ r2a:[{cam:{shot:"two",a:"pc",b:"rg_well"},cut:1},{fade:0,d:.4},
+  {say:"rg_well",t:"年輕人，你聽說過古井村的井嗎？這口井，三百年來沒有乾過。",to:"pc"},
+  {say:"rg_well",t:"可是最近一個月，每到半夜，井底就會傳出哭聲。村裡的小孩都不敢打水了。",to:"pc",anim:"look"},
+  {say:"rg_well",t:"我老了，下不去。你能替我去井邊看看嗎？",to:"pc"}],
+ r2b:[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.4},{wait:.6},
+  {narr:"你探頭往井裡看。水面映出的不是你的臉，而是一雙圓圓的紅眼睛。",ms:3200},{shake:.4,d:.6},
+  {say:"heart",nm:"井底的聲音",t:"……一個人……好久好久……沒有人跟我玩……",style:"heart"},
+  {battle:{foes:[[92,1,1.2],[92,1,1.2],[93,2,1.4]],msg:"👻 井底的鬼斯們衝了出來！"}},
+  {fade:1,d:.3},{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.4},
+  {say:"heart",nm:"井底的聲音",t:"……好好玩……！明天……還可以再玩嗎……？",style:"heart"},
+  {say:"pc",t:"（原來牠們不是在哭，是在找玩伴。）",style:"inner"}],
+ r2c:[{cam:{shot:"two",a:"pc",b:"rg_well"},cut:1},{fade:0,d:.4},
+  {say:"rg_well",t:"……寂寞的鬼斯啊。哈哈，原來如此。",to:"pc",anim:"nod"},
+  {say:"rg_well",t:"我小時候也在井邊跟看不見的朋友玩過呢。大人說是幻覺，我一直不信。",to:"pc"},
+  {say:"rg_well",t:"好，從明天起，村裡的孩子打水的時候，就順便陪牠們玩一會兒吧。謝謝你。",to:"pc"}],
+ r3a:[{cam:{shot:"two",a:"pc",b:"rg_lamp"},cut:1},{fade:0,d:.4},
+  {say:"rg_lamp",t:"你是巡禮者吧？太好了，我正缺一個腳程快的人。",to:"pc",anim:"wave"},
+  {say:"rg_lamp",t:"霞谷村的點燈人訂了一盞新燈籠。往年都是我自己送，今年腳扭了……",to:"pc",anim:"shrug"},
+  {say:"rg_lamp",t:"燈籠裡封著燈籠村的火種，路上別讓它熄了喔。拜託你啦！",to:"pc"}],
+ r3b:[{cam:{shot:"two",a:"pc",b:"rg_lamp2"},cut:1},{fade:0,d:.4},
+  {say:"rg_lamp2",t:"喔！這是阿燭的燈籠吧？火還亮著，你一路很小心呢。",to:"pc",anim:"nod"},
+  {say:"rg_lamp2",t:"霞谷的霧很濃，晚上沒有這盞燈，迷路的寶可夢就找不到回谷的路。",to:"pc"},
+  {say:"rg_lamp2",t:"幫我帶句話給阿燭：「今年的燈，也是最亮的。」",to:"pc"}],
+ r3c:[{cam:{shot:"two",a:"pc",b:"rg_lamp"},cut:1},{fade:0,d:.4},
+  {say:"rg_lamp",t:"他真的這樣說？……那個老頭子，每年都這樣說。",to:"pc",anim:"shrug"},
+  {say:"rg_lamp",t:"……其實我們年輕時吵過一架，十年沒說話了。燈籠是我們唯一的信。",to:"pc",anim:"look"},
+  {say:"rg_lamp",t:"明年……明年我自己送去好了。謝謝你，巡禮者。",to:"pc"}],
+ r4a:[{cam:{shot:"two",a:"pc",b:"rg_farm"},cut:1},{fade:0,d:.4},
+  {say:"rg_farm",t:"唉唉，你來得正好！快到收割的時候，田裡卻冒出一大群小拉達！",to:"pc",anim:"angry"},
+  {say:"rg_farm",t:"牠們不是壞孩子，只是山上的食物變少了。可是再這樣下去，今年冬天村子就沒糧了。",to:"pc"},
+  {say:"rg_farm",t:"幫我把牠們趕回山上吧！田就在村子東邊。",to:"pc"}],
+ r4c:[{cam:{shot:"two",a:"pc",b:"rg_farm"},cut:1},{fade:0,d:.4},
+  {say:"rg_farm",t:"好了好了，牠們都跑回山上了！哈哈哈！",to:"pc",anim:"victory"},
+  {say:"rg_farm",t:"……不過我想了想，在山腳留一小塊田，專門種給牠們吃好了。反正每年都有剩。",to:"pc"},
+  {say:"rg_farm",t:"這是新收的麥子做的麵包，還熱著呢，帶在路上吃吧！",to:"pc",anim:"wave"}],
+ r5a:[{cam:{shot:"two",a:"pc",b:"rg_lake"},cut:1},{fade:0,d:.4},
+  {say:"rg_lake",t:"大哥哥！你有水屬性的寶可夢嗎？",to:"pc",anim:"wave"},
+  {say:"rg_lake",t:"我住在湖邊，可是從來沒有近距離看過水屬性寶可夢。媽媽說湖裡的寶可夢很怕人……",to:"pc"},
+  {say:"rg_lake",t:"如果你有的話，可以帶來給我看嗎？拜託拜託！",to:"pc"}],
+ r5b:[{cam:{shot:"two",a:"pc",b:"rg_lake"},cut:1},{fade:0,d:.4},
+  {narr:"你把寶可夢放了出來。阿湖蹲在旁邊，屏住呼吸看了好久。",ms:3000},
+  {say:"rg_lake",t:"哇……牠的皮膚好亮，好像把湖水穿在身上一樣！",to:"pc",anim:"victory"},
+  {say:"rg_lake",t:"我決定了！我長大也要當訓練家，第一隻寶可夢一定要是水屬性的！",to:"pc"},
+  {say:"rg_lake",t:"這是我在湖邊撿到的漂亮石頭，送給你！",to:"pc",anim:"wave"}],
+ r6a:[{cam:{shot:"two",a:"pc",b:"rg_paint"},cut:1},{fade:0,d:.4},
+  {say:"rg_paint",t:"……啊，抱歉，我在發呆。你好，旅人。",to:"pc"},
+  {say:"rg_paint",t:"我想畫一幅楓林村一帶的全景，可是我的腿不好，爬不上高處。",to:"pc",anim:"look"},
+  {say:"rg_paint",t:"附近有一座觀景台。你可以替我上去，把看到的景色說給我聽嗎？",to:"pc"}],
+ r6b:[{cam:{shot:"sky"},cut:1},{fade:0,d:.6},
+  {narr:"風從腳下吹上來。遠處的森林一層一層地變紅，像有人用筆一筆一筆刷過去。",ms:3600},
+  {narr:"一群鳥寶可夢從山谷飛起，影子掠過村子的屋頂。你把這一刻記在心裡。",ms:3400}],
+ r6c:[{cam:{shot:"two",a:"pc",b:"rg_paint"},cut:1},{fade:0,d:.4},
+  {say:"rg_paint",t:"……一層一層變紅的森林，掠過屋頂的影子……",to:"pc"},
+  {say:"rg_paint",t:"我看到了。真的，我看到了。",to:"pc",anim:"nod"},
+  {narr:"畫家拿起筆，畫得很快。完成的畫上，觀景台的角落站著一個小小的身影。",ms:3400},
+  {say:"rg_paint",t:"這個人是你。送給你吧，這幅畫本來就有你的一半。",to:"pc"}],
+ r7a:[{cam:{shot:"two",a:"pc",b:"rg_bridge"},cut:1},{fade:0,d:.4},
+  {say:"rg_bridge",t:"石橋村的石橋，橋墩下有一個古老的水車，被上次的大水沖壞了。",to:"pc"},
+  {say:"rg_bridge",t:"能修的只剩一個齒輪。全大陸只有風車村的磨坊還做這種老齒輪。",to:"pc",anim:"look"},
+  {say:"rg_bridge",t:"路途有點遠，可以替我跑一趟嗎？說是石橋村老阿木要的，他就懂了。",to:"pc"}],
+ r7b:[{cam:{shot:"two",a:"pc",b:"rg_mill"},cut:1},{fade:0,d:.4},
+  {say:"rg_mill",t:"阿木那個傢伙？哈，他還在修那座水車啊！",to:"pc",anim:"shrug"},
+  {say:"rg_mill",t:"那座水車是我爺爺和他爺爺一起做的。這個齒輪我留了三十年，就是在等這一天。",to:"pc"},
+  {say:"rg_mill",t:"拿去吧，跟他說：「下次換你來看我的風車。」",to:"pc",anim:"nod"}],
+ r7c:[{cam:{shot:"two",a:"pc",b:"rg_bridge"},cut:1},{fade:0,d:.4},
+  {say:"rg_bridge",t:"就是這個！就是這個齒輪！",to:"pc",anim:"victory"},
+  {narr:"齒輪嵌進去的那一刻，水車慢慢轉了起來，橋下響起了久違的水聲。",ms:3200},
+  {say:"rg_bridge",t:"……下次換我去看他的風車啊。好，好。這筆錢你收下，別客氣。",to:"pc"}],
+ r8a:[{cam:{shot:"two",a:"pc",b:"rg_star"},cut:1},{fade:0,d:.4},
+  {say:"rg_star",t:"你看見了嗎？昨晚有一顆星星掉在村子外面了！",to:"pc",anim:"wave"},
+  {say:"rg_star",t:"星落村的名字就是這麼來的——每隔幾十年，就會有星星落在這附近。",to:"pc"},
+  {say:"rg_star",t:"我想去看，可是那附近突然多了很多寶可夢，好像都被星星吸引過去了。陪我一起去吧？",to:"pc"}],
+ r8b:[{spawn:{who:"rg_star",m:"npcboy",k:"q_r8_rg_star",at:{rel:"v5o",dx:-2.2,dy:1.6},face:"pc"}},{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.5},
+  {narr:"小小的坑洞中央，一塊石頭閃著柔和的藍光。周圍的寶可夢一動也不動地盯著它。",ms:3400},
+  {battle:{foes:[[337,3,1.4],[338,3,1.4],[35,2,1.2]],msg:"✦ 守著落星的寶可夢 不讓人靠近！"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"q_r8_rg_star"},cut:1},{fade:0,d:.5},
+  {say:"rg_star",t:"……牠們不是要搶，是在保護它。你看，它在發光的頻率，跟心跳一樣。",to:"pc"},
+  {say:"rg_star",t:"我們不帶走它了。就讓它留在這裡，當牠們的星星吧。",to:"pc",anim:"nod"}],
+ r8c:[{cam:{shot:"two",a:"pc",b:"rg_star"},cut:1},{fade:0,d:.4},
+  {say:"rg_star",t:"我把落星的位置記在星圖上了。以後每年，我都會去看看它。",to:"pc"},
+  {say:"rg_star",t:"這是我磨的觀星鏡片，送你。晚上抬頭看看吧，天空比你想的還要熱鬧。",to:"pc",anim:"wave"}],
+ r9a:[{cam:{shot:"two",a:"pc",b:"rg_mill"},cut:1},{fade:0,d:.4},
+  {say:"rg_mill",t:"我家山坡上的大風車已經三天不轉了。",to:"pc",anim:"look"},
+  {say:"rg_mill",t:"不是沒有風，是有一群鳥寶可夢在風車頂上築了窩，一靠近就攻擊人。",to:"pc"},
+  {say:"rg_mill",t:"我不想傷害牠們，可是磨坊不轉，全村都沒有麵粉。你能想想辦法嗎？",to:"pc"}],
+ r9b:[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.4},
+  {say:"heart",nm:"風車上的聲音",t:"……蛋……我們的蛋……誰都不准靠近……！",style:"heart"},
+  {battle:{foes:[[21,3,1.3],[21,3,1.3],[22,5,1.6]],msg:"🌀 護巢的烈雀群 衝了下來！"}},
+  {fade:1,d:.3},{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.4},
+  {say:"pc",t:"我不會碰你們的蛋。只是……能不能把窩往旁邊挪一點點？",style:"normal"},
+  {say:"heart",nm:"大嘴雀",t:"……旁邊……那根柱子……也可以……風一樣大……",style:"heart"}],
+ r9c:[{cam:{shot:"two",a:"pc",b:"rg_mill"},cut:1},{fade:0,d:.4},
+  {say:"rg_mill",t:"轉了！風車又轉了！而且鳥窩還在旁邊那根柱子上！",to:"pc",anim:"victory"},
+  {say:"rg_mill",t:"你跟牠們談過了吧？……我就知道，巡禮者都有這種本事。",to:"pc"},
+  {say:"rg_mill",t:"等小鳥孵出來，我要把牠們畫在磨坊的招牌上。謝啦！",to:"pc"}],
+ r10a:[{cam:{shot:"two",a:"pc",b:"rg_fog"},cut:1},{fade:0,d:.4},
+  {say:"rg_fog",t:"旅人……求你一件事。我的孫子小晨，跟著一陣鈴聲走進了霧裡。",to:"pc",anim:"look"},
+  {say:"rg_fog",t:"晨霧村的霧，一進去就分不清方向。村裡的大人找了一整夜……",to:"pc"},
+  {say:"rg_fog",t:"他戴著一個小鈴鐺，聽到鈴聲，就是他。拜託你了……",to:"pc"}],
+ r10b:[{spawn:[{k:"q_r10_kid",m:"npcboy",at:"v1o",face:"pc"},{pk:358,k:"rg_chime",at:{rel:"v1o",dx:1.2,dy:.4},h:.9}]},{cam:{shot:"two",a:"pc",b:"q_r10_kid"},cut:1},{fade:0,d:.6},
+  {narr:"霧裡傳來清脆的鈴聲。一個小男孩坐在石頭上，身邊飄著一隻風鈴鈴。",ms:3200},
+  {say:"q_r10_kid",nm:"小晨",t:"你也是來找鈴鈴的嗎？牠迷路了，我一直陪著牠。",to:"pc"},
+  {say:"heart",nm:"風鈴鈴",t:"……其實……是我在陪他……他一直往霧裡走……我怕他走丟……",style:"heart"},
+  {say:"pc",t:"（原來是互相陪著對方。）",style:"inner"},
+  {say:"pc",t:"走吧，我們一起回去。奶奶在等你，鈴鈴也一起來。"},{despawn:["q_r10_kid","rg_chime"]}],
+ r10c:[{cam:{shot:"two",a:"pc",b:"rg_fog"},cut:1},{fade:0,d:.4},{spawn:[{k:"q_r10_kid",m:"npcboy",at:{rel:"rg_fog",dx:1.6,dy:.8},face:"rg_fog"},{pk:358,k:"rg_chime",at:{rel:"rg_fog",dx:2.2,dy:-.4},h:.9}]},
+  {say:"rg_fog",t:"小晨……！你這孩子……！",to:"q_r10_kid",anim:"hit"},
+  {say:"q_r10_kid",nm:"小晨",t:"奶奶，鈴鈴可以住我們家嗎？牠說霧太大，牠一個人會害怕。",to:"rg_fog"},
+  {say:"rg_fog",t:"……好，好。以後就由鈴鈴替我看著你了。",to:"q_r10_kid",anim:"nod"},
+  {say:"rg_fog",t:"旅人，謝謝你。這個舊鈴鐺你帶著吧，霧裡搖一搖，會有人來找你的。",to:"pc"},{despawn:["q_r10_kid","rg_chime"]}],
+ r11a:[{cam:{shot:"two",a:"pc",b:"rg_post"},cut:1},{fade:0,d:.4},
+  {say:"rg_post",t:"唉，又是這封信。收件人搬家了，地址寫的是銀穗村，可是沒有寫門牌。",to:"pc",anim:"shrug"},
+  {say:"rg_post",t:"寄件人是一位很老的爺爺，上個月過世了。這是他最後一封信。",to:"pc",anim:"look"},
+  {say:"rg_post",t:"你要往那邊走嗎？能不能替我問問，銀穗村有沒有一位叫「穗子」的奶奶？",to:"pc"}],
+ r11b:[{cam:{shot:"two",a:"pc",b:"rg_post2"},cut:1},{fade:0,d:.4},
+  {say:"rg_post2",t:"穗子？……那是我年輕時的名字。好久沒人這樣叫我了。",to:"pc",anim:"look"},
+  {narr:"奶奶拆開信，看了很久。她沒有哭，只是把信折好，放進胸前的口袋。",ms:3400},
+  {say:"rg_post2",t:"……六十年前，他說要去鈴蘭村學做郵差，學會了就回來。結果他一直在那裡送信，送了一輩子。",to:"pc"},
+  {say:"rg_post2",t:"幫我回一封吧。不用寄給他了，交給那位郵差先生就好。告訴他：「信收到了，謝謝你一直在送。」",to:"pc",anim:"nod"}],
+ r11c:[{cam:{shot:"two",a:"pc",b:"rg_post"},cut:1},{fade:0,d:.4},
+  {say:"rg_post",t:"……這樣啊。原來那位爺爺，就是我的師父。",to:"pc",anim:"look"},
+  {say:"rg_post",t:"他從來沒說過，為什麼每天都要多送一趟往銀穗村的路。",to:"pc"},
+  {say:"rg_post",t:"……謝謝你。我也會一直送下去的。",to:"pc",anim:"nod"}],
+ r12a:[{cam:{shot:"two",a:"pc",b:"rg_dojo"},cut:1},{fade:0,d:.4},
+  {say:"rg_dojo",t:"哦？你身上有很強的氣息。要不要挑戰「霞谷擂台」？",to:"pc",anim:"punch"},
+  {say:"rg_dojo",t:"規矩很簡單：連贏我的三個弟子，再跟我打一場。贏了，就能拿到霞谷的獎牌。",to:"pc"},
+  {say:"rg_dojo",t:"擂台就在村子旁邊。弟子們已經在等了！",to:"pc"}],
+ r12c:[{cam:{shot:"two",a:"pc",b:"rg_dojo"},cut:1},{fade:0,d:.4},
+  {say:"rg_dojo",t:"三個弟子都贏了嗎？好！最後換我！",to:"pc",anim:"punch"},
+  {battle:{foes:[[68,7,2],[107,7,1.8],[448,8,2.2]],msg:"🥋 霞谷擂台館主 登場！"}},
+  {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"rg_dojo"},cut:1},{fade:0,d:.5},
+  {say:"rg_dojo",t:"……痛快！好久沒輸得這麼痛快了！",to:"pc",anim:"victory"},
+  {say:"rg_dojo",t:"這是霞谷的獎牌。記住，強不是為了贏別人，是為了在重要的時候站得住。",to:"pc",anim:"nod"}]});
+// ---------- 任務表（加到 SQKL 後面）----------
+{const dn=sqDn,T=sqTitle,R=sqRw,
+  item=(n,f)=>()=>{try{f()}catch(e){}try{gnItem(n)}catch(e){}},
+  balls=(k,n,label)=>item(label+" ×"+n,()=>{G.balls[k]=(G.balls[k]||0)+n});
+ SQKL.push(
+ {id:"r1",t:"蒼松村「迷路的小雪童」",who:"rg_pine",m:"npcgirl",at:"v8",un:dn("c3"),steps:[
+  {k:"talk",who:"rg_pine",at:"v8",scene:"r1a"},
+  {k:"go",at:"v8o",r:3.5,g:"去蒼松村外的松林找湯圓",scene:"r1b"},
+  {k:"talk",who:"rg_pine",m:"npcgirl",at:"v8",g:"帶湯圓回去找小雪",scene:"r1c"}],rw:R(60000,.2,balls("u",3,"超級球"))},
+ {id:"r2",t:"古井村「井底的回聲」",who:"rg_well",m:"npcboy",at:"v7",un:dn("c3"),steps:[
+  {k:"talk",who:"rg_well",at:"v7",scene:"r2a"},
+  {k:"go",at:"v7b",r:2.6,g:"到古井村的老井邊看看",scene:"r2b"},
+  {k:"talk",who:"rg_well",m:"npcboy",at:"v7",g:"回去告訴井守爺爺",scene:"r2c"}],rw:R(60000,.2)},
+ {id:"r3",t:"燈籠村「送燈」",who:"rg_lamp",m:"npcgirl",at:"v11",un:dn("c4"),steps:[
+  {k:"talk",who:"rg_lamp",at:"v11",scene:"r3a"},
+  {k:"talk",who:"rg_lamp2",m:"npcboy",at:"v10",g:"把燈籠送到霞谷村的點燈人手上",scene:"r3b"},
+  {k:"talk",who:"rg_lamp",m:"npcgirl",at:"v11",g:"回燈籠村告訴阿燭",scene:"r3c"}],rw:R(80000,.3,T("送燈人"))},
+ {id:"r4",t:"銀穗村「麥田守衛戰」",who:"rg_farm",m:"npcboy",at:"v9",un:dn("c4"),steps:[
+  {k:"talk",who:"rg_farm",at:"v9",scene:"r4a"},
+  {k:"fight",at:"v9o",r:3.5,g:"把田裡的小拉達趕回山上（1/2）",foes:[[19,0,1],[19,0,1],[19,1,1]],msg:"🌾 麥田裡的小拉達群！"},
+  {k:"fight",at:"v9o2",r:3.5,g:"把田裡的小拉達趕回山上（2/2）",foes:[[19,1,1],[20,3,1.4]],msg:"🌾 帶頭的拉達出現了！"},
+  {k:"talk",who:"rg_farm",m:"npcboy",at:"v9",g:"回去找農夫",scene:"r4c"}],rw:R(80000,.3,T("麥田守衛"))},
+ {id:"r5",t:"湖畔村「想看水寶可夢」",who:"rg_lake",m:"npcboy",at:"v4",un:dn("c7"),steps:[
+  {k:"talk",who:"rg_lake",at:"v4",scene:"r5a"},
+  {k:"talk",who:"rg_lake",m:"npcboy",at:"v4",g:"帶一隻水屬性寶可夢給阿湖看（要在你的隊伍或箱子裡）",need:()=>rgHas(RG_WATER),ng:"大哥哥，你還沒有水屬性的寶可夢嗎？湖邊、海邊都找得到喔！",scene:"r5b"}],rw:R(150000,.4,balls("u",5,"超級球"))},
+ {id:"r6",t:"楓林村「楓紅的寫生」",who:"rg_paint",m:"npcgirl",at:"v3",un:dn("c7"),steps:[
+  {k:"talk",who:"rg_paint",at:"v3",scene:"r6a"},
+  {k:"go",at:"v3vp",r:4,g:"登上楓林村附近的觀景台",scene:"r6b"},
+  {k:"talk",who:"rg_paint",m:"npcgirl",at:"v3",g:"回去把景色說給畫家聽",scene:"r6c"}],rw:R(150000,.4,T("畫中的旅人"))},
+ {id:"r7",t:"石橋村「老水車的齒輪」",who:"rg_bridge",m:"npcboy",at:"v2",un:dn("c8"),steps:[
+  {k:"talk",who:"rg_bridge",at:"v2",scene:"r7a"},
+  {k:"talk",who:"rg_mill",m:"npcboy",at:"v0b",g:"到風車村的磨坊拿齒輪",scene:"r7b"},
+  {k:"talk",who:"rg_bridge",m:"npcboy",at:"v2",g:"把齒輪帶回石橋村",scene:"r7c"}],rw:R(200000,.5)},
+ {id:"r8",t:"星落村「落下的星」",who:"rg_star",m:"npcboy",at:"v5",un:dn("c10"),steps:[
+  {k:"talk",who:"rg_star",at:"v5",scene:"r8a"},
+  {k:"go",at:"v5o",r:3.5,g:"到星落村外的落星坑",scene:"r8b"},
+  {k:"talk",who:"rg_star",m:"npcboy",at:"v5",g:"回星落村",scene:"r8c"}],rw:R(300000,.5,balls("h",3,"高級球"))},
+ {id:"r9",t:"風車村「不轉的風車」",who:"rg_mill",m:"npcboy",at:"v0",un:dn("c12"),steps:[
+  {k:"talk",who:"rg_mill",at:"v0",scene:"r9a"},
+  {k:"go",at:"v0o",r:3.5,g:"到山坡上的大風車",scene:"r9b"},
+  {k:"talk",who:"rg_mill",m:"npcboy",at:"v0",g:"回磨坊報告",scene:"r9c"}],rw:R(350000,.6)},
+ {id:"r10",t:"晨霧村「霧中的鈴聲」",who:"rg_fog",m:"npcgirl",at:"v1",un:dn("c14"),steps:[
+  {k:"talk",who:"rg_fog",at:"v1",scene:"r10a"},
+  {k:"go",at:"v1o",r:3.5,g:"循著鈴聲走進霧裡",scene:"r10b"},
+  {k:"talk",who:"rg_fog",m:"npcgirl",at:"v1",g:"帶小晨回家",scene:"r10c"}],rw:R(500000,.8,T("霧裡的鈴聲"))},
+ {id:"r11",t:"鈴蘭村「寄不出的信」",who:"rg_post",m:"npcboy",at:"v6",un:dn("c14"),steps:[
+  {k:"talk",who:"rg_post",at:"v6",scene:"r11a"},
+  {k:"talk",who:"rg_post2",m:"npcgirl",at:"v9b",g:"到銀穗村找一位叫「穗子」的奶奶",scene:"r11b"},
+  {k:"talk",who:"rg_post",m:"npcboy",at:"v6",g:"把回信交給鈴蘭村的郵差",scene:"r11c"}],rw:R(500000,.8,()=>{G.ow.wt=(G.ow.wt||0)+1;try{gnItem("祈願卷 ×1")}catch(e){}})},
+ {id:"r12",t:"霞谷村「霞谷擂台」",who:"rg_dojo",m:"npcboy",at:"v10b",un:dn("c16"),steps:[
+  {k:"talk",who:"rg_dojo",at:"v10b",scene:"r12a"},
+  {k:"fight",at:"v10o",r:3.5,g:"擂台：第一位弟子",foes:[[66,4,1.4],[56,4,1.4]],msg:"🥋 霞谷弟子・其一"},
+  {k:"fight",at:"v10o",r:3.5,g:"擂台：第二位弟子",foes:[[236,5,1.5],[296,5,1.6]],msg:"🥋 霞谷弟子・其二"},
+  {k:"fight",at:"v10o",r:3.5,g:"擂台：第三位弟子",foes:[[67,6,1.6],[307,6,1.6],[532,6,1.6]],msg:"🥋 霞谷弟子・其三"},
+  {k:"talk",who:"rg_dojo",m:"npcboy",at:"v10b",g:"回去挑戰館主",scene:"r12c"}],rw:R(700000,1,T("霞谷擂台覇者"))});}
+// 地點／朝向也能用委託人 id（自動對到 q_<任務>_<id> 演員）
+{const _a=sxAt;sxAt=function(a){if(typeof a=="string"&&a!="pc"&&!SXR.act[a]&&!SXA[a]){const k=Object.keys(SXR.act).find(k=>k.startsWith("q_")&&k.endsWith("_"+a));if(k)a=k}return _a.call(this,a)}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`
