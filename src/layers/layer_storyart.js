@@ -4,9 +4,9 @@
 // 演出步驟：spawn {k,bb:"king_sh",alt:"king",at,face,shadow} → unshadow 時若有 alt 就淡入成 alt 的樣子；despawn 會化成光散去（b11 → 十一道光）。
 // 對戰：battle {art:{477:"king_sh"}, cut:{img,n,sub}} → 敵方改用設定圖（FM 形態，不載 3D 模型）＋登場字卡。
 const SXART={king_sh:{h:3.4,glow:0x8a4cff,pt:0xb07cff,n:"末代王・歐瑟洛斯之影"},king:{h:1.95,glow:0xc9a6ff,pt:0xfff0c0,n:"末代王・歐瑟洛斯"},
- fgod:{h:3.7,glow:0xc040ff,pt:0xff3a6a,n:"被強行拼合的神"},god:{h:3.3,glow:0x7ae0ff,pt:0xfff1c8,float:.18,n:"原初之神"}};
+ colo:{h:9,glow:0xff5a3a,pt:0xffa060,n:"被喚醒的巨像",img:"col/enma_c.webp",one:1},fgod:{h:3.7,glow:0xc040ff,pt:0xff3a6a,n:"被強行拼合的神"},god:{h:3.3,glow:0x7ae0ff,pt:0xfff1c8,float:.18,n:"原初之神"}};
 const SXA_TX={};
-function saTex(key,v){const k=key+"_"+v;if(SXA_TX[k])return SXA_TX[k];const t=new THREE.TextureLoader().load("sart/"+k+".webp",tx=>{tx.userData.ok=1});t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return SXA_TX[k]=t}
+function saTex(key,v){const D=SXART[key];if(D&&D.img)v="f";const k=key+"_"+v;if(SXA_TX[k])return SXA_TX[k];const t=new THREE.TextureLoader().load(D&&D.img?D.img:"sart/"+k+".webp",tx=>{tx.userData.ok=1});t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return SXA_TX[k]=t}
 function saGlowTex(){if(SXA_TX._g)return SXA_TX._g;const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(.35,"rgba(255,255,255,.35)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return SXA_TX._g=new THREE.CanvasTexture(c)}
 function saLayer(key){const D=SXART[key],m=new THREE.MeshBasicMaterial({map:saTex(key,"f"),transparent:true,alphaTest:.04,depthWrite:false,side:THREE.DoubleSide,fog:true}),
  me=new THREE.Mesh(new THREE.PlaneGeometry(1,1).translate(0,.5,0),m);me.renderOrder=3;return{key,me,m,D,a:1}}
@@ -20,7 +20,7 @@ function saBuild(A){const g=new THREE.Group(),L=saLayer(A.bb);g.add(L.me);
  g.userData.base=1;W3.sc.add(g);A.B={g,L:[L],gl,pts,P,sh,t0:performance.now()/1000};return A}
 // 依「鏡頭在角色的哪一邊」選正／側／背，側面圖朝左，角色面向畫面右邊時鏡像
 function saView(A,L,cam){const fx=Math.sin(A.yaw),fz=Math.cos(A.yaw),dx=cam.position.x-A.x,dz=cam.position.z-A.y,l=Math.hypot(dx,dz)||1,toC=(fx*dx+fz*dz)/l;
- let v=toC>.55?"f":toC<-.55?"b":"s";const rx=dz/l,rz=-dx/l;const sideDot=fx*rx+fz*rz;const mir=v=="s"?(sideDot<0?1:-1):1;
+ let v=toC>.55?"f":toC<-.55?"b":"s";const rx=dz/l,rz=-dx/l;const sideDot=fx*rx+fz*rz;let mir=v=="s"?(sideDot<0?1:-1):1;if(L.D.one){v="f";mir=1}
  if(L.v!=v){L.v=v;L.m.map=saTex(L.key,v);L.m.needsUpdate=true}const img=L.m.map.image;const asp=img&&img.width?img.width/img.height:.6;return{asp,mir,ang:Math.atan2(dx,dz)}}
 function saStep(A,dt){const B=A.B;if(!B)return;const tt=performance.now()/1000,gy=o3G(A.x,A.y),cam=W3.cam;
  if(A.face&&!A.mv){const t=sxAt(A.face);if(Math.hypot(t.x-A.x,t.y-A.y)>.2)A.yaw=sxTurn(A.yaw,Math.atan2(t.x-A.x,t.y-A.y),dt*2)}
@@ -28,7 +28,7 @@ function saStep(A,dt){const B=A.B;if(!B)return;const tt=performance.now()/1000,g
  let lx=0,lz=0;if(A.atk>0){const k=Math.sin(Math.min(1,(.8-A.atk)/.8)*Math.PI),t=sxAt("pc"),dx=t.x-A.x,dz=t.y-A.y,l=Math.hypot(dx,dz)||1;lx=dx/l*k*.6;lz=dz/l*k*.6;A.atk-=dt}
  const D=SXART[A.bb],fl=(D.float||0)*(1+Math.sin(tt*1.3))*.5+(D.float?.25:0),br=1+Math.sin(tt*1.7)*.012;B.g.position.set(A.x+lx,gy,A.y+lz);
  for(const L of B.L){const V=saView(A,L,cam),h=L.D.h;L.me.scale.set(h*V.asp*V.mir,h*br,1);L.me.position.y=fl;L.me.rotation.y=V.ang;
-  let c=1;if(A.sh)c=.82+Math.sin(tt*5)*.1;if(A.hf>0)c=1.8;L.m.color.setScalar(c);L.m.opacity=L.a*(A.fade!=null?A.fade:1)}
+  let c=1;if(A.sh)c=.82+Math.sin(tt*5)*.1;if(A.hf>0)c=1.8;if(A.sh&&L.D.img)L.m.color.setRGB(.42*c,.3*c,.62*c);else L.m.color.setScalar(c);L.m.opacity=L.a*(A.fade!=null?A.fade:1)}
  if(A.hf>0)A.hf-=dt;
  const top=B.L[B.L.length-1].D;B.gl.position.y=fl+top.h*.55;B.gl.scale.setScalar(top.h*1.5*(1+Math.sin(tt*2)*.06));B.gl.material.color.setHex(top.glow);B.gl.material.opacity=(A.sh?.5:.38)*(A.fade!=null?A.fade:1);
  B.sh.scale.setScalar(top.h*.32);B.sh.material.opacity=.42*(A.fade!=null?A.fade:1);
@@ -78,7 +78,7 @@ function saCut(c){return new Promise(res=>{if(SXR.skip)return res();let o=docume
  try{navigator.vibrate&&navigator.vibrate([40,60,120])}catch(e){}
  setTimeout(()=>{o.style.transition="opacity .5s";o.style.opacity=0;setTimeout(()=>{o.remove();res()},520)},2300)})}
 // 對戰：敵方換成設定圖（FM 形態，名字跟著換），不載 3D 模型
-const SA_FM={};function saFm(key){if(SA_FM[key])return SA_FM[key];FM.push({id:0,k:"sa_"+key,n:SXART[key].n,img:"sart/"+key+"_f.webp"});return SA_FM[key]=FM.length}
+const SA_FM={};function saFm(key){if(SA_FM[key])return SA_FM[key];FM.push({id:0,k:"sa_"+key,n:SXART[key].n,img:SXART[key].img||"sart/"+key+"_f.webp"});return SA_FM[key]=FM.length}
 {const _f=sxFoe;sxFoe=function(id,L,hb){const f=_f.apply(this,arguments);try{if(SXR.art&&SXR.art[id]){f.fm=saFm(SXR.art[id])}}catch(e){}return f}}
 {const _b=sxBattle;sxBattle=async function(b){SXR.art=b.art||null;try{return await _b.apply(this,arguments)}finally{SXR.art=null}}}
 {const _a=sv3Act;sv3Act=function(side,m){if(m&&m.fm&&FM[m.fm-1]&&/^sa_/.test(FM[m.fm-1].k||"")){const A=SV3.A[side];if(A&&A.sc)A.sc.remove(A.root);SV3.A[side]=null;return null}return _a.apply(this,arguments)}}

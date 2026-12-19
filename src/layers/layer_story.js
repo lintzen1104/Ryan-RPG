@@ -58,11 +58,11 @@ function sxShot0(c,vr){const V=(x,y,z)=>new THREE.Vector3(x,y,z);let p,t;vr=vr||
  return{p,t}}
 function sxObst(p,t){try{{let gm=-99;for(let i=0;i<8;i++){const an=i*.785;for(const r of[.5,1.1])gm=Math.max(gm,o3G(p.x+Math.cos(an)*r,p.z+Math.sin(an)*r))}if(p.y<gm+.45)return .35}const B={11:1,13:1,15:1,19:1},d=p.clone().sub(t),L=d.length();for(let k=.4;k<L+1.2;k+=.25){const q=t.clone().addScaledVector(d,k/L);const tx=Math.floor(q.x),tz=Math.floor(q.z);if((B[owT(tx,tz)]&&q.y<o3G(q.x,q.z)+3.4)||q.y<o3G(q.x,q.z)+.25)return k/L}}catch(e){}return 9}
 function sxShot(c){let best=null,bk=-1,bv=0;const n=c._v!=null?1:(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;
- for(let i=0;i<n;i++){const v=c._v!=null?c._v:((c.vr||0)^i);const s=sxShot0(c,v);const k=sxObst(s.p,s.t);if(k>=9){best=s;bk=k;bv=v;break}if(k>bk){bk=k;best=s;bv=v}}best.v=bv;
- const p=best.p,t=best.t;if(c._up)p.y+=c._up;if(c._k){p.copy(t.clone().addScaledVector(p.clone().sub(t),c._k))}if(bk<9){const d=p.clone().sub(t);p.copy(t.clone().addScaledVector(d,Math.max(.3,bk-.12)))}
+ for(let i=0;i<n;i++){const v=c._v!=null?c._v:((c.vr||0)^i);const s=sxRot(sxShot0(c,v),c._rot);if(c._up)s.p.y+=c._up;const k=sxObst(s.p,s.t);if(k>=9){best=s;bk=k;bv=v;break}if(k>bk){bk=k;best=s;bv=v}}best.v=bv;
+ const p=best.p,t=best.t;if(c._k){p.copy(t.clone().addScaledVector(p.clone().sub(t),c._k))}if(bk<9){const d=p.clone().sub(t);p.copy(t.clone().addScaledVector(d,Math.max(.3,bk-.12)))}
  try{p.y=Math.max(p.y,o3G(p.x,p.z)+.45)}catch(e){}return{p,t,v:bv}}
 function sxRayK(p,t){try{if(!window.W3||!W3.sc)return 1;const d=p.clone().sub(t),L=d.length();if(L<.3)return 1;const R=SXR.rc||(SXR.rc=new THREE.Raycaster());R.set(t,d.normalize());R.far=L+.4;R.camera=W3.cam;
- const L2=[];W3.sc.children.forEach(o=>{if(o.visible&&!o.isPoints&&!o.isSprite&&!(o.userData&&o.userData.base))L2.push(o)});
+ const L2=[];W3.sc.children.forEach(o=>{if(o.visible&&!o.isPoints&&!o.isSprite&&!o.isInstancedMesh&&o!==W3.tg&&o!==W3.wp&&o!==W3.sky&&o!==W3.gi&&!(o.userData&&o.userData.base)){if(o.userData._sk==null||o.userData._skn!==o.children.length){let k=0;o.traverse(m=>{if(m.isSkinnedMesh)k=1});o.userData._sk=k;o.userData._skn=o.children.length}if(!o.userData._sk)L2.push(o)}});
  const hit=R.intersectObjects(L2,true).find(h=>h.object.isMesh&&h.distance>.6&&h.point.y>o3G(h.point.x,h.point.z)+.9&&!h.object.isSkinnedMesh&&h.object.visible&&!(h.object.material&&((h.object.material.transparent&&(h.object.material.opacity==null||h.object.material.opacity<.45))||h.object.material.side===THREE.BackSide||h.object.material.blending===THREE.AdditiveBlending))&&!(h.object.geometry&&h.object.geometry.boundingSphere&&h.object.geometry.boundingSphere.radius>400));
  return hit?Math.max(.15,(hit.distance-.35)/L):1}catch(e){return 1}}
 function sxTreeK(p,t){try{if(!window.W3||!W3.PM)return 1;const d=p.clone().sub(t),L=d.length();if(L<.3)return 1;let best=1;const x0=Math.min(p.x,t.x)-3,x1=Math.max(p.x,t.x)+3,z0=Math.min(p.z,t.z)-3,z1=Math.max(p.z,t.z)+3;
@@ -70,10 +70,15 @@ function sxTreeK(p,t){try{if(!window.W3||!W3.PM)return 1;const d=p.clone().sub(t
   for(let i=0;i<m.count;i++){const o=i*16,x=a[o+12],y=a[o+13],z=a[o+14];if(x<x0||x>x1||z<z0||z>z1)continue;const w=Math.hypot(a[o],a[o+1],a[o+2]),h=Math.hypot(a[o+4],a[o+5],a[o+6]),r=w*.36;
    for(let k=.08;k<=1.02;k+=.04){const qx=t.x+d.x*k,qy=t.y+d.y*k,qz=t.z+d.z*k;if(qy<y+h*.12||qy>y+h*.98)continue;if(Math.hypot(qx-x,qz-z)<r+.25){if(k<best)best=k;break}}}}
  return best<1?Math.max(.12,best-.08):1}catch(e){return 1}}
+function sxRot(q,a){if(!a)return q;const dx=q.p.x-q.t.x,dz=q.p.z-q.t.z,c=Math.cos(a),s=Math.sin(a);q.p.x=q.t.x+dx*c-dz*s;q.p.z=q.t.z+dx*s+dz*c;return q}
 function sxCam(c,cut){c=Object.assign({},c);c._v=null;SXR.ct=c;SXR.orb0=performance.now()/1000;
  if(!c.orb){const n=(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;let bv=0,bk=-1;for(let i=0;i<n;i++){const v=(c.vr||0)^i,q=sxShot0(c,v),k=Math.min(sxRayK(q.p,q.t),sxObst(q.p,q.t)>=9?1:sxObst(q.p,q.t));if(k>bk+.05){bk=k;bv=v}if(k>=1)break}c._v=bv;c._k=bk<1?bk:null;
-  {const q=sxShot0(c,bv),L=q.p.distanceTo(q.t);if(bk<1&&bk*L<1.3){let bu=0,bk2=bk;for(const up of[1.2,2.4]){for(let i=0;i<n;i++){const v=(c.vr||0)^i,q2=sxShot0(c,v);q2.p.y+=up;const L2=q2.p.distanceTo(q2.t),k=Math.min(sxRayK(q2.p,q2.t),sxObst(q2.p,q2.t)>=9?1:sxObst(q2.p,q2.t));if(k*L2>bk2*L+.4){bk2=k;bu=up;c._v=v;if(k>=1)break}}if(bk2>=1)break}
-   if(bu){c._up=bu;c._k=bk2<1?bk2:null}const q3=sxShot0(c,c._v);q3.p.y+=c._up||0;const L3=q3.p.distanceTo(q3.t);if(c._k&&c._k*L3<1.1)c._k=Math.min(1,1.1/L3)}}}
+  {const q=sxShot0(c,bv),L=q.p.distanceTo(q.t);if(bk<1&&(bk*L<1.3||n==1)){let bu=0,bk2=bk;for(const up of(n==1?[2,4,7]:[1.2,2.4])){for(let i=0;i<n;i++){const v=(c.vr||0)^i,q2=sxShot0(c,v);q2.p.y+=up;const L2=q2.p.distanceTo(q2.t),k=Math.min(sxRayK(q2.p,q2.t),sxObst(q2.p,q2.t)>=9?1:sxObst(q2.p,q2.t));if(k*L2>bk2*L+.4){bk2=k;bu=up;c._v=v;if(k>=1)break}}if(bk2>=1)break}
+   if(bu){c._up=bu;c._k=bk2<1?bk2:null}
+   if(n==1&&!c.shot&&(c._k||0)<1&&bk2<1){let best=null;for(const dy of[.8,-.8,1.6,-1.6,2.4,-2.4,3.14])for(const up of[0,3]){const c2=Object.assign({},c,{yaw:(c.yaw||0)+dy,_k:null,_up:0}),q2=sxShot0(c2,0);q2.p.y+=up;const k=Math.min(sxRayK(q2.p,q2.t),sxObst(q2.p,q2.t)>=9?1:sxObst(q2.p,q2.t));if(!best||k>best.k+.05)best={k,dy,up};if(k>=1)break}
+    if(best&&best.k>bk2+.1){c.yaw=(c.yaw||0)+best.dy;c._up=best.up;c._k=best.k<1?best.k:null}}const q3=sxShot0(c,c._v);q3.p.y+=c._up||0;const L3=q3.p.distanceTo(q3.t);if(n>1&&c._k&&c._k*L3<2){const q4=sxShot0(c,c._v);q4.p.y+=4.5;const k4=sxObst(q4.p,q4.t);if(k4>=9||k4>c._k+.2){c._up=4.5;c._k=k4>=9?null:k4}}if(c._k!=null&&c._k<.8){let best=null;for(const dy of[.7,-.7,1.4,-1.4,2.1,-2.1,3.14]){for(const up of[0,1.5,3]){const q5=sxRot(sxShot0(c,c._v),dy);q5.p.y+=up;const o5=sxObst(q5.p,q5.t),k=Math.min(sxRayK(q5.p,q5.t),o5>=9?1:o5);if(!best||k>best.k+.05)best={k,dy,up};if(k>=1)break}if(best&&best.k>=1)break}
+   if(best&&best.k>c._k+.15){c._rot=best.dy;c._up=best.up;c._k=best.k<1?best.k:null}}
+  if(c._k&&c._k*L3<1.1)c._k=Math.min(1,1.1/L3)}}}
  const s=sxShot(c);if(c._v==null)c._v=s.v;if(cut||!SXR.cc||SXR.skip)SXR.cc={p:s.p.clone(),t:s.t.clone()}}
 function sxCamStep(dt){if(!SXR.ct||!SXR.cc)return;const s=sxShot(SXR.ct),k=Math.min(1,dt*(SXR.ct.sp||2.6));SXR.cc.p.lerp(s.p,k);SXR.cc.t.lerp(s.t,k)}
 {const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);if(!SXR.on||!SXR.cc)return;const p=SXR.cc.p.clone(),t=SXR.cc.t;if(SXR.shake>0){const a=SXR.shake*.12;p.x+=(Math.random()-.5)*a;p.y+=(Math.random()-.5)*a;p.z+=(Math.random()-.5)*a}

@@ -47,8 +47,8 @@ SXS.c19c=[
  {narr:"白葦，加入了巡禮的行列。",ms:2800}];
 // ---------- 第二十章　十一巨像 ----------
 SXS.c20a=[
- {spawn:[{who:"num11",at:"coloB",face:"coloD"},{who:"num3",at:"coloC",face:"coloD"},{who:"num14",at:"coloE",face:"coloD"},{k:"colo",pk:383,at:"coloD",face:"pc",shadow:1,h:6}]},
- {cam:{at:"coloD",dist:18,h:2,yaw:3.1,th:4},cut:1},{fade:0,d:1},
+ {spawn:[{who:"num11",at:"coloB",face:"coloD"},{who:"num3",at:"coloC",face:"coloD"},{who:"num14",at:"coloE",face:"coloD"},{k:"colo",bb:"colo",at:"coloD",face:"pc",shadow:1}]},
+ {cam:{at:"coloD",dist:20,h:5,yaw:3.1,th:5},cut:1},{fade:0,d:1},
  {title:"第二十章",sub:"十一巨像",ms:2800},
  {shake:1.8,d:2.4},{fx:"impact",at:"coloD",ty:"ground",pw:2.4},{pkatk:"colo"},
  {narr:"大地在翻身。一具比山還高的身影，從裂開的地底站了起來。",ms:3600},
@@ -58,8 +58,8 @@ SXS.c20a=[
  {say:"num11",t:"儀式需要十一份神力同時共鳴。只要有一具巨像「自己選擇」不回應——儀式就會缺一角。",to:"pc"},
  {say:"num3",t:"自己選擇……要怎麼讓巨像選擇？",to:"num11"},
  {say:"pc",t:"先讓它停下來。然後，聽它說話。"},
- {battle:{foes:[[324,10,2.2],[383,14,8]],shadow:1,msg:"🗿 被強制喚醒的巨像！"}},
- {fade:1,d:.4},{cam:{at:"coloD",dist:10,h:2,yaw:.2,th:4},cut:1},{fade:0,d:.8},
+ {battle:{foes:[[324,10,2.2],[383,14,8]],shadow:1,art:{383:"colo"},cut:{img:"../col/enma_c",n:"被喚醒的巨像",sub:"大地翻身",col:"#ff7a4a"},msg:"🗿 被強制喚醒的巨像！"}},
+ {fade:1,d:.4},{cam:{at:"coloD",dist:15,h:4,yaw:.2,th:4.5},cut:1},{fade:0,d:.8},
  {unshadow:"colo"},{fx:"light",at:"coloD"},{fx:"pulse",n:2},
  {say:"colo",nm:"巨像",t:"……我……是誰的一部分……？",style:"heart"},
  {say:"pc",t:"你是神的一部分。可是在那之前，你是你自己。"},
