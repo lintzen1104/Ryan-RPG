@@ -70,7 +70,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  // 跳躍物理（只影響模型高度，邏輯位置不變）
  if(N12.air){N12.jv-=15*dt;N12.jy+=N12.jv*dt;if(N12.jy<=0){const hv=-N12.jv;N12.jy=0;N12.air=0;N12.jv=0;n12One(hv>7.5?"LandHeavy":"Land",hv>7.5?1.15:1.25)}}
  let seat=null;try{if(typeof mfbStep=="function")seat=mfbStep()}catch(e){}
- let y=rd?(seat!=null?seat:me.position.y)-.44*H+.05:o3G(px,py)+(O3.gl||0)+(O3.clb||0);
+ const swim=!rd&&N12.swim;let y=rd?(seat!=null?seat:me.position.y)-.44*H+.05:swim?O3WL-H*.62+Math.sin(tm/1000*2.2)*.03:o3G(px,py)+(O3.gl||0)+(O3.clb||0);
  R.g.position.set(px,y+N12.jy,py);R.g.scale.setScalar(H);
  // 朝向（平滑）＋轉彎時朝內側傾斜（規範 3.11-一）
  const fx=O3.fx||0,fy=O3.fy||1,down=climb&&along<0,want=climb?Math.atan2(gx,gy):Math.atan2(fx,fy),y0=N12.yaw==null?want:N12.yaw;let dy=want-y0;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
@@ -82,7 +82,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  const k=H/R.h,vw=(R.M.clips.Walk.stride_speed||1.69)*k,vr=(R.M.clips.Run.stride_speed||4.34)*k,vs=((R.M.clips.Sprint||{}).stride_speed||5.2)*k;
  const th=performance.now()-(typeof TH!="undefined"?TH.t:-1e9);
  if(th>=0&&th<120&&(!N12.top||N12.top.n!="Throw"))n12One("Throw",2.3);
- let base="loco";if(rd)base="Ride";else if(gl)base="FallLoop";else if(climb)base=v>.08?"ClimbUp":"ClimbIdle";else if(N12.air)base=N12.jv>0?"JumpAir":"FallLoop";
+ let base="loco";if(rd)base="Ride";else if(swim)base="Swim";else if(gl)base="FallLoop";else if(climb)base=v>.08?"ClimbUp":"ClimbIdle";else if(N12.air)base=N12.jv>0?"JumpAir":"FallLoop";
  // 待機小動作：站著不動一段時間隨機播放（規範 3.11-四）
  if(base=="loco"&&v<.1&&!N12.top){N12.idleT+=dt;if(N12.idleT>9+(N12.fid%3)*3){N12.idleT=0;N12.fid++;n12One(["LookAround","Shrug","Nod"][N12.fid%3],1)}}else if(v>.1)N12.idleT=0;
  if(N12.top&&v>.6&&/LookAround|Shrug|Nod|Wave|Victory/.test(N12.top.n))N12.top.t=Math.max(N12.top.t,N12.top.d-N12.top.fo);// 開始移動就收掉
@@ -91,7 +91,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  if(base=="loco"){if(v<.08){wi=1}else if(v<vw){const a=Math.min(1,v/(vw*.55));wi=1-a;ww=a}else if(v<vr){const a=(v-vw)/(vr-vw);ww=1-a;wr=a;wi=0}else{const a=Math.min(1,(v-vr)/Math.max(.3,vs-vr));wr=1-a;wsp=a;wi=0}}
  else wi=0;
  const sm=Math.min(1,dt*(base=="loco"?9:7));const W=N12.w;W.i+=(wi-W.i)*sm;W.w+=(ww-W.w)*sm;W.r+=(wr-W.r)*sm;W.s=(W.s||0)+(wsp-(W.s||0))*sm;
- for(const b of["Ride","FallLoop","ClimbUp","ClimbIdle","JumpAir"]){W[b]=(W[b]||0)+(((base==b)?1:0)-(W[b]||0))*Math.min(1,dt*(b=="JumpAir"?14:8))}
+ for(const b of["Ride","FallLoop","ClimbUp","ClimbIdle","JumpAir","Swim"]){W[b]=(W[b]||0)+(((base==b)?1:0)-(W[b]||0))*Math.min(1,dt*(b=="JumpAir"?14:8))}
  const cyc=(W.w*(v/vw)/R.dur.Walk+W.r*(v/vr)/R.dur.Run+W.s*(v/vs)/((R.dur.Sprint)||.53))/Math.max(.001,W.w+W.r+W.s);
  if(W.w+W.r+W.s>.01)N12.ph=(N12.ph+dt*Math.max(.35,Math.min(1.8,cyc*(R.dur.Walk)))/R.dur.Walk)%1;
  R.act.Walk.time=N12.ph*R.dur.Walk;R.act.Run.time=N12.ph*R.dur.Run;if(R.act.Sprint)R.act.Sprint.time=N12.ph*R.dur.Sprint;
@@ -100,8 +100,8 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  // 一次性動作疊在最上層
  let tw=0;const T=N12.top;
  if(T){T.t+=dt;const fin=T.t>=T.d;T.w=fin?Math.max(0,T.w-dt/T.fo):Math.min(1,T.w+dt/T.fi);if(!fin&&T.t>T.d-T.fo)T.w=Math.min(T.w,Math.max(0,(T.d-T.t)/T.fo));tw=T.w;n12W(R,T.n,T.w);if(fin&&T.w<=0){N12.top=null}}
- for(const n in R.act){if(T&&n==T.n)continue;if(!/^(Idle|Walk|Run|Sprint|Ride|FallLoop|ClimbUp|ClimbIdle|JumpAir)$/.test(n))R.act[n].setEffectiveWeight(0)}
- const kk=1-tw;n12W(R,"Idle",W.i*kk);n12W(R,"Walk",W.w*kk);n12W(R,"Run",W.r*kk);n12W(R,"Sprint",W.s*kk);n12W(R,"Ride",W.Ride*kk);n12W(R,"FallLoop",W.FallLoop*kk);n12W(R,"ClimbUp",W.ClimbUp*kk);n12W(R,"ClimbIdle",W.ClimbIdle*kk);n12W(R,"JumpAir",W.JumpAir*kk);
+ for(const n in R.act){if(T&&n==T.n)continue;if(!/^(Idle|Walk|Run|Sprint|Ride|FallLoop|ClimbUp|ClimbIdle|JumpAir|Swim)$/.test(n))R.act[n].setEffectiveWeight(0)}
+ const kk=1-tw;n12W(R,"Idle",W.i*kk);n12W(R,"Walk",W.w*kk);n12W(R,"Run",W.r*kk);n12W(R,"Sprint",W.s*kk);n12W(R,"Ride",W.Ride*kk);n12W(R,"FallLoop",W.FallLoop*kk);n12W(R,"ClimbUp",W.ClimbUp*kk);n12W(R,"ClimbIdle",W.ClimbIdle*kk);n12W(R,"JumpAir",W.JumpAir*kk);n12W(R,"Swim",(W.Swim||0)*kk);if(R.act.Swim)R.act.Swim.timeScale=.35+Math.min(1.3,v*.55);
  R.mx.update(dt);
  try{const wv=N12.lp?[(N12.vx||0),(N12.vz||0)]:[0,0];n12SwayStep(R,Math.max(1e-3,dt),wv[0],wv[1],N12.air?N12.jv:0)}catch(e){}
  // 腳部 IK（規範 3.11-一）：依兩腳下方的實際地面高度，骨盆降到較低那腳、另一腳以兩段骨 IK 收腿，避免懸空／穿地

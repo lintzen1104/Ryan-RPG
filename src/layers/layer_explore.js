@@ -46,7 +46,7 @@ function exRe(w){try{if(!window.W3)return;if(w=="g")W3.lastG="";if(w=="p")W3.las
 {const _p=o3Pre;o3Pre=function(dt){const r=_p.apply(this,arguments);try{exStep(dt/1000)}catch(e){console.error("ex",e)}return r}}
 function exStep(s){if(S!="world")return;const now=Date.now(),px=OW.px,py=OW.py,tt=exT(px,py),C=typeof CAM!="undefined"?CAM:null;
  for(const w of OW.W)if(w.stun>now){w.vx=0;w.vy=0;w.al=0}
- if(EX.slide){const S2=EX.slide,k=Math.min(1,s*5);OW.px+=(S2[0]-OW.px)*k;OW.py+=(S2[1]-OW.py)*k;OW.j=null;if(Math.hypot(S2[0]-OW.px,S2[1]-OW.py)<.08)EX.slide=null;return}
+ if(EX.slide&&Math.hypot(EX.slide[0]-OW.px,EX.slide[1]-OW.py)>6)EX.slide=null;if(EX.slide){const S2=EX.slide,k=Math.min(1,s*5);OW.px+=(S2[0]-OW.px)*k;OW.py+=(S2[1]-OW.py)*k;OW.j=null;if(Math.hypot(S2[0]-OW.px,S2[1]-OW.py)<.08)EX.slide=null;return}
  if(EX.gl){const sink=(C&&C.st<=0)?3:.75;EX.A-=s*sink;let j=OW.j;if(!j){j={x:O3.fx||0,y:O3.fy||1}}else{const m=Math.hypot(j.x,j.y)||1;j={x:j.x/m,y:j.y/m}}OW.j={x:j.x*1.55,y:j.y*1.55};
   if(C){C.st=Math.max(0,C.st-s*5);C.idle=0}const g=o3G(OW.px,OW.py);O3.gl=Math.max(0,EX.A-g);
   if(Math.random()<s*20){const E=exE();if(E)vxS(E,{p:"beam",c:"#ffffff",beam:[[OW.px-j.x*.4+(Math.random()-.5),OW.py-j.y*.4,O3.gl+1.2+Math.random()],[OW.px-j.x*2.2,OW.py-j.y*2.2,O3.gl+1.2+Math.random()]],w:.05,L:.25,fo:.9,a:.7})}
@@ -58,7 +58,7 @@ function exStep(s){if(S!="world")return;const now=Date.now(),px=OW.px,py=OW.py,t
   O3.clb=Math.abs(Math.sin(now/120))*.06*(OW.j?1:0);if(C&&C.ex&&EX.safe){EX.slide=EX.safe.slice();exToast("😵 體力耗盡，滑落下來了")}}
  else{O3.clb=0;if(!G.ow.m&&tt!=3&&tt!=7&&tt!=2)EX.safe=[px,py]}
  // 冰道過期而站在深水上 → 回岸
- if(tt==3&&!G.ow.m&&!(EX.frz[Math.floor(px)+","+Math.floor(py)]>now)&&EX.safe){OW.px=EX.safe[0];OW.py=EX.safe[1];exToast("🧊 冰融化了，回到岸邊")}
+ if(tt==3&&!G.ow.m&&!(typeof wxSwimOk=="function"&&wxSwimOk())&&!(EX.frz[Math.floor(px)+","+Math.floor(py)]>now)&&EX.safe){OW.px=EX.safe[0];OW.py=EX.safe[1];exToast("🧊 冰融化了，回到岸邊")}
  if(Math.random()<s*2)exBtn()}
 // ---- 繪製：滑翔翼、冰道（沒有真 3D 時）、感知光柱、世界特效 ----
 {const _f=o3Fx;o3Fx=function(c,dt,t,night){const r=_f.apply(this,arguments);try{const now=Date.now(),o={},o2={};
