@@ -318,7 +318,7 @@ SXS.c6a=[
  {cam:{shot:"close",who:"num16"},d:.8},
  {say:"num16",nm:"？？？",t:"做得不錯。省了我不少力氣。",to:"pc"},
  {say:"num6",t:"白袍……日出的刺繡！你就是在森林裡出沒的人！",anim:"angry",to:"num16"},
- {say:"num16",nm:"霜燼",t:"黎明教團，第一使徒，霜燼。",anim:"cast",to:"pc"},
+ {say:"num16",nm:"霜燼",t:"黎明教團，執燈人，霜燼。",anim:"cast",to:"pc"},
  {say:"num16",nm:"霜燼",t:"這棵樹的星核，教團收下了。",to:"pc"},
  {say:"pc",t:"住手！那是牠的心——"},
  {fx:"impact",at:{rel:"heartX",dx:2.5,dy:2},ty:"ice",pw:2},{shake:1,d:.8},
