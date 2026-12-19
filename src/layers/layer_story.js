@@ -95,7 +95,7 @@ body.sxOn.sx3 #wc{opacity:0!important}
 #sxTalk{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:31;padding:9px 22px;border-radius:22px;border:1.5px solid #e8c87a;background:rgba(14,16,32,.88);color:#fff3d6;font:700 15px 'Noto Serif TC',serif;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #sxRv{position:fixed;inset:8vh 8vw;z-index:430;background:rgba(8,10,22,.96);border:1px solid #e8c87a;border-radius:14px;padding:18px;color:#f3e6c4;overflow:auto;display:none;font-family:'Noto Serif TC',serif}
 #sxRv .it{padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,.05);cursor:pointer}#sxRv .it:hover{background:rgba(232,200,122,.18)}`;document.head.appendChild(s)}
-function sxUi(){sxCss();let o=document.getElementById("sxOv");if(o)return o;o=document.createElement("div");o.id="sxOv";o.innerHTML=`<div id="sxFade"></div><div id="sxPulse"></div><div class="sxBar t"></div><div class="sxBar b"></div><div id="sxNr"></div><div id="sxTi"><div class="a"></div><div class="l"></div><div class="b"></div><div class="l"></div></div><div id="sxBox"><div id="sxNm"></div><div id="sxTx"></div><div id="sxNx">▼</div></div><div id="sxTop"><span class="sxB" id="sxAu">自動</span><span class="sxB" id="sxLg">紀錄</span><span class="sxB" id="sxSk">略過</span></div><div id="sxLog"></div><div id="sxIn"></div>`;document.body.appendChild(o);
+function sxUi(){sxCss();let o=document.getElementById("sxOv");if(o)return o;o=document.createElement("div");o.id="sxOv";o.innerHTML=`<div id="sxTint" style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse at center,rgba(90,20,120,.35),rgba(20,0,40,.85));mix-blend-mode:multiply"></div><div id="sxFade"></div><div id="sxPulse"></div><div class="sxBar t"></div><div class="sxBar b"></div><div id="sxNr"></div><div id="sxTi"><div class="a"></div><div class="l"></div><div class="b"></div><div class="l"></div></div><div id="sxBox"><div id="sxNm"></div><div id="sxTx"></div><div id="sxNx">▼</div></div><div id="sxTop"><span class="sxB" id="sxAu">自動</span><span class="sxB" id="sxLg">紀錄</span><span class="sxB" id="sxSk">略過</span></div><div id="sxLog"></div><div id="sxIn"></div>`;document.body.appendChild(o);
  o.addEventListener("pointerdown",e=>{if(e.target.closest(".sxB,#sxIn,#sxLog"))return;SXR.tap&&SXR.tap()});
  document.getElementById("sxAu").onclick=e=>{SXR.auto=!SXR.auto;e.target.classList.toggle("on",SXR.auto);SXR.tap&&SXR.auto&&SXR.tap(1)};
  document.getElementById("sxSk").onclick=()=>{SXR.skip=1;SXR.tap&&SXR.tap(1)};
@@ -149,7 +149,7 @@ async function sxScene(id,opt){const steps=SXS[id];if(!steps||SXR.busy)return fa
  document.getElementById("sxBox").classList.remove("on");document.getElementById("sxNr").style.opacity=0;SXR.skip=0;
  if(Object.keys(SXR.act).length){await sxFade(1,.35);const cs=sxStepNow(),keep=cs&&cs.k=="talk"&&!(ok!==false&&!opt.replay&&cs.scene==id)?[cs.k2||cs.who]:[];sxClearActs(keep)}
  await sxFade(0,.5);
- ov.classList.remove("on");document.body.classList.remove("sxOn");SXR.on=0;SXR.cc=null;SXR.ct=null;SXR.talkTo=null;SXR.busy=0;SXR.skip=0;if(ok!==false)sxG().seen[id]=1;sxSave();return ok!==false}
+ ov.classList.remove("on");document.body.classList.remove("sxOn");try{document.getElementById("sxTint").style.opacity=0}catch(e){}SXR.on=0;SXR.cc=null;SXR.ct=null;SXR.talkTo=null;SXR.busy=0;SXR.skip=0;if(ok!==false)sxG().seen[id]=1;sxSave();return ok!==false}
 async function sxStep(st,opt){
  if(st.if&&!st.if())return;
  if(st.spawn){const L=Array.isArray(st.spawn)?st.spawn:[st.spawn];await Promise.all(L.map(sxSpawn));return}
@@ -171,7 +171,8 @@ async function sxStep(st,opt){
   else if(st.fx=="impact"){try{const p=sxAt(st.at);vxImpact(VXE.ow,{x:p.x,y:p.y,h:1},st.ty||"ghost",st.pw||1.4)}catch(e){}}return}
  if(st.name)return sxAskName();
  if(st.starter)return sxStarter(sxLv(st.d||-3));
- if(st.battle){if(opt.replay)return;const r=await sxBattle(st.battle);if(r!="win"){owMsg&&owMsg(r=="none"?"隊伍狀態不佳，先回寶可夢中心整理一下吧。":"這一戰沒能撐住……整理好隊伍再來挑戰。");return false}return}
+ if(st.battle){if(opt.replay)return;const r=await sxBattle(st.battle);if(st.battle.any){sxG().f["b_"+(st.battle.key||"x")]=r;return}if(r!="win"){owMsg&&owMsg(r=="none"?"隊伍狀態不佳，先回寶可夢中心整理一下吧。":"這一戰沒能撐住……整理好隊伍再來挑戰。");return false}return}
+ if(st.tint!=null){const t=document.getElementById("sxTint");if(t)t.style.opacity=st.tint?1:0;return}
  if(st.flag){Object.assign(sxG().f,st.flag);return}
  if(st.unshadow){const A=SXR.act[st.unshadow];if(A){A.sh=false;sxShadowMat(A)}return}
  if(st.pkhit){const A=SXR.act[st.pkhit];if(A)A.hf=.5;return}

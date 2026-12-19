@@ -426,3 +426,12 @@
   - 任務：`SXC[章].steps`：scene／talk（NPC 頭上「！」、近了出現「💬」鈕）／go（光柱目標，到達播場景）／fight（pre→戰鬥→post，輸了 8 秒冷卻）／ruin（RU[i] 通關後播 done）／wait。左上任務追蹤 `#sxQ`（方向箭頭＋距離），點它開劇情回顧 `sxReview`（看過的場景可重播，戰鬥略過）。
   - 地點 `SXA`：全部執行期由城鎮中心、最近觀景點、RU[0]、最近村落、3D 競技場地標算出（`sxFree` 找可走格，不站山）。
   - 測試：`python3 tests/story.py OUTDIR [W H 截圖數]`（PRE 先執行 JS；EVERY 每 N 句截一張；戰鬥直接判勝）。寶可夢模型：`/tmp/p3d/models/opt/regular/<id>.glb`（從 GitHub Pokemon-3D-api/assets sparse checkout）。
+
+## v197
+- 教團幹部頭銜改名（使用者覺得「第 N 使徒」太像原神）：霜燼＝執燈人、赤縛＝守爐人、緋鴉＝掩燈人。劇本、docs/story 副本與線上 Claude Doc 都已改。
+
+## v198（主線完結：第三卷 13–18 章、第四卷 19–24 章＋尾聲）
+- `layer_story_v3.js`、`layer_story_v4.js`（接在 layer_story_v2 後），SXC 最後是 `{id:"end"}`（wait 步驟，點任務追蹤可重看）。
+- 新地點：`SXA.snow`（離城鎮最近、5×5 都是雪地生態區 `o3BioId==3` 的陸地，快取）、雪原周邊的研究所／王都、RU[3]／RU[4] 入口、浮島（`ISL[i]` 原始座標，需飛行；`isl*g` 是正下方附近的地面）、巨像點、影界入口、天穹頂 `dawn`。
+- 引擎新增：battle `any:1`（勝負都繼續，結果存 `f["b_"+key]`）、`tint` 步驟（#sxTint 影界紫色濾鏡，場景結束自動清掉）。尾聲設 `f.crackClosed=1` → 天空裂縫消失。
+- 缺少資源（用現有寶可夢模型代替並寫在劇情裡）：末代王之影用影化 477、被拼起來的神用影化 493、巨像用影化 383；專屬造型待使用者提供。

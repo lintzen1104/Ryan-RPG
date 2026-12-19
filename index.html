@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=197;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=198;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -10647,7 +10647,7 @@ function npcTag(txt,col){const c=document.createElement("canvas");c.width=256;c.
  x.font="700 30px 'Noto Serif TC',serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff3d6";x.fillText(txt,128,34);
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=999;sp.scale.set(2.3,.58,1);return sp}
 {const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{for(const[e,N]of NP3.m){const I=N.I;if(!I)continue;
- if(!N.tag){N.tag=npcTag("⚔ 野生訓練家");W3.sc.add(N.tag)}const d=Math.hypot(OW.px-e.x,OW.py-e.y);N.tag.visible=I.g.parent&&d<16;N.tag.position.set(e.x,I.g.position.y+2.25,e.y);N.tag.material.opacity=Math.max(0,Math.min(1,(16-d)/4))}
+ if(!N.tag){N.tag=npcTag("⚔ 野生訓練家");W3.sc.add(N.tag)}const d=Math.hypot(OW.px-e.x,OW.py-e.y);N.tag.visible=I.g.parent&&d<16&&!(typeof SXR!="undefined"&&SXR.on);N.tag.position.set(e.x,I.g.position.y+2.25,e.y);N.tag.material.opacity=Math.max(0,Math.min(1,(16-d)/4))}
  for(const[e,N]of NPCR.gone)if(N.tag){W3.sc.remove(N.tag)}NPCR.gone.clear()}catch(err){}}}
 NPCR.gone=new Map();
 {const _d=NP3.m.delete.bind(NP3.m);NP3.m.delete=k=>{const N=NP3.m.get(k);if(N)NPCR.gone.set(k,N);return _d(k)}}
@@ -10775,7 +10775,7 @@ body.sxOn.sx3 #wc{opacity:0!important}
 #sxTalk{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:31;padding:9px 22px;border-radius:22px;border:1.5px solid #e8c87a;background:rgba(14,16,32,.88);color:#fff3d6;font:700 15px 'Noto Serif TC',serif;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #sxRv{position:fixed;inset:8vh 8vw;z-index:430;background:rgba(8,10,22,.96);border:1px solid #e8c87a;border-radius:14px;padding:18px;color:#f3e6c4;overflow:auto;display:none;font-family:'Noto Serif TC',serif}
 #sxRv .it{padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,.05);cursor:pointer}#sxRv .it:hover{background:rgba(232,200,122,.18)}`;document.head.appendChild(s)}
-function sxUi(){sxCss();let o=document.getElementById("sxOv");if(o)return o;o=document.createElement("div");o.id="sxOv";o.innerHTML=`<div id="sxFade"></div><div id="sxPulse"></div><div class="sxBar t"></div><div class="sxBar b"></div><div id="sxNr"></div><div id="sxTi"><div class="a"></div><div class="l"></div><div class="b"></div><div class="l"></div></div><div id="sxBox"><div id="sxNm"></div><div id="sxTx"></div><div id="sxNx">▼</div></div><div id="sxTop"><span class="sxB" id="sxAu">自動</span><span class="sxB" id="sxLg">紀錄</span><span class="sxB" id="sxSk">略過</span></div><div id="sxLog"></div><div id="sxIn"></div>`;document.body.appendChild(o);
+function sxUi(){sxCss();let o=document.getElementById("sxOv");if(o)return o;o=document.createElement("div");o.id="sxOv";o.innerHTML=`<div id="sxTint" style="position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse at center,rgba(90,20,120,.35),rgba(20,0,40,.85));mix-blend-mode:multiply"></div><div id="sxFade"></div><div id="sxPulse"></div><div class="sxBar t"></div><div class="sxBar b"></div><div id="sxNr"></div><div id="sxTi"><div class="a"></div><div class="l"></div><div class="b"></div><div class="l"></div></div><div id="sxBox"><div id="sxNm"></div><div id="sxTx"></div><div id="sxNx">▼</div></div><div id="sxTop"><span class="sxB" id="sxAu">自動</span><span class="sxB" id="sxLg">紀錄</span><span class="sxB" id="sxSk">略過</span></div><div id="sxLog"></div><div id="sxIn"></div>`;document.body.appendChild(o);
  o.addEventListener("pointerdown",e=>{if(e.target.closest(".sxB,#sxIn,#sxLog"))return;SXR.tap&&SXR.tap()});
  document.getElementById("sxAu").onclick=e=>{SXR.auto=!SXR.auto;e.target.classList.toggle("on",SXR.auto);SXR.tap&&SXR.auto&&SXR.tap(1)};
  document.getElementById("sxSk").onclick=()=>{SXR.skip=1;SXR.tap&&SXR.tap(1)};
@@ -10829,7 +10829,7 @@ async function sxScene(id,opt){const steps=SXS[id];if(!steps||SXR.busy)return fa
  document.getElementById("sxBox").classList.remove("on");document.getElementById("sxNr").style.opacity=0;SXR.skip=0;
  if(Object.keys(SXR.act).length){await sxFade(1,.35);const cs=sxStepNow(),keep=cs&&cs.k=="talk"&&!(ok!==false&&!opt.replay&&cs.scene==id)?[cs.k2||cs.who]:[];sxClearActs(keep)}
  await sxFade(0,.5);
- ov.classList.remove("on");document.body.classList.remove("sxOn");SXR.on=0;SXR.cc=null;SXR.ct=null;SXR.talkTo=null;SXR.busy=0;SXR.skip=0;if(ok!==false)sxG().seen[id]=1;sxSave();return ok!==false}
+ ov.classList.remove("on");document.body.classList.remove("sxOn");try{document.getElementById("sxTint").style.opacity=0}catch(e){}SXR.on=0;SXR.cc=null;SXR.ct=null;SXR.talkTo=null;SXR.busy=0;SXR.skip=0;if(ok!==false)sxG().seen[id]=1;sxSave();return ok!==false}
 async function sxStep(st,opt){
  if(st.if&&!st.if())return;
  if(st.spawn){const L=Array.isArray(st.spawn)?st.spawn:[st.spawn];await Promise.all(L.map(sxSpawn));return}
@@ -10851,7 +10851,8 @@ async function sxStep(st,opt){
   else if(st.fx=="impact"){try{const p=sxAt(st.at);vxImpact(VXE.ow,{x:p.x,y:p.y,h:1},st.ty||"ghost",st.pw||1.4)}catch(e){}}return}
  if(st.name)return sxAskName();
  if(st.starter)return sxStarter(sxLv(st.d||-3));
- if(st.battle){if(opt.replay)return;const r=await sxBattle(st.battle);if(r!="win"){owMsg&&owMsg(r=="none"?"隊伍狀態不佳，先回寶可夢中心整理一下吧。":"這一戰沒能撐住……整理好隊伍再來挑戰。");return false}return}
+ if(st.battle){if(opt.replay)return;const r=await sxBattle(st.battle);if(st.battle.any){sxG().f["b_"+(st.battle.key||"x")]=r;return}if(r!="win"){owMsg&&owMsg(r=="none"?"隊伍狀態不佳，先回寶可夢中心整理一下吧。":"這一戰沒能撐住……整理好隊伍再來挑戰。");return false}return}
+ if(st.tint!=null){const t=document.getElementById("sxTint");if(t)t.style.opacity=st.tint?1:0;return}
  if(st.flag){Object.assign(sxG().f,st.flag);return}
  if(st.unshadow){const A=SXR.act[st.unshadow];if(A){A.sh=false;sxShadowMat(A)}return}
  if(st.pkhit){const A=SXR.act[st.pkhit];if(A)A.hf=.5;return}
@@ -11590,6 +11591,684 @@ SXS.c12b=[
   {k:"ruin",ruin:2,at:"ruin2",g:"攻略沉潮聖堂（到門前按 ✋ 進入）",done:null},
   {k:"go",at:"forge",r:4,g:"從後門潛入聖堂底下的影爐",scene:"c12b"}],rw:sxRw(800000,1.5,()=>{G.ow.wt=(G.ow.wt||0)+2})}];
  SXC.splice(i,1,...V2,{id:"v3",t:"第三卷　冰封的王座（製作中）",sc:[],steps:[{k:"wait",g:"第三卷即將開放，敬請期待"}]})}
+
+// ===== v198《星脈紀》第三卷「冰封的王座」（第 13–18 章）=====
+{const C=()=>({x:OWN/2,y:OWN/2}),F=(x,y)=>sxFree(x,y),R=i=>{try{ruSpots()}catch(e){}return RU[i]},
+ tow=(a,b,k)=>F(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k),off=(k,dx,dy)=>()=>{const p=SXA[k]();return F(p.x+dx,p.y+dy)},
+ app=i=>{const r=R(i),c=C();const d=Math.hypot(c.x-r.x,c.y-r.y)||1;return F(r.x+(c.x-r.x)/d*4,r.y+(c.y-r.y)/d*4)};
+ let SNOW=null;
+ // 雪原：離城鎮最近、周圍 5×5 都是雪地生態區的陸地（沒有就用北方）
+ SXA.snow=()=>{if(SNOW)return SNOW;let best=null,bd=1e9;try{const c=C();for(let y=12;y<OWN-12;y+=4)for(let x=12;x<OWN-12;x+=4){if(o3BioId(x,y)!=3)continue;let ok=true;for(let j=-2;j<=2&&ok;j+=2)for(let i=-2;i<=2;i+=2){const t=owT(x+i,y+j);if(o3BioId(x+i,y+j)!=3||t==2||t==3||t==4||t==7){ok=false;break}}if(!ok)continue;const d=Math.hypot(x-c.x,y-c.y);if(d>40&&d<bd){bd=d;best={x:x+.5,y:y+.5}}}}catch(e){}
+  if(!best){const c=C();best={x:c.x,y:Math.max(30,c.y-150)}}SNOW=F(best.x,best.y);return SNOW};
+ SXA.snowB=off("snow",2.2,1);SXA.snowC=off("snow",-2.2,1.2);SXA.snowD=off("snow",.4,-3);SXA.snowE=off("snow",3.4,-1.8);
+ SXA.ssh1=off("snow",9,6);SXA.ssh2=off("snow",-8,7);
+ SXA.rift=off("snow",14,-10);SXA.riftB=off("rift",2,1.6);SXA.riftC=off("rift",-2.2,1.2);SXA.riftD=off("rift",0,-3);
+ SXA.lab=off("snow",-16,-8);SXA.labB=off("lab",2.2,1.4);SXA.labC=off("lab",-2.2,1.4);SXA.labD=off("lab",.3,-3);SXA.labE=off("lab",3.3,-1.6);
+ SXA.lab1=off("lab",6,5);SXA.lab2=off("lab",-6,6);SXA.lab3=off("lab",0,-8);
+ SXA.ruin3=()=>app(3);SXA.ruin3b=off("ruin3",1.8,1.6);SXA.ruin3c=off("ruin3",-1.8,1.4);SXA.ruin3d=off("ruin3",0,-2.4);SXA.ruin3e=off("ruin3",2.8,-1.4);
+ SXA.throne=off("snow",4,-24);SXA.throneB=off("throne",1.8,1.8);SXA.throneD=off("throne",0,-3.4);SXA.th1=off("throne",-6,7);SXA.th2=off("throne",6,8);
+ SXA.plazaE=()=>F(OWN/2+3.2,OWN/2+3.6);SXA.plazaW=()=>F(OWN/2-2.4,OWN/2+3.8);SXA.plazaS=()=>F(OWN/2+.5,OWN/2+6.2)}
+Object.assign(SXCOL,{num8:"#bfe6ff",num4:"#c9a6ff",num7:"#d8d8e8",num16:"#a9c6ff",num10:"#ff8a6a"});
+Object.assign(SXN,{num8:"霜璃",num4:"夜鈴",num7:"銀紗"});
+// ---------- 第十三章　雪原的公主 ----------
+SXS.c13a=[
+ {spawn:[{who:"num19",at:"snowB",face:"pc"},{who:"num3",at:"snowC",face:"pc"},{who:"num9",at:"snowE",face:"pc"}]},
+ {cam:{at:"snow",dist:16,h:7,yaw:1.8,orb:.04,th:2},cut:1},{fade:0,d:.9},
+ {title:"第三卷　冰封的王座",sub:"第十三章　雪原的公主",ms:3400},
+ {narr:"影爐淨化之後，北方的天空裂得更大了。裂縫的另一頭，開始落下不會融化的雪。",ms:3800},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.7},
+ {say:"num19",t:"好、好冷……師父說的「十五年前的小天裂」，就是在這附近？",anim:"look",to:"pc"},
+ {say:"num9",t:"嗯。那一年北方的三個村子一夜之間沒了。之後這片雪原就沒有人敢住。",to:"pc"},
+ {say:"num3",t:"可是……有腳印。很新的腳印。",to:"pc",anim:"look"},
+ {say:"pc",t:"還有聲音。有寶可夢在前面哭。"}];
+SXS.c13s=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"？？？",t:"……冷……好冷……裂縫……又在叫了……",style:"heart"}];
+SXS.c13b=[
+ {spawn:[{who:"num8",at:"riftD",face:"pc"},{who:"num19",at:"riftB",face:"num8"},{who:"num3",at:"riftC",face:"num8"}]},
+ {cam:{at:"rift",dist:11,h:3,yaw:.2,th:2.4},cut:1},{fade:0,d:.8},
+ {narr:"雪原中央有一圈焦黑的地面。十五年了，雪還是落不進那個圓裡。",ms:3400},
+ {cam:{shot:"close",who:"num8"},d:.9},
+ {say:"num8",t:"……別過來。",to:"pc"},
+ {say:"num8",t:"這裡是我的。誰都不准踏進這個圓。",to:"pc",anim:"angry"},
+ {say:"pc",t:"你一個人在這裡做什麼？這附近的寶可夢都被裂縫——"},
+ {say:"num8",t:"我知道。我比你更清楚。所以不需要你們。",to:"pc"},
+ {say:"num19",t:"什麼態度啊！我們是來幫忙的！",anim:"angry",to:"num8"},
+ {say:"num8",t:"「幫忙」。十五年前，也有一群說要幫忙的人。他們走了以後，這裡就只剩下這個圓。",to:"num19"},
+ {say:"num8",t:"……想留下，就先打贏我。打不贏，就滾回南方去。",to:"pc",anim:"cast"},
+ {battle:{foes:[[471,5,1.6],[478,6,1.6],[473,7,2]],msg:"❄ 雪原的少女・霜璃 擋住了去路！"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num8"},cut:1},{fade:0,d:.6},
+ {say:"num8",t:"…………",to:"pc"},
+ {say:"num8",t:"你的寶可夢，打完還回頭看你。……我的也是。",to:"pc",anim:"look"},
+ {say:"pc",t:"你為什麼一個人守著這裡？"},
+ {say:"num8",t:"因為這個圓的正下方，埋著我的家。",to:"pc"},
+ {say:"num8",t:"我叫霜璃。雪原的人，以前叫我「公主」。……很蠢的稱呼，那時候根本沒有國家了。",to:"pc"},
+ {say:"num8",t:"最近有一群穿白衣服的人，在雪原底下挖洞。他們挖出來的東西，讓整片雪原的孩子們都在做惡夢。",to:"pc"},
+ {say:"num8",t:"……我不需要你們幫忙。只是，如果你們剛好要去那裡，我不會攔著。",to:"pc",anim:"shrug"},
+ {say:"num3",t:"（小聲）她是在請我們幫忙，對吧？",style:"inner",to:"pc"},
+ {say:"pc",t:"（嗯。）",style:"inner"}];
+// ---------- 第十四章　地下研究所 ----------
+SXS.c14a=[
+ {spawn:[{who:"num8",at:"labB",face:"labD"},{who:"num9",at:"labC",face:"labD"},{who:"num19",at:"labE",face:"labD"}]},
+ {cam:{at:"lab",dist:12,h:4,yaw:1,th:1.5},cut:1},{fade:0,d:.8},
+ {title:"第十四章",sub:"地下研究所",ms:2800},
+ {narr:"雪地裡斜插著一扇鐵門，門上沒有日出的刺繡——只有一串編號。",ms:3200},
+ {cam:{shot:"two",a:"pc",b:"num9"},d:.6},
+ {say:"num9",t:"教團的研究所。盜賊團的時候聽過傳聞：專門研究「能聽見星核的人」。",to:"pc"},
+ {say:"num8",t:"……能聽見星核的人？",to:"num9",anim:"look"},
+ {say:"num9",t:"像{P}那樣的人。傳聞說他們抓了很多孩子進去。",to:"num8"},
+ {say:"num19",t:"抓孩子……！那還等什麼，衝進去！",anim:"angry",to:"pc"},
+ {say:"num8",t:"安靜點。裡面有守衛。一層一層打下去。",to:"num19"}];
+SXS.c14s1=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{narr:"走廊兩側是一排排玻璃艙。艙裡的寶可夢睜著紅色的眼睛，一動也不動。",ms:3400}];
+SXS.c14s2=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"小小的聲音",t:"……不要……不要再打針了……07 號會乖……",style:"heart"},{say:"pc",t:"（是人的聲音。……是孩子。）",style:"inner"}];
+SXS.c14b=[
+ {spawn:[{who:"num7",at:"lab3",face:"pc"},{who:"num8",at:{rel:"lab3",dx:2.4,dy:2},face:"num7"},{who:"num9",at:{rel:"lab3",dx:-2.4,dy:2},face:"num7"}]},
+ {cam:{shot:"close",who:"num7"},cut:1},{fade:0,d:.7},
+ {say:"num7",t:"——等一下。我不是守衛。",to:"pc",anim:"shrug"},
+ {say:"num7",t:"我是銀紗，這裡的研究員。……或者說，曾經是。",to:"pc"},
+ {say:"num9",t:"研究員？那你就是把孩子關起來的人之一。",anim:"angry",to:"num7"},
+ {say:"num7",t:"是的。所以我才在這裡等你們。",to:"num9"},
+ {say:"num7",t:"最深處的房間，關著實驗體 07。她和你一樣，聽得見星核。今晚他們要把她送去教主那裡。",to:"pc"},
+ {say:"num7",t:"門的密碼我知道。守著那扇門的人，我打不贏。……你們可以。",to:"pc",anim:"nod"},
+ {say:"pc",t:"為什麼要幫我們？"},
+ {say:"num7",t:"因為我寫的論文，上面有她的編號。我不想再寫下一篇了。",to:"pc",anim:"look"}];
+SXS.c14c=[
+ {spawn:[{who:"num4",at:"labD",face:"pc"},{who:"num7",at:"labB",face:"num4"},{who:"num8",at:"labC",face:"num4"},{who:"num9",at:"labE",face:"num4"}]},
+ {cam:{shot:"close",who:"num4"},cut:1},{fade:0,d:.8},
+ {narr:"房間很小，牆上畫滿了用指甲刻出來的星星。角落裡坐著一個女孩，抱著膝蓋。",ms:3600},
+ {say:"num4",t:"……你是誰？新的研究員？",to:"pc",style:"inner"},
+ {say:"pc",t:"不是。我是來帶你出去的。"},
+ {say:"num4",t:"……騙人。大家都這麼說。",to:"pc"},
+ {fx:"pulse",n:2},
+ {say:"num4",t:"——咦？",to:"pc",anim:"look"},
+ {say:"num4",t:"你也……聽得見？我剛剛，聽見你的寶可夢在說「別怕」。",to:"pc"},
+ {cam:{shot:"two",a:"pc",b:"num4"},d:.7},
+ {say:"pc",t:"嗯。牠們一直在說話。只是很少有人聽。"},
+ {say:"num4",t:"……我叫夜鈴。他們叫我 07，可是我記得，我有名字。",to:"pc"},
+ {say:"num4",t:"小時候，有個哥哥會叫我的名字。……我已經想不起他的臉了。",to:"pc",anim:"look"},
+ {cam:{shot:"close",who:"num7"},d:.6},
+ {say:"num7",t:"……「鍵」不只一個。教主要的，不是一個聽心人。是兩個。",style:"inner",to:"pc"},
+ {say:"num7",t:"走吧。外面的雪，比這裡乾淨多了。",to:"num4",anim:"nod"},
+ {narr:"夜鈴與銀紗，加入了巡禮的行列。",ms:2800}];
+// ---------- 第十五章　紫晶冥窟 ----------
+SXS.c15a=[
+ {spawn:[{who:"num8",at:"ruin3b",face:"pc"},{who:"num4",at:"ruin3c",face:"pc"},{who:"num7",at:"ruin3e",face:"ruin3"}]},
+ {cam:{at:"ruin3",dist:12,h:5,yaw:2,th:2.4},cut:1},{fade:0,d:.8},
+ {title:"第十五章",sub:"紫晶冥窟",ms:2800},
+ {narr:"冥窟的入口長滿了紫色的結晶。每一顆裡面，都封著一小片星光。",ms:3200},
+ {cam:{shot:"two",a:"pc",b:"num8"},d:.6},
+ {say:"num8",t:"這裡是艾瑟倫王族的墓所。……我小時候，被帶來祭拜過一次。",to:"pc"},
+ {say:"num4",t:"裡面有好多聲音。很老、很老的聲音。……好像在等誰。",to:"pc",anim:"look"},
+ {say:"num7",t:"研究所的資料裡，冥窟最深處有「第一次天裂」的紀錄。教團一直打不開。",to:"pc"},
+ {say:"num8",t:"那就由我們打開。我想知道……我的家族，到底做了什麼。",to:"pc",anim:"nod"}];
+SXS.c15b=[
+ {spawn:[{who:"num8",at:"ruin3b",face:"ruin3d"},{who:"num4",at:"ruin3c",face:"ruin3d"},{who:"num2",at:"ruin3d",face:"pc"}]},
+ {cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.6},
+ {narr:"冥窟最深處的結晶一齊亮起。你胸口的舊印章，燙得像要燒起來。",ms:3400},
+ {fx:"flash"},{fx:"light",at:"ruin3d"},
+ {cam:{shot:"close",who:"num2"},d:1},
+ {say:"num2",nm:"瑟拉",t:"你們走到這裡了。……那麼，我該說出最後的真相了。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"艾瑟倫的最後一位王，名叫歐瑟洛斯。他很愛他的子民，也很怕失去他們。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"那一年大旱，寶可夢那一張王座遲遲不肯點頭。他等不下去了。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"他用王冠，強行與神共鳴——不是請求，而是命令。",col:"#cfe6ff",to:"pc"},
+ {fx:"pulse",n:3},{shake:.8,d:1.2},
+ {say:"num2",nm:"瑟拉",t:"神不願被命令。牠掙扎，天空就裂開了。牠的身體被撕成十一份，散落大地。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"被撕碎的星核掉進了影界……成為最初的「影子」。",col:"#cfe6ff",to:"pc"},
+ {cam:{shot:"close",who:"num8"},d:.8},
+ {say:"num8",t:"……歐瑟洛斯。那是……我們家族祖譜上的第一個名字。",to:"num2",anim:"hit"},
+ {say:"num8",t:"天裂……影子……十五年前的那一夜……全部都是，我的祖先……",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"孩子。罪是他的，不是你的。可是記住它的人，可以是你。",col:"#cfe6ff",to:"num8"},
+ {say:"num2",nm:"瑟拉",t:"還有……小心。有人想重複他的錯。而那個人，比歐瑟洛斯更有耐心。",col:"#cfe6ff",to:"pc"},
+ {fx:"flash"},{despawn:"num2"},
+ {cam:{shot:"two",a:"pc",b:"num8"},d:.7},
+ {say:"num8",t:"…………",to:"pc"},
+ {say:"num8",t:"{P}。我之前說，不需要你們幫忙。",to:"pc"},
+ {say:"num8",t:"……收回。我一個人，扛不動這個名字。",to:"pc",anim:"look"},
+ {say:"pc",t:"那就一起扛。"},
+ {narr:"霜璃，加入了巡禮的行列。",ms:2600},
+ {say:"num4",t:"……{P}，我剛剛聽見師父的聲音了。晨鐘鎮那邊。好像在叫你回去。",to:"pc",anim:"look"}];
+// ---------- 第十六章　師父 ----------
+SXS.c16a=[
+ {spawn:[{who:"num21",at:"stage",face:"plaza"},{who:"num10",at:"plazaE",face:"pc"},{who:"num19",at:"tlA",face:"num21"},{who:"num8",at:"plazaW",face:"num21"},{who:"num3",at:"crowd1",face:"num21"},{who:"num9",at:"crowd2",face:"num21"},{who:"num18",at:{rel:"plazaE",dx:1.6,dy:1.6},face:"num21"}]},
+ {place:{pc:"pcA"},facepc:"num21"},
+ {cam:{at:"plaza",dist:18,h:8,yaw:.55,orb:.03,th:1.5},cut:1},{fade:0,d:1.4},
+ {title:"第十六章",sub:"師父",ms:3000},
+ {narr:"回到晨鐘鎮的那天，廣場又點起了星燈。和那一夜一樣多。",ms:3400},
+ {cam:{shot:"two",a:"pc",b:"num21"},d:.8},
+ {say:"num21",t:"回來了啊，{P}。你走了好遠的路。",to:"pc",anim:"nod"},
+ {say:"num21",t:"森林、火山、海、雪原……你把我教你的每一件事，都做得比我想像的更好。",to:"pc"},
+ {say:"pc",t:"師父，我們查到了。天裂的真相、教團在做什麼……我們得一起——"},
+ {say:"num21",t:"我知道。",to:"pc"},
+ {cam:{shot:"close",who:"num21"},d:1},
+ {say:"num21",t:"……我一直都知道。",to:"pc"},
+ {wait:.8},
+ {fx:"flash"},{fx:"light",at:"stage"},{shake:.8,d:1.2},
+ {narr:"師父從星燈之間，取出一件白色的長袍。袍子的背上，繡著一輪日出。",ms:3600},
+ {narr:"他當著整個晨鐘鎮的面，把它披在肩上。",ms:3000},
+ {cam:{shot:"close",who:"num21",side:-1},d:1.2},
+ {say:"num21",t:"我是司辰。晨鐘鎮的巡禮者——以及，黎明教團的教主。",to:"plaza",anim:"cast"},
+ {cam:{shot:"two",a:"num19",b:"num3"},d:.6},
+ {say:"num19",t:"……騙人的吧。師父？這是什麼玩笑？",anim:"hit",to:"num21"},
+ {say:"num21",t:"天朗，我從不對你們說謊。我只是沒有把話說完。",to:"num19"},
+ {cam:{shot:"close",who:"num21"},d:.8},
+ {say:"num21",t:"{P}。十七年前，我在翠苔古殿的門口撿到你。你握著那枚印章，哭都不哭。",to:"pc"},
+ {say:"num21",t:"那時候我就知道了——你是瑟拉留下的「鍵」。打開天穹、讓十一份神力重新合一的鍵。",to:"pc"},
+ {say:"num21",t:"我教你聽，教你修，讓你走遍每一座神殿。每一扇為你打開的門，都是為了今天。",to:"pc"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"…………",style:"inner"},
+ {say:"pc",t:"（全部……都是假的？那些晚上教我認星星，也是？）",style:"inner"},
+ {say:"pc",t:"……那你為什麼要讓我們淨化影爐？那是你們的東西吧。"},
+ {cam:{shot:"close",who:"num21"},d:.6},
+ {say:"num21",t:"因為一個能淨化影子的鍵，比一個只能聽的鍵更完整。",to:"pc"},
+ {say:"num21",t:"天空只剩不到兩年，{P}。瑟拉的縫線撐不住了。我不會讓這片大陸重演艾瑟倫的結局。",to:"pc"},
+ {say:"num21",t:"把印章交給我。這是我最後一次，以師父的身分拜託你。",to:"pc"},
+ {say:"pc",t:"……不要。"},
+ {say:"num21",t:"……是嗎。",to:"pc"},
+ {cam:{shot:"close",who:"num10"},d:.6},
+ {say:"num10",t:"師父。",to:"num21"},
+ {say:"num21",t:"玄焰。你也聽見了。你要站在哪一邊？",to:"num10"},
+ {say:"num10",t:"……我說過。守護人的，是力量。",to:"num21"},
+ {move:[{who:"num10",to:{rel:"stage",dx:1.6,dy:.6},sp:1.4}],wait:1},
+ {say:"num10",t:"天空要塌了，你那套「聽」救不了任何人。……我跟師父走。",to:"pc"},
+ {say:"num19",t:"玄焰！你瘋了嗎！",anim:"angry",to:"num10"},
+ {cam:{shot:"two",a:"pc",b:"num21"},d:.6},
+ {say:"num21",t:"那麼，就用你最熟悉的方式吧。讓我看看，我的弟子長大了多少。",to:"pc",anim:"cast"},
+ {battle:{foes:[[376,12,3.5],[248,13,3.5],[445,15,4.5]],any:1,key:"master",msg:"🌅 黎明教團教主・司辰"}},
+ {fade:1,d:.8},{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:1},
+ {shake:1.2,d:1.2},{fx:"pulse",n:3},
+ {narr:"你不記得自己是怎麼倒下的。只記得星燈一盞一盞熄滅，和師父從來沒有變過的、溫和的聲音。",ms:4600},
+ {say:"num21",t:"……你很好，{P}。比我預想的，還要好。",to:"pc"},
+ {say:"num21",t:"可是還不夠。",to:"pc"},
+ {narr:"一隻手從你懷裡，拿走了那張星圖的另一半。",ms:3000},
+ {cam:{shot:"close",who:"num18"},d:.8},
+ {say:"num18",t:"教主大人，如您所託，這段時間巡禮者一行的行蹤，全部記錄在帳簿上了。",to:"num21",anim:"nod"},
+ {say:"num9",t:"金曜……！原來你一直……",anim:"angry",to:"num18"},
+ {say:"num18",t:"做生意的，總要押對邊。我說過了，金曜商會一直站在……會贏的那一邊。",to:"num9",anim:"shrug"},
+ {cam:{shot:"close",who:"num21"},d:.8},
+ {say:"num21",t:"不要追來。印章，等你想通了再給我。",to:"pc"},
+ {say:"num21",t:"……天穹見，{P}。",to:"pc"},
+ {fx:"flash"},{despawn:["num21","num10","num18"]},
+ {fade:1,d:1.6},
+ {narr:"那一夜之後，同伴們四散了。",ms:2800},
+ {narr:"有人去追師父，有人回到自己的神殿，有人一句話也沒有說就消失了。",ms:3600},
+ {narr:"而你，一個人往北方走去。",ms:2800},
+ {despawn:["num19","num8","num3","num9"]},
+ {flag:{scatter:1}},
+ {place:{pc:"plaza"}},
+ {fade:0,d:1.4}];
+// ---------- 第十七章　冰之王座 ----------
+SXS.c17a=[
+ {spawn:[{who:"num8",at:"throneB",face:"pc"}]},
+ {cam:{at:"throne",dist:15,h:6,yaw:3.2,orb:.04,th:2},cut:1},{fade:0,d:1},
+ {title:"第十七章",sub:"冰之王座",ms:2800},
+ {narr:"雪原的最北端，冰層底下透出一座城的輪廓。塔尖、城牆、廣場，全部凍在八百年前的那一刻。",ms:4200},
+ {cam:{shot:"close",who:"num8"},d:.9},
+ {say:"num8",t:"……你也來了。",to:"pc"},
+ {say:"pc",t:"你一個人在這裡做什麼？"},
+ {say:"num8",t:"艾瑟倫的王都。冰的最下面，就是歐瑟洛斯的王座。他的「影」還在那裡。",to:"pc"},
+ {say:"num8",t:"教主要拿到十一份神力，就得先拿到王冠。王冠，在他的影子手上。",to:"pc"},
+ {say:"num8",t:"……祖先的債，我想親手還。可是我一個人下不去。",to:"pc",anim:"look"},
+ {say:"num8",t:"{P}。這次，換我拜託你。",to:"pc"},
+ {say:"pc",t:"嗯。走吧。"}];
+SXS.c17s=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"冰下的聲音",t:"……王……王還在等……等那一張王座點頭……",style:"heart"}];
+SXS.c17b=[
+ {spawn:[{who:"num8",at:"throneB",face:"throneD"},{k:"king",pk:477,at:"throneD",face:"pc",shadow:1,h:3.6}]},
+ {cam:{at:"throneD",dist:12,h:3,yaw:0,orb:.04,th:2.6},cut:1},{fade:0,d:1},
+ {narr:"王座上沒有人。只有一團站起來的影子，頭頂浮著一頂黑色的王冠。",ms:3600},
+ {fx:"pulse",n:4},{shake:1,d:1.4},
+ {say:"king",nm:"末代王・歐瑟洛斯之影",t:"……點頭……為什麼……不點頭……",style:"roar",col:"#c9a6ff"},
+ {say:"king",nm:"末代王・歐瑟洛斯之影",t:"我的子民在挨餓……我只是……想救他們……",style:"heart",col:"#c9a6ff"},
+ {cam:{shot:"close",who:"num8"},d:.8},
+ {say:"num8",t:"……歐瑟洛斯。我是你的後代，霜璃。",to:"king"},
+ {say:"num8",t:"你想救的人，全部因為你死了。你等不及的那一聲點頭，八百年都沒有來。",to:"king"},
+ {say:"num8",t:"所以，讓我來替你停下。",to:"king",anim:"cast"},
+ {pkatk:"king"},
+ {battle:{foes:[[478,8,1.8],[473,9,1.8],[477,12,7]],shadow:1,msg:"👑 冰之王座──末代王・歐瑟洛斯之影！"}},
+ {fade:1,d:.4},{cam:{at:"throneD",dist:7,h:2,yaw:.3,th:2.2},cut:1},{fade:0,d:.8},
+ {unshadow:"king"},{fx:"light",at:"throneD"},
+ {say:"king",nm:"末代王・歐瑟洛斯之影",t:"……原來……我等的，從來不是點頭……",style:"heart",col:"#c9a6ff"},
+ {say:"king",nm:"末代王・歐瑟洛斯之影",t:"……是有人……叫我停下……",style:"heart",col:"#c9a6ff"},
+ {cam:{shot:"close",who:"num8"},d:.8},
+ {say:"num8",t:"……王冠，我不會交給任何人。",to:"pc"},
+ {fx:"flash"},{fx:"light",at:"throneB"},
+ {narr:"霜璃把黑色的王冠按進王座的冰裡。冰面合上，再也看不見它。",ms:3600},
+ {despawn:"king"},
+ {say:"num8",t:"艾瑟倫王族最後的工作，做完了。",to:"pc",anim:"nod"},
+ {say:"num8",t:"……謝謝你陪我下來，{P}。",to:"pc"},
+ {fade:1,d:1.2},
+ {say:"num5",nm:"？？？",t:"……聽心的孩子。你一個人走到這裡，很辛苦吧。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"？？？",t:"可是你忘了一件事——你從來，都不是一個人。",style:"dream",col:"#ffe9a8"},
+ {fade:0,d:1}];
+// ---------- 第十八章　重聚 ----------
+SXS.c18a=[
+ {spawn:[{who:"num20",at:"festD",face:"pc"},{who:"num8",at:"festB",face:"pc"}]},
+ {place:{pc:"fest"},facepc:"num20"},
+ {cam:{at:"fest",dist:12,h:5,yaw:1.4,th:1.5},cut:1},{fade:0,d:1},
+ {title:"第十八章",sub:"重聚",ms:2800},
+ {cam:{shot:"close",who:"num20"},d:.8},
+ {say:"num20",t:"喲。冰之王座的英雄，終於下山啦。",to:"pc",anim:"wave"},
+ {say:"pc",t:"朱音……？你怎麼會知道。"},
+ {say:"num20",t:"情報販子嘛。還有，你昏倒在雪原入口的時候，是我把你拖回來的。不收錢。",to:"pc",anim:"shrug"},
+ {say:"num20",t:"然後呢？接下來打算一個人去天穹，打倒教主，拯救世界？",to:"pc"},
+ {say:"pc",t:"……大家都散了。是我沒有察覺師父的事，是我——"},
+ {say:"num20",t:"停。",to:"pc"},
+ {say:"num20",t:"你知道祭典為什麼要大家一起跳嗎？因為一個人跳，叫做練習。",to:"pc",anim:"talk2"},
+ {say:"num20",t:"你一路上幫了那麼多人。現在換你開口了。去說一句「幫幫我」吧，{P}。",to:"pc",anim:"nod"},
+ {say:"pc",t:"……嗯。"}];
+SXS.c18b=[
+ {spawn:[{who:"num19",at:"tlA",face:"pc"}]},
+ {cam:{shot:"two",a:"pc",b:"num19"},cut:1},{fade:0,d:.6},
+ {say:"num19",t:"……你回來幹嘛。",to:"pc",anim:"look"},
+ {say:"pc",t:"天朗。我需要你。……幫幫我。"},
+ {say:"num19",t:"…………",to:"pc"},
+ {say:"num19",t:"笨蛋。我等這句話，等了一整個月耶。",to:"pc",anim:"shrug"},
+ {say:"num19",t:"你知道嗎，我一直想贏你，是因為我怕。怕你有一天走得太遠，就不回頭了。",to:"pc"},
+ {say:"num19",t:"結果你真的回頭了。……那我就跟到最後。巡禮者天朗，歸隊！",to:"pc",anim:"victory"}];
+SXS.c18c=[
+ {spawn:[{who:"num3",at:"ruin1b",face:"pc"},{who:"num14",at:"ruin1c",face:"pc"},{who:"num17",at:"ruin1d",face:"pc"}]},
+ {cam:{shot:"two",a:"pc",b:"num3"},cut:1},{fade:0,d:.6},
+ {say:"num3",t:"……{P}！你沒事！",anim:"hit",to:"pc"},
+ {say:"num14",t:"巫女大人每天都在神殿前等。我勸過她了，沒用。",to:"pc",anim:"shrug"},
+ {say:"num17",t:"我也在這裡。海那邊的孩子們都好了，所以……我想來幫忙。",to:"pc"},
+ {say:"pc",t:"大家……一起來吧。天穹那邊，我一個人走不到。"},
+ {say:"num3",t:"嗯！熔心巫女、護殿劍士、水之祭司——全部跟你走！",to:"pc",anim:"victory"}];
+SXS.c18d=[
+ {spawn:[{who:"num9",at:"roadD",face:"pc"},{who:"num7",at:"roadB",face:"pc"},{who:"num4",at:"roadC",face:"pc"}]},
+ {cam:{shot:"two",a:"pc",b:"num9"},cut:1},{fade:0,d:.6},
+ {say:"num9",t:"喔，來了啊。我在追金曜商會的帳，查到一點有趣的東西。",to:"pc",anim:"shrug"},
+ {say:"num7",t:"{P}，我有件事必須先告訴你。",to:"pc"},
+ {say:"num7",t:"夜鈴被帶進研究所的那一天……送她進來的人的名字，在我的實驗紀錄裡。",to:"pc",anim:"look"},
+ {say:"num7",t:"那個人說，「這孩子聽得見，交給教主大人最好」。他是夜鈴的叔父，也是教團的人。",to:"pc"},
+ {say:"num7",t:"……而夜鈴的哥哥，一直以為她死在十五年前的小天裂裡。",to:"pc"},
+ {say:"num4",t:"哥哥……還活著？",to:"num7",anim:"hit"},
+ {say:"num7",t:"他的名字，叫霜燼。",to:"num4"},
+ {cam:{shot:"close",who:"num4"},d:.8},
+ {say:"num4",t:"…………",to:"pc"},
+ {say:"num4",t:"我想見他。{P}，求求你，帶我去見他。",to:"pc"},
+ {say:"pc",t:"嗯。一定。"}];
+SXS.c18e=[
+ {spawn:[{who:"num19",at:"tlA",face:"pc"},{who:"num3",at:"crowd1",face:"pc"},{who:"num9",at:"crowd2",face:"pc"},{who:"num8",at:"plazaW",face:"pc"},{who:"num4",at:"plazaE",face:"pc"},{who:"num20",at:{rel:"plazaE",dx:1.4,dy:1.4},face:"pc"},{who:"num16",at:"plazaS",face:"pc"}]},
+ {place:{pc:"pcA"},facepc:"num16"},
+ {cam:{at:"plaza",dist:17,h:8,yaw:.6,orb:.03,th:1.5},cut:1},{fade:0,d:1.2},
+ {narr:"晨鐘鎮的廣場，又一次聚滿了人。這一次，星燈是大家一起點的。",ms:3400},
+ {narr:"就在最後一盞燈亮起的時候，一個白袍的身影從霧裡走了出來。",ms:3400},
+ {cam:{shot:"close",who:"num16"},d:.9},
+ {say:"num16",nm:"霜燼",t:"……不用緊張。我今天，不是以執燈人的身分來的。",to:"pc"},
+ {say:"num16",nm:"霜燼",t:"我聽說，研究所的實驗體 07 被救出來了。我想親眼確認一件事。",to:"pc"},
+ {cam:{shot:"two",a:"num16",b:"num4"},d:.8},
+ {say:"num4",t:"……哥哥？",to:"num16"},
+ {wait:.8},
+ {say:"num16",nm:"霜燼",t:"…………夜鈴。",to:"num4"},
+ {say:"num16",nm:"霜燼",t:"你……還記得我。",to:"num4",style:"inner"},
+ {say:"num4",t:"我記得你的聲音。你以前每天晚上都會叫我的名字。",to:"num16"},
+ {say:"num16",nm:"霜燼",t:"……我以為你死了。我以為天空把你奪走了。所以我加入教團，想讓天空永遠不再裂開……",to:"num4"},
+ {say:"num16",nm:"霜燼",t:"結果，把你關起來的，就是我效忠的人。",to:"num4",anim:"look"},
+ {cam:{shot:"close",who:"num16"},d:.8},
+ {say:"num16",nm:"霜燼",t:"{P}。教主在天穹等你。七座浮島上的天之印，從明天開始會被一枚一枚拆掉。",to:"pc"},
+ {say:"num16",nm:"霜燼",t:"我還不能離開教團——還有我欠下的債要收拾。但這個情報，算是我欠你的。",to:"pc"},
+ {say:"num16",nm:"霜燼",t:"……照顧好她。",to:"pc"},
+ {fx:"flash"},{despawn:"num16"},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.7},
+ {say:"num19",t:"天之印……浮島……得騎飛行坐騎上去了吧？",to:"pc",anim:"look"},
+ {say:"num8",t:"大家都在。這一次，不會再散了。",to:"pc",anim:"nod"},
+ {say:"pc",t:"嗯。一起去天穹，把師父帶回來。"},
+ {fade:1,d:1.4},
+ {say:"num13",nm:"？？？",t:"……聽心人。你身邊，多了另一個聽得見的孩子呢。",style:"heart",col:"#ff9ad8"},
+ {say:"num13",nm:"？？？",t:"兩個聲音……就能打開那扇門了。我們，在門的另一邊等你。",style:"heart",col:"#ff9ad8"},
+ {fade:0,d:1.2},
+ {title:"第三卷　完",sub:"冰封的王座",ms:3400}];
+// ---------- 章（取代「v3 製作中」）----------
+{const i=SXC.findIndex(c=>c.id=="v3");const V3=[
+ {id:"c13",t:"第十三章　雪原的公主",sc:[["c13a","不融的雪"],["c13b","雪原的少女"]],steps:[
+  {k:"go",at:"snow",r:4,g:"前往北方的雪原",scene:"c13a"},
+  {k:"fight",at:"ssh1",g:"安撫雪原上的影子寶可夢（1/2）",pre:"c13s",post:"c2p",foes:[[220,6,1.6],[221,7,1.8]],shadow:1,msg:"🌑 影化的雪原寶可夢！"},
+  {k:"fight",at:"ssh2",g:"安撫雪原上的影子寶可夢（2/2）",post:"c2p",foes:[[459,7,1.7],[460,8,2.2]],shadow:1,msg:"🌑 強化影子・暴雪王！"},
+  {k:"go",at:"rift",r:4,g:"前往雪原中央的小天裂遺址",scene:"c13b"}],rw:sxRw(900000,.5)},
+ {id:"c14",t:"第十四章　地下研究所",sc:[["c14a","沒有刺繡的門"],["c14b","研究員銀紗"],["c14c","實驗體 07"]],steps:[
+  {k:"go",at:"lab",r:4,g:"前往雪地裡的鐵門",scene:"c14a"},
+  {k:"fight",at:"lab1",g:"突破研究所第一層",pre:"c14s1",foes:[[81,7,1.6],[82,8,1.7],[436,8,1.7]],msg:"🔬 研究所守衛！"},
+  {k:"fight",at:"lab2",g:"突破研究所第二層",pre:"c14s2",foes:[[437,9,1.9],[302,9,1.8]],shadow:1,msg:"🔬 被改造的影子寶可夢！"},
+  {k:"go",at:"lab3",r:3,g:"前往研究所最深處",scene:"c14b"},
+  {k:"fight",at:"labD",g:"打倒守門的研究所主任",foes:[[233,10,2],[474,11,2.6]],msg:"🔬 研究所主任擋住了最後一扇門！",post:"c14c"}],rw:sxRw(1000000,.6)},
+ {id:"c15",t:"第十五章　紫晶冥窟",sc:[["c15a","王族的墓所"],["c15b","第一次天裂"]],steps:[
+  {k:"go",at:"ruin3",r:4,g:"前往紫晶冥窟",scene:"c15a"},
+  {k:"ruin",ruin:3,at:"ruin3",g:"攻略紫晶冥窟（到門前按 ✋ 進入）",done:"c15b"}],rw:sxRw(1200000,.8)},
+ {id:"c16",t:"第十六章　師父",sc:[["c16a","黎明之袍"]],steps:[
+  {k:"go",at:"plaza",r:4,g:"回到晨鐘鎮",scene:"c16a"}],rw:sxRw(800000,.5)},
+ {id:"c17",t:"第十七章　冰之王座",sc:[["c17a","冰下之城"],["c17b","末代王之影"]],steps:[
+  {k:"go",at:"throne",r:4,g:"一個人前往雪原最北端",scene:"c17a"},
+  {k:"fight",at:"th1",g:"穿過凍結的王都（1/2）",pre:"c17s",post:"c2p",foes:[[362,9,1.8],[461,10,1.8]],shadow:1,msg:"🌑 王都的影子守衛！"},
+  {k:"fight",at:"th2",g:"穿過凍結的王都（2/2）",post:"c2p",foes:[[613,9,1.6],[614,11,2.2]],shadow:1,msg:"🌑 王都的影子守衛！"},
+  {k:"go",at:"throneD",r:3.5,g:"前往冰之王座",scene:"c17b"}],rw:sxRw(1500000,1)},
+ {id:"c18",t:"第十八章　重聚",sc:[["c18a","一個人跳叫做練習"],["c18b","天朗"],["c18c","神殿的守護者們"],["c18d","銀紗的告白"],["c18e","星燈"]],steps:[
+  {k:"go",at:"fest",r:5,g:"前往夜之祭典的村子",scene:"c18a"},
+  {k:"talk",who:"num19",at:"tlA",g:"回晨鐘鎮找天朗",scene:"c18b"},
+  {k:"talk",who:"num3",at:"ruin1b",g:"去熔心神殿找桃夜",scene:"c18c"},
+  {k:"talk",who:"num9",at:"roadD",g:"去商路找墨鴉",scene:"c18d"},
+  {k:"go",at:"plaza",r:4,g:"和大家一起回晨鐘鎮",scene:"c18e"}],rw:sxRw(2000000,2,()=>{G.ow.wt=(G.ow.wt||0)+3})}];
+ SXC.splice(i,1,...V3,{id:"v4",t:"第四卷　黎明（製作中）",sc:[],steps:[{k:"wait",g:"第四卷即將開放，敬請期待"}]})}
+
+// ===== v198《星脈紀》第四卷「黎明」（第 19–24 章＋尾聲）=====
+{const C=()=>({x:OWN/2,y:OWN/2}),F=(x,y)=>sxFree(x,y),R=i=>{try{ruSpots()}catch(e){}return RU[i]},
+ off=(k,dx,dy)=>()=>{const p=SXA[k]();return F(p.x+dx,p.y+dy)},
+ app=i=>{const r=R(i),c=C();const d=Math.hypot(c.x-r.x,c.y-r.y)||1;return F(r.x+(c.x-r.x)/d*4,r.y+(c.y-r.y)/d*4)},
+ isl=i=>()=>{try{islFind()}catch(e){}const s=ISL[i];return s&&s.x!=null?{x:s.x,y:s.y}:{x:OWN/2+60,y:OWN/2}},
+ islG=i=>()=>{const p=isl(i)();return F(p.x+3,p.y+3)};
+ SXA.isl0=isl(0);SXA.isl2=isl(2);SXA.isl4=isl(4);SXA.isl6=isl(6);SXA.isl0g=islG(0);SXA.isl2g=islG(2);SXA.isl4g=islG(4);
+ SXA.isl0b=off("isl0g",2.2,1.4);SXA.isl0c=off("isl0g",-2.2,1.4);SXA.isl4b=off("isl4g",2.2,1.4);SXA.isl4c=off("isl4g",-2.2,1.6);SXA.isl4d=off("isl4g",.3,-3);
+ SXA.colo=()=>{const a=C(),b=R(3);return F(a.x+(b.x-a.x)*.5+12,a.y+(b.y-a.y)*.5-8)};SXA.coloB=off("colo",2.4,1.4);SXA.coloC=off("colo",-2.4,1.4);SXA.coloD=off("colo",.3,-5);SXA.coloE=off("colo",3.6,-2);
+ SXA.gate=()=>{const s=SXA.snow();return F(s.x-6,s.y+14)};SXA.gateB=off("gate",2.2,1.4);SXA.gateC=off("gate",-2.2,1.4);SXA.gateD=off("gate",.3,-3.2);SXA.sw1=off("gate",8,-6);SXA.sw2=off("gate",-8,-7);
+ SXA.ruin4=()=>app(4);SXA.ruin4b=off("ruin4",1.8,1.6);SXA.ruin4c=off("ruin4",-1.8,1.4);SXA.ruin4d=off("ruin4",0,-2.6);SXA.ruin4e=off("ruin4",2.8,-1.4);SXA.ruin4f=off("ruin4",-2.8,-1.2);
+ SXA.dawn=()=>{const r=R(4);return F(r.x,r.y-10)};SXA.dawnB=off("dawn",2.2,2.4);SXA.dawnC=off("dawn",-2.2,2.4);SXA.dawnD=off("dawn",0,-4);SXA.dawnE=off("dawn",3.6,.4);SXA.dawnF=off("dawn",-3.6,.4);SXA.dawnG=off("dawn",1.2,4);SXA.dawnH=off("dawn",-1.2,4.2);SXA.dawnX=off("dawn",0,-7)}
+Object.assign(SXCOL,{num13:"#ff9ad8",num5:"#ffe9a8"});
+// ---------- 第十九章　天空之路 ----------
+SXS.c19a=[
+ {spawn:[{who:"num19",at:"isl0b",face:"isl0"},{who:"num8",at:"isl0c",face:"isl0"}]},
+ {cam:{at:"isl0g",dist:16,h:3,yaw:2.6,th:7},cut:1},{fade:0,d:1},
+ {title:"第四卷　黎明",sub:"第十九章　天空之路",ms:3400},
+ {narr:"七座浮島懸在大陸上空，每一座的頂端，都燃著瑟拉留下的天之印。",ms:3600},
+ {narr:"今天，其中一座的光，正在一點一點變暗。",ms:3000},
+ {fx:"pulse",n:2},{shake:.6,d:1},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.7},
+ {say:"num19",t:"教團的人已經上去了！再不快點，第一枚印就要被拆掉了！",anim:"angry",to:"pc"},
+ {say:"num8",t:"騎上飛行的寶可夢。地面上的事交給我們，天上的就拜託你了。",to:"pc",anim:"nod"},
+ {say:"pc",t:"嗯。……走吧，夥伴。"}];
+SXS.c19s=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"天之印",t:"……好痛……縫線……要斷了……",style:"heart"},{say:"pc",t:"（天之印在哭。它也是活著的。）",style:"inner"}];
+SXS.c19b=[
+ {cam:{at:"isl2",dist:14,h:-2,yaw:1.4,th:6},cut:1},{fade:0,d:.6},
+ {narr:"第二座浮島的天之印，在你趕到之前熄滅了。",ms:3000},
+ {shake:1.6,d:2},{fx:"crack"},{fx:"pulse",n:4},
+ {narr:"北方的裂縫一口氣擴大，像一道傷口從天的這一頭劃到那一頭。",ms:3800},
+ {cam:{shot:"sky",at:"pc",yaw:2.6},d:2.4},
+ {say:"pc",t:"（還剩五枚。不，不能再讓它們熄滅了。）",style:"inner"}];
+SXS.c19c=[
+ {spawn:[{who:"num19",at:"isl4b",face:"pc"},{who:"num8",at:"isl4c",face:"pc"},{who:"num11",at:"isl4d",face:"pc"}]},
+ {cam:{shot:"close",who:"num11"},cut:1},{fade:0,d:.7},
+ {say:"num11",t:"……又見面了，聽心人。",to:"pc"},
+ {say:"num19",t:"白葦！你是來拆第三枚印的嗎！",anim:"angry",to:"num11"},
+ {say:"num11",t:"本來是。可是我剛才在島上，聽見了天之印的聲音。",to:"pc",anim:"look"},
+ {say:"num11",t:"……原來你說的「不想讓牠們哭」，是這種感覺。我在教團十年，從來沒有聽過。",to:"pc"},
+ {say:"num11",t:"教主大人說，拆掉七枚印、合成新的神，天空就會得救。可是那位神……會願意嗎？",to:"pc"},
+ {say:"pc",t:"你自己覺得呢？"},
+ {cam:{shot:"close",who:"num11"},d:.6},
+ {say:"num11",t:"…………",to:"pc"},
+ {say:"num11",t:"我想，我第一次答不出教主大人的問題。",to:"pc"},
+ {say:"num11",t:"第三枚印，我不拆了。……帶我走吧。我知道儀式的弱點在哪裡。",to:"pc",anim:"nod"},
+ {narr:"白葦，加入了巡禮的行列。",ms:2800}];
+// ---------- 第二十章　十一巨像 ----------
+SXS.c20a=[
+ {spawn:[{who:"num11",at:"coloB",face:"coloD"},{who:"num3",at:"coloC",face:"coloD"},{who:"num14",at:"coloE",face:"coloD"},{k:"colo",pk:383,at:"coloD",face:"pc",shadow:1,h:6}]},
+ {cam:{at:"coloD",dist:18,h:2,yaw:3.1,th:4},cut:1},{fade:0,d:1},
+ {title:"第二十章",sub:"十一巨像",ms:2800},
+ {shake:1.8,d:2.4},{fx:"impact",at:"coloD",ty:"ground",pw:2.4},{pkatk:"colo"},
+ {narr:"大地在翻身。一具比山還高的身影，從裂開的地底站了起來。",ms:3600},
+ {say:"colo",nm:"被喚醒的巨像",t:"——————！！",style:"roar"},
+ {cam:{shot:"two",a:"pc",b:"num11"},d:.7},
+ {say:"num11",t:"巨像……是被撕開的神的一部分。教團用影爐的火，強行把它們叫醒了。",to:"pc",anim:"hit"},
+ {say:"num11",t:"儀式需要十一份神力同時共鳴。只要有一具巨像「自己選擇」不回應——儀式就會缺一角。",to:"pc"},
+ {say:"num3",t:"自己選擇……要怎麼讓巨像選擇？",to:"num11"},
+ {say:"pc",t:"先讓它停下來。然後，聽它說話。"},
+ {battle:{foes:[[324,10,2.2],[383,14,8]],shadow:1,msg:"🗿 被強制喚醒的巨像！"}},
+ {fade:1,d:.4},{cam:{at:"coloD",dist:10,h:2,yaw:.2,th:4},cut:1},{fade:0,d:.8},
+ {unshadow:"colo"},{fx:"light",at:"coloD"},{fx:"pulse",n:2},
+ {say:"colo",nm:"巨像",t:"……我……是誰的一部分……？",style:"heart"},
+ {say:"pc",t:"你是神的一部分。可是在那之前，你是你自己。"},
+ {say:"pc",t:"你想回到合起來的那個身體裡嗎？還是想留在這片大地上？"},
+ {say:"colo",nm:"巨像",t:"……從來……沒有人問過我……",style:"heart"},
+ {say:"colo",nm:"巨像",t:"……我想……再看一次，這片大地的日出。",style:"heart"},
+ {fx:"flash"},{despawn:"colo"},
+ {narr:"巨像沉回地底，沒有回應遠方儀式的呼喚。十一份神力，缺了一角。",ms:3600},
+ {cam:{shot:"two",a:"pc",b:"num11"},d:.6},
+ {say:"num11",t:"……做到了。可是其他十具還在大地上。",to:"pc"},
+ {say:"num11",t:"它們散在各地的神域裡。之後，每一具都需要有人去「釋放」它們。",to:"pc",anim:"nod"},
+ {narr:"——神域巨像的戰鬥，從今天起有了新的意義。",ms:3200}];
+// ---------- 第二十一章　影界 ----------
+SXS.c21a=[
+ {spawn:[{who:"num4",at:"gateB",face:"gateD"},{who:"num7",at:"gateC",face:"gateD"},{who:"num9",at:{rel:"gate",dx:-3.4,dy:-1},face:"gateD"}]},
+ {cam:{at:"gateD",dist:12,h:3,yaw:.3,th:2},cut:1},{fade:0,d:.8},
+ {title:"第二十一章",sub:"影界",ms:2800},
+ {narr:"十五年前的小天裂遺址旁，空氣裡有一道看不見的縫。只有兩個聽心人一起聽，才找得到。",ms:4000},
+ {cam:{shot:"two",a:"pc",b:"num4"},d:.6},
+ {say:"num4",t:"……在這裡。好多聲音，全部擠在這道縫的後面。",to:"pc",anim:"look"},
+ {say:"num7",t:"影界。影子寶可夢的火，就是從那裡來的。教團只從縫隙裡抽取，從來沒有人真正走進去過。",to:"pc"},
+ {say:"num9",t:"……我的那些夥伴，也有一部分被燒進去了吧。",to:"pc"},
+ {say:"pc",t:"夜鈴，一起。"},
+ {say:"num4",t:"嗯。",to:"pc",anim:"nod"},
+ {fx:"pulse",n:3},{fx:"flash"},{tint:1},
+ {narr:"你們同時伸出手——世界的顏色，像退潮一樣褪去了。",ms:3600}];
+SXS.c21s=[{tint:1},{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:3},{say:"heart",nm:"影界的聲音",t:"……好冷……好暗……八百年……八百年了……",style:"heart"},{say:"heart",nm:"影界的聲音",t:"……有人……記得我們嗎……",style:"heart"}];
+SXS.c21p=[{tint:1},{fade:0,d:.3},{fx:"light",at:"pc"},{say:"pc",t:"……我記得。我會一直記得。"}];
+SXS.c21b=[
+ {tint:1},
+ {spawn:[{who:"num13",at:"gateD",face:"pc"},{who:"num4",at:"gateB",face:"num13"}]},
+ {cam:{at:"gateD",dist:9,h:2.4,yaw:3.3,orb:.06,th:1.6},cut:1},{fade:0,d:1},
+ {narr:"影界的最深處，坐著一個少女。她的影子很長很長，長得像是由無數個影子縫成的。",ms:4000},
+ {cam:{shot:"close",who:"num13"},d:1},
+ {say:"num13",nm:"魅瞳",t:"……你終於來了，聽心人。",col:"#ff9ad8",to:"pc"},
+ {say:"num13",nm:"魅瞳",t:"我是魅瞳。八百年前，從神的身上被撕下來、掉進這裡的每一顆星核——加起來，就是我。",col:"#ff9ad8",to:"pc"},
+ {say:"num13",nm:"魅瞳",t:"我在你的夢裡叫過你。每一次你淨化一隻影子，我都聽得見。",col:"#ff9ad8",to:"pc"},
+ {say:"num4",t:"……你一直在哭。從我小時候開始，每天晚上都聽得到。",to:"num13"},
+ {say:"num13",nm:"魅瞳",t:"嗯。因為沒有人記得我們。被忘記的東西，就會變成影子。",col:"#ff9ad8",to:"num4"},
+ {say:"num13",nm:"魅瞳",t:"教主要用我們的火，燒出一個新的神。等新的神完成，我們就會被燒乾，連影子都不剩。",col:"#ff9ad8",to:"pc"},
+ {say:"num13",nm:"魅瞳",t:"……聽心人。你會怎麼做？消滅我們嗎？那樣，影子寶可夢就再也不會出現了。",col:"#ff9ad8",to:"pc"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"…………",style:"inner"},
+ {say:"pc",t:"我不會消滅你們。"},
+ {say:"pc",t:"我會記住你們。每一個名字、每一個聲音。然後告訴所有人，你們曾經在這裡。"},
+ {cam:{shot:"close",who:"num13"},d:.8},
+ {say:"num13",nm:"魅瞳",t:"……記住。",col:"#ff9ad8",to:"pc"},
+ {say:"num13",nm:"魅瞳",t:"八百年來……第一次有人這樣回答。",col:"#ff9ad8",to:"pc",style:"heart"},
+ {fx:"light",at:"gateD"},{fx:"pulse",n:2},
+ {say:"num13",nm:"魅瞳",t:"那麼，我們也來幫你。教主的儀式，需要影界的火。……這一次，火不會回應他了。",col:"#ff9ad8",to:"pc"},
+ {say:"num13",nm:"魅瞳",t:"去天穹吧。我們會在最後，和你一起唱。",col:"#ff9ad8",to:"pc"},
+ {fx:"flash"},{tint:0},{despawn:"num13"},
+ {narr:"顏色回到了世界。你的手心裡，留著一點點溫暖的、紫色的光。",ms:3400},
+ {flag:{shadowAlly:1}}];
+// ---------- 第二十二章　同門之戰 ----------
+SXS.c22a=[
+ {spawn:[{who:"num10",at:"arenaB",face:"pc"},{who:"num19",at:"arenaC",face:"num10"}]},
+ {cam:{at:"arena",dist:12,h:4,yaw:2.2,orb:.05,th:1.5},cut:1},{fade:0,d:.8},
+ {title:"第二十二章",sub:"同門之戰",ms:2800},
+ {narr:"試煉場和那一天一樣。只是這一次，站在對面的師兄，穿著白色的袍子。",ms:3600},
+ {cam:{shot:"close",who:"num10"},d:.8},
+ {say:"num10",t:"……我就知道你會來這裡。",to:"pc"},
+ {say:"num10",t:"教主大人說，天穹的門要開了。在那之前，我得把你攔下來。",to:"pc"},
+ {say:"num19",t:"玄焰！你真的相信師父嗎！他把{P}當成鑰匙，從撿到的那天就是！",anim:"angry",to:"num10"},
+ {say:"num10",t:"……我知道。",to:"num19"},
+ {cam:{shot:"close",who:"num10"},d:.6},
+ {say:"num10",t:"師父從來只稱讚我。我以為那是因為我最強。",to:"pc"},
+ {say:"num10",t:"後來我才懂。他稱讚我，只是為了讓你覺得不甘心。讓你更努力、更快長大、更快成為他要的「鍵」。",to:"pc",anim:"look"},
+ {say:"num10",t:"我也是棋子。……可是就算知道，我也找不到別的路。",to:"pc"},
+ {say:"num10",t:"所以來吧。這一次，用你的「聲音」，讓我聽聽看——你那條路，到底通往哪裡。",to:"pc",anim:"punch"},
+ {battle:{foes:[[229,14,2.6],[392,15,2.6],[6,17,3.4]],msg:"🔥 宿命的同門・玄焰"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num10"},cut:1},{fade:0,d:.8},
+ {say:"num10",t:"……哈。輸了。",to:"pc",anim:"hit"},
+ {say:"num10",t:"打到最後，我的寶可夢……一直在看你。不是看我。",to:"pc"},
+ {say:"pc",t:"牠們看的是你。牠們只是在等你，回頭看牠們一眼。"},
+ {cam:{shot:"close",who:"num10"},d:.8},
+ {say:"num10",t:"…………",to:"pc"},
+ {say:"num10",t:"守護人的，是力量。……我到現在還是這麼想。",to:"pc"},
+ {say:"num10",t:"可是我現在知道了，力量是從哪裡來的。",to:"pc",anim:"nod"},
+ {fx:"flash"},
+ {narr:"玄焰把白色的袍子脫下來，丟進了風裡。",ms:2800},
+ {say:"num10",t:"走吧，見習生。我還沒贏過你，不准你死在天穹。",to:"pc",anim:"shrug"},
+ {say:"num19",t:"……歡迎回來，臭師兄。",to:"num10",anim:"victory"},
+ {narr:"玄焰，回到了巡禮者的行列。",ms:2800}];
+// ---------- 第二十三章　天穹遺構 ----------
+SXS.c23a=[
+ {spawn:[{who:"num10",at:"ruin4b",face:"ruin4d"},{who:"num19",at:"ruin4c",face:"ruin4d"},{who:"num4",at:"ruin4e",face:"ruin4d"},{who:"num8",at:"ruin4f",face:"ruin4d"}]},
+ {cam:{at:"ruin4",dist:15,h:6,yaw:1.6,orb:.04,th:3},cut:1},{fade:0,d:1},
+ {title:"第二十三章",sub:"天穹遺構",ms:3000},
+ {narr:"裂痕之上，王的最後居所。八百年前，瑟拉在這裡縫上了天空。",ms:3600},
+ {cam:{shot:"two",a:"pc",b:"num10"},d:.6},
+ {say:"num10",t:"師父在最上面。天之印已經被拆了五枚，剩下的撐不了多久。",to:"pc"},
+ {say:"num4",t:"……{P}，哥哥也在裡面。我聽得見他的聲音。",to:"pc",anim:"look"},
+ {say:"pc",t:"嗯。一起上去。"}];
+SXS.c23b=[
+ {spawn:[{who:"num16",at:"ruin4d",face:"pc"},{who:"num4",at:"ruin4b",face:"num16"},{who:"num10",at:"ruin4c",face:"num16"},{who:"num2",at:{rel:"ruin4",dx:0,dy:-5},face:"pc"}]},
+ {cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.6},
+ {narr:"遺構的頂層。最後的機關一個一個熄滅，而你們終於走到了門前。",ms:3400},
+ {shake:1.4,d:1.6},{fx:"impact",at:"ruin4d",ty:"ghost",pw:2.2},
+ {narr:"——門後湧出黑紫色的火。是儀式的反噬。",ms:3000},
+ {cam:{shot:"close",who:"num16"},d:.6},
+ {say:"num16",nm:"霜燼",t:"退後！",to:"num4",anim:"cast"},
+ {fx:"flash"},{shake:1,d:1.2},
+ {narr:"霜燼張開雙臂，擋在夜鈴身前。黑火從他的胸口穿過。",ms:3400},
+ {say:"num4",t:"哥哥——！",anim:"hit",to:"num16"},
+ {cam:{shot:"two",a:"num16",b:"num4"},d:.8},
+ {say:"num16",nm:"霜燼",t:"……沒事。這火，本來就是我造出來的。讓它回到我身上，是應該的。",to:"num4"},
+ {say:"num16",nm:"霜燼",t:"夜鈴。我以為你不在了，所以做了很多……很多不可原諒的事。",to:"num4"},
+ {say:"num16",nm:"霜燼",t:"可是你還記得我的聲音。……這樣就夠了。",to:"num4",style:"inner"},
+ {say:"num4",t:"不夠！一點都不夠！你還沒有……叫我的名字……",to:"num16"},
+ {say:"num16",nm:"霜燼",t:"……夜鈴。",to:"num4"},
+ {say:"num16",nm:"霜燼",t:"{P}……拜託你了。",to:"pc"},
+ {fx:"light",at:"ruin4d"},{despawn:"num16"},
+ {narr:"霜燼的身體化成了白色的光，往天上飄去。黑火，也跟著一起熄滅了。",ms:4000},
+ {fade:1,d:1},{fade:0,d:1},
+ {fx:"light",at:{rel:"ruin4",dx:0,dy:-5}},
+ {cam:{shot:"close",who:"num2"},d:1},
+ {say:"num2",nm:"瑟拉",t:"……孩子。終於走到這裡了。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"你一直帶在身上的那枚印章，是第八枚天之印。我留給未來的，最後一道縫線。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"我知道七枚總有一天會老去。所以我把第八枚，交給了一個「會被人撿到」的孩子。",col:"#cfe6ff",to:"pc"},
+ {say:"pc",t:"……所以，我是被你留下來的？"},
+ {say:"num2",nm:"瑟拉",t:"不。你是被撿到你的人、陪你長大的人、和你一起走到這裡的人——留下來的。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"印章只是一根針。要怎麼縫，由你決定。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"我的影子……也到極限了。最後，替我對那位神說一聲：對不起，讓你等了八百年。",col:"#cfe6ff",to:"pc"},
+ {fx:"flash"},{despawn:"num2"},
+ {narr:"縫合天空的聖女，最後的影子，安靜地消散在風裡。",ms:3400},
+ {cam:{shot:"two",a:"pc",b:"num4"},d:.8},
+ {say:"num4",t:"……{P}。走吧。去把這一切結束。",to:"pc",anim:"nod"}];
+// ---------- 第二十四章　黎明 ----------
+SXS.c24a=[
+ {spawn:[{who:"num21",at:"dawnD",face:"pc"},{k:"god",pk:493,at:"dawnX",face:"pc",shadow:1,h:5.5},{who:"num10",at:"dawnB",face:"num21"},{who:"num19",at:"dawnC",face:"num21"},{who:"num4",at:"dawnE",face:"num21"},{who:"num8",at:"dawnF",face:"num21"},{who:"num3",at:"dawnG",face:"num21"},{who:"num9",at:"dawnH",face:"num21"}]},
+ {cam:{at:"dawn",dist:20,h:4,yaw:3.14,orb:.03,th:4},cut:1},{fade:0,d:1.4},
+ {title:"終章",sub:"第二十四章　黎明",ms:3400},
+ {narr:"天穹的頂端，沒有屋頂。頭上就是那道已經裂到地平線兩端的傷口。",ms:3800},
+ {narr:"傷口下方，一個由十份神力強行拼起來的身影，正在慢慢睜開眼睛。",ms:3800},
+ {cam:{shot:"close",who:"num21"},d:1},
+ {say:"num21",t:"來了啊，{P}。還帶了這麼多人。",to:"pc",anim:"nod"},
+ {say:"num21",t:"……玄焰也在。我早該想到的。",to:"num10"},
+ {say:"num10",t:"師父。我回來不是為了打倒你。是為了讓你看清楚，你教出來的人是什麼樣子。",to:"num21"},
+ {cam:{shot:"close",who:"num21"},d:.6},
+ {say:"num21",t:"十一份神力，缺了一份。影界的火，也不回應我了。……這都是你做的吧。",to:"pc"},
+ {say:"num21",t:"可是不完整的神，也足夠撐住天空。只要再加上你的印章。",to:"pc"},
+ {say:"pc",t:"師父。你有問過祂嗎？"},
+ {say:"num21",t:"……問？",to:"pc"},
+ {say:"pc",t:"問祂想不想被拼起來。問祂想不想撐住天空。歐瑟洛斯沒有問，所以天空裂開了。"},
+ {say:"pc",t:"你教我的第一件事，是「先聽，再開口」。……師父，你自己忘了。"},
+ {cam:{shot:"close",who:"num21"},d:1},
+ {say:"num21",t:"…………",to:"pc"},
+ {say:"num21",t:"十七年前，北方的小天裂吞掉了我的家人。從那天起，我就再也聽不見任何東西了。",to:"pc",anim:"look"},
+ {say:"num21",t:"聽，太慢了，{P}。等祂點頭的時候，大陸早就碎了。",to:"pc"},
+ {say:"num21",t:"——所以，我不等。",to:"pc",anim:"cast"},
+ {fx:"pulse",n:4},{shake:1.8,d:2.4},{pkatk:"god"},
+ {say:"god",nm:"被拼起來的神",t:"——————————！！！",style:"roar"},
+ {battle:{foes:[[376,16,3.5],[445,17,3.5],[384,18,4.2]],msg:"🌅 黎明教團教主・司辰"}},
+ {fade:1,d:.4},{cam:{at:"dawnX",dist:14,h:2,yaw:.1,th:4},cut:1},{fade:0,d:.8},
+ {say:"num21",t:"……還不夠。神，起來。",to:"god",anim:"cast"},
+ {fx:"impact",at:"dawnX",ty:"ghost",pw:2.6},{shake:2,d:2},
+ {battle:{foes:[[493,22,14]],shadow:1,msg:"✦ 被強行拼起來的神"}},
+ {fade:1,d:.4},{cam:{at:"dawnX",dist:12,h:3,yaw:.2,orb:.08,th:4},cut:1},{fade:0,d:1},
+ {narr:"神倒了下來。可是天空的傷口沒有停止——祂身上的十份神力，正在互相撕扯。",ms:4200},
+ {say:"god",nm:"被拼起來的神",t:"……好痛……好吵……我是……誰……",style:"heart"},
+ {say:"num21",t:"不……再這樣下去，神力會在這裡炸開……！",anim:"hit",to:"god"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"（聽。最後一次，好好地聽。）",style:"inner"},
+ {fade:1,d:1.2},
+ {say:"num5",nm:"瞬詠",t:"……聽心的孩子。你終於走到我面前了。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"瞬詠",t:"我是瞬詠——你夢裡的聲音。也是被撕開以前，那位神真正的聲音。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"瞬詠",t:"八百年來，有人命令我，有人想把我拼起來。卻從來沒有人問過我想要什麼。",style:"dream",col:"#ffe9a8"},
+ {say:"pc",t:"……那我問你。你想要什麼？"},
+ {say:"num5",nm:"瞬詠",t:"…………",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"瞬詠",t:"我想……不再當支撐天空的柱子。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"瞬詠",t:"我想和你們一樣，被很多很多的手牽著。",style:"dream",col:"#ffe9a8"},
+ {say:"pc",t:"那就這樣做吧。天空，不用靠你一個來撐。"},
+ {fade:0,d:1},
+ {spawn:{who:"num5",at:{rel:"dawnX",dx:0,dy:2.5},face:"pc"}},
+ {cam:{at:"dawn",dist:11,h:3,yaw:0,orb:.12,th:2.5},cut:1},
+ {fx:"light",at:"pc"},
+ {say:"pc",t:"大家——幫幫我！"},
+ {say:"num19",t:"說什麼廢話！早就在這裡了！",anim:"victory",to:"pc"},
+ {fx:"light",at:"dawnC"},
+ {say:"num10",t:"……力量是從哪裡來的，我看清楚了。",to:"pc",anim:"cast"},
+ {fx:"light",at:"dawnB"},
+ {say:"num3",t:"熔心之火，在此共鳴！",to:"pc",anim:"cast"},
+ {fx:"light",at:"dawnG"},
+ {say:"num9",t:"這次，不收錢。",to:"pc",anim:"shrug"},
+ {fx:"light",at:"dawnH"},
+ {say:"num8",t:"艾瑟倫王族，償還最後的債。",to:"pc",anim:"cast"},
+ {fx:"light",at:"dawnF"},
+ {say:"num4",t:"哥哥……你聽得見嗎？我們在唱歌。",to:"pc",style:"inner"},
+ {fx:"light",at:"dawnE"},
+ {fx:"pulse",n:3},
+ {say:"num13",nm:"魅瞳",t:"……我們也來了。八百年的影子，一起唱。",style:"heart",col:"#ff9ad8"},
+ {narr:"森林之母的根、熔心的火、沉潮的海、雪原的風、影界的千萬個名字——",ms:3600},
+ {narr:"星脈上所有曾經被聽見的聲音，同時響了起來。",ms:3200},
+ {fx:"flash"},{shake:1.2,d:2},{unshadow:"god"},
+ {cam:{shot:"sky",at:"pc",yaw:2.6},d:2.6},
+ {narr:"神沒有被拼起來。祂化成了十一道光，沿著星脈流進大地的每一個角落。",ms:4200},
+ {narr:"天空的傷口上，一針一針，縫滿了發光的線。那不是封印——是牽在一起的手。",ms:4400},
+ {flag:{crackClosed:1}},
+ {despawn:"god"},
+ {cam:{shot:"two",a:"pc",b:"num21"},d:1},
+ {say:"num21",t:"…………",to:"pc"},
+ {say:"num21",t:"原來……不用等祂點頭。只要問一聲，就好了。",to:"pc",anim:"look"},
+ {say:"num21",t:"我花了十七年，教你怎麼聽。卻忘了自己該聽的是什麼。",to:"pc"},
+ {say:"num21",t:"……{P}。你是我這一生，最驕傲的弟子。",to:"pc",anim:"nod"},
+ {say:"num21",t:"這一句，我沒有說謊。",to:"pc"},
+ {fade:1,d:1.6},{despawn:["num5"]},
+ {title:"第二十四章　完",sub:"黎明",ms:3000}];
+// ---------- 尾聲　晨鐘 ----------
+SXS.c25a=[
+ {spawn:[{who:"num19",at:"tlA",face:"pc"},{who:"num10",at:"plazaE",face:"pc"},{who:"num6",at:"plazaW",face:"pc"},{who:"num3",at:"crowd1",face:"pc"},{who:"num9",at:"crowd2",face:"pc"},{who:"num4",at:"plazaS",face:"pc"},{who:"num20",at:{rel:"plazaE",dx:1.6,dy:1.6},face:"pc"},{k:"mayor",m:"npcgirl",at:{rel:"plazaW",dx:-1.4,dy:1.4},face:"pc"}]},
+ {place:{pc:"pcA"},facepc:"num19"},
+ {cam:{at:"plaza",dist:18,h:8,yaw:.55,orb:.03,th:1.5},cut:1},{fade:0,d:1.6},
+ {title:"尾聲",sub:"晨鐘",ms:3000},
+ {narr:"一年後。晨鐘鎮的星祭。",ms:2800},
+ {narr:"天空上那道傷痕還在，可是它不再是裂縫了。夜裡，它會像銀河一樣發著淡淡的光。",ms:4200},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.8},
+ {say:"num19",t:"喂，{P}！你又在發呆了。星燈都快點完了耶！",anim:"wave",to:"pc"},
+ {say:"pc",t:"……我在聽。今晚的風，在笑。"},
+ {say:"num19",t:"又來了！好啦好啦。對了，明年的巡禮者選拔，這次我一定贏你！",anim:"punch",to:"pc"},
+ {cam:{shot:"close",who:"num10"},d:.6},
+ {say:"num10",t:"排隊。我先。",to:"num19",anim:"shrug"},
+ {say:"num6",t:"森林之母發了新芽。今年，她說想來看看星祭。",to:"pc",anim:"nod"},
+ {say:"num4",t:"……哥哥的光，每天晚上都在那道銀河裡。我找得到他。",to:"pc"},
+ {say:"num20",t:"好啦好啦，大家就位！今年的星祭之舞，所有人都要一起跳——一個人跳的叫做練習！",to:"pc",anim:"victory"},
+ {cam:{shot:"sky",at:"pc",yaw:2.4},d:2.6},
+ {narr:"師父沒有回來。他留在天穹，守著那些發光的線。",ms:3400},
+ {narr:"每年星祭的晚上，天穹的方向，都會亮起一盞小小的星燈。",ms:3600},
+ {fade:1,d:1.6},
+ {say:"num5",nm:"瞬詠",t:"……謝謝你，聽心的孩子。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"瞬詠",t:"去吧。這片大地上，還有很多很多聲音，等著被聽見。",style:"dream",col:"#ffe9a8"},
+ {despawn:["mayor"]},
+ {fade:0,d:1.6},
+ {title:"星脈紀",sub:"— 完 —",ms:4200},
+ {narr:"新的巡禮，開始了。",ms:3000}];
+// ---------- 章（取代「v4 製作中」）----------
+{const i=SXC.findIndex(c=>c.id=="v4");const V4=[
+ {id:"c19",t:"第十九章　天空之路",sc:[["c19a","七座浮島"],["c19b","熄滅的印"],["c19c","司祭的答案"]],steps:[
+  {k:"go",at:"isl0g",r:5,g:"前往疾風之島的下方",scene:"c19a"},
+  {k:"fight",at:"isl0",r:5,g:"騎飛行坐騎飛到疾風之島，阻止教團拆印",pre:"c19s",post:"c2p",foes:[[227,12,2],[142,13,2.2]],shadow:1,msg:"🌑 守在天之印旁的影子寶可夢！"},
+  {k:"go",at:"isl2",r:6,g:"飛往雷雲之島",scene:"c19b"},
+  {k:"fight",at:"isl4",r:5,g:"飛往彩虹之島，守住第三枚天之印",post:"c2p",foes:[[334,13,2.2],[373,14,2.8]],shadow:1,msg:"🌑 強化影子・暴飛龍！"},
+  {k:"go",at:"isl4g",r:4.5,g:"降落到彩虹之島下方和大家會合",scene:"c19c"}],rw:sxRw(2500000,1)},
+ {id:"c20",t:"第二十章　十一巨像",sc:[["c20a","醒來的巨像"]],steps:[
+  {k:"go",at:"colo",r:5,g:"前往大地震動的方向",scene:"c20a"}],rw:sxRw(3000000,1.5)},
+ {id:"c21",t:"第二十一章　影界",sc:[["c21a","看不見的縫"],["c21b","魅瞳"]],steps:[
+  {k:"go",at:"gate",r:4,g:"和夜鈴一起前往雪原的小天裂遺址旁",scene:"c21a"},
+  {k:"fight",at:"sw1",g:"在影界中前進（1/2）",pre:"c21s",post:"c21p",foes:[[302,14,2],[354,15,2.2],[94,16,2.6]],shadow:1,msg:"🌑 影界的住民！"},
+  {k:"fight",at:"sw2",g:"在影界中前進（2/2）",post:"c21p",foes:[[442,15,2.2],[477,16,3]],shadow:1,msg:"🌑 影界的住民！"},
+  {k:"go",at:"gateD",r:3.5,g:"前往影界的最深處",scene:"c21b"}],rw:sxRw(3200000,1.5)},
+ {id:"c22",t:"第二十二章　同門之戰",sc:[["c22a","白袍的師兄"]],steps:[
+  {k:"go",at:"arena",r:4,g:"前往試煉場（3D 競技場）",scene:"c22a"}],rw:sxRw(3500000,1.5)},
+ {id:"c23",t:"第二十三章　天穹遺構",sc:[["c23a","裂痕之上"],["c23b","第八枚印"]],steps:[
+  {k:"go",at:"ruin4",r:4,g:"前往天穹遺構",scene:"c23a"},
+  {k:"ruin",ruin:4,at:"ruin4",g:"攻略天穹遺構（到門前按 ✋ 進入）",done:"c23b"}],rw:sxRw(4000000,2)},
+ {id:"c24",t:"第二十四章　黎明",sc:[["c24a","黎明"]],steps:[
+  {k:"go",at:"dawn",r:4,g:"登上天穹的頂端",scene:"c24a"}],rw:sxRw(8000000,5,()=>{G.ow.wt=(G.ow.wt||0)+10})},
+ {id:"c25",t:"尾聲　晨鐘",sc:[["c25a","晨鐘"]],steps:[
+  {k:"go",at:"plaza",r:4,g:"回到晨鐘鎮",scene:"c25a"}],rw:sxRw(5000000,3)},
+ {id:"end",t:"星脈紀　全章完",sc:[],steps:[{k:"wait",g:"感謝遊玩！點這裡可以重看所有劇情"}]}];
+ SXC.splice(i,1,...V4)}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`
