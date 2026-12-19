@@ -416,4 +416,13 @@
 
 ## 劇情設計文件（規範 9.8 第一步，尚待使用者確認）
 - `docs/story/STORY_DESIGN_v1.md`（線上 Claude Doc 的匯出副本）：《星脈紀》4 卷＋序章＋24 章、23 個模型的角色分配（num21 司辰＝師父／黎明之主、num10 玄焰＝對手、num16 霜燼、num15 赤縛、num1 緋鴉、num13 魅瞳、num5 瞬詠…）、影子寶可夢起源、角色任務、伏筆表、缺少資源（末代王模型、原初之神外形、BGM）。
-- **確認前不可寫進遊戲資料。**確認後依 9.8 逐章細化。
+- 使用者已授權直接實作（「你覺得可以就繼續…我不想被暴雷」）：**之後回報進度時不得在對話裡透露劇情內容**（只說做了第幾章、系統功能）。文件可自行修訂擴充。
+
+## v196（劇情系統《星脈紀》：序章＋第一卷＋第二卷，共 12 章）
+- `layer_story.js`（引擎，接在 layer_chars3d 後）＋`layer_story_data.js`（序章＋第一卷）＋`layer_story_v2.js`（第二卷，`SXC` 中把「v2 製作中」換成 7–12 章＋「v3 製作中」；新卷照這個方式接）。☰「任務劇情」第一項「✦ 主線：星脈紀」開回顧（`mGo2`），舊主線改名「前傳：天裂紀元」。教學在序章完成前／演出中暫停。sxTick 有鎖 `SXR.tk`（避免 400ms 計時器重入造成重複戰鬥）；場景回傳 false（戰鬥輸）不前進、不記 seen。全域物件 `SXR`（**不能叫 SX**：base 已有 const SX 狀態文字表）。存檔 `G.ow.sx={c 章,s 步驟,f 旗標,nm 玩家名,seen 看過的場景,dn 完成章}`。
+  - 舊主線（layer_saga／saga2）不再自動播序章（每 1.5 秒設 `G.ow.sg.p0=1`），地圖 HUD 也不畫舊章節目標（owHud 包裝暫時把 G.ow.sg 設 null）；頁面保留。
+  - 演出：`SXS[場景]` 步驟陣列：spawn（人物 `who`=registry id；`k`+`m` 自訂鍵與模型；寶可夢 `pk`（"starter"＝選的夥伴）、`shadow` 影化紫黑色＋脈動、`h` 身高）、despawn、place、face、move、cam（shot: close／two／over／sky／預設環繞 at+dist+h+yaw+orb；`cut` 直接切）、say（`to` 看向誰、`anim`、`style` inner／heart／dream／roar、`nm` 名字、`{P}` 玩家名）、narr、title、fade、wait、shake、fx（crack 天空裂縫常駐 `f.crack`／pulse 心聲脈衝／light 光柱／flash／impact）、name、starter、battle（`foes:[[id,等級差,血量倍率]]`，`B.gmode=-3` 禁捕捉、`B.sxq`）、unshadow、pkatk、pkhit、flag、give、run。
+  - 鏡頭：包裝 `o3Cam` 直接改 O3.cam；遇建築格（11/13/15/19）往內縮。演出時 body.sxOn 隱藏所有 HUD 按鈕。
+  - 任務：`SXC[章].steps`：scene／talk（NPC 頭上「！」、近了出現「💬」鈕）／go（光柱目標，到達播場景）／fight（pre→戰鬥→post，輸了 8 秒冷卻）／ruin（RU[i] 通關後播 done）／wait。左上任務追蹤 `#sxQ`（方向箭頭＋距離），點它開劇情回顧 `sxReview`（看過的場景可重播，戰鬥略過）。
+  - 地點 `SXA`：全部執行期由城鎮中心、最近觀景點、RU[0]、最近村落、3D 競技場地標算出（`sxFree` 找可走格，不站山）。
+  - 測試：`python3 tests/story.py OUTDIR [W H 截圖數]`（PRE 先執行 JS；EVERY 每 N 句截一張；戰鬥直接判勝）。寶可夢模型：`/tmp/p3d/models/opt/regular/<id>.glb`（從 GitHub Pokemon-3D-api/assets sparse checkout）。

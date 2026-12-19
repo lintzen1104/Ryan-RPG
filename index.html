@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=195;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=196;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -5982,7 +5982,7 @@ const MENU=[
  ["⚔️","對戰",[["⚔️ 魔王對決・神域巨像","go('colossus')"],["訓練家對戰","trainer()"],["道館","go('gym')"],["連線對戰","go('lk')"]]],
  ["🎒","隊伍與補給",[["隊伍／寄放","go('box')"],["背包","go('bag')"],["商店","go('shop')"],["抽寶可夢","go('gacha')"],["⚡ 極巨化","go('owdx')"],["🧬 寶可夢合體","go('fuse')"],["🏠 隊伍總覽","mHome()"]]],
  ["👗","造型",[["角色／造型抽獎","go('owcos')"],["🏇 騎乘抽獎","go('owride')"]]],
- ["📜","任務劇情",[["🌌 主線：天裂紀元","go('saga')"],["🏆 賽季・每日研究","go('season')"],["任務","go('quests')"],["主線","go('main')"],["支線","go('stories')"]]],
+ ["📜","任務劇情",[["✦ 主線：星脈紀","mGo2()"],["🌌 前傳：天裂紀元","go('saga')"],["🏆 賽季・每日研究","go('season')"],["任務","go('quests')"],["主線","go('main')"],["支線","go('stories')"]]],
  ["📖","紀錄與設定",[["圖鑑","go('dex')"],["存檔管理","go('sv')"]]]
 ];
 mOpen=function(){MN=!MN;if(!MN)MG=null;draw()};
@@ -6196,7 +6196,7 @@ function place(){if(!cur)return;const r=cur.tg?cur.tg():null;ensure();
   else{TR.className="none";TR.style.cssText="left:0;top:0;width:0;height:0";TA.style.display="none";bx=(vw-TB.offsetWidth)/2;by=Math.max(12,vh*.28)}
   TB.style.left=bx+"px";TB.style.top=by+"px"}
 function show(s){cur=s;ensure();TB.innerHTML=`<b class=t>${s.t}</b>${s.x}<div class=r><button class=sk onclick="tuSkip()">跳過教學</button>${s.btn?`<button class=pri onclick="tuNext()">${s.btn}</button>`:""}</div>`;place()}
-setInterval(()=>{try{if(!G||!G.team||!G.team.length||(G.tu&&G.tu.off)||document.getElementById("gimOv")||(G.ow&&!(G.ow.sg&&G.ow.sg.p0))){if(cur)hide();return}
+setInterval(()=>{try{if(!G||!G.team||!G.team.length||(G.tu&&G.tu.off)||document.getElementById("gimOv")||(G.ow&&!(G.ow.sg&&G.ow.sg.p0))||(typeof SXR!="undefined"&&(SXR.on||!(G.ow&&G.ow.sx&&G.ow.sx.dn&&G.ow.sx.dn.pro)))){if(cur)hide();return}
   if(cur){if(cur.done&&cur.done()){mark(cur.id);hide();return}if(cur.when&&!cur.when()&&!cur.keep){hide();return}if(cur.tg&&!cur.tg()&&!cur.btn){hide();return}place();return}
   G.tu=G.tu||{};const inB=S=="battle"||S=="pvp";
   for(const s of TU){if(G.tu[s.id]||(inB&&!s.bt))continue;if(s.when()&&(!s.tg||s.tg())){show(s);break}}}catch(e){}},350);
@@ -10677,6 +10677,919 @@ function psbStep(dt){psbInit();if(!PSB.L||!window.W3||!W3.sc)return;const ids=(C
 function psbSay(P){for(const Q of PSB.L||[])if(Q.bub){Q.bub.remove();Q.bub=null}const b=document.createElement("div");b.className="psbB";b.textContent=PSB.lines[(P.id*3+((performance.now()/9000)|0))%PSB.lines.length];document.body.appendChild(b);P.bub=b;P.bt=performance.now();
  if(!document.getElementById("psbS")){const s=document.createElement("style");s.id="psbS";s.textContent=".psbB{position:fixed;transform:translate(-50%,-100%);max-width:62vw;padding:7px 12px;border-radius:12px;background:rgba(255,250,238,.95);color:#2a2433;font:600 13px 'Noto Serif TC',serif;border:1.5px solid #c9a95e;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:25;pointer-events:none;animation:psbIn .25s ease-out}.psbB::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(255,250,238,.95);border-bottom:0}@keyframes psbIn{from{opacity:0;transform:translate(-50%,-80%)}}";document.head.appendChild(s)}}
 {const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{if(S=="world")psbStep(dt);else if(PSB.L)for(const P of PSB.L)if(P.bub){P.bub.remove();P.bub=null}}catch(e){console.error("psb",e)}}}
+
+// ===== v196 劇情系統《星脈紀》（規範 9.2 對話、9.3 演出、9.5／9.6 任務、Phase 5-5／5-6）=====
+// 存檔：G.ow.sx = {c:章索引, s:步驟索引, f:{旗標}, nm:玩家名, seen:{場景:1}, dn:{章id:1}}（新欄位；G.st 是舊支線，不能用）
+// 內容在 layer_story_data.js：SXC（章：步驟）、SXS（場景：演出步驟）、SXA（地點）。
+const SXR={on:0,skip:0,auto:0,cc:null,ct:null,act:{},br:null,log:[],busy:0,lt:0,mk:null,tg:null,shake:0,crack:null,pulse:0};
+function sxG(){G.ow=G.ow||{};const s=G.ow.sx||(G.ow.sx={c:0,s:0,f:{},nm:"",seen:{},dn:{}});s.f=s.f||{};s.seen=s.seen||{};s.dn=s.dn||{};return s}
+function sxName(){return sxG().nm||"旅人"}
+function sxTx(t){return String(t).replace(/\{P\}/g,sxName())}
+const sxSleep=ms=>new Promise(r=>setTimeout(r,SXR.skip?0:ms));
+function sxSave(){try{save()}catch(e){}}
+// 舊主線：不再自動播放序章、地圖上不畫舊章節目標（頁面仍保留為「前傳」）
+setInterval(()=>{try{if(G&&G.ow){G.ow.sg=G.ow.sg||{c:{}};G.ow.sg.p0=1}}catch(e){}},1500);
+{const _h=owHud;owHud=function(c,tm){if(SXR.on)return;const sg=G.ow&&G.ow.sg;try{if(G.ow)G.ow.sg=null;return _h.apply(this,arguments)}finally{if(G.ow)G.ow.sg=sg}}}
+// ---------- 地點 ----------
+function sxFree(x,y){const ok=(a,b)=>{try{return owFree(a,b)&&owT(Math.floor(a),Math.floor(b))!=7}catch(e){return false}};if(ok(x,y))return{x,y};
+ for(let r=1;r<14;r++)for(let k=0;k<24;k++){const a=k/24*6.283,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(ok(X,Y))return{x:Math.floor(X)+.5,y:Math.floor(Y)+.5}}return{x,y}}
+function sxAt(a){if(!a)return{x:OW.px,y:OW.py};if(typeof a=="string"){if(a=="pc")return{x:OW.px,y:OW.py};if(SXR.act[a])return{x:SXR.act[a].x,y:SXR.act[a].y};const f=SXA[a];return f?f():{x:OW.px,y:OW.py}}
+ if(typeof a=="function")return a();if(a.rel){const b=sxAt(a.rel);return sxFree(b.x+(a.dx||0),b.y+(a.dy||0))}return a}
+// ---------- 演員 ----------
+const SXM={npcboy:"npcboy",npcgirl:"npcgirl"};
+const SXN={num19:"天朗",num21:"司辰",num6:"翡月",num9:"墨鴉",num10:"玄焰",num2:"瑟拉",num16:"霜燼",num5:"？？？",num13:"？？？",num3:"桃夜",num14:"紅蓮",num20:"朱音",num17:"澄汐",num18:"金曜",num11:"白葦",num15:"赤縛",num1:"緋鴉",num8:"霜璃",num4:"夜鈴",num7:"銀紗"};
+const SXCOL={pc:"#9fd0ff",num19:"#ffd75e",num21:"#e8d4ff",num6:"#9be3a6",num9:"#c9c9d8",num10:"#ff8a6a",num2:"#cfe6ff",num16:"#a9c6ff",num5:"#ffe9a8",num13:"#ff9ad8"};
+function sxSpawnPk(o,key){if(o.pk=="starter")o=Object.assign({},o,{pk:sxG().f.starter||252});const p=sxAt(o.at),A=SXR.act[key]={key,pk:o.pk,x:p.x,y:p.y,yaw:o.yaw||0,face:o.face||null,P:null,sh:!!o.shadow,h:o.h||1.6};
+ if(typeof d3Model!="function")return Promise.resolve(A);const P={id:o.pk,h:A.h,root:new THREE.Group(),mats:[],yaw:A.yaw,fl:0,o:{},ok:0};W3.sc.add(P.root);A.P=P;
+ return d3Model(o.pk,0).then(g=>{if(SXR.act[key]!==A)return A;const q=THREE.SkeletonUtils?THREE.SkeletonUtils.clone(g.scene):g.scene.clone(true);
+  q.traverse(n=>{if(n.isMesh){n.castShadow=true;n.frustumCulled=false;const ms=(Array.isArray(n.material)?n.material:[n.material]).map(x=>{const c=x.clone();if(c.transparent&&!c.alphaTest)c.alphaTest=.3;c.userData.c0=c.color?c.color.clone():null;P.mats.push(c);return c});n.material=Array.isArray(n.material)?ms:ms[0]}});
+  P.body=new THREE.Group();P.body.add(q);P.root.add(P.body);d3Fit(P,q,g.animations,A.h);try{pkVis&&pkVis(P.root,A.h)}catch(e){}P.ok=1;sxShadowMat(A);return A}).catch(e=>{console.warn("sx pk",o.pk,e);return A})}
+function sxShadowMat(A){if(!A.P)return;for(const c of A.P.mats){if(!c.userData.c0)continue;if(A.sh){c.color.copy(c.userData.c0).multiplyScalar(.3).lerp(new THREE.Color(.16,.04,.24),.4);if(c.emissive){c.emissive.setRGB(.12,.02,.18)}}else{c.color.copy(c.userData.c0);if(c.emissive)c.emissive.setRGB(0,0,0)}}}
+function sxSpawn(o){if(o.pk){const key=o.k||("pk"+o.pk);if(SXR.act[key]){const A=SXR.act[key],p=sxAt(o.at);A.x=p.x;A.y=p.y;if(o.shadow!=null){A.sh=!!o.shadow;sxShadowMat(A)}return Promise.resolve(A)}return sxSpawnPk(o,key)}const key=o.k||o.who,model=SXM[o.m||o.who]||o.m||o.who,p=sxAt(o.at);if(SXR.act[key]&&SXR.act[key].I){const A=SXR.act[key];A.x=p.x;A.y=p.y;if(o.face)A.face=o.face;A.g&&(A.g.visible=true);return Promise.resolve(A)}
+ const A=SXR.act[key]={key,model,x:p.x,y:p.y,yaw:o.yaw||0,face:o.face||null,I:null,mv:null,mark:!!o.mark};
+ return crLoad(model).then(R=>{if(SXR.act[key]!==A)return A;const I=crInst(R);I.g.scale.setScalar(o.s||1.7);A.I=I;W3.sc.add(I.g);crPlay(I,"Idle",0);I.act.Idle.time=Math.random()*3;return A}).catch(e=>{console.warn("sx spawn",model,e);return A})}
+function sxDespawn(key){const A=SXR.act[key];if(!A)return;if(A.P)W3.sc.remove(A.P.root);if(A.I)W3.sc.remove(A.I.g);if(A.tag)W3.sc.remove(A.tag);delete SXR.act[key]}
+function sxClearActs(keep){for(const k in SXR.act)if(!keep||!keep.includes(k))sxDespawn(k)}
+const SXAN={talk:"Talk",talk2:"Talk2",wave:"Wave",nod:"Nod",shrug:"Shrug",angry:"Angry",look:"LookAround",cast:"Cast",hit:"Hit",victory:"Victory",punch:"Punch",throw:"Throw",idle:"Idle",walk:"Walk",run:"Run",land:"HardLand",dodge:"Dodge"};
+function sxAnim(who,a){if(!a)return;const n=SXAN[a]||a;if(who=="pc"){try{if(n!="Idle")n12One(n,1)}catch(e){}return}const A=SXR.act[who];if(!A||!A.I)return;const loop=/Talk|Idle|Walk|Run/.test(n);crPlay(A.I,n,.25,!loop);A.back=loop?0:performance.now()+((A.I.R.clip[n]||{duration:1.5}).duration*1000)}
+function sxActStep(dt){const tt=performance.now()/1000;for(const k in SXR.act){const A=SXR.act[k],I=A.I;
+  if(A.P){if(!A.P.ok)continue;const gy=o3G(A.x,A.y),f=A.face?sxAt(A.face):{x:A.x+Math.sin(A.yaw),y:A.y+Math.cos(A.yaw)};try{atPose(A.P,A.x,gy,A.y,f.x,f.y,dt,tt,{hf:A.hf>0,atk:A.atk>0})}catch(e){A.P.root.position.set(A.x,gy,A.y)}if(A.hf>0)A.hf-=dt;if(A.atk>0)A.atk-=dt;
+   if(A.sh){const k2=.5+Math.sin(tt*6)*.5;for(const c of A.P.mats)if(c.emissive)c.emissive.setRGB(.1+.16*k2,.02,.16+.18*k2)}continue}
+  if(!I)continue;
+  if(A.mv){const dx=A.mv.x-A.x,dy=A.mv.y-A.y,l=Math.hypot(dx,dy),sp=A.mv.sp||1.4;if(l<.08){A.mv=null;crPlay(I,"Idle",.3)}else{const s=Math.min(l,sp*dt);A.x+=dx/l*s;A.y+=dy/l*s;A.yaw=sxTurn(A.yaw,Math.atan2(dx,dy),dt*6);if(I.cur!="Walk"&&I.cur!="Run")crPlay(I,sp>2.6?"Run":"Walk",.25)}}
+  else if(A.face){const t=sxAt(A.face);if(Math.hypot(t.x-A.x,t.y-A.y)>.2)A.yaw=sxTurn(A.yaw,Math.atan2(t.x-A.x,t.y-A.y),dt*3)}
+  if(A.back&&performance.now()>A.back){A.back=0;crPlay(I,"Idle",.35)}
+  I.g.position.set(A.x,o3G(A.x,A.y),A.y);I.g.rotation.y=A.yaw;I.mx.update(dt);
+  // 頭看向說話對象
+  const hb=I.bone.Head,lt=SXR.on&&SXR.talkTo?sxAt(SXR.talkTo==k?(SXR.spk||"pc"):SXR.talkTo):null;
+  if(hb&&lt&&Math.hypot(lt.x-A.x,lt.y-A.y)>.3){let a=Math.atan2(lt.x-A.x,lt.y-A.y)-A.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));a=Math.max(-.8,Math.min(.8,a));A.hy=(A.hy||0)+(a-(A.hy||0))*Math.min(1,dt*5)}else A.hy=(A.hy||0)*Math.max(0,1-dt*4);if(hb&&Math.abs(A.hy||0)>.002)hb.rotateY(A.hy);
+  try{const nn=W3.U.uNight.value,kc=1-nn*.45;if(I.R.U){I.R.U.uTint.value.setRGB(kc,kc,kc*(1+nn*.2));I.R.U.SW.uSwT.value+=dt*.5}}catch(e){}
+  // 任務標記（!）
+  if(A.mark&&!SXR.on){if(!A.tag){A.tag=npcTag("！","#ffd75e");A.tag.scale.set(.75,.75,1);W3.sc.add(A.tag)}A.tag.visible=true;A.tag.position.set(A.x,I.g.position.y+2.15+Math.sin(performance.now()/300)*.06,A.y)}else if(A.tag)A.tag.visible=false}}
+function sxTurn(a,b,k){let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));return a+d*Math.min(1,k)}
+// ---------- 鏡頭 ----------
+function sxPos(who){if(who=="pc"){const y=o3G(OW.px,OW.py);return{x:OW.px,y,z:OW.py,yaw:(window.N12&&N12.yaw)||0}}const A=SXR.act[who];if(A)return{x:A.x,y:o3G(A.x,A.y),z:A.y,yaw:A.yaw};const p=sxAt(who);return{x:p.x,y:o3G(p.x,p.y),z:p.y,yaw:0}}
+function sxShot0(c,vr){const V=(x,y,z)=>new THREE.Vector3(x,y,z);let p,t;vr=vr||0;
+ if(c.shot=="close"){const a=sxPos(c.who),f=V(Math.sin(a.yaw),0,Math.cos(a.yaw)),r=V(f.z,0,-f.x),sd=c.side||1;p=V(a.x,a.y+1.58,a.z).addScaledVector(f,c.d||1.75).addScaledVector(r,.42*sd*(vr&1?-1:1));if(vr>=2){const q=f.clone().applyAxisAngle(V(0,1,0),vr==2?.7:-.7);p=V(a.x,a.y+1.58,a.z).addScaledVector(q,c.d||1.75)}t=V(a.x,a.y+1.47,a.z).addScaledVector(r,-.08*sd)}
+ else if(c.shot=="two"){const a=sxPos(c.a),b=sxPos(c.b),m=V((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2),d=V(b.x-a.x,0,b.z-a.z),L=Math.max(.6,d.length());d.normalize();let n=V(-d.z,0,d.x);if(c.side)n.multiplyScalar(c.side);else if(SXR.cc){const q=SXR.cc.p.clone().sub(m);if(q.dot(n)<0)n.multiplyScalar(-1)}if(vr&1)n.multiplyScalar(-1);if(vr>=2)n.applyAxisAngle(V(0,1,0),vr==2?.6:-.6);p=m.clone().addScaledVector(n,Math.max(2.4,L*1.35)+(c.d||0)).add(V(0,1.45,0));t=m.clone().add(V(0,1.25,0))}
+ else if(c.shot=="over"){const a=sxPos(c.a),b=sxPos(c.b),d=V(b.x-a.x,0,b.z-a.z).normalize(),r=V(d.z,0,-d.x).multiplyScalar(c.side||1);p=V(a.x,a.y+1.68,a.z).addScaledVector(d,-1.05).addScaledVector(r,.5);t=V(b.x,b.y+1.4,b.z)}
+ else if(c.shot=="sky"){const a=sxPos(c.at||"pc"),yw=c.yaw!=null?c.yaw:a.yaw+Math.PI;p=V(a.x,a.y+1.5,a.z).add(V(Math.sin(yw)*2.6,0,Math.cos(yw)*2.6));t=V(a.x,a.y+1.5,a.z).add(V(-Math.sin(yw)*6,9,-Math.cos(yw)*6))}
+ else{const a=sxPos(c.at||"pc"),yw=c.yaw!=null?c.yaw+(c.orb?(performance.now()/1000-SXR.orb0)*c.orb:0):.6,d=c.dist||12,h=c.h||6;p=V(a.x+Math.sin(yw)*d,a.y+h,a.z+Math.cos(yw)*d);t=V(a.x,a.y+(c.th||1.2),a.z)}
+ return{p,t}}
+function sxObst(p,t){try{const B={11:1,13:1,15:1,19:1},d=p.clone().sub(t),L=d.length();for(let k=.4;k<L+1.2;k+=.25){const q=t.clone().addScaledVector(d,k/L);const tx=Math.floor(q.x),tz=Math.floor(q.z);if((B[owT(tx,tz)]&&q.y<o3G(q.x,q.z)+3.4)||q.y<o3G(q.x,q.z)+.25)return k/L}}catch(e){}return 9}
+function sxShot(c){let best=null,bk=-1,bv=0;const n=c._v!=null?1:(c.shot=="close"||c.shot=="two"||c.shot=="over")?4:1;
+ for(let i=0;i<n;i++){const v=c._v!=null?c._v:((c.vr||0)^i);const s=sxShot0(c,v);const k=sxObst(s.p,s.t);if(k>=9){best=s;bk=k;bv=v;break}if(k>bk){bk=k;best=s;bv=v}}best.v=bv;
+ const p=best.p,t=best.t;if(bk<9){const d=p.clone().sub(t);p.copy(t.clone().addScaledVector(d,Math.max(.3,bk-.12)))}
+ try{p.y=Math.max(p.y,o3G(p.x,p.z)+.45)}catch(e){}return{p,t,v:bv}}
+function sxCam(c,cut){c=Object.assign({},c);c._v=null;SXR.ct=c;SXR.orb0=performance.now()/1000;const s=sxShot(c);c._v=s.v;if(cut||!SXR.cc||SXR.skip)SXR.cc={p:s.p.clone(),t:s.t.clone()}}
+function sxCamStep(dt){if(!SXR.ct||!SXR.cc)return;const s=sxShot(SXR.ct),k=Math.min(1,dt*(SXR.ct.sp||2.6));SXR.cc.p.lerp(s.p,k);SXR.cc.t.lerp(s.t,k)}
+{const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);if(!SXR.on||!SXR.cc)return;const p=SXR.cc.p.clone(),t=SXR.cc.t;if(SXR.shake>0){const a=SXR.shake*.12;p.x+=(Math.random()-.5)*a;p.y+=(Math.random()-.5)*a;p.z+=(Math.random()-.5)*a}
+ let fx=t.x-p.x,fy=t.y-p.y,fz=t.z-p.z;const l=Math.hypot(fx,fy,fz)||1;fx/=l;fy/=l;fz/=l;let rx=-fz,rz=fx;const rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;
+ O3.cam={x:p.x,y:p.y,z:p.z,fx,fy,fz,rx,rz,ux:-rz*fy,uy:rz*fx-rx*fz,uz:rx*fy}}}
+// ---------- 畫面元件 ----------
+function sxCss(){if(document.getElementById("sxCss"))return;const s=document.createElement("style");s.id="sxCss";s.textContent=`
+#sxOv{position:fixed;inset:0;z-index:420;pointer-events:none;font-family:'Noto Serif TC',serif}
+body.sxOn #camUi,body.sxOn #h3Stk,body.sxOn #n12J,body.sxOn #exUi,body.sxOn #actW,body.sxOn .mnb,body.sxOn .dock,body.sxOn #wm,body.sxOn #altW,body.sxOn .psbB,body.sxOn #sxQ,body.sxOn #sxTalk,body.sxOn .gnL,body.sxOn #gnBox{display:none!important}
+body.sxOn.sx3 #wc{opacity:0!important}
+#sxOv.on{pointer-events:auto}
+.sxBar{position:absolute;left:0;right:0;height:0;background:#000;transition:height .7s cubic-bezier(.4,0,.2,1)}#sxOv.on .sxBar{height:10.5vh}.sxBar.t{top:0}.sxBar.b{bottom:0}
+#sxFade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .6s}
+#sxBox{position:absolute;left:0;right:0;bottom:10.5vh;padding:26px 7vw 22px;background:linear-gradient(transparent,rgba(6,8,18,.82) 38%,rgba(6,8,18,.92));opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;min-height:112px}
+#sxBox.on{opacity:1;transform:none}
+#sxNm{font-size:17px;font-weight:700;letter-spacing:2px;margin-bottom:7px;display:flex;align-items:center;gap:10px}#sxNm::before,#sxNm::after{content:'';height:1px;width:34px;background:linear-gradient(90deg,transparent,currentColor)}#sxNm::after{transform:scaleX(-1)}
+#sxTx{color:#f6f1e6;font-size:16.5px;line-height:1.75;text-shadow:0 1px 3px #000;min-height:58px;max-width:860px}
+#sxTx.inner{color:#c9dcff;font-style:italic}#sxTx.heart{color:#ff9ab0;font-style:italic;letter-spacing:1px}#sxTx.dream{color:#fff1c8;font-style:italic}#sxTx.roar{color:#ff7070;font-size:22px;font-weight:700;letter-spacing:4px}
+#sxNx{position:absolute;right:7vw;bottom:16px;color:#e8c87a;font-size:14px;animation:sxB 1s infinite}@keyframes sxB{50%{transform:translateY(4px);opacity:.5}}
+#sxTop{position:absolute;top:calc(10.5vh + 10px);right:14px;display:flex;gap:8px;opacity:0;transition:opacity .4s}#sxOv.on #sxTop{opacity:1}
+.sxB{padding:5px 12px;border-radius:14px;border:1px solid rgba(232,200,122,.6);background:rgba(10,12,24,.6);color:#f3e6c4;font:600 12.5px 'Noto Serif TC',serif;cursor:pointer}.sxB.on{background:rgba(232,200,122,.35)}
+#sxNr{position:absolute;left:8vw;right:8vw;top:50%;transform:translateY(-50%);text-align:center;color:#f4ecd8;font-size:19px;line-height:1.9;letter-spacing:1.5px;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .9s}
+#sxTi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1s;pointer-events:none}
+#sxTi .a{color:#e8c87a;font-size:15px;letter-spacing:8px}#sxTi .b{color:#fff;font-size:34px;font-weight:700;letter-spacing:10px;margin-top:8px;text-shadow:0 0 18px rgba(232,200,122,.6)}#sxTi .l{width:260px;height:1px;background:linear-gradient(90deg,transparent,#e8c87a,transparent);margin:12px}
+#sxPulse{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(160,20,60,.55));opacity:0}
+#sxLog{position:absolute;inset:8vh 10vw;background:rgba(8,10,20,.95);border:1px solid #e8c87a;border-radius:12px;padding:18px;overflow:auto;color:#eee;display:none;font-size:14px;line-height:1.8}#sxLog b{color:#e8c87a}
+#sxIn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,12,26,.96);border:1px solid #e8c87a;border-radius:14px;padding:22px 26px;text-align:center;color:#f3e6c4;display:none;min-width:280px}
+#sxIn input{font:600 18px 'Noto Serif TC',serif;padding:8px 12px;border-radius:8px;border:1px solid #8a7a50;background:#141828;color:#fff;text-align:center;width:200px;margin:12px 0}
+.sxCards{display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap}.sxCard{width:118px;padding:10px;border-radius:12px;border:1px solid rgba(232,200,122,.6);background:linear-gradient(#1c2240,#10142a);cursor:pointer}.sxCard img{width:96px;height:96px;object-fit:contain}.sxCard:hover{transform:translateY(-3px);border-color:#ffe39a}
+#sxQ{position:fixed;left:10px;top:184px;z-index:30;max-width:230px;padding:8px 12px 9px 12px;border-left:3px solid #e8c87a;background:linear-gradient(90deg,rgba(8,10,22,.78),rgba(8,10,22,0));color:#f3e6c4;font:600 12.5px 'Noto Serif TC',serif;pointer-events:auto;cursor:pointer;display:none}
+#sxQ .c{color:#e8c87a;font-size:11px;letter-spacing:1px}#sxQ .g{margin-top:3px;line-height:1.45}#sxQ .d{color:#b9c3dd;font-size:11px;margin-top:2px}
+#sxTalk{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:31;padding:9px 22px;border-radius:22px;border:1.5px solid #e8c87a;background:rgba(14,16,32,.88);color:#fff3d6;font:700 15px 'Noto Serif TC',serif;display:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#sxRv{position:fixed;inset:8vh 8vw;z-index:430;background:rgba(8,10,22,.96);border:1px solid #e8c87a;border-radius:14px;padding:18px;color:#f3e6c4;overflow:auto;display:none;font-family:'Noto Serif TC',serif}
+#sxRv .it{padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,.05);cursor:pointer}#sxRv .it:hover{background:rgba(232,200,122,.18)}`;document.head.appendChild(s)}
+function sxUi(){sxCss();let o=document.getElementById("sxOv");if(o)return o;o=document.createElement("div");o.id="sxOv";o.innerHTML=`<div id="sxFade"></div><div id="sxPulse"></div><div class="sxBar t"></div><div class="sxBar b"></div><div id="sxNr"></div><div id="sxTi"><div class="a"></div><div class="l"></div><div class="b"></div><div class="l"></div></div><div id="sxBox"><div id="sxNm"></div><div id="sxTx"></div><div id="sxNx">▼</div></div><div id="sxTop"><span class="sxB" id="sxAu">自動</span><span class="sxB" id="sxLg">紀錄</span><span class="sxB" id="sxSk">略過</span></div><div id="sxLog"></div><div id="sxIn"></div>`;document.body.appendChild(o);
+ o.addEventListener("pointerdown",e=>{if(e.target.closest(".sxB,#sxIn,#sxLog"))return;SXR.tap&&SXR.tap()});
+ document.getElementById("sxAu").onclick=e=>{SXR.auto=!SXR.auto;e.target.classList.toggle("on",SXR.auto);SXR.tap&&SXR.auto&&SXR.tap(1)};
+ document.getElementById("sxSk").onclick=()=>{SXR.skip=1;SXR.tap&&SXR.tap(1)};
+ document.getElementById("sxLg").onclick=()=>{const L=document.getElementById("sxLog");if(L.style.display=="block"){L.style.display="none";return}L.innerHTML=SXR.log.map(l=>`<div><b>${l[0]}</b>　${l[1]}</div>`).join("")||"（尚無對話）";L.style.display="block";L.scrollTop=1e9};
+ document.getElementById("sxLog").onclick=e=>{e.currentTarget.style.display="none"};return o}
+addEventListener("keydown",e=>{if(!SXR.on)return;if(e.key==" "||e.key=="Enter"){SXR.tap&&SXR.tap();e.preventDefault()}e.stopImmediatePropagation()},true);
+// 對白：打字機，點一下補完、再點下一句
+function sxSay(st){return new Promise(res=>{const box=document.getElementById("sxBox"),nm=document.getElementById("sxNm"),tx=document.getElementById("sxTx"),who=st.say,name=st.nm||(who=="pc"?sxName():SXN[who]||who),txt=sxTx(st.t);
+ SXR.log.push([name,txt]);if(SXR.skip)return res();SXR.spk=who;SXR.talkTo=st.to||null;
+ try{const tgt=who=="pc"?(st.to||SXR.lastSpk):(st.to=="pc"&&SXR.act[who]?who:null);if(tgt&&tgt!="pc"){const t=sxAt(tgt);if(Math.hypot(t.x-OW.px,t.y-OW.py)>.3){O3.fx=t.x-OW.px;O3.fy=t.y-OW.py}}}catch(e){}if(who!="pc"&&SXR.act[who])SXR.lastSpk=who;
+ if(st.cam)sxCam(st.cam,st.cut);else if(st.close&&who!="narr")sxCam({shot:"close",who},0);
+ if(who!="pc"&&!st.anim&&SXR.act[who]&&SXR.act[who].I&&SXR.act[who].I.cur=="Idle")sxAnim(who,"talk");else if(st.anim)sxAnim(who,st.anim);
+ nm.textContent=name;nm.style.color=st.col||SXCOL[who]||"#e8c87a";tx.className=st.style||"";box.classList.add("on");tx.textContent="";let i=0,done=false;
+ const tick=setInterval(()=>{i+=1;tx.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(tick);done=true;if(SXR.auto)setTimeout(()=>{if(SXR.tap===fn)fn(1)},900+txt.length*45)}},28);
+ const fn=f=>{if(!done&&!f){clearInterval(tick);tx.textContent=txt;done=true;return}clearInterval(tick);SXR.tap=null;if(SXR.act[who]&&SXR.act[who].I&&SXR.act[who].I.cur=="Talk")crPlay(SXR.act[who].I,"Idle",.4);res()};SXR.tap=fn})}
+function sxNarr(t,ms){return new Promise(res=>{const n=document.getElementById("sxNr");SXR.log.push(["",sxTx(t)]);if(SXR.skip)return res();document.getElementById("sxBox").classList.remove("on");n.textContent=sxTx(t);n.style.opacity=1;
+ const fn=()=>{SXR.tap=null;n.style.opacity=0;setTimeout(res,450)};SXR.tap=fn;setTimeout(()=>{if(SXR.tap===fn&&SXR.auto)fn()},ms||3200)})}
+function sxTitle(a,b,ms){return new Promise(res=>{const T=document.getElementById("sxTi");if(SXR.skip)return res();document.getElementById("sxBox").classList.remove("on");T.querySelector(".a").textContent=a;T.querySelector(".b").textContent=b||"";T.style.opacity=1;setTimeout(()=>{T.style.opacity=0;setTimeout(res,900)},ms||2600)})}
+function sxFade(v,d){const f=document.getElementById("sxFade");f.style.transition=`opacity ${SXR.skip?0:(d==null?.6:d)}s`;f.style.opacity=v;return sxSleep((d==null?.6:d)*1000)}
+// 輸入名字／選擇夥伴
+function sxAskName(){return new Promise(res=>{const p=document.getElementById("sxIn");if(sxG().nm&&SXR.skip)return res();document.getElementById("sxBox").classList.remove("on");
+ p.innerHTML=`<div style="font-size:14px;color:#e8c87a;letter-spacing:2px">你的名字是？</div><input id="sxNmI" maxlength="8" value="${sxG().nm||""}" placeholder="旅人"><div><span class="sxB" id="sxNmOk">決定</span></div>`;p.style.display="block";const I=document.getElementById("sxNmI");setTimeout(()=>I.focus(),50);
+ const ok=()=>{sxG().nm=(I.value||"").trim().slice(0,8)||"旅人";p.style.display="none";sxSave();res()};document.getElementById("sxNmOk").onclick=ok;I.onkeydown=e=>{e.stopPropagation();if(e.key=="Enter")ok()}})}
+function sxStarter(L){return new Promise(res=>{const S0=[[252,"木守宮","草"],[255,"火稚雞","火"],[258,"水躍魚","水"]],p=document.getElementById("sxIn");if(sxG().f.starter||SXR.skip)return res();document.getElementById("sxBox").classList.remove("on");
+ p.innerHTML=`<div style="font-size:14px;color:#e8c87a;letter-spacing:2px">和誰一起站上去？</div><div class="sxCards">${S0.map(([id,n,t])=>`<div class="sxCard" data-id="${id}"><img src="${typeof m3u=="function"?m3u(id,0,0):""}" onerror="this.style.opacity=.2"><div style="font-weight:700">${n}</div><div style="font-size:11px;color:#b9c3dd">${t}屬性</div></div>`).join("")}</div>`;p.style.display="block";
+ p.querySelectorAll(".sxCard").forEach(c=>c.onclick=()=>{const id=+c.dataset.id;try{const m=gainMon(id,L);if(m){const i=G.team.indexOf(m.u);if(i>0){G.team.splice(i,1);G.team.unshift(m.u)}}}catch(e){}sxG().f.starter=id;p.style.display="none";sxSave();res()})})}
+// 劇情戰鬥（浮島試煉的方式：禁止捕捉）；回傳 win／lose／none
+function sxFoe(id,L,hb){const f=mk(id,Math.max(2,Math.min(LM,L)));bst(f,1);if(hb)f.hb=hb;f.hp=mh(f);return f}
+function sxLv(d){let a=5;try{a=avgL()}catch(e){}return Math.max(5,a+(d||0))}
+async function sxBattle(b){if(SXR.skip&&b.replay)return"win";if(!G.team.some(u=>G.mons[u]&&G.mons[u].hp>0)){G.team.forEach(u=>{const m=G.mons[u];if(m){m.hp=mh(m);m.st=null}})}
+ SXR.skip=0;const foes=b.foes.map(([id,d,hb])=>sxFoe(id,sxLv(d),hb));SXR.br=null;const ov=document.getElementById("sxOv");ov.style.display="none";document.body.classList.remove("sxOn");
+ try{STX={ow:1};start("wild",foes,"");if(B){B.gmode=-3;B.sxq=1;if(b.shadow)B.sxShadow=1;if(b.msg)B.log=[b.msg];try{draw()}catch(e){}}}catch(e){console.error(e)}
+ await new Promise(r=>setTimeout(r,60));if(!B||!B.sxq||S=="world"){ov.style.display="";if(SXR.on)document.body.classList.add("sxOn");return"none"}
+ while(S!="world")await new Promise(r=>setTimeout(r,300));ov.style.display="";if(SXR.on)document.body.classList.add("sxOn");document.body.classList.toggle("sx3",!!(window.W3&&W3.on));return SXR.br||"lose"}
+{const _w=win;win=function(){if(B&&B.sxq)SXR.br="win";return _w.apply(this,arguments)}}
+{const _l=lose;lose=function(){if(B&&B.sxq){SXR.br="lose";try{const m=G.money;const r=_l.apply(this,arguments);G.money=m;return r}catch(e){}}return _l.apply(this,arguments)}}
+// 特效
+function sxCrack(){if(SXR.crack||!window.W3||!W3.sc)return;const g=new THREE.Group(),pts=[];let x=-60,y=0;for(let i=0;i<34;i++){pts.push(new THREE.Vector3(x,y,0));x+=3.6+Math.random()*1.4;y+=(Math.random()-.5)*7}
+ const mk2=(w,c,o,nb)=>{const sh=new THREE.Shape(),up=pts.map(p=>[p.x,p.y+w*(.4+Math.random()*.8)]),dn=pts.map(p=>[p.x,p.y-w*(.4+Math.random()*.8)]).reverse();sh.moveTo(up[0][0],up[0][1]);up.forEach(p=>sh.lineTo(p[0],p[1]));dn.forEach(p=>sh.lineTo(p[0],p[1]));
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,fog:false,blending:nb?THREE.NormalBlending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.renderOrder=nb?0:-1;return m};
+ g.add(mk2(6.5,0x6a3cff,.32));g.add(mk2(3.2,0xd0b8ff,.6));g.add(mk2(1.7,0x0b0318,.96,1));g.userData.base=1;SXR.crack=g;W3.sc.add(g)}
+function sxCrackStep(){const g=SXR.crack;if(!g)return;const f=sxG().f;g.visible=!!f.crack&&!f.crackClosed;if(!g.visible)return;const p=W3.cam.position;g.position.set(p.x-20,p.y+55,p.z-150);g.lookAt(p.x,p.y+20,p.z);
+ const k=.85+Math.sin(performance.now()/900)*.15;g.children.forEach((m,i)=>m.material.opacity=[.28,.55,.95][i]*k)}
+function sxPulse(n){const P=document.getElementById("sxPulse");if(!P||SXR.skip)return;let c=0;const go=()=>{P.style.transition="opacity .18s";P.style.opacity=.9;setTimeout(()=>{P.style.transition="opacity .5s";P.style.opacity=0;if(++c<(n||2))setTimeout(go,520)},200)};go();try{navigator.vibrate&&navigator.vibrate([60,80,60])}catch(e){}}
+function sxLight(at){try{const p=sxAt(at),y=o3G(p.x,p.y),g=new THREE.Mesh(new THREE.CylinderGeometry(.5,.9,60,24,1,true),new THREE.MeshBasicMaterial({color:0x9fe8ff,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));g.position.set(p.x,y+30,p.y);W3.sc.add(g);const t0=performance.now();
+ const step=()=>{const t=(performance.now()-t0)/1000;g.material.opacity=t<1?t*.55:Math.max(0,.55-(t-4)*.2);g.scale.set(1+t*.08,1,1+t*.08);if(t<7)requestAnimationFrame(step);else W3.sc.remove(g)};step();if(typeof vxImpact=="function"&&window.VXE&&VXE.ow)vxImpact(VXE.ow,{x:p.x,y:p.y,h:1},"water",1.6)}catch(e){}}
+// ---------- 場景執行 ----------
+async function sxScene(id,opt){const steps=SXS[id];if(!steps||SXR.busy)return false;opt=opt||{};SXR.busy=1;SXR.on=1;SXR.skip=0;SXR.log=[];const ov=sxUi();ov.classList.add("on");ov.style.display="";document.body.classList.add("sxOn");
+ try{O3.joy={x:0,y:0};O3.js=null}catch(e){}let ok=true;
+ try{for(const st of steps){if(!SXR.on)break;ok=await sxStep(st,opt);if(ok===false)break}}catch(e){console.error("sx scene",id,e)}
+ document.getElementById("sxBox").classList.remove("on");document.getElementById("sxNr").style.opacity=0;SXR.skip=0;
+ if(Object.keys(SXR.act).length){await sxFade(1,.35);const cs=sxStepNow(),keep=cs&&cs.k=="talk"&&!(ok!==false&&!opt.replay&&cs.scene==id)?[cs.k2||cs.who]:[];sxClearActs(keep)}
+ await sxFade(0,.5);
+ ov.classList.remove("on");document.body.classList.remove("sxOn");SXR.on=0;SXR.cc=null;SXR.ct=null;SXR.talkTo=null;SXR.busy=0;SXR.skip=0;if(ok!==false)sxG().seen[id]=1;sxSave();return ok!==false}
+async function sxStep(st,opt){
+ if(st.if&&!st.if())return;
+ if(st.spawn){const L=Array.isArray(st.spawn)?st.spawn:[st.spawn];await Promise.all(L.map(sxSpawn));return}
+ if(st.despawn){[].concat(st.despawn).forEach(sxDespawn);return}
+ if(st.place){for(const k in st.place){const p=sxAt(st.place[k]);if(k=="pc"){OW.px=p.x;OW.py=p.y;try{N12.lp=null;N12.yaw=null}catch(e){}}else if(SXR.act[k]){SXR.act[k].x=p.x;SXR.act[k].y=p.y}}if(st.facepc){const t=sxAt(st.facepc);O3.fx=t.x-OW.px;O3.fy=t.y-OW.py}return}
+ if(st.face){for(const k in st.face){if(k=="pc"){const t=sxAt(st.face[k]);O3.fx=t.x-OW.px;O3.fy=t.y-OW.py}else if(SXR.act[k])SXR.act[k].face=st.face[k]}return}
+ if(st.move){const L=[].concat(st.move);for(const m of L){const p=sxAt(m.to);if(m.who=="pc"){if(SXR.skip){OW.px=p.x;OW.py=p.y}else{const sx=OW.px,sy=OW.py,d=Math.hypot(p.x-sx,p.y-sy),T=d/(m.sp||1.6)*1000,t0=performance.now();await new Promise(r=>{const f=()=>{const u=Math.min(1,(performance.now()-t0)/T);OW.px=sx+(p.x-sx)*u;OW.py=sy+(p.y-sy)*u;O3.fx=p.x-sx;O3.fy=p.y-sy;OW.moving=u<1;if(u<1)requestAnimationFrame(f);else r()};f()})}}else if(SXR.act[m.who]){const A=SXR.act[m.who];if(SXR.skip){A.x=p.x;A.y=p.y}else A.mv={x:p.x,y:p.y,sp:m.sp||1.4}}}
+  if(st.wait&&!SXR.skip)await new Promise(r=>{const f=()=>{if(L.every(m=>m.who=="pc"||!SXR.act[m.who]||!SXR.act[m.who].mv))r();else setTimeout(f,100)};f()});return}
+ if(st.cam){sxCam(st.cam,st.cut);if(st.d)await sxSleep(st.d*1000);return}
+ if(st.anim){for(const k in st.anim)sxAnim(k,st.anim[k]);if(st.d)await sxSleep(st.d*1000);return}
+ if(st.say)return sxSay(st);
+ if(st.narr)return sxNarr(st.narr,st.ms);
+ if(st.title)return sxTitle(st.title,st.sub,st.ms);
+ if(st.fade!=null)return sxFade(st.fade,st.d);
+ if(st.wait)return sxSleep(st.wait*1000);
+ if(st.shake){SXR.shake=st.shake;setTimeout(()=>SXR.shake=0,(st.d||1)*1000);return}
+ if(st.fx){if(st.fx=="crack"){sxG().f.crack=1;sxCrack();try{if(window.W3)W3.flash=1}catch(e){}const f=document.getElementById("sxFade");if(!SXR.skip){f.style.transition="opacity .08s";f.style.background="#fff";f.style.opacity=.85;await sxSleep(120);f.style.transition="opacity 1.2s";f.style.opacity=0;await sxSleep(600);f.style.background="#000"}}
+  else if(st.fx=="pulse")sxPulse(st.n);else if(st.fx=="light")sxLight(st.at);else if(st.fx=="flash"){const f=document.getElementById("sxFade");f.style.background="#fff";f.style.transition="opacity .1s";f.style.opacity=.8;await sxSleep(110);f.style.transition="opacity .8s";f.style.opacity=0;await sxSleep(300);f.style.background="#000"}
+  else if(st.fx=="impact"){try{const p=sxAt(st.at);vxImpact(VXE.ow,{x:p.x,y:p.y,h:1},st.ty||"ghost",st.pw||1.4)}catch(e){}}return}
+ if(st.name)return sxAskName();
+ if(st.starter)return sxStarter(sxLv(st.d||-3));
+ if(st.battle){if(opt.replay)return;const r=await sxBattle(st.battle);if(r!="win"){owMsg&&owMsg(r=="none"?"隊伍狀態不佳，先回寶可夢中心整理一下吧。":"這一戰沒能撐住……整理好隊伍再來挑戰。");return false}return}
+ if(st.flag){Object.assign(sxG().f,st.flag);return}
+ if(st.unshadow){const A=SXR.act[st.unshadow];if(A){A.sh=false;sxShadowMat(A)}return}
+ if(st.pkhit){const A=SXR.act[st.pkhit];if(A)A.hf=.5;return}
+ if(st.pkatk){const A=SXR.act[st.pkatk];if(A){A.atk=.8;try{mvPlay(A.P,st.mv||"charge",{d:.8})}catch(e){}}return}
+ if(st.give){if(opt.replay)return;try{st.give()}catch(e){console.error(e)}return}
+ if(st.run){try{await st.run(opt)}catch(e){console.error(e)}return}}
+// ---------- 任務（章 → 步驟）----------
+function sxCh(){const s=sxG();return SXC[s.c]}
+function sxStepNow(){const C=sxCh();return C&&C.steps[sxG().s]}
+function sxAdvance(){const s=sxG(),C=sxCh();s.s++;if(s.s>=C.steps.length){s.dn[C.id]=1;s.c++;s.s=0;try{C.rw&&C.rw()}catch(e){}if(typeof gnQuest=="function")gnQuest("✦ "+C.t+"　完成");}sxSave();SXR.tg=null;SXR.talkOk=null}
+function sxGoal(){const st=sxStepNow();if(!st)return null;if(st.k=="talk")return{at:st.at,g:st.g||("與"+(SXN[st.who]||"")+"談話"),who:st.who,r:2.4};if(st.k=="go")return{at:st.at,g:st.g,r:st.r||3};if(st.k=="fight")return{at:st.at,g:st.g,r:st.r||3};if(st.k=="ruin")return{at:st.at,g:st.g,r:0};return null}
+async function sxTick(){if(SXR.tk||SXR.busy||SXR.on||S!="world")return;SXR.tk=1;try{await sxTick0()}finally{SXR.tk=0}}
+async function sxTick0(){const st=sxStepNow();if(!st)return;
+ if(st.k=="scene"){if(await sxScene(st.id))sxAdvance();else SXR.cool=performance.now()+8000;return}
+ if(st.k=="talk"){if(!SXR.act[st.k2||st.who]){await sxSpawn({who:st.who,k:st.k2,at:st.at,face:"pc",mark:1})}const A=SXR.act[st.k2||st.who];A.mark=1;A.face="pc";}
+ if(st.k=="ruin"){try{const r=RU[st.ruin];if(r&&ruG().c&&ruG().c[r.id]){if(!st.done||await sxScene(st.done))sxAdvance()}}catch(e){}return}
+ const g=sxGoal();if(!g||!g.at)return;const p=sxAt(g.at),d=Math.hypot(p.x-OW.px,p.y-OW.py);
+ if(st.k=="talk"){SXR.talkOk=d<g.r?st:null;return}
+ if(d<g.r){if(st.k=="go"){if(!st.scene||await sxScene(st.scene))sxAdvance();else SXR.cool=performance.now()+8000}else if(st.k=="fight"){if(st.pre&&!sxG().seen[st.pre])await sxScene(st.pre);const r=await sxBattle(st);if(r=="win"){if(st.post)await sxScene(st.post);sxAdvance()}else{owMsg&&owMsg("這一戰沒能撐住……整理好隊伍再來。");SXR.cool=performance.now()+8000}}}}
+setInterval(()=>{try{if(SXR.cool&&performance.now()<SXR.cool)return;if(typeof OW!="undefined"&&OW.T&&window.W3&&W3.sc&&typeof SXC!="undefined")sxTick()}catch(e){console.error("sx",e)}},400);
+// 對話鈕
+function sxTalkBtn(){let b=document.getElementById("sxTalk");if(!b){sxCss();b=document.createElement("div");b.id="sxTalk";document.body.appendChild(b);b.onclick=async()=>{const st=SXR.talkOk;if(!st||st!==sxStepNow()||SXR.busy||SXR.tk)return;SXR.tk=1;try{await sxTalkDo(st,b)}finally{SXR.tk=0}};async function sxTalkDo(st,b){b.style.display="none";const A=SXR.act[st.k2||st.who];if(A)A.mark=0;if(await sxScene(st.scene))sxAdvance();else if(A)A.mark=1}}
+ const st=SXR.talkOk&&SXR.talkOk===sxStepNow()?SXR.talkOk:null;b.style.display=st&&!SXR.on&&S=="world"&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv")?"block":"none";if(st)b.textContent="💬 "+(SXN[st.who]||"對話")}
+// 任務追蹤（左側）＋世界中的目標光柱
+function sxHud(){sxCss();let q=document.getElementById("sxQ");if(!q){q=document.createElement("div");q.id="sxQ";document.body.appendChild(q);q.onclick=sxReview}
+ const C=sxCh(),g=sxGoal(),show=S=="world"&&!SXR.on&&C&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv,#migOv");q.style.display=show?"block":"none";if(!show)return;
+ let dist="";if(g&&g.at){const p=sxAt(g.at),d=Math.hypot(p.x-OW.px,p.y-OW.py);const a=Math.atan2(p.x-OW.px,p.y-OW.py)-(O3.yaw||0)+Math.PI;const arr=["↑","↗","→","↘","↓","↙","←","↖"][((Math.round(-a/(Math.PI/4))%8)+8)%8];dist=`${arr} ${Math.round(d)} m`}
+ q.innerHTML=`<div class="c">✦ ${C.t}</div><div class="g">${sxTx(g?g.g:(C.steps[sxG().s]||{}).g||"")}</div>${dist?`<div class="d">${dist}</div>`:""}`}
+function sxMark(){if(!window.W3||!W3.sc)return;const g=sxGoal(),st=sxStepNow();let M=SXR.mk;if(!M){M=SXR.mk=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.35,.6,26,20,1,true),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.32,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));c.position.y=13;M.add(c);
+  const d=new THREE.Mesh(new THREE.OctahedronGeometry(.32),new THREE.MeshBasicMaterial({color:0xffe9a8}));d.position.y=2.6;M.add(d);M.userData.d=d;W3.sc.add(M)}
+ const vis=!!(g&&g.at&&!SXR.on&&S=="world"&&st&&st.k!="talk");M.visible=vis;if(!vis)return;const p=sxAt(g.at);M.position.set(p.x,o3G(p.x,p.y),p.y);M.userData.d.rotation.y+=.03;M.userData.d.position.y=2.6+Math.sin(performance.now()/400)*.15}
+// 每幀（掛在 np3Step 上：大世界每幀都會呼叫）
+{const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{if(S!="world")return;sxActStep(dt);if(SXR.on){sxCamStep(dt);O3.joy={x:0,y:0};O3.js=null}sxCrack();sxCrackStep();sxMark()}catch(e){console.error("sxf",e)}}}
+setInterval(()=>{try{if(typeof SXC=="undefined")return;sxHud();sxTalkBtn()}catch(e){}},250);
+// 劇情回顧（點任務追蹤開啟）：已看過的場景可重播（戰鬥略過）
+function sxReview(){sxCss();let r=document.getElementById("sxRv");if(!r){r=document.createElement("div");r.id="sxRv";document.body.appendChild(r)}const s=sxG();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#e8c87a;letter-spacing:3px">✦ 星脈紀・劇情回顧</b><span class="sxB" id="sxRvX">關閉</span></div>`;
+ SXC.forEach((C,i)=>{const cur=i==s.c,dn=s.dn[C.id];if(i>s.c)return;h+=`<div style="margin-top:12px;color:${dn?"#9be3a6":"#ffd75e"}">${C.t}${dn?"　✔":"　（進行中）"}</div>`;(C.sc||[]).forEach(([id,n])=>{if(s.seen[id])h+=`<div class="it" data-id="${id}">▶ ${n}</div>`})});
+ r.innerHTML=h;r.style.display="block";document.getElementById("sxRvX").onclick=()=>r.style.display="none";r.querySelectorAll(".it").forEach(e=>e.onclick=()=>{r.style.display="none";const P=[OW.px,OW.py];sxScene(e.dataset.id,{replay:1}).then(()=>{OW.px=P[0];OW.py=P[1]})})}
+
+window.mGo2=function(){try{if(S!="world")go("world")}catch(e){}setTimeout(()=>{try{sxReview()}catch(e){}},200)};
+
+// ===== v196《星脈紀》劇本資料：序章＋第一卷「斷脈之地」=====
+// 地點（世界座標；全部在執行期依地圖算出，找不到就退回附近可走的格子）
+const SXA={};
+{const C=()=>OWN/2,F=(x,y)=>sxFree(x,y),R0=()=>{try{ruSpots()}catch(e){}return RU[0]},
+ tow=(a,b,k)=>({x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k});
+ SXA.plaza=()=>F(C()+.5,C()+4.5);SXA.pcA=()=>F(C()+1.6,C()+5.2);SXA.tlA=()=>F(C()+2.9,C()+5.6);SXA.stage=()=>F(C()+.5,C()+1.6);
+ SXA.crowd1=()=>F(C()-2.2,C()+5.4);SXA.crowd2=()=>F(C()-1.2,C()+6.6);SXA.beast=()=>F(C()+.5,C()-1.4);SXA.gate=()=>F(C()+.5,C()+9);
+ SXA.home=()=>F(C()+3.5,C()+2.5);
+ // 星脈節點：離城鎮最近的觀景點，沒有就往東北 26 格
+ SXA.node1=()=>{try{const L=vpList();if(L.length){const c={x:C(),y:C()};const v=L.slice().sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(Math.hypot(v.x-c.x,v.y-c.y)<120)return F(v.x+2,v.y+2)}}catch(e){}return F(C()+18,C()-18)};
+ SXA.node1b=()=>{const n=SXA.node1();return F(n.x+2.2,n.y+.6)};
+ SXA.forestEdge=()=>{const r=R0(),c={x:C(),y:C()};return F(...Object.values(tow(c,r,.78)))};
+ SXA.forestEdgeB=()=>{const p=SXA.forestEdge();return F(p.x+2.4,p.y+1.2)};
+ SXA.sh1=()=>{const r=R0();return F(r.x-9,r.y+5)};SXA.sh2=()=>{const r=R0();return F(r.x+8,r.y+7)};SXA.sh3=()=>{const r=R0();return F(r.x+2,r.y-10)};
+ SXA.ruin0=()=>{const r=R0(),c={x:C(),y:C()};const d=Math.hypot(c.x-r.x,c.y-r.y)||1;return F(r.x+(c.x-r.x)/d*4,r.y+(c.y-r.y)/d*4)};
+ SXA.ruin0b=()=>{const p=SXA.ruin0();return F(p.x+1.8,p.y+1.6)};SXA.ruin0c=()=>{const p=SXA.ruin0();return F(p.x-1.8,p.y+1.4)};
+ SXA.heart=()=>{const r=R0(),c={x:C(),y:C()};const d=Math.hypot(c.x-r.x,c.y-r.y)||1,nx=-(c.y-r.y)/d,ny=(c.x-r.x)/d;return F(r.x+nx*13,r.y+ny*13)};
+ SXA.heartB=()=>{const p=SXA.heart();return F(p.x+2,p.y+2.5)};SXA.heartC=()=>{const p=SXA.heart();return F(p.x-2.4,p.y+1.6)};SXA.heartX=()=>{const p=SXA.heart();return F(p.x,p.y-5)};
+ SXA.trace1=()=>F(C()+.5,C()-11);SXA.trace2=()=>{const v=SXA.vil();return F((C()+v.x)/2,(C()+v.y)/2)};
+ SXA.vil=()=>{try{const c={x:C(),y:C()};const v=VIL.slice().sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(v)return F(v.x+1,v.y+1)}catch(e){}return F(C()-30,C()+30)};
+ SXA.vilB=()=>{const v=SXA.vil();return F(v.x+2.6,v.y+.8)};
+ SXA.arena=()=>{try{lmFind();const l=LMS.find(x=>x.id=="a3");if(l&&l.x!=null)return F(l.x+3,l.y+3)}catch(e){}return F(C()-40,C()+40)};
+ SXA.arenaB=()=>{const p=SXA.arena();return F(p.x+3,p.y+.5)};SXA.arenaC=()=>{const p=SXA.arena();return F(p.x+1.5,p.y-2.5)}}
+// ---------- 場景 ----------
+const SXS={};
+SXS.pro1=[
+ {fade:1,d:0},
+ {spawn:[{who:"num19",at:"tlA",face:"pc"},{who:"num21",at:"stage",face:"plaza"},{k:"mayor",m:"npcgirl",at:"crowd1",face:"stage"},{k:"kid",m:"npcboy",at:"crowd2",face:"stage"}]},
+ {place:{pc:"pcA"},facepc:"num19"},
+ {cam:{at:"plaza",dist:18,h:9,yaw:.55,orb:.03,th:1.5},cut:1},
+ {wait:.4},{fade:0,d:1.6},
+ {title:"序章",sub:"墜星之夜",ms:2800},
+ {narr:"每年的這一夜，晨鐘鎮都會點起星燈，感謝流經大地的星脈。",ms:3600},
+ {narr:"老人們說，只要對著星星許願，寶可夢就會聽見。",ms:3200},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:1.2},
+ {say:"num19",t:"喂，{P}！你又在發呆了。星燈都快點完了耶！",anim:"wave",to:"pc"},
+ {say:"pc",t:"……我在聽。今晚的風，好像在哭。"},
+ {say:"num19",t:"又來了，你那個「聽得見寶可夢心情」的怪毛病。",anim:"shrug",to:"pc"},
+ {say:"num19",t:"不過說好了——明天巡禮者選拔，師父一定會選我。我已經練了整整一年！",anim:"angry",to:"pc"},
+ {say:"pc",t:"你去年也這樣說。"},
+ {say:"num19",t:"去、去年是意外！今年不一樣！",anim:"talk2",to:"pc"},
+ {say:"num19",t:"……你又在摸那個了。那枚破掉的舊印章。",anim:"look",to:"pc"},
+ {say:"pc",t:"師父說，在古殿門口撿到我的時候，我手裡就握著它。"},
+ {say:"pc",t:"今晚它一直是熱的。"},
+ {say:"num19",t:"是星祭的關係吧？好啦好啦，師父要開始說話了！",anim:"shrug",to:"pc"},
+ {cam:{shot:"close",who:"num21",side:-1},d:.8},
+ {say:"num21",t:"各位，請安靜一下。",to:"plaza"},
+ {say:"num21",t:"八百年來，星脈從大地深處流向天空，讓草木生長，讓寶可夢與人得以相遇。",anim:"cast"},
+ {say:"num21",t:"今夜，我們為它點燈。願每一顆星核，都能自由地跳動。"},
+ {cam:{shot:"two",a:"mayor",b:"kid"},d:.6},
+ {say:"mayor",nm:"鎮長",t:"願星核自由地跳動——！",anim:"wave"},
+ {say:"kid",nm:"鎮上的孩子",t:"天朗哥哥，你看！星星好多好亮！",anim:"wave"},
+ {cam:{shot:"sky",at:"pc",yaw:2.6},d:2.4},
+ {wait:.6},
+ {fx:"crack"},{shake:1.4,d:1.6},{fx:"pulse",n:3},
+ {narr:"——然後，天空裂開了。",ms:2600},
+ {cam:{shot:"two",a:"pc",b:"num19",d:.6},cut:1},
+ {say:"num19",t:"那、那是什麼……天空……裂開了？",anim:"hit",to:"pc"},
+ {say:"kid",nm:"鎮上的孩子",t:"媽媽！好可怕！"},
+ {spawn:{k:"beast",pk:59,at:"beast",face:"plaza",shadow:1,h:2.1}},
+ {cam:{at:"beast",dist:5.5,h:1.6,yaw:.25,th:1.4},cut:1},{wait:.5},
+ {fx:"impact",at:"beast",ty:"ghost",pw:1.8},{pkatk:"beast"},{shake:.9,d:1},
+ {say:"beast",nm:"？？？",t:"嗚喔喔喔喔喔——！",style:"roar"},
+ {say:"mayor",nm:"鎮長",t:"鎮守大人……鎮守大人的眼睛，變成紅色了！",anim:"hit"},
+ {cam:{shot:"close",who:"num21"},d:.5},
+ {say:"num21",t:"所有人退到噴水池後面！天朗，帶孩子們走！",anim:"cast"},
+ {say:"num19",t:"是、是！大家跟我來！",anim:"run"},
+ {move:[{who:"num19",to:"crowd2",sp:3.2},{who:"kid",to:"home",sp:2.8},{who:"mayor",to:"home",sp:2.6}]},
+ {cam:{shot:"close",who:"pc"},d:.7},
+ {fx:"pulse",n:3},
+ {say:"pc",t:"（好痛……可是，這不是我的痛。）",style:"inner"},
+ {say:"heart",nm:"？？？",t:"……好燙……好黑……身體……不是我的……",style:"heart"},
+ {say:"heart",nm:"？？？",t:"……誰……誰來……",style:"heart"},
+ {say:"pc",t:"師父！牠不是要攻擊我們——牠在求救！"},
+ {cam:{shot:"over",a:"pc",b:"num21"},d:.5},
+ {say:"num21",t:"……你聽得見牠？",anim:"look",to:"pc"},
+ {say:"num21",t:"……好。那就由你來回應牠。",to:"pc"},
+ {say:"num21",t:"告訴我，你的名字——巡禮者要對星星報上名字，星脈才會記得你。",to:"pc"},
+ {name:1},
+ {say:"num21",t:"{P}。很好的名字。",to:"pc"},
+ {say:"num21",t:"那麼，你要和誰一起站上去？",to:"pc"},
+ {starter:1,d:-2},
+ {spawn:{k:"partner",pk:"starter",at:{rel:"pc",dx:-.9,dy:-1.1},face:"beast",h:.95}},
+ {cam:{shot:"two",a:"partner",b:"beast",side:1},d:1.2},
+ {say:"num21",t:"記住，{P}。不要想著打倒牠。",to:"pc"},
+ {say:"num21",t:"要讓牠的心，回到牠自己身上。",to:"pc"},
+ {battle:{foes:[[59,2,2.2]],shadow:1,msg:"🔥 影化的鎮守風速狗──眼中燃著紅光，身上竄著黑紫色的火焰！"}},
+ {fade:1,d:.4},{cam:{shot:"two",a:"pc",b:"num21"},cut:1},{fade:0,d:.8},
+ {fx:"pulse",n:1},
+ {say:"heart",nm:"鎮守風速狗",t:"……聽見了……你……聽見我了……",style:"heart"},
+ {narr:"黑紫色的火焰一片一片從牠身上剝落，像退潮一樣，消散在夜色裡。",ms:3600},
+ {unshadow:"beast"},{fx:"light",at:"beast"},
+ {cam:{at:"beast",dist:4.5,h:1.4,yaw:.3,th:1.2},d:1.4},
+ {say:"heart",nm:"鎮守風速狗",t:"……謝謝你。",style:"heart"},
+ {spawn:{who:"num19",at:"tlA",face:"pc"}},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.6},
+ {say:"num19",t:"你……剛剛是怎麼做到的？牠明明那麼兇……",anim:"shrug",to:"pc"},
+ {say:"pc",t:"我也不知道。只是一直聽著，直到牠不再害怕。"},
+ {cam:{shot:"close",who:"num21",side:-1},d:.8},
+ {say:"num21",t:"…………",to:"pc"},
+ {say:"num21",t:"明天的選拔，不用辦了。",anim:"nod"},
+ {say:"num21",t:"{P}，從今夜起，你是我的見習巡禮者。",to:"pc"},
+ {say:"num21",t:"天朗——你也一起來吧。這片天空，需要每一個願意守護它的人。",to:"num19"},
+ {say:"num19",t:"真、真的嗎！……可惡，又被你搶先一步了！但我絕對不會輸的！",anim:"victory",to:"pc"},
+ {cam:{shot:"sky",at:"pc",yaw:2.4},d:2.6},
+ {narr:"那道裂縫沒有闔上。它靜靜懸在北方的天空，像一隻半睜的眼睛。",ms:3800},
+ {fade:1,d:1.4},
+ {say:"num5",nm:"？？？",t:"……醒來吧，聽心的孩子。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"？？？",t:"星星在哭。而你，是唯一聽得見的人。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"？？？",t:"不要害怕那份聲音。它會帶你，找回被遺忘的名字。",style:"dream",col:"#ffe9a8"},
+ {despawn:["mayor","kid","beast","partner"]},
+ {place:{pc:"plaza"}},
+ {fade:0,d:1.4},
+ {title:"序章　完",sub:"墜星之夜",ms:2600}];
+SXS.c1a=[
+ {spawn:[{who:"num21",at:"stage",face:"pc"},{who:"num19",at:"tlA",face:"num21"}]},
+ {cam:{shot:"two",a:"pc",b:"num21"},cut:1},{fade:0,d:.6},
+ {title:"第一卷　斷脈之地",sub:"第一章　巡禮之始",ms:3000},
+ {say:"num21",t:"睡得好嗎？……看你的臉，大概沒有。",to:"pc"},
+ {say:"pc",t:"夢到一個金頭髮的人。她說星星在哭。"},
+ {say:"num21",t:"……是嗎。",anim:"look",to:"pc"},
+ {say:"num21",t:"昨夜之後，鎮外的星脈節點斷了一處。節點一斷，附近的寶可夢就會開始失控。",to:"pc"},
+ {say:"num21",t:"巡禮者的第一份工作，就是去聽、去修。這是巡禮者徽記，收好。",anim:"talk2",to:"pc"},
+ {say:"num19",t:"我也要去！師父說我也是巡禮者了！",anim:"wave",to:"num21"},
+ {say:"num21",t:"嗯，你們一起去。天朗，看好{P}，別讓這孩子又一個人逞強。",to:"num19"},
+ {say:"num19",t:"包在我身上！……欸，等等，應該是他看好我吧？",anim:"shrug",to:"pc"},
+ {say:"num21",t:"路上你會看到發光的石座，那是傳送錨點。碰一下，星脈就會記住那個地方。",to:"pc"},
+ {say:"num21",t:"去吧。節點在高處，順著風走就能找到。",to:"pc"}];
+SXS.c1b=[
+ {spawn:{who:"num19",at:"node1b",face:"pc"}},
+ {cam:{at:"node1",dist:9,h:4,yaw:.9,th:1.4},cut:1},{fade:0,d:.6},
+ {narr:"節點的光熄了。風在這裡打轉，卻吹不出去。",ms:3000},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.6},
+ {say:"num19",t:"好安靜……連鳥叫都沒有。",anim:"look",to:"pc"},
+ {fx:"pulse",n:2},
+ {say:"pc",t:"（又是那個聲音。不只一個。）",style:"inner"},
+ {say:"pc",t:"來了。兩隻。牠們跟昨天的鎮守大人一樣。"},
+ {say:"num19",t:"這次換我上！你在後面看好！",anim:"punch",to:"pc"},
+ {battle:{foes:[[263,-1,1.4],[165,0,1.4]],shadow:1,msg:"🌑 影化的野生寶可夢撲了過來！"}},
+ {fade:1,d:.3},{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.6},
+ {say:"num19",t:"呼……贏了！不過我是不是越打牠們越痛苦？",anim:"shrug",to:"pc"},
+ {say:"pc",t:"沒有。牠們的心，剛剛鬆開了一點。"},
+ {say:"pc",t:"現在換節點。……讓我聽聽看。"},
+ {cam:{at:"node1",dist:6,h:2,yaw:2.4,th:2},d:.5},
+ {fx:"pulse",n:1},{fx:"light",at:"node1"},
+ {narr:"你閉上眼睛。腳下的大地很深很深的地方，有一條河在流，只是在這裡被什麼東西卡住了。",ms:4200},
+ {narr:"你把手放上去——卡住的東西碎了。",ms:2600},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.6},
+ {say:"num19",t:"亮了！節點亮起來了！你是怎麼辦到的？",anim:"victory",to:"pc"},
+ {say:"pc",t:"……有東西卡在裡面。"},
+ {say:"pc",t:"這個。一根黑色的釘子。"},
+ {say:"num19",t:"釘、釘子？誰會把釘子釘在星脈上啊……",anim:"look",to:"pc"},
+ {say:"num19",t:"拿回去給師父看吧。師父什麼都知道。",to:"pc"}];
+SXS.c1c=[
+ {spawn:[{who:"num21",at:"stage",face:"pc"},{who:"num19",at:"tlA",face:"num21"}]},
+ {cam:{shot:"two",a:"pc",b:"num21"},cut:1},{fade:0,d:.5},
+ {say:"num21",t:"回來了。節點的光，從這裡都看得到。做得很好。",anim:"nod",to:"pc"},
+ {say:"pc",t:"師父，節點裡卡著這個。"},
+ {cam:{shot:"close",who:"num21"},d:.7},
+ {say:"num21",t:"………………",to:"pc"},
+ {say:"num21",t:"……我沒見過這種東西。",to:"pc"},
+ {say:"num21",t:"先交給我保管吧。我會查清楚它的來歷。",anim:"talk2",to:"pc"},
+ {say:"num19",t:"師父也不知道？那就是很厲害的壞東西囉！",anim:"shrug",to:"num21"},
+ {say:"num21",t:"或許。……西邊翠苔森林的守人捎來消息，森林裡的寶可夢接連失控。",to:"pc"},
+ {say:"num21",t:"那裡的守人不喜歡外人。去的時候，記得先聽，再開口。",to:"pc"},
+ {say:"num19",t:"翠苔森林！聽說那裡有會說話的樹！我們走吧，{P}！",anim:"wave",to:"pc"}];
+SXS.c2a=[
+ {spawn:[{who:"num19",at:"forestEdgeB",face:"pc"},{who:"num6",at:{rel:"forestEdge",dx:-3,dy:-3},face:"pc"}]},
+ {cam:{at:"forestEdge",dist:10,h:4,yaw:1.2,th:1.6},cut:1},{fade:0,d:.6},
+ {title:"第二章",sub:"翠苔的守人",ms:2800},
+ {narr:"樹冠密得透不進光。苔蘚吸走了腳步聲，森林像是在屏住呼吸。",ms:3400},
+ {cam:{shot:"close",who:"num6"},d:.7},
+ {say:"num6",t:"站住。再往前一步，森林就不會讓你們回去了。",to:"pc",anim:"cast"},
+ {say:"num19",t:"哇！什麼時候站在那裡的！",anim:"hit",to:"num6"},
+ {say:"num6",t:"森林裡的孩子們一個接一個發狂。昨夜天空裂開以後，就有外人在樹林裡進進出出。",to:"pc"},
+ {say:"num6",t:"而你們，正是外人。",to:"pc"},
+ {say:"pc",t:"我們是晨鐘鎮的巡禮者。是來幫忙的。"},
+ {say:"num6",t:"巡禮者？……那就證明給我看。讓我看看，你和你的寶可夢，是怎麼看待彼此的。",anim:"angry",to:"pc"},
+ {battle:{foes:[[315,0,1.3],[274,1,1.3],[357,2,1.5]],msg:"🌿 森林守人・翡月 發起了挑戰！"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num6"},cut:1},{fade:0,d:.6},
+ {say:"num6",t:"……你的寶可夢，看你的時候不害怕。",to:"pc"},
+ {say:"num6",t:"我是翡月，這座森林的守人。剛才失禮了。",anim:"nod",to:"pc"},
+ {say:"num6",t:"森林深處還有三處，孩子們被黑火纏住了。我一個人救不過來。",to:"pc"},
+ {say:"num6",t:"如果你真的聽得見牠們……請幫我。",to:"pc"}];
+SXS.c2s1=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"pc",t:"（在這裡。牠在發抖。）",style:"inner"}];
+SXS.c2s2=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"？？？",t:"……好吵……頭裡面……有釘子……",style:"heart"}];
+SXS.c2s3=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:3},{say:"pc",t:"（最後一處。這次……好幾隻一起。）",style:"inner"}];
+SXS.c2p=[{fade:0,d:.3},{fx:"light",at:"pc"},{say:"pc",t:"……沒事了。回去吧。"}];
+SXS.c2b=[
+ {spawn:[{who:"num6",at:{rel:"forestEdge",dx:-1,dy:-1},face:"pc"},{who:"num19",at:"forestEdgeB",face:"num6"}]},
+ {cam:{shot:"two",a:"pc",b:"num6"},cut:1},{fade:0,d:.5},
+ {say:"num6",t:"三處都安靜下來了。……森林在跟你道謝，你聽得見嗎？",to:"pc",anim:"nod"},
+ {say:"pc",t:"嗯。像是很多很小的鈴鐺。"},
+ {say:"num6",t:"在每一隻發狂的孩子身上，我都找到了這個。",to:"pc"},
+ {say:"pc",t:"……和節點裡的釘子一樣。"},
+ {say:"num6",t:"森林的古書裡有一個詞，叫「縛心之楔」。把寶可夢的心釘住，讓牠只聽從持楔的人。",to:"pc"},
+ {say:"num6",t:"那本古書，是八百年前留下來的。",to:"pc"},
+ {say:"num19",t:"八百年前……那不就是古王國的時代？",anim:"look",to:"num6"},
+ {say:"num6",t:"還有一件事。這陣子，有穿白袍的人在森林深處出沒。袍子上，繡著日出。",to:"pc"},
+ {say:"num6",t:"我會留在森林守著。你們若要往深處去——我會為你們引路。",to:"pc"}];
+SXS.c3a=[
+ {spawn:[{who:"num21",at:"stage",face:"pc"},{who:"num19",at:"tlA",face:"num21"}]},
+ {cam:{shot:"two",a:"pc",b:"num21"},cut:1},{fade:0,d:.5},
+ {title:"第三章",sub:"盜賊與星圖",ms:2800},
+ {say:"num21",t:"你們回來了。翡月的事，辛苦了。",to:"pc"},
+ {say:"num21",t:"……其實，正好有件事要說。昨夜，我書房裡的星圖不見了。",anim:"shrug",to:"pc"},
+ {say:"num19",t:"星圖！就是那張畫著所有星脈節點的地圖？誰那麼大膽！",anim:"angry",to:"num21"},
+ {say:"num21",t:"窗台上留著泥腳印，往北門去了。沒有星圖，巡禮者就像失去了眼睛。",to:"pc"},
+ {say:"pc",t:"我去追。"},
+ {say:"num21",t:"小心。偷得走那張圖的人，不是普通的小偷。",to:"pc"}];
+SXS.c3t1=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{narr:"泥腳印在這裡停了一下，又折向村落的方向。腳步很輕——對方對自己的身手很有自信。",ms:3600}];
+SXS.c3t2=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{narr:"草叢上掛著一片黑色的羽毛。附近的寶可夢都躲起來了。",ms:3000},{say:"num19",t:"往村子去了！快！"}];
+SXS.c3b=[
+ {spawn:[{who:"num9",at:"vilB",face:"pc"},{who:"num19",at:{rel:"vil",dx:-1.5,dy:1.5},face:"num9"}]},
+ {cam:{shot:"close",who:"num9",side:-1},cut:1},{fade:0,d:.5},
+ {say:"num9",t:"哦？追到這裡來了。巡禮者的腳程比我想得快嘛。",anim:"shrug",to:"pc"},
+ {say:"num19",t:"把師父的星圖還來，小偷！",anim:"angry",to:"num9"},
+ {say:"num9",t:"小偷？請叫我墨鴉。我只是收錢辦事的生意人。",to:"num19"},
+ {say:"num9",t:"想要回去？可以啊——用你們的本事來拿。",anim:"punch",to:"pc"},
+ {battle:{foes:[[198,1,1.4],[302,2,1.4],[215,3,1.5]],msg:"🪶 流浪盜賊・墨鴉 擋住了去路！"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num9"},cut:1},{fade:0,d:.5},
+ {say:"num9",t:"嘖……好吧好吧，我認輸。",anim:"shrug",to:"pc"},
+ {say:"num9",t:"星圖已經交出去一半了，剩下這一半還給你們。剩下的我可管不著。",to:"pc"},
+ {say:"pc",t:"交給誰？"},
+ {cam:{shot:"close",who:"num9"},d:.6},
+ {say:"num9",t:"……我只知道，雇主穿著白袍子，袍子上繡著日出。他們管自己叫——「黎明」。",to:"pc"},
+ {say:"num9",t:"給你一句免費的忠告：別再追了。那些人，可不像我這麼好說話。",to:"pc"},
+ {fx:"flash"},{despawn:"num9"},
+ {say:"num19",t:"咳咳……他用煙霧彈跑了！可惡！",anim:"hit",to:"pc"}];
+SXS.c3c=[
+ {spawn:[{who:"num21",at:"stage",face:"pc"},{who:"num19",at:"tlA",face:"num21"}]},
+ {cam:{shot:"two",a:"pc",b:"num21"},cut:1},{fade:0,d:.5},
+ {say:"pc",t:"師父，只拿回了一半。小偷說，雇主叫做「黎明」。"},
+ {cam:{shot:"close",who:"num21"},d:.8},
+ {say:"num21",t:"……………………",to:"pc"},
+ {say:"num21",t:"黎明。是古老故事裡的名字。沒想到還有人用。",to:"pc"},
+ {say:"num21",t:"一半也夠了。剩下的節點，我記在心裡。",anim:"nod",to:"pc"},
+ {say:"num21",t:"不過，對手若真是有組織的人，你們現在還不夠強。",to:"pc"},
+ {say:"num21",t:"去西南方的試煉場吧。我請了一個人在那裡等你們。",to:"pc"},
+ {say:"num19",t:"一個人？誰啊？",anim:"look",to:"num21"},
+ {say:"num21",t:"你們的師兄。他從北方的巡禮回來了。",to:"num19"}];
+SXS.c4a=[
+ {spawn:[{who:"num10",at:"arenaB",face:"pc"},{who:"num19",at:"arenaC",face:"num10"}]},
+ {cam:{at:"arena",dist:11,h:4,yaw:2.2,th:1.5},cut:1},{fade:0,d:.6},
+ {title:"第四章",sub:"同門",ms:2800},
+ {cam:{shot:"close",who:"num10"},d:.7},
+ {say:"num10",t:"你就是師父新收的見習生？聽說你靠「聽」，就讓失控的鎮守大人安靜下來。",to:"pc"},
+ {say:"num10",t:"真了不起啊。我還以為巡禮者是靠實力的。",anim:"shrug",to:"pc"},
+ {say:"num19",t:"你誰啊！講話很沒禮貌耶！",anim:"angry",to:"num10"},
+ {say:"num10",t:"玄焰。師父的第一個弟子。在你們還在玩泥巴的時候，我已經巡禮過北方三座雪山了。",to:"num19"},
+ {say:"num10",t:"天空裂開了，星脈在崩。這種時候還想著「聽寶可夢的心聲」？",to:"pc"},
+ {say:"num10",t:"守護人的，是力量。來吧，讓我看看你的「聲音」能不能擋下我的火。",anim:"punch",to:"pc"},
+ {battle:{foes:[[228,2,1.5],[126,3,1.5],[229,4,1.9]],msg:"🔥 巡禮者・玄焰 出手了！"}}];
+SXS.c4b=[
+ {spawn:[{who:"num10",at:"arenaB",face:"pc"},{who:"num19",at:"arenaC",face:"pc"},{who:"num21",at:{rel:"arena",dx:-3,dy:2},face:"num10"}]},
+ {cam:{shot:"two",a:"pc",b:"num10"},cut:1},{fade:0,d:.5},
+ {say:"num10",t:"……哼。還算有兩下子。",to:"pc"},
+ {say:"pc",t:"你的寶可夢，很信任你。"},
+ {say:"num10",t:"那當然。因為我夠強，牠們才信任我。",to:"pc"},
+ {say:"pc",t:"……我覺得，順序是反過來的。"},
+ {say:"num10",t:"你——",anim:"angry",to:"pc"},
+ {cam:{shot:"close",who:"num21"},d:.6},
+ {say:"num21",t:"好了，兩個都住手。",to:"num10"},
+ {say:"num21",t:"玄焰，你的火比去年更穩了。不愧是我最得意的弟子。",anim:"nod",to:"num10"},
+ {cam:{shot:"close",who:"pc"},d:.6},
+ {say:"pc",t:"（最得意的……弟子。）",style:"inner"},
+ {cam:{shot:"two",a:"num21",b:"pc"},d:.5},
+ {say:"num21",t:"翡月傳來消息：翠苔古殿的封印，被人從裡面打開了。",to:"pc"},
+ {say:"num21",t:"那是古王國留下的神殿。{P}、天朗，你們去看看。玄焰——你跟我回鎮上，北方的事得先處理。",to:"pc"},
+ {say:"num10",t:"……遵命，師父。",to:"num21"},
+ {say:"num10",t:"喂，見習生。別死在神殿裡，我還沒贏你。",to:"pc",anim:"shrug"}];
+SXS.c5a=[
+ {spawn:[{who:"num6",at:"ruin0b",face:"pc"},{who:"num19",at:"ruin0c",face:"pc"}]},
+ {cam:{at:"ruin0",dist:12,h:5,yaw:1.6,th:2.4},cut:1},{fade:0,d:.7},
+ {title:"第五章",sub:"翠苔古殿",ms:2800},
+ {narr:"藤蔓吞沒了石柱，但門上的符文仍在發光。有人在不久前，從裡面推開了它。",ms:3600},
+ {cam:{shot:"two",a:"pc",b:"num6"},d:.6},
+ {say:"num6",t:"我的祖先世世代代守著這扇門，從沒有人打開過。",to:"pc"},
+ {say:"num6",t:"裡面的機關認得古王國的共鳴。若你真能聽見星核，它們也會回應你。",to:"pc"},
+ {say:"num19",t:"我們會小心的。翡月姊姊在外面等我們！",anim:"wave",to:"num6"},
+ {say:"num6",t:"……「姊姊」？",anim:"shrug",to:"num19"}];
+SXS.c5b=[
+ {spawn:[{who:"num6",at:"ruin0b",face:"pc"},{who:"num19",at:"ruin0c",face:"pc"},{who:"num2",at:{rel:"ruin0",dx:0,dy:-2.2},face:"pc"}]},
+ {cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.6},
+ {narr:"走出神殿時，你懷裡那枚破碎的舊印章，忽然熱了起來。",ms:3200},
+ {fx:"flash"},{fx:"light",at:{rel:"ruin0",dx:0,dy:-2.2}},
+ {cam:{shot:"close",who:"num2"},d:1},
+ {say:"num2",nm:"？？？",t:"……你終於來了。帶著第八顆星星的孩子。",style:"dream",col:"#cfe6ff",to:"pc"},
+ {say:"num19",t:"人、人在發光……是幽靈嗎！？",anim:"hit",to:"num2"},
+ {say:"num2",nm:"瑟拉",t:"我是瑟拉。很久很久以前，我在這座神殿為星脈歌唱。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"我留在這裡的，只是一段影子。時間不多，請聽好。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"天空第一次裂開的那一夜，有人想把神據為己有。神被撕成了十一份。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"我縫上了天空。可是我縫得不夠好……七枚印記，終究會老去。",col:"#cfe6ff",to:"pc"},
+ {say:"pc",t:"……第八顆星星，是什麼意思？"},
+ {say:"num2",nm:"瑟拉",t:"答案在五座神殿裡，一座一座地等你。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"小心那些想要「完整」的人。完整的東西……不會再聽任何人說話。",col:"#cfe6ff",to:"pc"},
+ {fx:"flash"},{despawn:"num2"},
+ {cam:{shot:"two",a:"pc",b:"num6"},d:.6},
+ {say:"num6",t:"……瑟拉。古書裡縫合天空的聖女。原來她是真的。",to:"pc"},
+ {say:"num6",t:"還有一件事。神殿開著的時候，森林深處那棵最老的樹……開始枯萎了。",to:"pc",anim:"look"}];
+SXS.c6a=[
+ {spawn:[{who:"num6",at:"heartB",face:"heartX"},{who:"num19",at:"heartC",face:"heartX"}]},
+ {cam:{at:"heartX",dist:13,h:3,yaw:.2,th:4},cut:1},{fade:0,d:.8},
+ {title:"第六章",sub:"蝕影巨木",ms:3000},
+ {narr:"那是一棵比鐘樓還高的樹。樹皮裂開的地方，流出的不是汁液，而是黑紫色的火。",ms:3800},
+ {cam:{shot:"two",a:"pc",b:"num6"},d:.6},
+ {spawn:{k:"mother",pk:709,at:"heartX",face:"pc",shadow:1,h:4.2}},
+ {cam:{at:"heartX",dist:9,h:2.5,yaw:3.1416,th:3},cut:1},{wait:.6},
+ {say:"num6",t:"森林之母……！連你也……",anim:"hit",to:"heartX"},
+ {fx:"pulse",n:3},{shake:.8,d:1.2},
+ {say:"heart",nm:"森林之母",t:"……根……被釘住了……好多……好多孩子……在哭……",style:"heart"},
+ {say:"pc",t:"牠的心被釘得好深。比之前的都深。"},
+ {say:"num19",t:"那我們就把釘子拔出來！{P}，上吧！",anim:"punch",to:"pc"},
+ {battle:{foes:[[708,2,1.4],[708,3,1.4],[709,6,5.5]],shadow:1,msg:"🌳 蝕影巨木──森林之母被黑紫色的火焰吞噬了！"}},
+ {fade:1,d:.3},{cam:{at:"heartX",dist:8,h:2,yaw:.4,th:3},cut:1},{fade:0,d:.6},
+ {unshadow:"mother"},{narr:"黑火退去了。可是巨木的光，沒有回來——有什麼東西，正從它的根底被抽走。",ms:3800},
+ {spawn:{who:"num16",at:{rel:"heartX",dx:2.5,dy:2},face:"pc"}},
+ {cam:{shot:"close",who:"num16"},d:.8},
+ {say:"num16",nm:"？？？",t:"做得不錯。省了我不少力氣。",to:"pc"},
+ {say:"num6",t:"白袍……日出的刺繡！你就是在森林裡出沒的人！",anim:"angry",to:"num16"},
+ {say:"num16",nm:"霜燼",t:"黎明教團，第一使徒，霜燼。",anim:"cast",to:"pc"},
+ {say:"num16",nm:"霜燼",t:"這棵樹的星核，教團收下了。",to:"pc"},
+ {say:"pc",t:"住手！那是牠的心——"},
+ {fx:"impact",at:{rel:"heartX",dx:2.5,dy:2},ty:"ice",pw:2},{shake:1,d:.8},
+ {cam:{shot:"over",a:"num16",b:"pc"},d:.6},
+ {say:"num16",nm:"霜燼",t:"你聽得見牠在哭，對吧？那你也該聽得見——這片天空，再過不久就會塌下來。",to:"pc"},
+ {say:"num16",nm:"霜燼",t:"到那時候，哭的就不只是一棵樹了。",to:"pc"},
+ {say:"num16",nm:"霜燼",t:"……回去吧，孩子。這不是你救得了的東西。",to:"pc"},
+ {fx:"flash"},{despawn:"num16"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"…………",style:"inner"},
+ {say:"pc",t:"（我聽得見。我明明聽得見牠……卻什麼都做不到。）",style:"inner"},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.6},
+ {say:"num19",t:"……喂。",to:"pc"},
+ {say:"num19",t:"不要露出那種表情。不是只有你一個人在這裡。",to:"pc",anim:"nod"},
+ {say:"num6",t:"森林之母還活著。根還在，就還會再發芽。……你們把牠救回來了一半。",to:"pc"},
+ {say:"num6",t:"另一半，我們一起去拿回來。",to:"pc"},
+ {fade:1,d:1.6},
+ {say:"num13",nm:"？？？",t:"……聽心人。",style:"heart",col:"#ff9ad8"},
+ {say:"num13",nm:"？？？",t:"你也聽見了吧？在很深、很深的下面……牠們一直在哭。",style:"heart",col:"#ff9ad8"},
+ {say:"num13",nm:"？？？",t:"八百年了。總算……有人聽得見了。",style:"heart",col:"#ff9ad8"},
+ {fade:0,d:1.2},
+ {despawn:["mother"]},{title:"第一卷　完",sub:"斷脈之地",ms:3200}];
+// ---------- 章 ----------
+const sxRw=(m,wf,o)=>()=>{G.money+=m;if(wf)G.ow.wf=Math.round(((G.ow.wf||0)+wf)*10)/10;try{if(o)o()}catch(e){}if(typeof gnItem=="function")gnItem(`$${m.toLocaleString()}${wf?`・祈願碎片 +${wf}`:""}`)};
+const SXC=[
+ {id:"pro",t:"序章　墜星之夜",sc:[["pro1","墜星之夜"]],steps:[{k:"scene",id:"pro1"}],rw:sxRw(30000,.3,()=>{G.balls.u=(G.balls.u||0)+5})},
+ {id:"c1",t:"第一章　巡禮之始",sc:[["c1a","師父的委託"],["c1b","斷掉的節點"],["c1c","黑色的釘子"]],steps:[
+  {k:"talk",who:"num21",at:"stage",g:"和師父司辰談話",scene:"c1a"},
+  {k:"go",at:"node1",r:3,g:"前往鎮外的星脈節點",scene:"c1b"},
+  {k:"talk",who:"num21",at:"stage",g:"回晨鐘鎮向師父報告",scene:"c1c"}],rw:sxRw(60000,.3)},
+ {id:"c2",t:"第二章　翠苔的守人",sc:[["c2a","森林守人"],["c2b","縛心之楔"]],steps:[
+  {k:"go",at:"forestEdge",r:3.5,g:"前往西方的翠苔森林",scene:"c2a"},
+  {k:"fight",at:"sh1",g:"解放被黑火纏住的森林寶可夢（1/3）",pre:"c2s1",post:"c2p",foes:[[285,1,1.4],[47,1,1.4]],shadow:1,msg:"🌑 影化的森林寶可夢！"},
+  {k:"fight",at:"sh2",g:"解放被黑火纏住的森林寶可夢（2/3）",pre:"c2s2",post:"c2p",foes:[[123,2,1.6]],shadow:1,msg:"🌑 影化的飛天螳螂！"},
+  {k:"fight",at:"sh3",g:"解放被黑火纏住的森林寶可夢（3/3）",pre:"c2s3",post:"c2p",foes:[[285,2,1.4],[48,2,1.4],[2,3,1.5]],shadow:1,msg:"🌑 一群影化的寶可夢！"},
+  {k:"talk",who:"num6",at:{rel:"forestEdge",dx:-1,dy:-1},g:"回到森林入口找翡月",scene:"c2b"}],rw:sxRw(80000,.3)},
+ {id:"c3",t:"第三章　盜賊與星圖",sc:[["c3a","消失的星圖"],["c3b","墨鴉"],["c3c","黎明"]],steps:[
+  {k:"talk",who:"num21",at:"stage",g:"回晨鐘鎮見師父",scene:"c3a"},
+  {k:"go",at:"trace1",r:3,g:"追蹤北門的泥腳印",scene:"c3t1"},
+  {k:"go",at:"trace2",r:3.5,g:"沿著腳印追下去",scene:"c3t2"},
+  {k:"go",at:"vil",r:4,g:"追到附近的村落",scene:"c3b"},
+  {k:"talk",who:"num21",at:"stage",g:"把星圖帶回給師父",scene:"c3c"}],rw:sxRw(100000,.4)},
+ {id:"c4",t:"第四章　同門",sc:[["c4a","師兄"],["c4b","最得意的弟子"]],steps:[
+  {k:"go",at:"arena",r:4,g:"前往西南方的試煉場（3D 競技場）",scene:"c4a"},
+  {k:"scene",id:"c4b"}],rw:sxRw(120000,.4)},
+ {id:"c5",t:"第五章　翠苔古殿",sc:[["c5a","被打開的門"],["c5b","瑟拉"]],steps:[
+  {k:"go",at:"ruin0",r:4,g:"前往翠苔古殿",scene:"c5a"},
+  {k:"ruin",ruin:0,at:"ruin0",g:"攻略翠苔古殿（到門前按 ✋ 進入）",done:"c5b"}],rw:sxRw(150000,.5)},
+ {id:"c6",t:"第六章　蝕影巨木",sc:[["c6a","森林之母"]],steps:[
+  {k:"go",at:"heart",r:4,g:"前往森林深處的巨木",scene:"c6a"}],rw:sxRw(250000,1,()=>{G.ow.wt=(G.ow.wt||0)+1})},
+ {id:"v2",t:"第二卷　灰燼與潮汐（製作中）",sc:[],steps:[{k:"wait",g:"第二卷即將開放，敬請期待"}]}];
+
+// ===== v196《星脈紀》第二卷「灰燼與潮汐」（第 7–12 章）=====
+{const C=()=>({x:OWN/2,y:OWN/2}),F=(x,y)=>sxFree(x,y),R=i=>{try{ruSpots()}catch(e){}return RU[i]},
+ tow=(a,b,k)=>F(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k),
+ app=i=>{const r=R(i),c=C();const d=Math.hypot(c.x-r.x,c.y-r.y)||1;return F(r.x+(c.x-r.x)/d*4,r.y+(c.y-r.y)/d*4)},
+ vNear=p=>{try{const v=VIL.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y));const near=SXA.vil();const w=v.find(q=>Math.hypot(q.x+1-near.x,q.y+1-near.y)>8)||v[0];if(w)return F(w.x+1,w.y+1)}catch(e){}return F(p.x+10,p.y+10)},
+ off=(k,dx,dy)=>()=>{const p=SXA[k]();return F(p.x+dx,p.y+dy)};
+ SXA.ruin1=()=>app(1);SXA.ruin1b=off("ruin1",1.8,1.6);SXA.ruin1c=off("ruin1",-1.8,1.4);SXA.ruin1d=off("ruin1",0,-2.4);
+ SXA.ruin2=()=>app(2);SXA.ruin2b=off("ruin2",1.8,1.6);SXA.ruin2c=off("ruin2",-1.8,1.4);SXA.ruin2d=off("ruin2",0,-2.6);SXA.ruin2e=off("ruin2",2.6,-1.6);
+ SXA.volc=()=>tow(C(),R(1),.62);SXA.volcB=off("volc",2.2,1);SXA.volcC=off("volc",-2,1.4);SXA.volcD=off("volc",.3,-3);
+ SXA.vsh1=()=>tow(C(),R(1),.8);SXA.vsh2=()=>{const r=R(1);return F(r.x+7,r.y-6)};
+ SXA.fest=()=>vNear({x:(R(1).x+R(2).x)/2,y:(R(1).y+R(2).y)/2});SXA.festB=off("fest",2.4,.6);SXA.festC=off("fest",-2.2,1.2);SXA.festD=off("fest",.4,2.8);SXA.festE=off("fest",-3.4,-1.6);SXA.festF=off("fest",3.2,-2.2);
+ SXA.coast=()=>tow(R(2),C(),.12);SXA.coastB=off("coast",2.2,.8);SXA.coastC=off("coast",-2,1.6);SXA.coastD=off("coast",.4,-3);
+ SXA.tsh1=()=>{const r=R(2);return F(r.x+9,r.y+4)};SXA.tsh2=()=>{const r=R(2);return F(r.x-8,r.y+7)};
+ SXA.road=()=>tow(SXA.fest(),R(2),.45);SXA.roadB=off("road",2.4,1);SXA.roadC=off("road",-2.2,1.2);SXA.roadD=off("road",.5,-3.2);SXA.roadE=off("road",3.4,-1.8);
+ SXA.forge=()=>{const r=R(2);return F(r.x,r.y-9)};SXA.forgeB=off("forge",2.2,2);SXA.forgeC=off("forge",-2.2,2);SXA.forgeD=off("forge",0,-3);SXA.forgeE=off("forge",3,-1.4);SXA.forgeF=off("forge",-3,-1)}
+Object.assign(SXCOL,{num3:"#ff9fb4",num14:"#ff6a5a",num20:"#ffb35a",num15:"#d84a4a",num1:"#ff5a7a",num17:"#7ad7ff",num11:"#e9e3cc",num18:"#ffd24a"});
+Object.assign(SXN,{num3:"桃夜",num14:"紅蓮",num20:"朱音",num15:"赤縛",num1:"緋鴉",num17:"澄汐",num11:"白葦",num18:"金曜"});
+// ---------- 第七章　火山之路 ----------
+SXS.c7a=[
+ {spawn:[{who:"num19",at:"volcB",face:"pc"},{who:"num6",at:"volcC",face:"pc"}]},
+ {cam:{at:"volc",dist:14,h:6,yaw:2.4,orb:.04,th:2},cut:1},{fade:0,d:.8},
+ {title:"第二卷　灰燼與潮汐",sub:"第七章　火山之路",ms:3200},
+ {narr:"森林之母倒下後的第七天，南方的天空開始飄灰。",ms:3200},
+ {narr:"熔心神殿所在的火山，已經很久沒有醒過了。",ms:3000},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.7},
+ {say:"num19",t:"咳……這灰也太多了吧。翡月姊姊，你們森林的人也會來火山嗎？",anim:"look",to:"num6"},
+ {say:"num6",t:"不會。森林守人和熔心神殿的巫女，八百年來只見過三次面。",to:"num19"},
+ {say:"num6",t:"每一次，都是天快塌下來的時候。",to:"pc"},
+ {say:"pc",t:"……這一次，也是嗎？"},
+ {say:"num6",t:"霜燼說，天空再過不久就會塌下來。我不想承認，但他沒有說謊的理由。",to:"pc"},
+ {say:"num6",t:"如果教團在收集星核，下一個目標一定是神殿。我們得比他們先到。",to:"pc",anim:"nod"},
+ {say:"num19",t:"上次被搶先一步，這次絕對不會了！走吧，{P}！",anim:"punch",to:"pc"}];
+SXS.c7s1=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"？？？",t:"……燙……好燙……火……不是我的火……",style:"heart"},{say:"pc",t:"（連火屬性的孩子都說燙。這黑火比森林裡的更兇。）",style:"inner"}];
+SXS.c7b=[
+ {spawn:[{who:"num3",at:"ruin1d",face:"pc"},{who:"num14",at:{rel:"ruin1d",dx:1.6,dy:.6},face:"pc"},{who:"num19",at:"ruin1b",face:"num3"},{who:"num6",at:"ruin1c",face:"num3"}]},
+ {cam:{at:"ruin1",dist:11,h:3.5,yaw:.3,th:2.2},cut:1},{fade:0,d:.7},
+ {narr:"神殿的石階上，站著一位身穿緋紅巫女服的少女。她身後的劍士，手一直沒有離開劍柄。",ms:3800},
+ {cam:{shot:"close",who:"num3"},d:.8},
+ {say:"num3",t:"請回去吧。熔心神殿，今天不開。",to:"pc"},
+ {say:"pc",t:"教團在找神殿的星核。我們是來——"},
+ {say:"num3",t:"我知道。",to:"pc"},
+ {say:"num3",t:"……我都知道。所以，請回去吧。",to:"pc",anim:"look"},
+ {cam:{shot:"two",a:"num6",b:"num3"},d:.6},
+ {say:"num6",t:"你是巫女，卻要讓神殿被人奪走嗎？",to:"num3",anim:"angry"},
+ {say:"num14",t:"夠了。巫女大人說了，請回。",to:"num6"},
+ {say:"num14",t:"我是護殿劍士紅蓮。再往前一步，就由我來當你們的對手。",to:"pc",anim:"punch"},
+ {cam:{shot:"close",who:"pc"},d:.6},
+ {fx:"pulse",n:1},
+ {say:"pc",t:"（她的聲音在發抖。不是因為怕我們。）",style:"inner"},
+ {say:"pc",t:"……你被人逼著說這些話，對吧？"},
+ {cam:{shot:"close",who:"num3"},d:.6},
+ {say:"num3",t:"！",to:"pc"},
+ {say:"num3",t:"……紅蓮。",to:"num14"},
+ {say:"num14",t:"是。",to:"num3"},
+ {say:"num3",t:"讓他們看看，熔心之火是怎麼守護神殿的。……然後，讓他們回去。",to:"pc"},
+ {battle:{foes:[[37,2,1.5],[136,3,1.5],[38,4,1.9]],msg:"🔥 熔心巫女・桃夜 與 護殿劍士・紅蓮 擋在神殿前！"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num3"},cut:1},{fade:0,d:.6},
+ {say:"num14",t:"巫女大人！",anim:"hit",to:"num3"},
+ {say:"num3",t:"……沒事。是我輸了。",to:"num14"},
+ {say:"num3",t:"你明明可以直接衝進去的。為什麼停下來？",to:"pc"},
+ {say:"pc",t:"因為你在哭。我想先知道為什麼。"},
+ {cam:{shot:"close",who:"num3"},d:.8},
+ {say:"num3",t:"…………",to:"pc"},
+ {say:"num3",t:"我們家，欠了教團一筆還不完的債。他們說，只要神殿在祭典那天不開門，債就一筆勾銷。",to:"pc"},
+ {say:"num3",t:"可是，這樣神殿就會……",to:"pc",anim:"look"},
+ {say:"num14",t:"巫女大人，不必對外人說這些。",to:"num3"},
+ {say:"num3",t:"祭典之前，我會想清楚的。請給我一點時間。",to:"pc"},
+ {say:"num3",t:"東邊的村子三天後有夜之祭典。……如果你們還想幫我，就在那裡等我的答案。",to:"pc"},
+ {despawn:["num3","num14"]},
+ {cam:{shot:"two",a:"pc",b:"num19"},d:.6},
+ {say:"num19",t:"就這樣讓她走了？萬一她選錯了怎麼辦？",anim:"shrug",to:"pc"},
+ {say:"pc",t:"那也是她的選擇。我們能做的，是讓她不用一個人選。"},
+ {say:"num6",t:"……你變了，{P}。森林那一戰之後。",to:"pc",anim:"nod"}];
+// ---------- 第八章　夜之祭典 ----------
+SXS.c8a=[
+ {spawn:[{who:"num20",at:"festD",face:"pc"},{who:"num19",at:"festB",face:"num20"},{who:"num6",at:"festC",face:"num20"},{k:"v1",m:"npcboy",at:"festE",face:"festD"},{k:"v2",m:"npcgirl",at:"festF",face:"festD"}]},
+ {cam:{at:"fest",dist:15,h:7,yaw:1.1,orb:.05,th:1.5},cut:1},{fade:0,d:.8},
+ {title:"第八章",sub:"夜之祭典",ms:2800},
+ {narr:"燈籠從村口一路掛到廣場。孩子們戴著寶可夢面具，在鼓聲裡奔跑。",ms:3400},
+ {cam:{shot:"close",who:"num20"},d:.8},
+ {say:"num20",t:"哎呀，生面孔！是來看朱音跳舞的嗎？",anim:"wave",to:"pc"},
+ {say:"num19",t:"你、你就是那個很有名的舞者？聽說連野生寶可夢都會跑出來看！",anim:"victory",to:"num20"},
+ {say:"num20",t:"嘿嘿，傳言總是誇張了一點點——只有一點點喔。",anim:"shrug",to:"num19"},
+ {say:"num20",t:"……開玩笑的。你們是巡禮者吧？身上有星脈的味道。",to:"pc"},
+ {say:"num20",t:"我這裡除了舞，也賣情報。要不要聽聽看，最近有誰在打聽熔心神殿？",to:"pc"},
+ {say:"pc",t:"你知道教團的事？"},
+ {say:"num20",t:"今晚的祭典結束前，會有客人來。不是來看舞的客人。",to:"pc"},
+ {say:"num20",t:"情報費嘛……就是幫我把今晚的祭典，好好地守到最後。",to:"pc",anim:"talk2"}];
+SXS.c8b=[
+ {spawn:[{who:"num20",at:"festD",face:"festE"},{who:"num19",at:"festB",face:"festE"},{who:"num6",at:"festC",face:"festE"},{who:"num15",at:"festE",face:"pc"},{who:"num1",at:{rel:"festE",dx:-1.8,dy:-1.2},face:"pc"}]},
+ {cam:{at:"fest",dist:12,h:5,yaw:4.2,th:1.6},cut:1},{fade:0,d:.4},
+ {shake:1.2,d:1.2},{fx:"impact",at:"festE",ty:"fighting",pw:2},
+ {narr:"鼓聲停了。廣場中央的燈籠一盞接一盞熄滅。",ms:2800},
+ {cam:{shot:"close",who:"num15"},d:.8},
+ {say:"num15",t:"好熱鬧啊。可惜，這是最後一場了。",to:"pc",anim:"angry"},
+ {say:"num15",t:"黎明教團，第三使徒，赤縛。熔心巫女在哪裡？她今天應該把神殿的鑰匙交出來才對。",to:"pc"},
+ {say:"num20",t:"……不是來看舞的客人，果然來了。",to:"num15"},
+ {cam:{shot:"close",who:"num1"},d:.7},
+ {say:"num1",t:"赤縛大人，別太粗魯嘛。祭典可是很難得的。",to:"num15",anim:"shrug"},
+ {say:"num1",t:"啊啦。那邊那位黑頭髮的盜賊先生沒有來嗎？真可惜。",to:"pc"},
+ {say:"num15",t:"緋鴉，閉嘴。……那個小鬼就是霜燼說的「聽心人」？",to:"num1"},
+ {say:"num15",t:"正好。我來試試看，你的「聽」能不能聽見拳頭。",to:"pc",anim:"punch"},
+ {battle:{foes:[[66,3,1.6],[67,4,1.7],[107,5,1.8]],shadow:1,msg:"👊 黎明教團第三使徒・赤縛 襲擊了祭典！"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num15"},cut:1},{fade:0,d:.6},
+ {say:"num15",t:"……哈。哈哈！有意思！霜燼那傢伙果然沒看錯！",to:"pc",anim:"victory"},
+ {say:"num15",t:"可惜，今晚只是打招呼。真正的祭典，在沉潮聖堂下面。",to:"pc"},
+ {say:"num15",t:"想救那些被燒成影子的孩子？那就來啊。我在影爐等你。",to:"pc"},
+ {cam:{shot:"close",who:"num1"},d:.7},
+ {say:"num1",t:"再見囉，聽心人。替我向那位盜賊先生問好。",to:"pc",anim:"wave"},
+ {fx:"flash"},{despawn:["num15","num1"]},
+ {cam:{shot:"two",a:"pc",b:"num20"},d:.6},
+ {say:"num20",t:"……謝謝你們。燈籠熄了，但沒有人受傷。這樣就夠了。",to:"pc"},
+ {say:"num20",t:"約好的情報：教團在沉潮聖堂底下，建了一座「影爐」。各地的影子寶可夢，都是從那裡出來的。",to:"pc"},
+ {say:"num20",t:"還有一件不收錢的——熔心巫女的債主，就是剛才那個大塊頭。",to:"pc"},
+ {say:"num20",t:"去神殿吧。我想，她今晚也聽見這裡的鼓聲停了。",to:"pc",anim:"nod"}];
+// ---------- 第九章　熔心神殿 ----------
+SXS.c9a=[
+ {spawn:[{who:"num3",at:"ruin1d",face:"pc"},{who:"num14",at:{rel:"ruin1d",dx:1.6,dy:.6},face:"num3"},{who:"num19",at:"ruin1b",face:"num3"},{who:"num6",at:"ruin1c",face:"num3"}]},
+ {cam:{at:"ruin1",dist:10,h:3,yaw:.4,th:2.2},cut:1},{fade:0,d:.7},
+ {title:"第九章",sub:"熔心神殿",ms:2800},
+ {cam:{shot:"close",who:"num3"},d:.8},
+ {say:"num3",t:"昨晚，祭典的鼓聲停了。我在這裡聽得一清二楚。",to:"pc"},
+ {say:"num3",t:"我想了一整夜。如果我關上神殿，債是還清了——可是會有更多的祭典，被那些人弄熄。",to:"pc"},
+ {say:"num3",t:"巫女的家族守的是神殿，不是家族自己。……這是我奶奶說的。我到昨晚才聽懂。",to:"pc",anim:"nod"},
+ {say:"num14",t:"巫女大人……",to:"num3"},
+ {say:"num3",t:"紅蓮，你從小就跟著我。這一次，你要跟著我做錯誤的決定嗎？",to:"num14"},
+ {say:"num14",t:"……巫女大人做的決定，從來沒有錯過。",to:"num3",anim:"nod"},
+ {cam:{shot:"two",a:"pc",b:"num3"},d:.6},
+ {say:"num3",t:"{P}，熔心神殿為你開門。請你，替我守住它的心。",to:"pc"},
+ {fx:"light",at:"ruin1"}];
+SXS.c9b=[
+ {spawn:[{who:"num3",at:"ruin1b",face:"pc"},{who:"num14",at:"ruin1c",face:"pc"},{who:"num19",at:{rel:"ruin1",dx:-3,dy:2.6},face:"pc"},{who:"num2",at:"ruin1d",face:"pc"}]},
+ {cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.6},
+ {narr:"神殿深處的火，第一次在你面前平靜下來。你胸口的舊印章，像回應它一樣發燙。",ms:3600},
+ {fx:"flash"},{fx:"light",at:"ruin1d"},
+ {cam:{shot:"close",who:"num2"},d:1},
+ {say:"num2",nm:"瑟拉",t:"又見面了，帶著第八顆星星的孩子。這一次，你不是一個人來的。",col:"#cfe6ff",to:"pc"},
+ {say:"num3",t:"縫合天空的聖女……！我們家的祖譜上，畫的就是你。",anim:"hit",to:"num2"},
+ {say:"num2",nm:"瑟拉",t:"很久以前，艾瑟倫是人和寶可夢一起治理的國家。王座有兩張，一張給人，一張給寶可夢。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"每一顆星核都能被聽見，每一個決定都要兩邊點頭。那是很慢、很吵、卻很溫柔的時代。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"直到有一天，有人覺得「等待點頭」太慢了。",col:"#cfe6ff",to:"pc"},
+ {say:"pc",t:"……那個人，做了什麼？"},
+ {say:"num2",nm:"瑟拉",t:"答案在下一座神殿的水底。……孩子，你身邊的人，都是你的星星。不要放開他們。",col:"#cfe6ff",to:"pc"},
+ {fx:"flash"},{despawn:"num2"},
+ {cam:{shot:"two",a:"pc",b:"num3"},d:.6},
+ {say:"num3",t:"……兩張王座。原來，巫女的舞是在模仿那個時代的人。",to:"pc"},
+ {say:"num3",t:"{P}，我決定了。我要和你一起走，去把被燒成影子的孩子們帶回來。",to:"pc",anim:"nod"},
+ {say:"num14",t:"巫女大人去哪裡，我就去哪裡。……還有，剛才那一戰，是我大意了。下次不會輸。",to:"pc"},
+ {say:"num19",t:"哈哈，又多一個想贏{P}的人了！排隊排隊！",anim:"victory",to:"num14"},
+ {narr:"桃夜與紅蓮，加入了巡禮的行列。",ms:2800}];
+// ---------- 第十章　潮聲 ----------
+SXS.c10a=[
+ {spawn:[{who:"num17",at:"coastD",face:"pc"},{who:"num3",at:"coastB",face:"num17"},{who:"num19",at:"coastC",face:"num17"}]},
+ {cam:{at:"coast",dist:13,h:4.5,yaw:3.3,orb:.04,th:1.4},cut:1},{fade:0,d:.8},
+ {title:"第十章",sub:"潮聲",ms:2800},
+ {narr:"海是黑的。浪打上岸的時候，帶著一圈一圈紫色的泡沫。",ms:3200},
+ {cam:{shot:"close",who:"num17"},d:.8},
+ {say:"num17",t:"你們……是巡禮者？太好了，終於有人來了。",to:"pc",anim:"hit"},
+ {say:"num17",t:"我是沉潮聖堂的水之祭司，澄汐。三天前開始，海裡的孩子們一隻接一隻變成影子。",to:"pc"},
+ {say:"num17",t:"聖堂的入口被教團封住了。我一個人，連靠近都做不到。",to:"pc",anim:"look"},
+ {say:"num3",t:"影爐……朱音說的就是這裡。",to:"pc"},
+ {say:"num17",t:"請先救救海邊的孩子們。牠們被沖上岸，一直在哭。",to:"pc"}];
+SXS.c10s=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"？？？",t:"……海……變冷了……媽媽……媽媽在下面……",style:"heart"}];
+SXS.c10b=[
+ {spawn:[{who:"num11",at:"coastD",face:"pc"},{who:"num17",at:"coastB",face:"num11"},{who:"num3",at:"coastC",face:"num11"},{who:"num19",at:{rel:"coast",dx:-3.6,dy:.4},face:"num11"}]},
+ {cam:{shot:"close",who:"num11"},cut:1},{fade:0,d:.6},
+ {say:"num11",t:"了不起。你真的聽得見牠們，對吧？",to:"pc",anim:"nod"},
+ {say:"num17",t:"白袍……！你是教團的人！",anim:"angry",to:"num11"},
+ {say:"num11",t:"我是白葦，教團的司祭。今天不是來打架的，只是想和「聽心人」說幾句話。",to:"pc"},
+ {say:"num11",t:"你救了海邊的幾隻寶可夢。很好。可是天空的裂縫，每天都在變大。",to:"pc"},
+ {say:"num11",t:"瑟拉縫的那七枚印，最多再撐兩年。到時候，塌下來的天空會把整片大陸壓碎——人、寶可夢、你的朋友，一個也不剩。",to:"pc"},
+ {say:"pc",t:"所以你們就把寶可夢燒成影子？"},
+ {say:"num11",t:"影爐是不得已的手段。教主大人說，只要把十一份神力重新合在一起，就能造出一位「不會被撕裂的神」，永遠撐住天空。",to:"pc"},
+ {say:"num11",t:"為了救所有人，犧牲一部分。……換作是你，你會怎麼選？",to:"pc"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"…………",style:"inner"},
+ {say:"pc",t:"（我答不出來。如果他說的是真的……）",style:"inner"},
+ {say:"pc",t:"……我不知道。可是，我不想用讓牠們哭的方法去救誰。"},
+ {cam:{shot:"close",who:"num11"},d:.6},
+ {say:"num11",t:"「不想」。那不是答案，是願望。",to:"pc"},
+ {say:"num11",t:"……不過，我好像有點羨慕你能這樣說。",to:"pc",anim:"look"},
+ {say:"num11",t:"影爐的入口在聖堂北側。赤縛大人在等你——我不會阻止你，也不會幫你。",to:"pc"},
+ {despawn:"num11"},
+ {cam:{shot:"two",a:"pc",b:"num17"},d:.6},
+ {say:"num17",t:"……他說的那些，是真的嗎？天空真的只剩兩年？",to:"pc",anim:"look"},
+ {say:"num3",t:"就算是真的，也不能讓他們這樣做。我們家欠的債，就是他們「不得已」的手段之一。",to:"num17"},
+ {say:"num17",t:"……嗯。我也去。水之祭司的淨化術，或許幫得上忙。",to:"pc",anim:"nod"}];
+// ---------- 第十一章　商隊伏擊 ----------
+SXS.c11a=[
+ {spawn:[{who:"num18",at:"roadD",face:"pc"},{who:"num19",at:"roadB",face:"num18"},{who:"num17",at:"roadC",face:"num18"},{k:"cv1",m:"npcboy",at:"roadE",face:"roadD"}]},
+ {cam:{at:"road",dist:13,h:5,yaw:.8,th:1.5},cut:1},{fade:0,d:.7},
+ {title:"第十一章",sub:"商隊伏擊",ms:2800},
+ {cam:{shot:"close",who:"num18"},d:.8},
+ {say:"num18",t:"哎呀哎呀！這不是最近傳得沸沸揚揚的巡禮者一行嗎！剛好、真是剛好！",anim:"wave",to:"pc"},
+ {say:"num18",t:"在下金曜，金曜商會的會長。聽說各位要去教團的影爐？",to:"pc"},
+ {say:"num19",t:"你怎麼知道？我們才剛決定耶。",anim:"look",to:"num18"},
+ {say:"num18",t:"做生意的，耳朵總是比別人長一點。我這趟商隊正好往聖堂北側送貨，路上有藥、有球、有熱湯。",to:"pc"},
+ {say:"num18",t:"不收錢。只要各位打倒教團之後，記得金曜商會一直是站在正義這一邊的——就好。",to:"pc",anim:"talk2"},
+ {say:"pc",t:"……那就麻煩你了。"},
+ {narr:"商隊在黃昏出發。車輪壓過碎石的聲音，蓋過了海浪。",ms:3000}];
+SXS.c11b=[
+ {spawn:[{who:"num9",at:"roadE",face:"pc"},{who:"num18",at:"roadD",face:"num9"},{who:"num19",at:"roadB",face:"num9"},{who:"num17",at:"roadC",face:"num9"}]},
+ {cam:{at:"road",dist:9,h:3,yaw:2.3,th:1.4},cut:1},{fade:0,d:.4},
+ {fx:"flash"},{shake:.8,d:.8},
+ {say:"num18",t:"哇啊啊！盜賊！有盜賊啊！",anim:"hit",to:"num9"},
+ {cam:{shot:"close",who:"num9"},d:.8},
+ {say:"num9",t:"……又是你們。這世界真小。",to:"pc",anim:"shrug"},
+ {say:"pc",t:"墨鴉。這次又是誰雇你的？"},
+ {say:"num9",t:"老規矩，不能說。只能告訴你，雇主要我把你們留在這裡，留到天亮。",to:"pc"},
+ {say:"num9",t:"抱歉啦。我也得吃飯。",to:"pc",anim:"punch"},
+ {battle:{foes:[[198,3,1.5],[302,4,1.5],[215,4,1.5],[430,5,1.8]],msg:"🪶 流浪盜賊・墨鴉 伏擊了商隊！"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num9"},cut:1},{fade:0,d:.6},
+ {say:"num9",t:"……又輸了。你們真的變強了。",to:"pc"},
+ {say:"pc",t:"你上次說，別再追了。可是你今天還是來了。"},
+ {say:"pc",t:"你不想讓我們去影爐。為什麼？"},
+ {cam:{shot:"close",who:"num9"},d:.8},
+ {say:"num9",t:"…………",to:"pc"},
+ {say:"num9",t:"影爐裡，燒的是我以前的夥伴。盜賊團解散那天，牠們被教團的人帶走了。",to:"pc",anim:"look"},
+ {say:"num9",t:"我以為，只要替他們做事，總有一天能把牠們要回來。……很蠢吧。",to:"pc"},
+ {say:"num9",t:"你們要是闖進去，赤縛會把整座爐燒乾。到時候，誰也救不回來。",to:"pc"},
+ {say:"pc",t:"那就一起去。這次，我們先救牠們。"},
+ {say:"num9",t:"……哈。你這個人，真的很不會做生意。",to:"pc",anim:"shrug"},
+ {say:"num9",t:"影爐的後門，我知道在哪。這一趟，算我免費。",to:"pc",anim:"nod"},
+ {cam:{shot:"close",who:"num18"},d:.6},
+ {say:"num18",t:"哎呀，化敵為友！真是太好了、太好了……",to:"pc",anim:"wave"},
+ {say:"num18",t:"（……盜賊居然倒戈了。得重新算一下帳。）",style:"inner",to:"pc"},
+ {narr:"墨鴉，加入了巡禮的行列。",ms:2800}];
+// ---------- 第十二章　影爐 ----------
+SXS.c12a=[
+ {spawn:[{who:"num9",at:"ruin2b",face:"pc"},{who:"num17",at:"ruin2c",face:"pc"},{who:"num3",at:"ruin2e",face:"pc"}]},
+ {cam:{at:"ruin2",dist:12,h:5,yaw:1.2,th:2.4},cut:1},{fade:0,d:.8},
+ {title:"第十二章",sub:"影爐",ms:3000},
+ {narr:"沉潮聖堂半沉在雨幕裡。每一道浪退下去，就露出更多被黑火燒焦的石階。",ms:3600},
+ {cam:{shot:"two",a:"pc",b:"num9"},d:.6},
+ {say:"num9",t:"影爐在聖堂最深處的下面。要過去，得先穿過整座聖堂。",to:"pc"},
+ {say:"num17",t:"聖堂的機關會認得水之祭司的聲音。我會在每一扇門前為你們唱。",to:"pc",anim:"cast"},
+ {say:"num3",t:"大家都在。這一次，不會像森林那樣了。",to:"pc",anim:"nod"}];
+SXS.c12b=[
+ {spawn:[{who:"num9",at:"forgeB",face:"forgeD"},{who:"num17",at:"forgeC",face:"forgeD"},{who:"num3",at:"forgeE",face:"forgeD"},{who:"num14",at:"forgeF",face:"forgeD"},{who:"num15",at:"forgeD",face:"pc"}]},
+ {cam:{at:"forge",dist:13,h:4,yaw:0,orb:.05,th:2.5},cut:1},{fade:0,d:.8},
+ {narr:"那是一座倒過來的塔，深深插進海底。塔心燒著一團黑紫色的火，數不清的鎖鏈從火裡伸出來，每一條的盡頭，都拴著一隻寶可夢。",ms:5200},
+ {fx:"pulse",n:4},{shake:.6,d:1.4},
+ {say:"heart",nm:"影爐裡的聲音",t:"……好黑……好吵……誰……誰都好……",style:"heart"},
+ {say:"heart",nm:"影爐裡的聲音",t:"……想回家……想回家……想回家……",style:"heart"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"（太多了。幾百個聲音一起在哭，耳朵快要裂開了。）",style:"inner"},
+ {cam:{shot:"close",who:"num15"},d:.8},
+ {say:"num15",t:"來了啊，聽心人。怎麼樣？這可是教團最引以為傲的作品。",to:"pc",anim:"victory"},
+ {say:"num9",t:"赤縛……！牠們在哪？我以前的夥伴在哪！",anim:"angry",to:"num15"},
+ {say:"num15",t:"哈？你說那些小鳥？早就燒成柴了，在爐子裡某個地方吧。",to:"num9"},
+ {say:"num15",t:"別那種表情。天空要塌了，總得有人當柴燒。我只是把這件事做得比較有效率而已。",to:"pc"},
+ {say:"num15",t:"來吧！讓我看看，聽得見的人，打不打得過聽不見的人！",anim:"punch",to:"pc"},
+ {battle:{foes:[[297,4,1.8],[107,5,1.8],[68,7,6]],shadow:1,msg:"🔥 影爐守門人──黎明教團第三使徒・赤縛！"}},
+ {fade:1,d:.3},{cam:{shot:"two",a:"pc",b:"num15"},cut:1},{fade:0,d:.6},
+ {say:"num15",t:"……嘖。居然……輸給一群小鬼……",to:"pc",anim:"hit"},
+ {say:"num15",t:"可是你們已經晚了。爐心一旦點燃就停不下來——你們能做的，只有看著它燒光！",to:"pc"},
+ {fx:"flash"},{despawn:"num15"},
+ {shake:1.4,d:2},{fx:"pulse",n:4},
+ {cam:{at:"forge",dist:8,h:2,yaw:.5,th:3},d:.6},
+ {say:"num17",t:"爐心在暴走！這樣下去，所有被拴住的孩子都會……！",anim:"hit",to:"pc"},
+ {say:"num9",t:"可惡……可惡！好不容易才走到這裡！",anim:"angry",to:"pc"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"（聽。不要逃。一個一個地聽。）",style:"inner"},
+ {say:"pc",t:"（每一個聲音，都有自己的名字。）",style:"inner"},
+ {fade:1,d:1.2},
+ {say:"num5",nm:"？？？",t:"……聽心的孩子。不要堵住耳朵。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"？？？",t:"那份聲音，是牠們最後還屬於自己的東西。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"？？？",t:"回應牠們。用你的聲音，叫牠們的名字。",style:"dream",col:"#ffe9a8"},
+ {fade:0,d:.8},
+ {cam:{at:"pc",dist:7,h:3,yaw:0,orb:.35,th:1.2},cut:1},
+ {fx:"light",at:"pc"},{fx:"pulse",n:2},
+ {say:"pc",t:"——我聽見了。每一個，我都聽見了。"},
+ {say:"pc",t:"所以，回來吧！"},
+ {fx:"flash"},{fx:"light",at:"forgeD"},{fx:"light",at:"forgeB"},{fx:"light",at:"forgeC"},{shake:1,d:1.6},
+ {narr:"黑紫色的火，從爐心開始一圈一圈褪成白色。鎖鏈一條接一條斷開，像下了一場往上飄的雪。",ms:4600},
+ {narr:"——這是你第一次，親手淨化了影子。",ms:3200},
+ {flag:{purify:1}},
+ {cam:{shot:"two",a:"pc",b:"num9"},d:.8},
+ {say:"heart",nm:"小小的聲音",t:"……墨鴉……？是墨鴉……",style:"heart"},
+ {say:"num9",t:"……你們……還記得我啊。",to:"pc",anim:"look"},
+ {say:"num9",t:"笨蛋……明明被我丟下了這麼久……",to:"pc"},
+ {cam:{shot:"two",a:"num17",b:"num3"},d:.6},
+ {say:"num17",t:"不可思議……水之祭司要花一整年才能淨化一隻影子。你剛才一口氣……",to:"pc"},
+ {say:"num3",t:"不是詛咒。{P}，你的「聽」，是能把牠們帶回來的力量。",to:"pc",anim:"nod"},
+ {cam:{shot:"close",who:"pc"},d:.8},
+ {say:"pc",t:"……原來，我一直聽得見，是為了這個。"},
+ {fade:1,d:1.4},
+ {narr:"同一時刻，遙遠的北方。",ms:2600},
+ {spawn:{who:"num16",at:"forgeD",face:"forgeB"}},
+ {cam:{shot:"close",who:"num16"},cut:1},{fade:0,d:1},
+ {say:"num16",nm:"霜燼",t:"……影爐，被淨化了？",style:"inner"},
+ {say:"num16",nm:"霜燼",t:"不是摧毀，是淨化。……原來那孩子，真的能做到。",style:"inner"},
+ {say:"num16",nm:"霜燼",t:"……如果是他的話，或許……",style:"inner"},
+ {fade:1,d:1.2},{despawn:"num16"},
+ {say:"num13",nm:"？？？",t:"……你叫了牠們的名字。",style:"heart",col:"#ff9ad8"},
+ {say:"num13",nm:"？？？",t:"八百年來，第一次有人這樣做。……我們，會記得你的。",style:"heart",col:"#ff9ad8"},
+ {fade:0,d:1.2},
+ {title:"第二卷　完",sub:"灰燼與潮汐",ms:3400}];
+// ---------- 章（插入在「第二卷製作中」之前）----------
+{const i=SXC.findIndex(c=>c.id=="v2");const V2=[
+ {id:"c7",t:"第七章　火山之路",sc:[["c7a","飄灰的天空"],["c7b","熔心巫女"]],steps:[
+  {k:"go",at:"volc",r:4,g:"前往南方的火山",scene:"c7a"},
+  {k:"fight",at:"vsh1",g:"解放火山路上的影子寶可夢（1/2）",pre:"c7s1",post:"c2p",foes:[[322,3,1.5],[218,3,1.5]],shadow:1,msg:"🌑 影化的火山寶可夢！"},
+  {k:"fight",at:"vsh2",g:"解放火山路上的影子寶可夢（2/2）",post:"c2p",foes:[[323,5,2]],shadow:1,msg:"🌑 強化影子・噴火駝！"},
+  {k:"go",at:"ruin1",r:4,g:"前往熔心神殿",scene:"c7b"}],rw:sxRw(300000,.4)},
+ {id:"c8",t:"第八章　夜之祭典",sc:[["c8a","舞者朱音"],["c8b","熄滅的燈籠"]],steps:[
+  {k:"go",at:"fest",r:4,g:"前往東邊舉辦夜之祭典的村子",scene:"c8a"},
+  {k:"talk",who:"num20",at:"festD",g:"和朱音談話，一起守到祭典最後",scene:"c8b"}],rw:sxRw(350000,.4)},
+ {id:"c9",t:"第九章　熔心神殿",sc:[["c9a","巫女的答案"],["c9b","兩張王座"]],steps:[
+  {k:"talk",who:"num3",at:"ruin1d",g:"回到熔心神殿見桃夜",scene:"c9a"},
+  {k:"ruin",ruin:1,at:"ruin1",g:"攻略熔心神殿（到門前按 ✋ 進入）",done:"c9b"}],rw:sxRw(450000,.6)},
+ {id:"c10",t:"第十章　潮聲",sc:[["c10a","黑色的海"],["c10b","司祭白葦"]],steps:[
+  {k:"go",at:"coast",r:4,g:"前往沉潮聖堂附近的海岸",scene:"c10a"},
+  {k:"fight",at:"tsh1",g:"救助被沖上岸的海中寶可夢（1/2）",pre:"c10s",post:"c2p",foes:[[72,4,1.5],[73,5,1.7]],shadow:1,msg:"🌑 影化的海中寶可夢！"},
+  {k:"fight",at:"tsh2",g:"救助被沖上岸的海中寶可夢（2/2）",post:"c2p",foes:[[222,4,1.5],[224,5,1.6],[171,5,1.6]],shadow:1,msg:"🌑 一群影化的海中寶可夢！"},
+  {k:"go",at:"coast",r:3.5,g:"回到海岸找澄汐",scene:"c10b"}],rw:sxRw(500000,.5)},
+ {id:"c11",t:"第十一章　商隊伏擊",sc:[["c11a","金曜商會"],["c11b","不賣的東西"]],steps:[
+  {k:"go",at:"road",r:4,g:"前往通往聖堂北側的商路",scene:"c11a"},
+  {k:"go",at:"roadE",r:2.5,g:"護送商隊前進",scene:"c11b"}],rw:sxRw(550000,.5)},
+ {id:"c12",t:"第十二章　影爐",sc:[["c12a","沉潮聖堂"],["c12b","影爐"]],steps:[
+  {k:"go",at:"ruin2",r:4,g:"前往沉潮聖堂",scene:"c12a"},
+  {k:"ruin",ruin:2,at:"ruin2",g:"攻略沉潮聖堂（到門前按 ✋ 進入）",done:null},
+  {k:"go",at:"forge",r:4,g:"從後門潛入聖堂底下的影爐",scene:"c12b"}],rw:sxRw(800000,1.5,()=>{G.ow.wt=(G.ow.wt||0)+2})}];
+ SXC.splice(i,1,...V2,{id:"v3",t:"第三卷　冰封的王座（製作中）",sc:[],steps:[{k:"wait",g:"第三卷即將開放，敬請期待"}]})}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

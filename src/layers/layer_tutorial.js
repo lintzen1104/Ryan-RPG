@@ -54,7 +54,7 @@ function place(){if(!cur)return;const r=cur.tg?cur.tg():null;ensure();
   else{TR.className="none";TR.style.cssText="left:0;top:0;width:0;height:0";TA.style.display="none";bx=(vw-TB.offsetWidth)/2;by=Math.max(12,vh*.28)}
   TB.style.left=bx+"px";TB.style.top=by+"px"}
 function show(s){cur=s;ensure();TB.innerHTML=`<b class=t>${s.t}</b>${s.x}<div class=r><button class=sk onclick="tuSkip()">跳過教學</button>${s.btn?`<button class=pri onclick="tuNext()">${s.btn}</button>`:""}</div>`;place()}
-setInterval(()=>{try{if(!G||!G.team||!G.team.length||(G.tu&&G.tu.off)||document.getElementById("gimOv")||(G.ow&&!(G.ow.sg&&G.ow.sg.p0))){if(cur)hide();return}
+setInterval(()=>{try{if(!G||!G.team||!G.team.length||(G.tu&&G.tu.off)||document.getElementById("gimOv")||(G.ow&&!(G.ow.sg&&G.ow.sg.p0))||(typeof SXR!="undefined"&&(SXR.on||!(G.ow&&G.ow.sx&&G.ow.sx.dn&&G.ow.sx.dn.pro)))){if(cur)hide();return}
   if(cur){if(cur.done&&cur.done()){mark(cur.id);hide();return}if(cur.when&&!cur.when()&&!cur.keep){hide();return}if(cur.tg&&!cur.tg()&&!cur.btn){hide();return}place();return}
   G.tu=G.tu||{};const inB=S=="battle"||S=="pvp";
   for(const s of TU){if(G.tu[s.id]||(inB&&!s.bt))continue;if(s.when()&&(!s.tg||s.tg())){show(s);break}}}catch(e){}},350);
