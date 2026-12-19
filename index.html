@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=206;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=207;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -11421,7 +11421,7 @@ SXS.c9b=[
  {cam:{shot:"close",who:"num2"},d:1},
  {say:"num2",nm:"瑟拉",t:"又見面了，帶著第八顆星星的孩子。這一次，你不是一個人來的。",col:"#cfe6ff",to:"pc"},
  {say:"num3",t:"縫合天空的聖女……！我們家的祖譜上，畫的就是你。",anim:"hit",to:"num2"},
- {say:"num2",nm:"瑟拉",t:"很久以前，艾瑟倫是人和寶可夢一起治理的國家。王座有兩張，一張給人，一張給寶可夢。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"很久以前，艾瑟倫是人和寶可夢一起治理的國家。王座有兩張，一張給人，一張給寶可夢。",col:"#cfe6ff",to:"pc"},{art:"mem:king_mark",cap:"兩張王座",ms:3400},
  {say:"num2",nm:"瑟拉",t:"每一顆星核都能被聽見，每一個決定都要兩邊點頭。那是很慢、很吵、卻很溫柔的時代。",col:"#cfe6ff",to:"pc"},
  {say:"num2",nm:"瑟拉",t:"直到有一天，有人覺得「等待點頭」太慢了。",col:"#cfe6ff",to:"pc"},
  {say:"pc",t:"……那個人，做了什麼？"},
@@ -11722,7 +11722,7 @@ SXS.c15b=[
  {fx:"flash"},{fx:"light",at:"ruin3d"},
  {cam:{shot:"close",who:"num2"},d:1},
  {say:"num2",nm:"瑟拉",t:"你們走到這裡了。……那麼，我該說出最後的真相了。",col:"#cfe6ff",to:"pc"},
- {say:"num2",nm:"瑟拉",t:"艾瑟倫的最後一位王，名叫歐瑟洛斯。他很愛他的子民，也很怕失去他們。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"艾瑟倫的最後一位王，名叫歐瑟洛斯。他很愛他的子民，也很怕失去他們。",col:"#cfe6ff",to:"pc"},{art:"mem:king_head",cap:"艾瑟倫末代王・歐瑟洛斯",ms:3800},
  {say:"num2",nm:"瑟拉",t:"那一年大旱，寶可夢那一張王座遲遲不肯點頭。他等不下去了。",col:"#cfe6ff",to:"pc"},
  {say:"num2",nm:"瑟拉",t:"他用王冠，強行與神共鳴——不是請求，而是命令。",col:"#cfe6ff",to:"pc"},
  {fx:"pulse",n:3},{shake:.8,d:1.2},
@@ -11826,7 +11826,7 @@ SXS.c17a=[
  {say:"pc",t:"嗯。走吧。"}];
 SXS.c17s=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"冰下的聲音",t:"……王……王還在等……等那一張王座點頭……",style:"heart"}];
 SXS.c17b=[
- {spawn:[{who:"num8",at:"throneB",face:"throneD"},{k:"king",pk:477,at:"throneD",face:"pc",shadow:1,h:3.6}]},
+ {spawn:[{who:"num8",at:"throneB",face:"throneD"},{k:"king",bb:"king_sh",alt:"king",at:"throneD",face:"pc",shadow:1}]},
  {cam:{at:"throneD",dist:12,h:3,yaw:0,orb:.04,th:2.6},cut:1},{fade:0,d:1},
  {narr:"王座上沒有人。只有一團站起來的影子，頭頂浮著一頂黑色的王冠。",ms:3600},
  {fx:"pulse",n:4},{shake:1,d:1.4},
@@ -11837,7 +11837,7 @@ SXS.c17b=[
  {say:"num8",t:"你想救的人，全部因為你死了。你等不及的那一聲點頭，八百年都沒有來。",to:"king"},
  {say:"num8",t:"所以，讓我來替你停下。",to:"king",anim:"cast"},
  {pkatk:"king"},
- {battle:{foes:[[478,8,1.8],[473,9,1.8],[477,12,7]],shadow:1,msg:"👑 冰之王座──末代王・歐瑟洛斯之影！"}},
+ {battle:{foes:[[478,8,1.8],[473,9,1.8],[477,12,7]],shadow:1,art:{477:"king_sh"},cut:{img:"king_sh_head",n:"末代王・歐瑟洛斯之影",sub:"冰之王座",col:"#b07cff"},msg:"👑 冰之王座──末代王・歐瑟洛斯之影！"}},
  {fade:1,d:.4},{cam:{at:"throneD",dist:7,h:2,yaw:.3,th:2.2},cut:1},{fade:0,d:.8},
  {unshadow:"king"},{fx:"light",at:"throneD"},
  {say:"king",nm:"末代王・歐瑟洛斯之影",t:"……原來……我等的，從來不是點頭……",style:"heart",col:"#c9a6ff"},
@@ -12154,7 +12154,7 @@ SXS.c23b=[
  {say:"num4",t:"……{P}。走吧。去把這一切結束。",to:"pc",anim:"nod"}];
 // ---------- 第二十四章　黎明 ----------
 SXS.c24a=[
- {spawn:[{who:"num21",at:"dawnD",face:"pc"},{k:"god",pk:493,at:"dawnX",face:"pc",shadow:1,h:5.5},{who:"num10",at:"dawnB",face:"num21"},{who:"num19",at:"dawnC",face:"num21"},{who:"num4",at:"dawnE",face:"num21"},{who:"num8",at:"dawnF",face:"num21"},{who:"num3",at:"dawnG",face:"num21"},{who:"num9",at:"dawnH",face:"num21"}]},
+ {spawn:[{who:"num21",at:"dawnD",face:"pc"},{k:"god",bb:"fgod",alt:"god",at:"dawnX",face:"pc",shadow:1},{who:"num10",at:"dawnB",face:"num21"},{who:"num19",at:"dawnC",face:"num21"},{who:"num4",at:"dawnE",face:"num21"},{who:"num8",at:"dawnF",face:"num21"},{who:"num3",at:"dawnG",face:"num21"},{who:"num9",at:"dawnH",face:"num21"}]},
  {cam:{at:"dawn",dist:20,h:4,yaw:3.14,orb:.03,th:4},cut:1},{fade:0,d:1.4},
  {title:"終章",sub:"第二十四章　黎明",ms:3400},
  {narr:"天穹的頂端，沒有屋頂。頭上就是那道已經裂到地平線兩端的傷口。",ms:3800},
@@ -12181,7 +12181,7 @@ SXS.c24a=[
  {fade:1,d:.4},{cam:{at:"dawnX",dist:14,h:2,yaw:.1,th:4},cut:1},{fade:0,d:.8},
  {say:"num21",t:"……還不夠。神，起來。",to:"god",anim:"cast"},
  {fx:"impact",at:"dawnX",ty:"ghost",pw:2.6},{shake:2,d:2},
- {battle:{foes:[[493,22,14]],shadow:1,msg:"✦ 被強行拼起來的神"}},
+ {battle:{foes:[[493,22,14]],shadow:1,art:{493:"fgod"},cut:{img:"fgod_head",n:"被強行拼合的神",sub:"十份神力・一具軀殼",col:"#ff3a6a"},msg:"✦ 被強行拼起來的神"}},
  {fade:1,d:.4},{cam:{at:"dawnX",dist:12,h:3,yaw:.2,orb:.08,th:4},cut:1},{fade:0,d:1},
  {narr:"神倒了下來。可是天空的傷口沒有停止——祂身上的十份神力，正在互相撕扯。",ms:4200},
  {say:"god",nm:"被拼起來的神",t:"……好痛……好吵……我是……誰……",style:"heart"},
@@ -12190,7 +12190,7 @@ SXS.c24a=[
  {say:"pc",t:"（聽。最後一次，好好地聽。）",style:"inner"},
  {fade:1,d:1.2},
  {say:"num5",nm:"瞬詠",t:"……聽心的孩子。你終於走到我面前了。",style:"dream",col:"#ffe9a8"},
- {say:"num5",nm:"瞬詠",t:"我是瞬詠——你夢裡的聲音。也是被撕開以前，那位神真正的聲音。",style:"dream",col:"#ffe9a8"},
+ {say:"num5",nm:"瞬詠",t:"我是瞬詠——你夢裡的聲音。也是被撕開以前，那位神真正的聲音。",style:"dream",col:"#ffe9a8"},{art:"god_head",ms:3400},
  {say:"num5",nm:"瞬詠",t:"八百年來，有人命令我，有人想把我拼起來。卻從來沒有人問過我想要什麼。",style:"dream",col:"#ffe9a8"},
  {say:"pc",t:"……那我問你。你想要什麼？"},
  {say:"num5",nm:"瞬詠",t:"…………",style:"dream",col:"#ffe9a8"},
@@ -12218,12 +12218,12 @@ SXS.c24a=[
  {say:"num13",nm:"魅瞳",t:"……我們也來了。八百年的影子，一起唱。",style:"heart",col:"#ff9ad8"},
  {narr:"森林之母的根、熔心的火、沉潮的海、雪原的風、影界的千萬個名字——",ms:3600},
  {narr:"星脈上所有曾經被聽見的聲音，同時響了起來。",ms:3200},
- {fx:"flash"},{shake:1.2,d:2},{unshadow:"god"},
+ {fx:"flash"},{shake:1.2,d:2},{unshadow:"god"},{cam:{at:"dawnX",dist:9,h:2.2,yaw:.25,orb:.05,th:2.2},cut:1},{wait:3.2},
  {cam:{shot:"sky",at:"pc",yaw:2.6},d:2.6},
- {narr:"神沒有被拼起來。祂化成了十一道光，沿著星脈流進大地的每一個角落。",ms:4200},
+ {narr:"神沒有被拼起來。祂化成了十一道光，沿著星脈流進大地的每一個角落。",ms:4200},{art:"god_bloom",ms:3000},
  {narr:"天空的傷口上，一針一針，縫滿了發光的線。那不是封印——是牽在一起的手。",ms:4400},
  {flag:{crackClosed:1}},
- {despawn:"god"},
+ {run:()=>{const A=SXR.act.god;if(A)A.b11=1}},{despawn:"god"},
  {cam:{shot:"two",a:"pc",b:"num21"},d:1},
  {say:"num21",t:"…………",to:"pc"},
  {say:"num21",t:"原來……不用等祂點頭。只要問一聲，就好了。",to:"pc",anim:"look"},
@@ -12781,7 +12781,7 @@ const LORE=[
  [0,"星脈","大地底下流著看不見的河，古人稱之為星脈。草木、風、寶可夢的心跳，都從這條河裡汲水。"],
  [0,"巡禮者","最早的巡禮者不帶武器，只帶一支筆與一盞燈。他們的工作是把每一個節點的聲音記下來。"],
  [0,"星燈","星燈的燈芯是曬乾的燈草，浸過節點旁的泉水。點燈不是為了照明，而是讓星脈知道「這裡有人」。"],
- [0,"兩張王座","艾瑟倫的議事廳有兩張王座，一張給人，一張給寶可夢。兩張王座的扶手刻著同一句話：「先聽，再開口。」"],
+ [0,"兩張王座","艾瑟倫的議事廳有兩張王座，一張給人，一張給寶可夢。兩張王座的扶手刻著同一句話：「先聽，再開口。」","king_mark"],
  [0,"共鳴","古籍記載：能聽見星核的人，百人之中不到一個。王族的血裡帶著這份力量，但並非每一代都會醒。"],
  [1,"守人一族","森林守人與艾瑟倫訂約：人替寶可夢記住名字，寶可夢替人記住森林。違約的那一年，森林會變得很安靜。"],
  [1,"縛心之楔","楔子是黑曜石磨成的，裡面封著一點點影界之火。古王國的法典把製楔列為最重的罪，與弒王同等。"],
@@ -12792,7 +12792,7 @@ const LORE=[
  [2,"影爐","古代並沒有「影爐」這個詞。最早的記錄，出現在十五年前一份被燒掉一半的商會帳簿裡。"],
  [3,"小天裂","十五年前，北方的天空裂開過一道小口。那一夜，三個村子被雪埋住。倖存者說，雪是黑色的。"],
  [3,"冰封王都","雪原北端的冰層下有一座城。探險者說，城裡的時鐘全都停在同一個時刻。"],
- [3,"王族的書","王族史書關於天裂只有一行字：「天怒，王殉國。」同一頁的邊緣，有被刀刮掉的痕跡。"],
+ [3,"王族的書","王族史書關於天裂只有一行字：「天怒，王殉國。」同一頁的邊緣，有被刀刮掉的痕跡。","king_think"],
  [3,"麵包師傅","雪原檔案館的殘頁上，有人用炭筆寫著：「我們不恨誰。我們只是太餓了。」"],
  [3,"十一","古王國的曆法一年有十一個月。每個月以一位守護之靈命名，最後一個月沒有名字。"],
  [4,"天之印","七座浮島上的天之印，是同一位縫補者在七個夜晚完成的。第八個夜晚的記錄是空白的。"],
@@ -12811,7 +12811,7 @@ setInterval(()=>{try{if(typeof G=="undefined"||!G.ow)return;const L=loG(),c=loCo
  for(let i=0;i<add&&L.n<LORE.length;i++){L.n++;const f=LORE[L.n-1];try{gnItem("📜 歷史碎片 "+L.n+"／"+LORE.length+"：「"+f[1]+"」")}catch(e){}}try{save()}catch(e){}}catch(e){}},2000);
 function loUi(){sxCss();let r=document.getElementById("loUi");if(r){r.remove();return}r=document.createElement("div");r.id="loUi";r.style.cssText="position:fixed;inset:8vh 7vw;z-index:430;background:rgba(18,14,8,.96);border:1px solid #e8c87a;border-radius:14px;padding:18px;color:#f3e6c4;overflow:auto;font-family:'Noto Serif TC',serif";
  const L=loG(),st=loStage();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#e8c87a;letter-spacing:3px">📜 歷史碎片　${L.n}／${LORE.length}</b><span class="sxB" id="loX">關閉</span></div><div style="font-size:12px;color:#b9a888;margin:6px 0 10px">解開地圖上的機關或第一次登上觀景點，就能讀到一段古代記錄。</div>`;
- LORE.forEach((f,i)=>{const got=i<L.n;h+=`<div style="padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,${got?.06:.02})"><b style="color:${got?"#e8c87a":"#6d6455"}">${got?"〔"+f[1]+"〕":"〔？？？〕"}</b><div style="font-size:13px;line-height:1.7;margin-top:3px;color:${got?"#f3e6c4":"#6d6455"}">${got?(f[0]<=st?f[2]:"……記憶太模糊。主線推進後，或許能讀懂。"):"尚未取得"}</div></div>`});
+ LORE.forEach((f,i)=>{const got=i<L.n;h+=`<div style="padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,${got?.06:.02})"><b style="color:${got?"#e8c87a":"#6d6455"}">${got?"〔"+f[1]+"〕":"〔？？？〕"}</b><div style="font-size:13px;line-height:1.7;margin-top:3px;color:${got?"#f3e6c4":"#6d6455"}">${got?(f[0]<=st?f[2]:"……記憶太模糊。主線推進後，或許能讀懂。"):"尚未取得"}</div>${got&&f[0]<=st&&f[3]?`<img src="sart/${f[3]}.webp" style="display:block;width:100%;max-width:240px;border-radius:8px;margin-top:8px;filter:sepia(.25)">`:""}</div>`});
  r.innerHTML=h;document.body.appendChild(r);document.getElementById("loX").onclick=()=>r.remove()}
 {const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvL")){const b=document.createElement("span");b.className="sxB";b.id="sxRvL";b.textContent="📜 歷史碎片";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";loUi()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
 
@@ -13043,6 +13043,91 @@ Object.assign(SXS,{
 function sxOpen(p,R){const BT=[11,13,15,19],ok=(x,y)=>{for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){if(BT.includes(owT(Math.floor(x+dx),Math.floor(y+dy))))return false}return true};
  if(ok(p.x,p.y))return p;for(let r=1;r<=16;r++)for(let a=0;a<24;a++){const x=p.x+Math.cos(a/24*6.283)*r,y=p.y+Math.sin(a/24*6.283)*r;if(ok(x,y)){const q=sxFree(x,y);if(q&&ok(q.x,q.y))return q}}return p}
 {const C={};for(const k of["vil","fest"]){const f=SXA[k];if(!f)continue;SXA[k]=function(){if(C[k])return C[k];const p=f.apply(this,arguments);if(typeof OW=="undefined"||!OW.T)return p;return C[k]=sxOpen(p,4)}}}
+
+// ===== v207 劇情專屬角色（使用者設定圖）：末代王之影／末代王／被強行拼合的神／原初之神 =====
+// 美術 sart/<key>_<f|s|b>.webp（src/tools/story_art/cut.py 從設定圖切出、去背）。這幾位沒有 3D 模型，
+// 在 3D 場景裡用「依視角切換正／側／背的立繪看板」呈現（圓柱式面向鏡頭、側面依朝向鏡像），加光暈、粒子、浮動、受擊閃光。
+// 演出步驟：spawn {k,bb:"king_sh",alt:"king",at,face,shadow} → unshadow 時若有 alt 就淡入成 alt 的樣子；despawn 會化成光散去（b11 → 十一道光）。
+// 對戰：battle {art:{477:"king_sh"}, cut:{img,n,sub}} → 敵方改用設定圖（FM 形態，不載 3D 模型）＋登場字卡。
+const SXART={king_sh:{h:3.4,glow:0x8a4cff,pt:0xb07cff,n:"末代王・歐瑟洛斯之影"},king:{h:1.95,glow:0xc9a6ff,pt:0xfff0c0,n:"末代王・歐瑟洛斯"},
+ fgod:{h:3.7,glow:0xc040ff,pt:0xff3a6a,n:"被強行拼合的神"},god:{h:3.3,glow:0x7ae0ff,pt:0xfff1c8,float:.18,n:"原初之神"}};
+const SXA_TX={};
+function saTex(key,v){const k=key+"_"+v;if(SXA_TX[k])return SXA_TX[k];const t=new THREE.TextureLoader().load("sart/"+k+".webp",tx=>{tx.userData.ok=1});t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return SXA_TX[k]=t}
+function saGlowTex(){if(SXA_TX._g)return SXA_TX._g;const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(.35,"rgba(255,255,255,.35)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return SXA_TX._g=new THREE.CanvasTexture(c)}
+function saLayer(key){const D=SXART[key],m=new THREE.MeshBasicMaterial({map:saTex(key,"f"),transparent:true,alphaTest:.04,depthWrite:false,side:THREE.DoubleSide,fog:true}),
+ me=new THREE.Mesh(new THREE.PlaneGeometry(1,1).translate(0,.5,0),m);me.renderOrder=3;return{key,me,m,D,a:1}}
+function saBuild(A){const g=new THREE.Group(),L=saLayer(A.bb);g.add(L.me);
+ const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:saGlowTex(),color:L.D.glow,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false}));gl.renderOrder=2;g.add(gl);
+ const N=46,pos=new Float32Array(N*3),P=[];for(let i=0;i<N;i++)P.push({a:Math.random()*6.283,r:.3+Math.random()*.9,y:Math.random(),s:.25+Math.random()*.5});
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const pm=new THREE.PointsMaterial({color:L.D.pt,size:.09,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false,map:saGlowTex()});const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;g.add(pts);
+ // 腳下陰影
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(1,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:saGlowTex(),color:0x000000,transparent:true,opacity:.45,depthWrite:false}));sh.position.y=.03;g.add(sh);
+ g.userData.base=1;W3.sc.add(g);A.B={g,L:[L],gl,pts,P,sh,t0:performance.now()/1000};return A}
+// 依「鏡頭在角色的哪一邊」選正／側／背，側面圖朝左，角色面向畫面右邊時鏡像
+function saView(A,L,cam){const fx=Math.sin(A.yaw),fz=Math.cos(A.yaw),dx=cam.position.x-A.x,dz=cam.position.z-A.y,l=Math.hypot(dx,dz)||1,toC=(fx*dx+fz*dz)/l;
+ let v=toC>.55?"f":toC<-.55?"b":"s";const rx=dz/l,rz=-dx/l;const sideDot=fx*rx+fz*rz;const mir=v=="s"?(sideDot<0?1:-1):1;
+ if(L.v!=v){L.v=v;L.m.map=saTex(L.key,v);L.m.needsUpdate=true}const img=L.m.map.image;const asp=img&&img.width?img.width/img.height:.6;return{asp,mir,ang:Math.atan2(dx,dz)}}
+function saStep(A,dt){const B=A.B;if(!B)return;const tt=performance.now()/1000,gy=o3G(A.x,A.y),cam=W3.cam;
+ if(A.face&&!A.mv){const t=sxAt(A.face);if(Math.hypot(t.x-A.x,t.y-A.y)>.2)A.yaw=sxTurn(A.yaw,Math.atan2(t.x-A.x,t.y-A.y),dt*2)}
+ if(A.mv){const dx=A.mv.x-A.x,dy=A.mv.y-A.y,l=Math.hypot(dx,dy);if(l<.08)A.mv=null;else{const s=Math.min(l,(A.mv.sp||1.2)*dt);A.x+=dx/l*s;A.y+=dy/l*s;A.yaw=sxTurn(A.yaw,Math.atan2(dx,dy),dt*4)}}
+ let lx=0,lz=0;if(A.atk>0){const k=Math.sin(Math.min(1,(.8-A.atk)/.8)*Math.PI),t=sxAt("pc"),dx=t.x-A.x,dz=t.y-A.y,l=Math.hypot(dx,dz)||1;lx=dx/l*k*.6;lz=dz/l*k*.6;A.atk-=dt}
+ const D=SXART[A.bb],fl=(D.float||0)*(1+Math.sin(tt*1.3))*.5+(D.float?.25:0),br=1+Math.sin(tt*1.7)*.012;B.g.position.set(A.x+lx,gy,A.y+lz);
+ for(const L of B.L){const V=saView(A,L,cam),h=L.D.h;L.me.scale.set(h*V.asp*V.mir,h*br,1);L.me.position.y=fl;L.me.rotation.y=V.ang;
+  let c=1;if(A.sh)c=.82+Math.sin(tt*5)*.1;if(A.hf>0)c=1.8;L.m.color.setScalar(c);L.m.opacity=L.a*(A.fade!=null?A.fade:1)}
+ if(A.hf>0)A.hf-=dt;
+ const top=B.L[B.L.length-1].D;B.gl.position.y=fl+top.h*.55;B.gl.scale.setScalar(top.h*1.5*(1+Math.sin(tt*2)*.06));B.gl.material.color.setHex(top.glow);B.gl.material.opacity=(A.sh?.5:.38)*(A.fade!=null?A.fade:1);
+ B.sh.scale.setScalar(top.h*.32);B.sh.material.opacity=.42*(A.fade!=null?A.fade:1);
+ const pa=B.pts.geometry.attributes.position.array;B.pts.material.color.setHex(top.pt);B.pts.material.opacity=.85*(A.fade!=null?A.fade:1);
+ B.P.forEach((p,i)=>{p.y+=dt*p.s*(A.burst?3:1)/top.h;if(p.y>1){p.y=0;p.a=Math.random()*6.283}const r=p.r*top.h*.32*(A.burst?1+p.y*3:1);pa[i*3]=Math.cos(p.a+tt*.3)*r;pa[i*3+1]=fl+p.y*top.h*1.1;pa[i*3+2]=Math.sin(p.a+tt*.3)*r});B.pts.geometry.attributes.position.needsUpdate=true;
+ // 變身：新的一層淡入、舊的淡出
+ if(A.tr){A.tr.t+=dt/A.tr.d;const u=Math.min(1,A.tr.t);B.L[0].a=1-u;B.L[1].a=u;if(u>=1){B.g.remove(B.L[0].me);B.L.shift();A.tr=null;A.bb=B.L[0].key}}}
+{const _s=sxSpawn;sxSpawn=function(o){if(!o.bb||!window.W3||!W3.sc)return _s.apply(this,arguments);const key=o.k||o.bb,p=sxAt(o.at);let A=SXR.act[key];
+ if(A&&A.B){A.x=p.x;A.y=p.y;if(o.face)A.face=o.face;return Promise.resolve(A)}
+ A=SXR.act[key]={key,bb:o.bb,alt:o.alt,x:p.x,y:p.y,yaw:o.yaw||0,face:o.face||null,sh:!!o.shadow,h:SXART[o.bb].h};saBuild(A);
+ if(A.face){const t=sxAt(A.face);A.yaw=Math.atan2(t.x-A.x,t.y-A.y)}
+ // 等三張圖載好（最多 2.5 秒）
+ ["f","s","b"].forEach(v=>saTex(o.bb,v));if(o.alt)["f","s","b"].forEach(v=>saTex(o.alt,v));
+ return new Promise(r=>{const t0=performance.now(),w=()=>{const t=saTex(o.bb,"f");if(t.userData.ok||performance.now()-t0>2500)r(A);else setTimeout(w,80)};w()})}}
+{const _d=sxDespawn;sxDespawn=function(key){const A=SXR.act[key];if(!A||!A.B)return _d.apply(this,arguments);delete SXR.act[key];
+ // 化成光散去
+ const B=A.B,t0=performance.now();A.burst=1;if(A.b11)saBeams(A);try{if(window.VXE&&VXE.ow&&typeof vxImpact=="function")vxImpact(VXE.ow,{x:A.x,y:A.y,h:A.h*.5},A.b11?"fairy":"ghost",1.8)}catch(e){}
+ const f=()=>{const u=(performance.now()-t0)/1400;A.fade=Math.max(0,1-u);try{saStep(A,1/60)}catch(e){}if(u<1)requestAnimationFrame(f);else W3.sc.remove(B.g)};f()}}
+// 十一道光：從中心往四周、沿地面射出再升空
+function saBeams(A){const g=new THREE.Group(),gy=o3G(A.x,A.y);g.position.set(A.x,gy+A.h*.5,A.y);W3.sc.add(g);const L=[];
+ for(let i=0;i<11;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(.06,.14,1,10,1,true).translate(0,.5,0),new THREE.MeshBasicMaterial({color:[0xfff1c8,0x7ae0ff,0xc9a6ff][i%3],transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+  const a=i/11*6.283;m.rotation.z=-Math.PI/2+.5;m.rotation.y=a;g.add(m);L.push(m)}
+ const t0=performance.now();const f=()=>{const u=(performance.now()-t0)/3200;L.forEach((m,i)=>{m.scale.set(1+u*2,4+u*60,1+u*2);m.material.opacity=Math.max(0,.9-u*.9)});if(u<1)requestAnimationFrame(f);else W3.sc.remove(g)};f()}
+// 每幀
+{const _a=sxActStep;sxActStep=function(dt){_a.apply(this,arguments);for(const k in SXR.act){const A=SXR.act[k];if(A&&A.B)try{saStep(A,dt)}catch(e){}}}}
+// unshadow：有 alt 就變身；pkatk／pkhit 也支援看板
+{const _st=sxStep;sxStep=async function(st,opt){
+  if(st.unshadow&&SXR.act[st.unshadow]&&SXR.act[st.unshadow].B){const A=SXR.act[st.unshadow];A.sh=false;if(A.alt&&!A.tr){const L=saLayer(A.alt);L.a=0;A.B.g.add(L.me);A.B.L.push(L);A.tr={t:0,d:SXR.skip?.01:2.2};A.h=SXART[A.alt].h;A.alt=null;try{sxLight({x:A.x,y:A.y})}catch(e){}}return}
+  if(st.pkatk&&SXR.act[st.pkatk]&&SXR.act[st.pkatk].B){SXR.act[st.pkatk].atk=.8;return}
+  if(st.art)return saArt(st.art,st.cap,st.ms);
+  if(st.battle&&st.battle.cut&&!opt.replay)await saCut(st.battle.cut);
+  return _st.apply(this,arguments)}}
+// 插圖（回憶／關鍵畫面）：畫面中央淡入的畫框，泛黃回憶濾鏡可選
+function saArt(img,cap,ms){return new Promise(res=>{if(SXR.skip)return res();sxCss();let o=document.getElementById("saArt");if(!o){o=document.createElement("div");o.id="saArt";o.style.cssText="position:fixed;inset:0;z-index:425;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .9s";document.body.appendChild(o)}
+ const mem=/^mem:/.test(img);img=img.replace(/^mem:/,"");o.innerHTML=`<div style="position:relative;max-width:88vw;border:1px solid rgba(232,200,122,.7);box-shadow:0 0 0 6px rgba(10,10,20,.55),0 18px 60px rgba(0,0,0,.7);border-radius:6px;overflow:hidden">
+  <img src="sart/${img}.webp" style="display:block;height:min(54vh,80vw);max-width:88vw;width:auto;object-fit:contain;${mem?"filter:sepia(.35) saturate(.8) brightness(.95)":""}"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45))"></div></div>
+  ${cap?`<div style="margin-top:14px;color:#f3e6c4;font:600 15px 'Noto Serif TC',serif;letter-spacing:3px;text-shadow:0 2px 6px #000">${cap}</div>`:""}`;
+ requestAnimationFrame(()=>o.style.opacity=1);const done=()=>{SXR.tap=null;o.style.opacity=0;setTimeout(res,700)};SXR.tap=done;setTimeout(()=>{if(SXR.tap===done)done()},ms||3600)})}
+// Boss 登場字卡
+function saCut(c){return new Promise(res=>{if(SXR.skip)return res();let o=document.getElementById("saCut");if(!o){o=document.createElement("div");o.id="saCut";document.body.appendChild(o)}
+ o.style.cssText="position:fixed;inset:0;z-index:440;pointer-events:none;background:rgba(6,4,14,.0);transition:background .4s;overflow:hidden";
+ o.innerHTML=`<div class="b" style="position:absolute;left:-10%;right:-10%;top:30%;height:40%;background:linear-gradient(90deg,rgba(20,8,40,.95),rgba(60,20,110,.92) 50%,rgba(20,8,40,.95));transform:skewY(-6deg) translateX(-110%);transition:transform .45s cubic-bezier(.2,.8,.2,1);border-top:2px solid ${c.col||"#c9a6ff"};border-bottom:2px solid ${c.col||"#c9a6ff"}"></div>
+  <img src="sart/${c.img}.webp" style="position:absolute;right:6%;top:24%;height:52%;border-radius:8px;box-shadow:0 0 40px ${c.col||"#8a4cff"};transform:translateX(140%);transition:transform .55s .15s cubic-bezier(.2,.8,.2,1)">
+  <div style="position:absolute;left:7%;top:42%;color:#fff;font:700 clamp(22px,5vw,40px) 'Noto Serif TC',serif;letter-spacing:6px;text-shadow:0 0 18px ${c.col||"#8a4cff"};opacity:0;transition:opacity .5s .35s">${c.n}</div>
+  <div style="position:absolute;left:7.5%;top:53%;color:${c.col||"#c9a6ff"};font:600 14px 'Noto Serif TC',serif;letter-spacing:4px;opacity:0;transition:opacity .5s .5s">${c.sub||""}</div>`;
+ requestAnimationFrame(()=>{o.style.background="rgba(6,4,14,.55)";o.querySelector(".b").style.transform="skewY(-6deg)";o.querySelector("img").style.transform="none";o.querySelectorAll("div").forEach((d,i)=>{if(i)d.style.opacity=1})});
+ try{navigator.vibrate&&navigator.vibrate([40,60,120])}catch(e){}
+ setTimeout(()=>{o.style.transition="opacity .5s";o.style.opacity=0;setTimeout(()=>{o.remove();res()},520)},2300)})}
+// 對戰：敵方換成設定圖（FM 形態，名字跟著換），不載 3D 模型
+const SA_FM={};function saFm(key){if(SA_FM[key])return SA_FM[key];FM.push({id:0,k:"sa_"+key,n:SXART[key].n,img:"sart/"+key+"_f.webp"});return SA_FM[key]=FM.length}
+{const _f=sxFoe;sxFoe=function(id,L,hb){const f=_f.apply(this,arguments);try{if(SXR.art&&SXR.art[id]){f.fm=saFm(SXR.art[id])}}catch(e){}return f}}
+{const _b=sxBattle;sxBattle=async function(b){SXR.art=b.art||null;try{return await _b.apply(this,arguments)}finally{SXR.art=null}}}
+{const _a=sv3Act;sv3Act=function(side,m){if(m&&m.fm&&FM[m.fm-1]&&/^sa_/.test(FM[m.fm-1].k||"")){const A=SV3.A[side];if(A&&A.sc)A.sc.remove(A.root);SV3.A[side]=null;return null}return _a.apply(this,arguments)}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

@@ -489,3 +489,12 @@
   - `sxPos("pc")` 的 yaw 原本用 `window.N12`（永遠 undefined）→ 改 `typeof N12`。
   - `sxOpen(p,R)`（layer_region.js）：主線 `SXA.vil`／`SXA.fest` 基準點移到周圍 4 格沒有建築的空地。
 - 測試注意：swiftshader 只有個位數 fps，`sxCamStep` 的 dt 上限 0.05，截圖常抓到鏡頭移動中途，判斷遮擋要看 `SXR.ct`／`sxShot` 而不是只看截圖。
+
+## v207（劇情專屬角色設定圖上線）
+- 使用者提供 4 張設定圖：末代王・歐瑟洛斯之影、末代王・歐瑟洛斯（生前）、原初之神、被強行拼合的神。`src/tools/story_art/cut.py SRC sart` 切出 `sart/<key>_{f,s,b}.webp`（去背三視圖，側面朝左）＋特寫／動作格（head、mark、think、bloom、over…，保留底色）。被強行拼合的神底色是淡紫漸層＋上方深色筆刷帶，用 `grad`／`top` 規則另外去背；`EX` 表把隔壁格子塗白。sw.js 也快取 /sart/。
+- `layer_storyart.js`（接在 layer_region 後）：
+  - 劇情看板演員：spawn `{k,bb:"king_sh",alt:"king",at,face,shadow}`。圓柱式面向鏡頭，依鏡頭在角色哪一側切正／側／背（側面依朝向鏡像），光暈 Sprite、上飄粒子、腳下陰影、呼吸／漂浮、受擊閃光、pkatk 前衝；群組 `userData.base=1`（劇情鏡頭的遮擋射線不把它當障礙）。`SXART` 表：身高、光暈色、粒子色、名字。
+  - `unshadow` 若有 `alt` → 2.2 秒淡入成 alt（末代王之影→生前的王、被拼合的神→原初之神）；`despawn` 化成光散去，`A.b11=1` 時射出十一道光柱。
+  - 新步驟 `{art:"mem:king_head",cap,ms}`：畫面中央插圖（`mem:` 加回憶濾鏡）；battle 的 `cut:{img,n,sub,col}` 開戰前 Boss 登場字卡；battle 的 `art:{477:"king_sh"}` 讓該敵方改用設定圖（動態推入 FM 形態 `k:"sa_<key>"`，名字跟著換；`sv3Act` 包裝對這種形態不載 3D 模型）。
+  - 套用：第十七章冰之王座、第二十四章終章（取代影化 477／493 暫代）；第九章「兩張王座」、第十五章末代王、終章神的聲音／化光處加插圖；歷史碎片「兩張王座」「王族的書」附圖（`LORE[i][3]`）。
+- 這些角色仍沒有 3D 模型（使用者給的是設定圖）；外觀需求文件已更新狀態。

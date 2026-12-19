@@ -112,7 +112,7 @@ SXS.c15b=[
  {fx:"flash"},{fx:"light",at:"ruin3d"},
  {cam:{shot:"close",who:"num2"},d:1},
  {say:"num2",nm:"瑟拉",t:"你們走到這裡了。……那麼，我該說出最後的真相了。",col:"#cfe6ff",to:"pc"},
- {say:"num2",nm:"瑟拉",t:"艾瑟倫的最後一位王，名叫歐瑟洛斯。他很愛他的子民，也很怕失去他們。",col:"#cfe6ff",to:"pc"},
+ {say:"num2",nm:"瑟拉",t:"艾瑟倫的最後一位王，名叫歐瑟洛斯。他很愛他的子民，也很怕失去他們。",col:"#cfe6ff",to:"pc"},{art:"mem:king_head",cap:"艾瑟倫末代王・歐瑟洛斯",ms:3800},
  {say:"num2",nm:"瑟拉",t:"那一年大旱，寶可夢那一張王座遲遲不肯點頭。他等不下去了。",col:"#cfe6ff",to:"pc"},
  {say:"num2",nm:"瑟拉",t:"他用王冠，強行與神共鳴——不是請求，而是命令。",col:"#cfe6ff",to:"pc"},
  {fx:"pulse",n:3},{shake:.8,d:1.2},
@@ -216,7 +216,7 @@ SXS.c17a=[
  {say:"pc",t:"嗯。走吧。"}];
 SXS.c17s=[{cam:{shot:"close",who:"pc"},cut:1},{fade:0,d:.3},{fx:"pulse",n:2},{say:"heart",nm:"冰下的聲音",t:"……王……王還在等……等那一張王座點頭……",style:"heart"}];
 SXS.c17b=[
- {spawn:[{who:"num8",at:"throneB",face:"throneD"},{k:"king",pk:477,at:"throneD",face:"pc",shadow:1,h:3.6}]},
+ {spawn:[{who:"num8",at:"throneB",face:"throneD"},{k:"king",bb:"king_sh",alt:"king",at:"throneD",face:"pc",shadow:1}]},
  {cam:{at:"throneD",dist:12,h:3,yaw:0,orb:.04,th:2.6},cut:1},{fade:0,d:1},
  {narr:"王座上沒有人。只有一團站起來的影子，頭頂浮著一頂黑色的王冠。",ms:3600},
  {fx:"pulse",n:4},{shake:1,d:1.4},
@@ -227,7 +227,7 @@ SXS.c17b=[
  {say:"num8",t:"你想救的人，全部因為你死了。你等不及的那一聲點頭，八百年都沒有來。",to:"king"},
  {say:"num8",t:"所以，讓我來替你停下。",to:"king",anim:"cast"},
  {pkatk:"king"},
- {battle:{foes:[[478,8,1.8],[473,9,1.8],[477,12,7]],shadow:1,msg:"👑 冰之王座──末代王・歐瑟洛斯之影！"}},
+ {battle:{foes:[[478,8,1.8],[473,9,1.8],[477,12,7]],shadow:1,art:{477:"king_sh"},cut:{img:"king_sh_head",n:"末代王・歐瑟洛斯之影",sub:"冰之王座",col:"#b07cff"},msg:"👑 冰之王座──末代王・歐瑟洛斯之影！"}},
  {fade:1,d:.4},{cam:{at:"throneD",dist:7,h:2,yaw:.3,th:2.2},cut:1},{fade:0,d:.8},
  {unshadow:"king"},{fx:"light",at:"throneD"},
  {say:"king",nm:"末代王・歐瑟洛斯之影",t:"……原來……我等的，從來不是點頭……",style:"heart",col:"#c9a6ff"},

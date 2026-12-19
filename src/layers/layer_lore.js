@@ -4,7 +4,7 @@ const LORE=[
  [0,"星脈","大地底下流著看不見的河，古人稱之為星脈。草木、風、寶可夢的心跳，都從這條河裡汲水。"],
  [0,"巡禮者","最早的巡禮者不帶武器，只帶一支筆與一盞燈。他們的工作是把每一個節點的聲音記下來。"],
  [0,"星燈","星燈的燈芯是曬乾的燈草，浸過節點旁的泉水。點燈不是為了照明，而是讓星脈知道「這裡有人」。"],
- [0,"兩張王座","艾瑟倫的議事廳有兩張王座，一張給人，一張給寶可夢。兩張王座的扶手刻著同一句話：「先聽，再開口。」"],
+ [0,"兩張王座","艾瑟倫的議事廳有兩張王座，一張給人，一張給寶可夢。兩張王座的扶手刻著同一句話：「先聽，再開口。」","king_mark"],
  [0,"共鳴","古籍記載：能聽見星核的人，百人之中不到一個。王族的血裡帶著這份力量，但並非每一代都會醒。"],
  [1,"守人一族","森林守人與艾瑟倫訂約：人替寶可夢記住名字，寶可夢替人記住森林。違約的那一年，森林會變得很安靜。"],
  [1,"縛心之楔","楔子是黑曜石磨成的，裡面封著一點點影界之火。古王國的法典把製楔列為最重的罪，與弒王同等。"],
@@ -15,7 +15,7 @@ const LORE=[
  [2,"影爐","古代並沒有「影爐」這個詞。最早的記錄，出現在十五年前一份被燒掉一半的商會帳簿裡。"],
  [3,"小天裂","十五年前，北方的天空裂開過一道小口。那一夜，三個村子被雪埋住。倖存者說，雪是黑色的。"],
  [3,"冰封王都","雪原北端的冰層下有一座城。探險者說，城裡的時鐘全都停在同一個時刻。"],
- [3,"王族的書","王族史書關於天裂只有一行字：「天怒，王殉國。」同一頁的邊緣，有被刀刮掉的痕跡。"],
+ [3,"王族的書","王族史書關於天裂只有一行字：「天怒，王殉國。」同一頁的邊緣，有被刀刮掉的痕跡。","king_think"],
  [3,"麵包師傅","雪原檔案館的殘頁上，有人用炭筆寫著：「我們不恨誰。我們只是太餓了。」"],
  [3,"十一","古王國的曆法一年有十一個月。每個月以一位守護之靈命名，最後一個月沒有名字。"],
  [4,"天之印","七座浮島上的天之印，是同一位縫補者在七個夜晚完成的。第八個夜晚的記錄是空白的。"],
@@ -34,6 +34,6 @@ setInterval(()=>{try{if(typeof G=="undefined"||!G.ow)return;const L=loG(),c=loCo
  for(let i=0;i<add&&L.n<LORE.length;i++){L.n++;const f=LORE[L.n-1];try{gnItem("📜 歷史碎片 "+L.n+"／"+LORE.length+"：「"+f[1]+"」")}catch(e){}}try{save()}catch(e){}}catch(e){}},2000);
 function loUi(){sxCss();let r=document.getElementById("loUi");if(r){r.remove();return}r=document.createElement("div");r.id="loUi";r.style.cssText="position:fixed;inset:8vh 7vw;z-index:430;background:rgba(18,14,8,.96);border:1px solid #e8c87a;border-radius:14px;padding:18px;color:#f3e6c4;overflow:auto;font-family:'Noto Serif TC',serif";
  const L=loG(),st=loStage();let h=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#e8c87a;letter-spacing:3px">📜 歷史碎片　${L.n}／${LORE.length}</b><span class="sxB" id="loX">關閉</span></div><div style="font-size:12px;color:#b9a888;margin:6px 0 10px">解開地圖上的機關或第一次登上觀景點，就能讀到一段古代記錄。</div>`;
- LORE.forEach((f,i)=>{const got=i<L.n;h+=`<div style="padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,${got?.06:.02})"><b style="color:${got?"#e8c87a":"#6d6455"}">${got?"〔"+f[1]+"〕":"〔？？？〕"}</b><div style="font-size:13px;line-height:1.7;margin-top:3px;color:${got?"#f3e6c4":"#6d6455"}">${got?(f[0]<=st?f[2]:"……記憶太模糊。主線推進後，或許能讀懂。"):"尚未取得"}</div></div>`});
+ LORE.forEach((f,i)=>{const got=i<L.n;h+=`<div style="padding:9px 12px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,${got?.06:.02})"><b style="color:${got?"#e8c87a":"#6d6455"}">${got?"〔"+f[1]+"〕":"〔？？？〕"}</b><div style="font-size:13px;line-height:1.7;margin-top:3px;color:${got?"#f3e6c4":"#6d6455"}">${got?(f[0]<=st?f[2]:"……記憶太模糊。主線推進後，或許能讀懂。"):"尚未取得"}</div>${got&&f[0]<=st&&f[3]?`<img src="sart/${f[3]}.webp" style="display:block;width:100%;max-width:240px;border-radius:8px;margin-top:8px;filter:sepia(.25)">`:""}</div>`});
  r.innerHTML=h;document.body.appendChild(r);document.getElementById("loX").onclick=()=>r.remove()}
 {const _r=sxReview;sxReview=function(){_r.apply(this,arguments);try{const r=document.getElementById("sxRv"),x=document.getElementById("sxRvX");if(r&&x&&!document.getElementById("sxRvL")){const b=document.createElement("span");b.className="sxB";b.id="sxRvL";b.textContent="📜 歷史碎片";b.style.marginRight="8px";b.onclick=()=>{r.style.display="none";loUi()};x.parentNode.insertBefore(b,x)}}catch(e){}}}
