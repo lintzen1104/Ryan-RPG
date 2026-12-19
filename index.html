@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=212;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=213;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -530,7 +530,7 @@ return`<div class="card${cc}"><div class=row><span style="position:relative;disp
 let PEND=[];
 function bnr(t,c){const d=document.createElement("div");d.className="bnr "+(c||"");d.textContent=t;const n=document.querySelectorAll(".bnr").length;d.style.top=(34+n*8)+"%";document.body.appendChild(d);setTimeout(()=>d.remove(),1350)}
 let GR=[];let go=s=>{if(OW.ret&&(S=="shop"||S=="gym"||S=="battle")&&s=="home")s="world";if(s=="home"||s=="world")OW.ret=0;S=s;BX.cf=0;if(s!="gacha")GR=[];draw()};
-function draw(){{const cd=cdn();for(const k in cd)if(cd[k]>100)cd[k]=100;if(G.items.c>100)G.items.c=100}G.dex=G.dex||{};G.mf=G.mf||{};G.jn=G.jn||[];G.bd=G.bd||{};G.dc=G.dc||0;G.items.r=G.items.r||0;G.items.sd=G.items.sd||0;G.items.tk=G.items.tk||0;G.items.pc=G.items.pc||0;G.items.fw=G.items.fw||0;G.items.gt=G.items.gt||0;G.items.me=G.items.me||0;G.x=G.x||{};G.xk=G.xk||{};hia();stm();if(S!="battle"&&S!="pvp")for(const u in G.mons){const x=G.mons[u];x.st=x.sl=x.ak=x.df=x.sp=x.cf=x.fc=x.rc=x.fl=x.hc=x.fsU=x.rsU=0;if(!x.iv){x.iv=rIV(LG.includes(x.id));x.hp=Math.min(x.hp,mh(x))}if(LG.includes(x.id)&&x.iv)while(ivS(x)<62){x.iv[x.iv.indexOf(Math.min(...x.iv))]++}}const sc={home,areas,box,shop,gacha,gym,battle,starter,dex,sv,lk,tr,pvp,boss,quests,stories,story,main:mainS,jn:jnS,skills,bag,world,owcos:owCos,fuse:fuseUi,gate:gateUi,season:seasonUi,saga:sagaUi,colossus:colUi,duel:duelUi,ruin:typeof ruinUi=="function"?ruinUi:()=>"",bond:typeof bondUi=="function"?bondUi:()=>"",inr:typeof inrUi=="function"?inrUi:()=>"",owdx:owDx,raid:owRaidUi,da:daS,owride:owRide2,a3:a3S}[S];$("app").innerHTML=(M?`<div class=card>${M}</div>`:"")+sc();M="";fxRun();if(S=="da")lairStart();if(DA&&DA.net&&DA.net.host)daSync();save();if(S=="world")owInit();if(S=="owcos")owPrev()}
+function draw(){{const cd=cdn();for(const k in cd)if(cd[k]>100)cd[k]=100;if(G.items.c>100)G.items.c=100}G.dex=G.dex||{};G.mf=G.mf||{};G.jn=G.jn||[];G.bd=G.bd||{};G.dc=G.dc||0;G.items.r=G.items.r||0;G.items.sd=G.items.sd||0;G.items.tk=G.items.tk||0;G.items.pc=G.items.pc||0;G.items.fw=G.items.fw||0;G.items.gt=G.items.gt||0;G.items.me=G.items.me||0;G.x=G.x||{};G.xk=G.xk||{};hia();stm();if(S!="battle"&&S!="pvp")for(const u in G.mons){const x=G.mons[u];x.st=x.sl=x.ak=x.df=x.sp=x.cf=x.fc=x.rc=x.fl=x.hc=x.fsU=x.rsU=0;if(!x.iv){x.iv=rIV(LG.includes(x.id));x.hp=Math.min(x.hp,mh(x))}if(LG.includes(x.id)&&x.iv)while(ivS(x)<62){x.iv[x.iv.indexOf(Math.min(...x.iv))]++}}const sc={home,areas,box,shop,gacha,gym,battle,starter,dex,sv,lk,tr,pvp,boss,quests,stories,story,main:mainS,jn:jnS,skills,bag,world,owcos:owCos,fuse:fuseUi,gate:gateUi,season:seasonUi,saga:sagaUi,colossus:colUi,duel:duelUi,ruin:typeof ruinUi=="function"?ruinUi:()=>"",bond:typeof bondUi=="function"?bondUi:()=>"",inr:typeof inrUi=="function"?inrUi:()=>"",abyss:typeof abyssUi=="function"?abyssUi:()=>"",owdx:owDx,raid:owRaidUi,da:daS,owride:owRide2,a3:a3S}[S];$("app").innerHTML=(M?`<div class=card>${M}</div>`:"")+sc();M="";fxRun();if(S=="da")lairStart();if(DA&&DA.net&&DA.net.host)daSync();save();if(S=="world")owInit();if(S=="owcos")owPrev()}
 function addXp(m,x,L){x=Math.round(x*(hld(m,"xe")?1.3:1));const o=mh(m);m.xp+=x;while(m.L<LM&&m.xp>=need(m.L)){m.xp-=need(m.L);m.L++;L.push(`${nm(m)}升到 Lv${m.L}！`),SQ.push("lvup")}if(m.L>=LM)m.xp=0;if(m.hp>0)m.hp+=mh(m)-o}
 // ---------- 畫面 ----------
 function starter(){return`<h3>選擇你的第一隻寶可夢</h3>`+[1,4,7,25].map(i=>bt(N[i-1],`pickStarter(${i})`)).join("")}
@@ -5978,12 +5978,12 @@ const css=document.createElement("style");css.textContent=`
 .lkc button{margin:3px 0 0;padding:6px 14px;font-size:13px}
 `;document.head.appendChild(css);
 const MENU=[
- ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌐 3D 競技場","lmArena()"],["🌀 傳送門","go('gate')"],["🏛️ 古代遺跡","ruList()"],["💗 夥伴之書（養成／委託／派遣）","go('bond')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
+ ["🗺️","探索",[["野外選區／深淵","go('areas')"],["🌐 3D 競技場","lmArena()"],["🌀 傳送門","go('gate')"],["🏛️ 古代遺跡","ruList()"],["🕳️ 無盡深淵遠征","go('abyss')"],["💗 夥伴之書（養成／委託／派遣）","go('bond')"],["🗝️ 隱藏地點","go('areas')"],["🗼 試煉之塔","OW.ret=1;tower()",()=>G.xk&&G.xk.k4]]],
  ["⚔️","對戰",[["⚔️ 魔王對決・神域巨像","go('colossus')"],["訓練家對戰","trainer()"],["道館","go('gym')"],["連線對戰","go('lk')"]]],
  ["🎒","隊伍與補給",[["隊伍／寄放","go('box')"],["背包","go('bag')"],["商店","go('shop')"],["抽寶可夢","go('gacha')"],["⚡ 極巨化","go('owdx')"],["🧬 寶可夢合體","go('fuse')"],["🏠 隊伍總覽","mHome()"]]],
  ["👗","造型",[["角色／造型抽獎","go('owcos')"],["🏇 騎乘抽獎","go('owride')"]]],
  ["📜","任務劇情",[["✦ 主線：星脈紀","mGo2()"],["🌌 前傳：天裂紀元","go('saga')"],["🏆 賽季・每日研究","go('season')"],["任務","go('quests')"],["主線","go('main')"],["支線","go('stories')"]]],
- ["📖","紀錄與設定",[["圖鑑","go('dex')"],["存檔管理","go('sv')"]]]
+ ["📖","紀錄與設定",[["圖鑑","go('dex')"],["存檔管理","go('sv')"],["🧰 資源與模式狀態","mmPanel()"]]]
 ];
 mOpen=function(){MN=!MN;if(!MN)MG=null;draw()};
 mGrp=function(i){MG=MG===i?null:i;draw()};
@@ -13849,6 +13849,174 @@ function wxStep(tm){if(!wxOn()){if(WX.o)for(const k of["rain","snow","sand","rip
 function wxRainbow(){return WX.c.cov<.3&&performance.now()-(WX.lr||-1e9)<3e5}
 // 大地圖／除錯：目前天氣
 function wxNow(){return WX_K[WX.k]}
+
+// ===== v213 ModeManager＋AssetManager（規範 7.2、5.8／6.2 資源回報）=====
+// ModeManager `MM`：所有頁面／模式（S）登記在 MM_DEF（名稱、分類、說明）。S 改變時（draw 包裝＋每 300ms 檢查）執行上一個模式登記的清理：
+//   MM.timer(fn,ms)／MM.every(fn,ms)／MM.listen(target,ev,fn)／MM.raf(fn)／MM.onLeave(fn) 都綁在「目前模式」，離開時自動清掉。
+//   draw 在非大世界模式丟例外 → 顯示錯誤卡（可回大世界），不會整頁空白；記錄在 MM.err。MM.log 保留最近 40 次切換。
+// AssetManager `AM`：包裝 fetch 與 THREE.GLTFLoader.load，記錄每個資源（遊戲自己的檔案）的狀態、耗時、失敗；AM.get(url,kind) 統一快取載入（json/img/glb/text，
+//   同時最多 6 個、失敗重試 1 次）；AM.idle(list) 閒置時預載。☰「紀錄與設定」→「🧰 資源與模式狀態」看失敗清單（規範：缺少資源要回報，不可默默用替代品）。
+// 不新增存檔欄位。
+const MM_DEF={world:["大世界探索","核心"],inr:["室內場景","核心"],abyss:["無盡深淵遠征","挑戰"],ruin:["古代遺跡","地城"],duel:["魔王對決","Boss"],colossus:["神域巨像","Boss"],a3:["3D 競技場","挑戰"],
+ battle:["回合制對戰","戰鬥"],svx:["橫向對戰","戰鬥"],raid:["極巨團體戰","戰鬥"],da:["極巨大冒險","地城"],gacha:["星願祈禱","系統"],box:["隊伍／寄放","系統"],shop:["商店","系統"],bag:["背包","系統"],
+ bond:["夥伴之書","養成"],season:["賽季","系統"],gate:["傳送門","系統"],saga:["前傳","主線"],dex:["圖鑑","系統"],owcos:["角色","系統"],fuse:["合體","養成"],owdx:["極巨化","養成"],sv:["存檔管理","系統"]};
+const MM={cur:null,t0:0,cl:{},log:[],err:[]};
+function mmName(k){return(MM_DEF[k]||[k])[0]}
+function mmBag(k){return MM.cl[k]||(MM.cl[k]=[])}
+MM.timer=(fn,ms)=>{const k=S,h=setTimeout(fn,ms);mmBag(k).push(()=>clearTimeout(h));return h};
+MM.every=(fn,ms)=>{const k=S,h=setInterval(fn,ms);mmBag(k).push(()=>clearInterval(h));return h};
+MM.listen=(tg,ev,fn,o)=>{const k=S;tg.addEventListener(ev,fn,o);mmBag(k).push(()=>tg.removeEventListener(ev,fn,o))};
+MM.raf=fn=>{const k=S;let id=0,on=1;const f=t=>{if(!on)return;fn(t);id=requestAnimationFrame(f)};id=requestAnimationFrame(f);mmBag(k).push(()=>{on=0;cancelAnimationFrame(id)});return()=>{on=0;cancelAnimationFrame(id)}};
+MM.onLeave=fn=>mmBag(S).push(fn);
+function mmSwitch(){if(typeof S=="undefined"||S===MM.cur)return;const old=MM.cur,now=performance.now();
+ if(old!=null){const L=MM.cl[old]||[];MM.cl[old]=[];for(const f of L){try{f()}catch(e){console.warn("mm cleanup",old,e)}}}
+ MM.log.unshift({from:old,to:S,t:Date.now(),stay:old!=null?Math.round(now-MM.t0):0});MM.log.length=Math.min(MM.log.length,40);MM.cur=S;MM.t0=now}
+{const _d=draw;draw=function(){mmSwitch();try{return _d.apply(this,arguments)}catch(e){console.error("draw",S,e);MM.err.unshift({k:S,m:String(e&&e.message||e),t:Date.now()});MM.err.length=Math.min(MM.err.length,20);if(S!="world")mmErr(e);else throw e}}}
+setInterval(()=>{try{mmSwitch()}catch(e){}},300);
+function mmErr(e){let d=document.getElementById("mmErr");if(d)d.remove();d=document.createElement("div");d.id="mmErr";
+ d.style.cssText="position:fixed;inset:0;z-index:900;background:#0a0c18ee;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;color:#f3e6c4";
+ d.innerHTML=`<div style="max-width:420px;padding:20px;border:1px solid #e8c87a;border-radius:12px;background:#151a30;text-align:center"><div style="font-size:30px">⚠️</div><b style="font-size:17px">「${mmName(S)}」載入失敗</b><div style="font-size:12.5px;color:#bbb;margin:8px 0;word-break:break-all">${String(e&&e.message||e).slice(0,160)}</div><button id=mmBack style="padding:8px 18px;border-radius:16px;border:1px solid #e8c87a;background:#2a2540;color:#fff">回到大世界</button></div>`;
+ document.body.appendChild(d);d.querySelector("#mmBack").onclick=()=>{d.remove();try{go("world")}catch(x){S="world";draw()}}}
+// ---------- AssetManager ----------
+const AM={st:{},C:{},q:[],act:0,MAX:6};
+function amOwn(u){try{const x=new URL(u,location.href);return x.origin==location.origin&&!/\.html?$/.test(x.pathname)}catch(e){return false}}
+function amRec(u,s,t0,extra){const k=(()=>{try{return new URL(u,location.href).pathname.replace(/^.*?\/Ryan-RPG\//,"/")}catch(e){return u}})();const r=AM.st[k]||(AM.st[k]={n:0});r.s=s;r.n++;if(t0)r.ms=Math.round(performance.now()-t0);if(extra)Object.assign(r,extra);r.at=Date.now()}
+{const _f=window.fetch;window.fetch=function(u,o){const url=typeof u=="string"?u:(u&&u.url)||"";if(!amOwn(url))return _f.apply(this,arguments);const t0=performance.now();amRec(url,"load");
+ return _f.apply(this,arguments).then(r=>{amRec(url,r.ok?"ok":"fail",t0,r.ok?null:{code:r.status});return r},e=>{amRec(url,"fail",t0,{code:"net"});throw e})}}
+function amPatchGLTF(){try{if(!window.THREE||!THREE.GLTFLoader||THREE.GLTFLoader.prototype._am)return;const P=THREE.GLTFLoader.prototype,_l=P.load;P._am=1;
+ P.load=function(url,ok,pr,no){if(!amOwn(url))return _l.call(this,url,ok,pr,no);const t0=performance.now();amRec(url,"load",0,{kind:"glb"});return _l.call(this,url,g=>{amRec(url,"ok",t0);ok&&ok(g)},pr,e=>{amRec(url,"fail",t0,{code:"glb"});no&&no(e)})}}catch(e){}}
+setInterval(amPatchGLTF,1000);
+function amRun(){while(AM.act<AM.MAX&&AM.q.length){const j=AM.q.shift();AM.act++;j().finally(()=>{AM.act--;amRun()})}}
+AM.get=function(url,kind){kind=kind||(/\.json$/.test(url)?"json":/\.(png|jpe?g|webp)$/.test(url)?"img":/\.glb$/.test(url)?"glb":"text");const key=kind+":"+url;if(AM.C[key])return AM.C[key];
+ const once=()=>kind=="img"?new Promise((ok,no)=>{const t0=performance.now(),im=new Image();im.onload=()=>{amRec(url,"ok",t0);ok(im)};im.onerror=()=>{amRec(url,"fail",t0,{code:"img"});no(new Error("img "+url))};im.src=url})
+  :kind=="glb"?(typeof d3Lib=="function"?d3Lib():Promise.resolve()).then(()=>{amPatchGLTF();return new Promise((ok,no)=>new THREE.GLTFLoader().load(url,ok,undefined,no))})
+  :fetch(url).then(r=>{if(!r.ok)throw new Error(r.status+" "+url);return kind=="json"?r.json():r.text()});
+ const p=new Promise((ok,no)=>{AM.q.push(()=>once().catch(e=>new Promise(r=>setTimeout(r,600)).then(once)).then(ok,no));amRun()});AM.C[key]=p;p.catch(()=>{delete AM.C[key]});return p};
+AM.idle=function(list){const go2=()=>{const u=list.shift();if(!u)return;AM.get(u).catch(()=>{}).finally(()=>(window.requestIdleCallback||setTimeout)(go2))};(window.requestIdleCallback||setTimeout)(go2)};
+AM.opt=/\/(voice|bgm)\/index\.json$/;// 選用資源：沒有是正常的（配音／音樂尚未提供）
+AM.fails=()=>Object.entries(AM.st).filter(([k,v])=>v.s=="fail"&&!AM.opt.test(k));
+// 開機後閒置預載：室內場景用到的 NPC、角色登記表
+setTimeout(()=>{try{AM.idle(["chars/registry.json","chars/npcgirl.json","chars/npcboy.json"])}catch(e){}},8000);
+// ---------- 狀態頁 ----------
+function mmPanel(){let d=document.getElementById("mmPan");if(d){d.remove();return}d=document.createElement("div");d.id="mmPan";
+ d.style.cssText="position:fixed;inset:6vh 4vw;z-index:880;background:#0c0e1ef4;border:1px solid #e8c87a;border-radius:12px;color:#eee;font:13px/1.65 'Noto Serif TC',serif;overflow:auto;padding:14px 16px";
+ const all=Object.entries(AM.st),ok=all.filter(x=>x[1].s=="ok").length,fl=AM.fails(),ld=all.filter(x=>x[1].s=="load").length;
+ const ms=all.filter(x=>x[1].ms).map(x=>x[1].ms),avg=ms.length?Math.round(ms.reduce((a,b)=>a+b,0)/ms.length):0;
+ const byCat={};for(const k in MM_DEF){const c=MM_DEF[k][1];(byCat[c]=byCat[c]||[]).push(mmName(k))}
+ d.innerHTML=`<div style="display:flex;align-items:center"><b style="font-size:16px;color:#ffe6a0;flex:1">🧰 資源與模式狀態</b><span id=mmX style="padding:4px 12px;border:1px solid #e8c87a;border-radius:14px;cursor:pointer">關閉</span></div>
+ <div style="margin:8px 0;padding:8px 10px;border-radius:8px;background:#ffffff0c">資源：成功 <b style="color:#8f8">${ok}</b>・載入中 ${ld}・失敗 <b style="color:${fl.length?"#f88":"#8f8"}">${fl.length}</b>・平均 ${avg} ms</div>
+ ${fl.length?`<div style="color:#ffb0b0"><b>缺少／載入失敗的資源</b>（這些地方會顯示替代內容，請檢查檔案是否存在）：</div><div style="font:12px monospace;color:#fcc;max-height:30vh;overflow:auto">${fl.slice(0,80).map(([k,v])=>`${k}　<span style="color:#999">(${v.code||"?"}・${v.n} 次)</span>`).join("<br>")}</div><button id=mmRt style="margin:6px 0;padding:5px 12px;border-radius:12px;border:1px solid #e8c87a;background:#2a2540;color:#fff">重新嘗試失敗的資源</button>`:`<div style="color:#9f9">目前沒有載入失敗的資源。</div>`}
+ <div style="margin-top:10px"><b style="color:#ffe6a0">目前模式</b>：${mmName(MM.cur)}（${MM.cur}）</div>
+ <div style="font-size:12px;color:#bbb">${Object.entries(byCat).map(([c,L])=>`<b style="color:#d8c8ff">${c}</b>：${L.join("、")}`).join("<br>")}</div>
+ <div style="margin-top:10px"><b style="color:#ffe6a0">最近切換</b></div><div style="font-size:12px;color:#ccc">${MM.log.slice(0,12).map(l=>`${new Date(l.t).toLocaleTimeString()}　${l.from?mmName(l.from):"—"} → ${mmName(l.to)}${l.stay?`（停留 ${(l.stay/1000).toFixed(1)} 秒）`:""}`).join("<br>")}</div>
+ ${MM.err.length?`<div style="margin-top:10px;color:#ffb0b0"><b>模式錯誤</b><br>${MM.err.slice(0,6).map(e=>`${mmName(e.k)}：${e.m}`).join("<br>")}</div>`:""}`;
+ document.body.appendChild(d);d.querySelector("#mmX").onclick=()=>d.remove();const rt=d.querySelector("#mmRt");if(rt)rt.onclick=()=>{for(const[k]of AM.fails()){delete AM.st[k];AM.get(k.replace(/^\//,"")).catch(()=>{})}setTimeout(()=>{d.remove();mmPanel()},1500)}}
+
+// ===== v213 無盡深淵遠征（規範 7.3-A，高優先候選模式）=====
+// S=="abyss"（abyssUi，build.py R 登記在 draw 表；☰「探索」→「🕳️ 無盡深淵遠征」）。由 ModeManager（layer_mode.js）管理切換與清理。
+// 一層一層往下：每層三扇門可選（⚔️ 戰鬥／💀 精英／🧩 謎題／🎁 寶箱／✨ 祝福／❓ 事件／⛲ 泉水），每 5 層是守門魔王（魔王對決），
+// 戰鬥用 3D 競技場（擊倒數達標即過關，越深越多）、謎題沿用遺跡的三種解謎、魔王用魔王對決（越深越強）。
+// 祝福（AB_BL）會疊加：攻擊、生命、金錢、復活、幸運、銳眼、湧泉、星屑。戰利品逐層累積，任何時候可以「帶著戰利品撤退」；
+// 被擊敗只拿回一半。最深紀錄與里程碑（10／20／30／50 層）有首次獎勵。
+// 存檔（新欄位）：G.ow.ab={best,runs,ms:{},run:{fl,seed,bl:{},loot:{m,sd,wf,c,rl},st,cur,ev}}。
+const AB_TH=[["深淵外環","#7ad0ff","dungeon","#0a1a2a"],["晶洞迴廊","#c89aff","dungeon","#160a28"],["熔岩裂谷","#ff8a4a","crimson","#2a0c06"],["冥河彼岸","#9a8aff","cosmic","#0c0820"],["星淵","#ffd27a","cosmic","#1a1206"]];
+const AB_BL={atk:["⚔️","鋒刃祝福","攻擊 +15%"],hp:["🛡️","磐石祝福","生命 +20%"],gold:["💰","黃金祝福","金錢 +30%"],rev:["🪶","不死鳥之羽","魔王戰復活 +1"],luck:["🍀","幸運星","寶箱與事件更豐厚"],crit:["👁️","銳眼","攻擊 +8%、魔王戰暴擊率提升"],heal:["⛲","湧泉","每下一層回復隊伍 25%"],shard:["🌟","星屑","祈願碎片 +50%"]};
+const AB_ROOM={fight:["⚔️","戰鬥","擊倒魔物"],elite:["💀","精英","擊倒強大的守衛"],puz:["🧩","謎題","解開古代機關"],chest:["🎁","寶箱","豐厚的戰利品"],bless:["✨","祝福","三選一祝福"],event:["❓","事件","不知道會發生什麼"],rest:["⛲","泉水","回復隊伍"]};
+const AB_BOSS=[248,445,376,635,149,373,887,998,1018,483,484,487];
+const AB_MS={10:[1,"深淵探索者"],20:[2,"深淵行者"],30:[3,"深淵征服者"],50:[5,"無底之主"]};
+function abG(){G.ow=G.ow||{};const a=G.ow.ab=G.ow.ab||{best:0,runs:0,ms:{}};a.ms=a.ms||{};return a}
+function abTh(fl){return AB_TH[Math.floor((fl-1)/10)%AB_TH.length]}
+function abN(k){const r=abG().run;return r&&r.bl[k]||0}
+function abR(fl,salt){let s=(abG().run.seed+fl*7919+salt*104729)%2147483647;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function abDoors(fl){if(fl%5==0)return["boss"];const R=abR(fl,1),pool=["fight","fight","elite","puz","chest","bless","event","rest"],out=[];
+ while(out.length<3){let k=pool[Math.floor(R()*pool.length)];if(fl<=2&&k=="elite")k="fight";if(out.includes(k)&&k!="fight")continue;if(out.filter(x=>x=="fight").length>=2&&k=="fight")continue;out.push(k)}return out}
+function abLoot(m,sd,wf,c){const L=abG().run.loot;L.m+=Math.round(m*(1+.3*abN("gold")));L.sd+=sd||0;L.wf=Math.round((L.wf+(wf||0)*(1+.5*abN("shard")))*100)/100;L.c+=c||0}
+function abStart(){const a=abG();if(!duLead()){M="隊伍都倒下了，先回寶可夢中心";return draw()}a.run={fl:1,seed:Math.floor(Math.random()*1e9),bl:{},loot:{m:0,sd:0,wf:0,c:0,rl:0},st:"door"};a.runs=(a.runs||0)+1;save();go("abyss")}
+function abHealTeam(k){for(const u of G.team||[]){const m=G.mons[u];if(m){try{m.hp=Math.min(mh(m),Math.round(m.hp+mh(m)*k))}catch(e){}}}}
+// 一層結束 → 下一層
+function abDone(ok,msg){const a=abG(),r=a.run;if(!r)return;if(ok){const fl=r.fl;abLoot(1500*fl,8*fl,0,0)}r.fl++;r.st="door";r.cur=null;r.ev=null;
+ if(abN("heal"))abHealTeam(.25*abN("heal"));const done=r.fl-1;if(done>a.best)a.best=done;
+ for(const k in AB_MS)if(done>=+k&&!a.ms[k]){a.ms[k]=1;const[t,ti]=AB_MS[k];G.ow.wt=(G.ow.wt||0)+t;G.ow.ti=G.ow.ti||{};G.ow.ti[ti]=1;try{gnQuest("🏅 深淵 "+k+" 層",`稱號「${ti}」・祈願卷 ×${t}`)}catch(e){}}
+ save();try{if(msg)gnItem(msg)}catch(e){}go("abyss")}
+function abEnd(win){const a=abG(),r=a.run;if(!r)return;const L=r.loot,k=win?1:.5;const m=Math.round(L.m*k),sd=Math.round(L.sd*k),wf=Math.round(L.wf*k*10)/10,c=Math.round(L.c*k);
+ G.money+=m;if(G.ss)G.ss.sd+=sd;G.ow.wf=Math.round(((G.ow.wf||0)+wf)*10)/10;try{if(c)addCandy(c)}catch(e){}
+ a.last={fl:r.fl-1,m,sd,wf,c,rl:L.rl,win,t:Date.now()};a.run=null;save();go("abyss")}
+// ---------- 房間 ----------
+function abEnter(i){const a=abG(),r=a.run;if(!r||r.st!="door")return;const k=abDoors(r.fl)[i];r.cur=k;
+ if(k=="fight"||k=="elite")return abFight(k=="elite");if(k=="boss")return abBoss();
+ if(k=="puz"){const R=abR(r.fl,3),p=["beam","rings","push"][Math.floor(R()*3)],th=abTh(r.fl);try{ruPuz({id:"ab",ab:1,col:th[1],lv:Math.min(100,10+r.fl*2),n:th[0]},{p,n:th[0]+"・"+["光之迴廊","符文星盤","封印石室"][["beam","rings","push"].indexOf(p)]},Math.floor(R()*1e9))}catch(e){console.error(e);abDone(1)}return}
+ if(k=="chest"){const lk=abN("luck"),fl=r.fl,m=6000*fl*(1+lk*.4),sd=30*fl,c=1+(lk?1:0);abLoot(m,sd,.1,c);let rl="";if(typeof bdRelic=="function"&&Math.random()<.35+lk*.15){try{bdRelic(null,fl>=20||Math.random()<.25?5:4);r.loot.rl++;rl="・🏺 遺珍 ×1"}catch(e){}}
+  r.st="msg";r.ev={ic:"🎁",t:"深淵寶箱",d:`💰 $${Math.round(m*(1+.3*abN("gold"))).toLocaleString()}・✨ 星之砂 ${sd}・🍬 糖果 ×${c}・🌟 碎片 +${(.1*(1+.5*abN("shard"))).toFixed(2)}${rl}`};save();return draw()}
+ if(k=="bless"){r.st="bless";const R=abR(r.fl,5),K=Object.keys(AB_BL),o=[];while(o.length<3){const x=K[Math.floor(R()*K.length)];if(!o.includes(x))o.push(x)}r.ev={opt:o};save();return draw()}
+ if(k=="rest"){abHealTeam(1);abLoot(0,15*r.fl,0,0);r.st="msg";r.ev={ic:"⛲",t:"深淵泉水",d:"泉水的光滲進傷口，隊伍完全回復了。"};save();return draw()}
+ if(k=="event"){const R=abR(r.fl,7),e=Math.floor(R()*4);r.st="ev";r.ev={e};save();return draw()}}
+function abEv(c){const a=abG(),r=a.run,e=r.ev.e,lk=abN("luck");let d="";
+ if(e==0){if(c){const cost=20000*r.fl;if(G.money<cost){try{gnWarn("金錢不足")}catch(x){}return}G.money-=cost;const K=Object.keys(AB_BL),k=K[Math.floor(Math.random()*K.length)];r.bl[k]=(r.bl[k]||0)+1;d=`商人遞給你一枚刻著符文的石頭：${AB_BL[k][0]} ${AB_BL[k][1]}`}else d="商人聳聳肩，消失在黑暗裡。"}
+ else if(e==1){if(c){if(Math.random()<.55+lk*.1){r.loot.m=Math.round(r.loot.m*1.6);r.loot.sd=Math.round(r.loot.sd*1.6);d="祭壇亮起金光：目前戰利品 ×1.6！"}else{r.loot.m=Math.round(r.loot.m*.7);r.loot.sd=Math.round(r.loot.sd*.7);d="祭壇吞掉了一部分戰利品……（×0.7）"}}else d="你沒有碰那座祭壇。"}
+ else if(e==2){abLoot(3000*r.fl,0,0,2);d="一隻迷路的寶可夢跟著你走了一段，留下 🍬 糖果 ×2 才離開。"}
+ else{if(c){const K=Object.keys(r.bl);if(K.length){const k=K[Math.floor(Math.random()*K.length)];r.bl[k]--;if(!r.bl[k])delete r.bl[k];const K2=Object.keys(AB_BL);for(let i=0;i<2;i++){const x=K2[Math.floor(Math.random()*K2.length)];r.bl[x]=(r.bl[x]||0)+1}d="舊的祝福碎裂，化成兩道新的光。"}else d="你身上沒有可以獻出的祝福。"}else d="你繞過了那面鏡子。"}
+ r.st="msg";r.ev={ic:"❓",t:"深淵事件",d};save();draw()}
+function abBless(k){const r=abG().run;r.bl[k]=(r.bl[k]||0)+1;abDone(1,AB_BL[k][0]+" 獲得「"+AB_BL[k][1]+"」")}
+// 戰鬥：3D 競技場
+function abFight(elite){const r=abG().run,m=duLead();if(!m){M="隊伍都倒下了";return draw()}const goal=elite?Math.min(14,4+Math.floor(r.fl/4)):Math.min(30,10+Math.floor(r.fl*.8)),th=abTh(r.fl);
+ go("a3");try{if(!A3)A3={ph:"menu",mode:"c",sel:null,k:{},run:null};a3Build();AB_F=1;a3Start("c",m);AB_F=0;const R=A3.run;R.ab={goal,elite};R.guards=[];a3Ban(`🕳️ ${th[0]}・第 ${r.fl} 層：擊倒 ${goal} 隻${elite?"精英":"魔物"}`,3.2);draw()}catch(e){AB_F=0;console.error(e);go("abyss")}}
+let AB_F=0;
+{const _a=a3Start;a3Start=function(){const x=_a.apply(this,arguments);try{if(AB_F&&A3.run){const R=A3.run;R.atk*=1+.15*abN("atk")+.08*abN("crit");const h=1+.2*abN("hp");R.p.mx=Math.round(R.p.mx*h);R.p.hp=R.p.mx}}catch(e){}return x}}
+{const _k=a3Kill;a3Kill=function(e){const r=A3&&A3.run;const x=_k.apply(this,arguments);try{if(r&&r.ab&&!r.over){if(r.ab.elite&&!e.boss)e.hp=0;if(r.kills>=r.ab.goal){r.guards=[];a3End("win")}else if(r.kills%5==0)a3Ban(`剩下 ${r.ab.goal-r.kills} 隻`,1.4)}}catch(_){}return x}}
+{const _e=a3End;a3End=function(res){const r=A3&&A3.run,ab=r&&r.ab;if(ab&&res=="win")r.guards=[];const x=_e.apply(this,arguments);if(ab&&!ab.fin){ab.fin=1;const won=res=="win";
+ setTimeout(()=>{try{document.querySelectorAll('.a3orb').forEach(e=>e.remove());if(A3.run)A3.run.orbPick=0;a3Over(`<div class=card style="text-align:center"><h3 style="margin:4px 0">${won?"🕳️ 本層攻略完成":"💀 在深淵中倒下"}</h3>${won?"":"戰利品只能帶回一半"}</div><button class=a3c onclick="a3Menu();${won?"abDone(1,'⚔️ 第 '+(abG().run.fl)+' 層攻略完成')":"abEnd(0)"}"><span class=a3i>🕳️</span><span><b>${won?"繼續往下":"離開深淵"}</b></span></button>`)}catch(e){won?abDone(1):abEnd(0)}},1400)}return x}}
+// 謎題：沿用遺跡的解謎畫面
+{const _p=ruPzEnd;ruPzEnd=function(ok){const P=PZ;if(P&&P.r&&P.r.ab){const d=document.getElementById("pzOv");if(d)d.remove();removeEventListener("resize",P.fit);PZ=null;if(ok)abLoot(4000*abG().run.fl,20*abG().run.fl,.05,0);abDone(ok,ok?"🧩 機關解開了":"🧩 放棄了這道機關（沒有獎勵）");return}return _p.apply(this,arguments)}}
+// 守門魔王：魔王對決
+function abBoss(){const r=abG().run,i=Math.floor(r.fl/5-1),id=AB_BOSS[i%AB_BOSS.length],th=abTh(r.fl),L=Math.min(LM,Math.max(r.fl*3+10,topL()+Math.floor(r.fl/2)));
+ duelStart({d:{id,L,rw:Math.min(3.4,1.6+r.fl*.04),th:th[2],key:"ab_"+r.fl,tier:"深淵守門者"},ab:r.fl})}
+{const _h=duHitB;duHitB=function(d,t,big,ult){try{if(DU&&DU.o&&DU.o.ab)d*=1+.15*abN("atk")+.08*abN("crit")}catch(e){}return _h.call(this,d,t,big,ult)}}
+setInterval(()=>{try{if(typeof DU!="undefined"&&DU&&DU.o&&DU.o.ab&&DU.p&&!DU._ab){DU._ab=1;const h=1+.2*abN("hp");DU.p.max=Math.round(DU.p.max*h);DU.p.hp=DU.p.max;DU.p.rev+=abN("rev");if(abN("crit"))DU.p.pcr=(DU.p.pcr||0)+abN("crit")*2}}catch(e){}},250);
+{const _d=duEnd;duEnd=function(won,retreat){const ab=DU&&DU.o&&DU.o.ab;let w0=null;if(ab){try{const dg=duG();w0=dg.wins;dg.wins=99}catch(e){}}const x=_d.apply(this,arguments);if(!ab)return x;try{if(w0!=null)duG().wins=w0}catch(e){}
+ try{const r=abG().run,lines=[];if(won&&r){const fl=r.fl;abLoot(12000*fl,60*fl,.3,2);if(typeof bdRelic=="function"){try{bdRelic(null,fl>=15?5:4);r.loot.rl++}catch(e){}}lines.push(`🕳️ 守門魔王倒下了：戰利品增加（💰・✨・🌟 碎片 +0.3・🍬 ×2・🏺 遺珍）`);save()}
+  const ov=DU&&DU.root.querySelector(".duRes");if(ov){ov.innerHTML=ov.innerHTML.replace("今日 5 場獎勵已領完（仍可練習）","");const d=document.createElement("div");d.style.cssText="font-size:14px;line-height:1.7;color:#ffe9a8";d.innerHTML=lines.join("<br>")||"戰利品只能帶回一半……";ov.insertBefore(d,ov.lastElementChild);const bx=ov.lastElementChild;
+   bx.innerHTML=`<button id=abBk>${won?"🕳️ 繼續往下":"離開深淵"}</button>`;bx.querySelector("#abBk").onclick=()=>{const rt=document.getElementById("duRoot");if(rt)rt.remove();DU=null;won?abDone(0,"👑 第 "+r.fl+" 層守門魔王擊破"):abEnd(0)}}}catch(e){console.error(e)}return x}}
+// ---------- 介面 ----------
+function abCss(){if(document.getElementById("abCss"))return;const s=document.createElement("style");s.id="abCss";s.textContent=`
+.abW{--c:#7ad0ff;min-height:80vh;margin:-8px;padding:14px 14px 30px;color:#eee6ff;font-family:'Noto Serif TC',serif;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),radial-gradient(ellipse at 50% 120%,#000,transparent 70%),linear-gradient(#06060f,var(--bg,#0a0a1a) 40%,#020206);position:relative;overflow:hidden}
+.abW:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% -10%,transparent 0 38px,color-mix(in srgb,var(--c) 7%,transparent) 39px 40px);pointer-events:none;animation:abSpin 60s linear infinite}
+@keyframes abSpin{to{transform:rotate(360deg) scale(1.4)}}@keyframes abFl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes abIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.abH{position:relative;display:flex;align-items:center;gap:12px}.abK{font-size:38px;filter:drop-shadow(0 0 12px var(--c));animation:abFl 3s ease-in-out infinite}
+.abNm{font-size:22px;font-weight:900;letter-spacing:4px;color:#fff;text-shadow:0 0 14px var(--c)}.abSub{font-size:12.5px;color:#bfb6d8}
+.abDepth{position:relative;margin:14px 0 8px;display:flex;align-items:flex-end;gap:10px}.abDepth b{font-size:44px;line-height:1;color:var(--c);text-shadow:0 0 20px var(--c)}.abDepth span{font-size:13px;color:#cfc6e8}
+.abBar{position:relative;height:6px;border-radius:3px;background:#ffffff14;overflow:hidden;margin-bottom:12px}.abBar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,transparent,var(--c));border-radius:3px}
+.abDoors{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0}
+.abDoor{position:relative;padding:18px 12px 14px;border-radius:70px 70px 12px 12px;text-align:center;cursor:pointer;background:linear-gradient(#ffffff10,#00000060);border:1.5px solid color-mix(in srgb,var(--c) 70%,#fff 0%);box-shadow:inset 0 0 30px color-mix(in srgb,var(--c) 25%,transparent),0 6px 20px #000a;animation:abIn .5s both;transition:transform .15s,box-shadow .15s}
+.abDoor:hover{transform:translateY(-3px);box-shadow:inset 0 0 40px color-mix(in srgb,var(--c) 45%,transparent),0 0 24px color-mix(in srgb,var(--c) 50%,transparent)}
+.abDoor .ic{font-size:40px;filter:drop-shadow(0 0 10px var(--c))}.abDoor b{display:block;font-size:17px;margin:6px 0 2px}.abDoor small{color:#bfb6d8;font-size:12px}
+.abDoor.boss{grid-column:1/-1;border-radius:90px 90px 14px 14px;--c:#ff5a6a;padding:26px}.abDoor.boss .ic{font-size:56px}
+.abChips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.abChip{padding:3px 10px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff22;font-size:12.5px}
+.abLoot{position:relative;padding:10px 12px;border-radius:10px;background:#00000055;border:1px solid #ffffff18;font-size:13px;line-height:1.7}
+.abBtns{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.abBtns button{padding:9px 18px;border-radius:20px;border:1px solid var(--c);background:#ffffff10;color:#fff;font:700 14px 'Noto Serif TC',serif}
+.abBtns button.go{background:linear-gradient(color-mix(in srgb,var(--c) 70%,#000),color-mix(in srgb,var(--c) 30%,#000))}
+.abCard{position:relative;margin:16px auto;max-width:520px;padding:18px;border-radius:14px;text-align:center;background:#0c0a1ccc;border:1px solid var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 30%,transparent);animation:abIn .4s both}
+.abCard .big{font-size:46px}.abCard h3{margin:6px 0;font-size:19px}.abOpt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.abOpt div{padding:14px 10px;border-radius:12px;background:#ffffff0e;border:1px solid #ffffff30;cursor:pointer}.abOpt div:hover{border-color:var(--c);background:#ffffff18}.abOpt b{display:block;margin:4px 0}.abOpt small{color:#cfc6e8}
+.abMs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.abMs span{padding:3px 9px;border-radius:10px;font-size:12px;border:1px solid #ffffff30;color:#aaa}.abMs span.on{color:#ffe6a0;border-color:#ffd25a;background:#ffd25a1a}`;document.head.appendChild(s)}
+function abyssUi(){abCss();const a=abG(),r=a.run;
+ if(!r){const L=a.last;return`<div class=abW style="--c:#9a8aff"><div class=abH><div class=abK>🕳️</div><div><div class=abNm>無盡深淵遠征</div><div class=abSub>往下，再往下。每一層都是選擇：戰鬥、機關、寶箱、祝福……每 5 層有守門魔王。</div></div></div>
+  ${L?`<div class=abCard style="--c:${L.win?"#ffd25a":"#ff6a7a"}"><div class=big>${L.win?"🏆":"💀"}</div><h3>${L.win?"帶著戰利品回到地面":"在深淵中倒下"}</h3><div>抵達第 ${L.fl} 層${L.win?"":"・戰利品只帶回一半"}</div><div style="margin-top:6px;color:#ffe6a0">💰 $${L.m.toLocaleString()}・✨ 星之砂 ${L.sd}・🌟 碎片 +${L.wf}・🍬 ×${L.c}${L.rl?`・🏺 遺珍 ×${L.rl}`:""}</div></div>`:""}
+  <div class=abLoot>最深紀錄：<b style="color:#ffe6a0">第 ${a.best||0} 層</b>・遠征次數 ${a.runs||0}<div class=abMs>${Object.entries(AB_MS).map(([k,v])=>`<span class="${a.ms[k]?"on":""}">${k} 層：🎫×${v[0]}・「${v[1]}」${a.ms[k]?" ✓":""}</span>`).join("")}</div></div>
+  <div class=abLoot style="margin-top:10px;font-size:12.5px;color:#cfc6e8">・戰鬥房間在 3D 競技場進行，越深需要擊倒的數量越多。<br>・謎題沿用古代遺跡的機關；放棄不會失敗，只是沒有獎勵。<br>・祝福可以疊加，只在這次遠征有效。<br>・隨時可以撤退並拿走全部戰利品；被擊敗只能帶回一半。</div>
+  <div class=abBtns><button class=go onclick="abStart()">🕳️ 開始遠征</button><button onclick="go('world')">回到大世界</button></div></div>`}
+ const th=abTh(r.fl),Lt=r.loot,chips=Object.entries(r.bl).map(([k,n])=>`<span class=abChip title="${AB_BL[k][2]}">${AB_BL[k][0]} ${AB_BL[k][1]}${n>1?" ×"+n:""}</span>`).join("")||`<span class=abChip style="opacity:.6">尚無祝福</span>`;
+ let body="";
+ if(r.st=="door"){const D=abDoors(r.fl);body=`<div class=abDoors>${D.map((k,i)=>k=="boss"?`<div class="abDoor boss" onclick="abEnter(0)"><div class=ic>👑</div><b>守門魔王</b><small>${N[AB_BOSS[Math.floor(r.fl/5-1)%AB_BOSS.length]-1]}・魔王對決</small></div>`:`<div class=abDoor style="animation-delay:${i*.08}s" onclick="abEnter(${i})"><div class=ic>${AB_ROOM[k][0]}</div><b>${AB_ROOM[k][1]}</b><small>${AB_ROOM[k][2]}</small></div>`).join("")}</div>`}
+ else if(r.st=="bless"){body=`<div class=abCard><div class=big>✨</div><h3>選擇一道祝福</h3><div class=abOpt>${r.ev.opt.map(k=>`<div onclick="abBless('${k}')"><div style="font-size:30px">${AB_BL[k][0]}</div><b>${AB_BL[k][1]}</b><small>${AB_BL[k][2]}</small></div>`).join("")}</div></div>`}
+ else if(r.st=="ev"){const E=[["🧙","深淵商人",`「一枚祝福，只要 $${(20000*r.fl).toLocaleString()}。」`,"買下","不用了"],["🗿","賭徒的祭壇","把手放上去，戰利品可能翻倍，也可能被吞掉。","把手放上去","離開"],["🐾","迷途的寶可夢","黑暗中有一雙發亮的眼睛，正怯生生地看著你。","陪牠走一段",null],["🪞","碎裂的鏡子","鏡子說：「獻出一道祝福，我還你兩道。」","獻出","繞過"]][r.ev.e];
+  body=`<div class=abCard><div class=big>${E[0]}</div><h3>${E[1]}</h3><div>${E[2]}</div><div class=abBtns style="justify-content:center"><button class=go onclick="abEv(1)">${E[3]}</button>${E[4]?`<button onclick="abEv(0)">${E[4]}</button>`:""}</div></div>`}
+ else if(r.st=="msg"){body=`<div class=abCard><div class=big>${r.ev.ic}</div><h3>${r.ev.t}</h3><div>${r.ev.d}</div><div class=abBtns style="justify-content:center"><button class=go onclick="abDone(0)">繼續往下</button></div></div>`}
+ const nb=5-((r.fl-1)%5);
+ return`<div class=abW style="--c:${th[1]};--bg:${th[3]}"><div class=abH><div class=abK>🕳️</div><div><div class=abNm>${th[0]}</div><div class=abSub>無盡深淵遠征・最深紀錄 ${a.best||0} 層</div></div></div>
+  <div class=abDepth><b>B${r.fl}</b><span>${r.fl%5==0?"⚠️ 守門魔王":"距離守門魔王還有 "+nb+" 層"}</span></div><div class=abBar><i style="width:${((r.fl-1)%5+1)/5*100}%"></i></div>
+  ${body}<div class=abChips>${chips}</div>
+  <div class=abLoot>目前戰利品：💰 $${Lt.m.toLocaleString()}・✨ 星之砂 ${Lt.sd}・🌟 碎片 +${Lt.wf}・🍬 ×${Lt.c}${Lt.rl?`・🏺 遺珍 ×${Lt.rl}（已放進夥伴之書）`:""}</div>
+  ${r.st=="door"?`<div class=abBtns><button onclick="if(confirm('帶著全部戰利品撤退？'))abEnd(1)">🏳️ 帶著戰利品撤退</button><button onclick="go('world')">暫時離開（保留進度）</button></div>`:""}</div>`}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`

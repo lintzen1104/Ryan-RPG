@@ -538,3 +538,14 @@
 - 游泳（真 3D＋num12、步行）：`exFree` 包裝讓深水 tile 3 可走；`N12.swim` 時 layer_num12 用 `Swim` 動作、身體沉到水面下（O3WL−身高×.62，輕微浮動）、不能跳。速度 ×0.5，體力消耗（移動 5／快游 14／漂浮 2.5 每秒），體力用完 → 水上坐騎（`wxWaterId`：`o.pk[1]` 或第一隻 MT 類別 1）接住，沒有就沖回最近岸邊。layer_explore 的「冰融化回岸」在可游泳時不觸發；`EX.slide` 距離 >6（傳送）時取消。
 - 水流：海流向量場 `wxFlow(x,y)`（多個正弦組合，0.1–0.54 格/秒），游泳時被帶著漂；玩家附近深水有順流移動的白色流紋（實例化 `o.flow`）。
 - 測試：/tmp/wx.py（找深海岸邊、各天氣截圖、游泳、體力耗盡救援）。
+
+## v213（ModeManager／AssetManager、無盡深淵遠征）
+- `layer_mode.js`（接在 layer_weather 後）：
+  - **ModeManager `MM`**（規範 7.2）：`MM_DEF` 登記每個 S（名稱、分類）。S 改變時（draw 包裝＋每 300ms）執行上一個模式登記的清理；新模式請用 `MM.timer/every/listen/raf/onLeave` 綁計時器、事件、動畫，離開自動清掉。draw 在非大世界模式丟例外 → 錯誤卡（回大世界），記在 `MM.err`；`MM.log` 最近 40 次切換。
+  - **AssetManager `AM`**：包裝 `fetch` 與 `THREE.GLTFLoader.prototype.load`（只記本站資源），`AM.st[路徑]={s:ok|fail|load,n,ms,code}`；`AM.get(url,kind)`（json/img/glb/text 快取、6 併發、失敗重試 1 次）、`AM.idle(list)` 閒置預載；`AM.opt` 是「沒有也正常」的選用資源（voice/bgm 清單）。
+  - ☰「紀錄與設定」→「🧰 資源與模式狀態」`mmPanel()`：成功／失敗數、缺少資源清單＋重試、目前模式、模式分類、最近切換、模式錯誤。
+- `layer_abyss.js`（接在 layer_mode 後）：**無盡深淵遠征**（規範 7.3-A），S=="abyss"（`abyssUi`，build.py R 已登記），☰「探索」→「🕳️ 無盡深淵遠征」。
+  - 每層三扇門（`abDoors`，依 run.seed＋層數決定）：戰鬥／精英（3D 競技場，`A3.run.ab={goal,elite}`，a3Kill／a3End 包裝）、謎題（沿用 `ruPuz`，`ruPzEnd` 包裝，r.ab=1）、寶箱（可能掉遺珍 bdRelic）、祝福（三選一 `AB_BL`，疊加）、事件（商人／賭徒祭壇／迷途寶可夢／碎裂鏡子）、泉水（全隊回復）。每 5 層守門魔王（`duelStart({...,ab:層數})`，`AB_BOSS` 輪替，duEnd 包裝不佔每日 5 勝）。
+  - 祝福套用：a3Start（`AB_F` 旗標時攻擊／生命）、duHitB（攻擊）、魔王戰開場（生命、復活、必暴擊次數）。湧泉每層回復 25%。
+  - 戰利品 `run.loot` 逐層累積（金錢受黃金、碎片受星屑加成），撤退全拿、被擊敗拿一半（`abEnd`）。最深紀錄與里程碑 `AB_MS`（10／20／30／50 層：祈願卷＋稱號）。主題每 10 層換（`AB_TH`）。
+  - 存檔新欄位 `G.ow.ab={best,runs,ms,last,run}`。測試：/tmp/ab.py（祝福、事件、戰鬥、謎題、魔王、撤退、狀態頁）。
