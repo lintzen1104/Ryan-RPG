@@ -60,7 +60,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  const t=tm/1000,dt=Math.min(.05,Math.max(0,t-(N12.lt||t)));N12.lt=t;
  const px=OW.px,py=OW.py,rd=G.ow.m||0,gl=window.EX&&EX.gl,tt=owT(Math.floor(px),Math.floor(py)),H=1.75*(rd?.92:1);
  // 攀爬：山地格且坡夠陡才算（原神：只有陡壁才攀爬）；量面向方向的坡度
- let climb=false,slope=0,gx=0,gy=0,along=1;if(tt==7&&!rd&&!gl&&!N12.air){gx=(o3G(px+.3,py)-o3G(px-.3,py))/.6;gy=(o3G(px,py+.3)-o3G(px,py-.3))/.6;slope=Math.hypot(gx,gy);climb=slope>(N12.cl?.85:1.0);
+ let climb=false,slope=0,gx=0,gy=0,along=1;if(tt!=3&&tt!=4&&!rd&&!gl&&!N12.air&&!N12.swim){gx=(o3G(px+.3,py)-o3G(px-.3,py))/.6;gy=(o3G(px,py+.3)-o3G(px,py-.3))/.6;slope=Math.hypot(gx,gy);climb=slope>(N12.cl?.85:1.0);
   if(N12.lp0){const mx=px-N12.lp0[0],my=py-N12.lp0[1];if(Math.hypot(mx,my)>1e-4)along=Math.sign(mx*gx+my*gy)||1}}
  N12.lp0=[px,py];N12.cl=climb;N12.slope=slope;
  {let up=0;if(!climb&&!rd&&!gl&&OW.moving){const fl=Math.hypot(O3.fx||0,O3.fy||1)||1,ux=(O3.fx||0)/fl,uy=(O3.fy||1)/fl,sl=(o3G(px+ux*.3,py+uy*.3)-o3G(px-ux*.3,py-uy*.3))/.6;up=Math.max(-.06,Math.min(.14,sl*.12))}N12.upT=up}

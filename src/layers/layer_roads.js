@@ -7,28 +7,28 @@
 //   走在橋上不會游泳。
 // ・走在路上移動速度 +8%（輕微，鼓勵沿路走）。
 // 不新增存檔欄位（只用 localStorage 快取）。
-const RD={st:0,paths:null,br:[],brT:new Map(),tex:null,patched:0,grp:null,ver:"r2"};
+const RD={st:0,paths:null,br:[],brT:new Map(),tex:null,patched:0,grp:null,ver:"r4"};
 const RD_W=`onmessage=e=>{const{N,T,H,B,src,dst}=e.data;const net=new Uint8Array(N*N),out=[];
-const cost=(a,b,diag)=>{const t=T[b];if(B[b]&&t!==3)return -1;let c=diag?1.414:1;const dh=Math.abs(H[b]-H[a]);c+=dh*9;if(t===3||t===4)c+=9;if(net[b])c*=.3;
+const cost=(a,b,diag)=>{const t=T[b];if(B[b]&&t!==3)return -1;let c=diag?1.414:1;const dh=Math.abs(H[b]-H[a]),gr=dh/(diag?1.414:1);c+=dh*2+gr*gr*(diag?1.414:1)*8+(gr>1.2?40:0);if(t===3||t===4)c+=t===3?120:60;if(net[b])c*=.3;
  const x=b%N,y=(b/N)|0;let nb=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const q=(y+j)*N+x+i;if(q>=0&&q<N*N&&B[q]&&T[q]!==3)nb++}return c+nb*.6};
 class Hp{constructor(){this.k=[];this.v=[]}push(k,v){const K=this.k,V=this.v;K.push(k);V.push(v);let i=K.length-1;while(i>0){const p=(i-1)>>1;if(K[p]<=K[i])break;[K[p],K[i]]=[K[i],K[p]];[V[p],V[i]]=[V[i],V[p]];i=p}}
- pop(){const K=this.k,V=this.v,r=V[0];const lk=K.pop(),lv=V.pop();if(K.length){K[0]=lk;V[0]=lv;let i=0;for(;;){const l=2*i+1,rr=l+1;let m=i;if(l<K.length&&K[l]<K[m])m=l;if(rr<K.length&&K[rr]<K[m])m=rr;if(m===i)break;[K[m],K[i]]=[K[i],K[m]];[V[m],V[i]]=[V[i],V[m]];i=m}}return r}get n(){return this.v.length}}
+ pop(){const K=this.k,V=this.v,r=V[0];this.lk=K[0];const lk=K.pop(),lv=V.pop();if(K.length){K[0]=lk;V[0]=lv;let i=0;for(;;){const l=2*i+1,rr=l+1;let m=i;if(l<K.length&&K[l]<K[m])m=l;if(rr<K.length&&K[rr]<K[m])m=rr;if(m===i)break;[K[m],K[i]]=[K[i],K[m]];[V[m],V[i]]=[V[i],V[m]];i=m}}return r}get n(){return this.v.length}}
 const D=new Float32Array(N*N),P=new Int32Array(N*N),dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[1,1,1],[1,-1,1],[-1,1,1],[-1,-1,1]];
 const s0=src[1]*N+src[0];net[s0]=1;
 for(const d of dst){const st=d.y*N+d.x;if(net[st])continue;D.fill(1e9);P.fill(-1);const h=new Hp();D[st]=0;h.push(0,st);let hit=-1,pops=0;const touched=[];
- while(h.n&&pops<260000){const a=h.pop();pops++;if(net[a]){hit=a;break}const ax=a%N,ay=(a/N)|0,da=D[a];
+ while(h.n&&pops<N*N*1.6){const a=h.pop();if(h.lk>D[a]*1.000001+1e-4)continue;pops++;if(net[a]){hit=a;break}const ax=a%N,ay=(a/N)|0,da=D[a];
   for(const[dx,dy,dg]of dirs){const bx=ax+dx,by=ay+dy;if(bx<1||by<1||bx>=N-1||by>=N-1)continue;const b=by*N+bx;const c=cost(a,b,dg);if(c<0)continue;const nd=da+c;if(nd<D[b]){D[b]=nd;P[b]=a;h.push(nd,b)}}}
  if(hit<0){out.push(null);continue}const path=[];let q=hit;while(q>=0){path.push(q);q=P[q]}
  let w=0,run=0,ok=true;for(const q of path){if(T[q]===3||T[q]===4){run++;if(run>16)ok=false}else run=0}if(!ok){out.push(null);continue}
  for(const q of path)net[q]=1;out.push({k:d.k,p:path.map(q=>[q%N,(q/N)|0])})}
 postMessage(out)}`;
 function rdKey(){let h=0;const T=OW.T;for(let i=0;i<T.length;i+=97)h=(h*31+T[i])|0;return RD.ver+":"+h+":"+VIL.length+":"+WPT.length}
-function rdStart(){if(RD.st||typeof VIL=="undefined"||typeof WPT=="undefined"||!WPT.length||!OW.T)return;RD.st=1;
+function rdStart(){if(RD.st||typeof VIL=="undefined"||typeof WPT=="undefined"||!WPT.length||!OW.T)return;RD.st=1;if(typeof TRN!="undefined"&&TRN.roads){rdReady(TRN.roads.map(r=>({k:r.k,p:r.p})));return}
  const key=rdKey();try{const c=JSON.parse(localStorage.getItem("rdCache")||"null");if(c&&c.key===key){rdReady(c.paths);return}}catch(_){}
  const N=OWN,T=OW.T,H=new Float32Array(N*N),B=new Uint8Array(N*N),bl={};for(let t=0;t<40;t++)bl[t]=OWB(t)?1:0;
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;H[i]=o3H(x+.5,y+.5);B[i]=bl[T[i]]||0}
  const c=OWN/2,near=(x,y)=>{x=Math.floor(x);y=Math.floor(y);for(let r=0;r<6;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const q=(y+j)*N+x+i;if(!B[q])return{x:x+i,y:y+j}}return{x,y}};
- const dst=[];VIL.forEach((v,i)=>{const p=near(v.x,v.y+2.5);dst.push({x:p.x,y:p.y,k:"m"})});WPT.forEach(w=>{if(w.i===0)return;const p=near(w.x,w.y);dst.push({x:p.x,y:p.y,k:w.big?"m":"t"})});
+ const dst=[];VIL.forEach((v,i)=>{const p=near(v.x,v.y+2.5);dst.push({x:p.x,y:p.y,k:"m"})});WPT.forEach(w=>{if(w.i===0)return;const p=near(w.x,w.y);dst.push({x:p.x,y:p.y,k:w.big?"m":"t"})});try{if(typeof vpList=="function")vpList().forEach(v=>{const p=near(v.x,v.y);dst.push({x:p.x,y:p.y,k:"p"})})}catch(_){}
  dst.sort((a,b)=>Math.hypot(a.x-c,a.y-c)-Math.hypot(b.x-c,b.y-c));const s=near(c+.5,c+3.5);
  try{const wk=new Worker(URL.createObjectURL(new Blob([RD_W],{type:"text/javascript"})));wk.onmessage=e=>{wk.terminate();const paths=e.data.filter(Boolean);try{localStorage.setItem("rdCache",JSON.stringify({key,paths}))}catch(_){}rdReady(paths)};
   wk.onerror=e=>{console.error("roads worker",e);RD.st=-1};wk.postMessage({N,T,H,B,src:[s.x,s.y],dst})}catch(e){console.error("roads",e);RD.st=-1}}
@@ -51,7 +51,7 @@ function rdMask(){const S=1536,N=OWN,k=S/N,cv=document.createElement("canvas");c
  const draw=(sel,col,w)=>{for(const r of RD.paths){if(!sel(r))continue;x.beginPath();r.s.forEach((p,i)=>i?x.lineTo(p[0]*k,p[1]*k):x.moveTo(p[0]*k,p[1]*k));
    for(const[wm,al]of[[1.45,.28],[1.15,.55],[.9,1]]){x.strokeStyle=col.replace("A",al);x.lineWidth=w*k*wm;x.lineCap="round";x.lineJoin="round";x.stroke()}}};
  x.fillStyle="#000";x.fillRect(0,0,S,S);x.globalCompositeOperation="lighter";
- draw(r=>r.k==="t",`rgba(0,255,0,A)`,1.35);draw(r=>r.k==="m",`rgba(255,0,0,A)`,2.1);
+ draw(r=>r.k==="t",`rgba(0,255,0,A)`,1.35);draw(r=>r.k==="p",`rgba(0,255,0,A)`,.95);draw(r=>r.k==="m",`rgba(255,0,0,A)`,2.1);
  // 城鎮周圍一圈石板廣場感（中心附近）
  const id=x.getImageData(0,0,S,S).data,out=new Uint8Array(S*S*2);for(let i=0,j=0;i<id.length;i+=4,j+=2){out[j]=id[i];out[j+1]=Math.max(0,id[i+1]-id[i]*.6)}RD.md=out;RD.S=S;
  // RGBA 貼圖（LuminanceAlpha 在 WebGL2 的 texStorage 會失敗）

@@ -18,7 +18,7 @@ function w3TileCol(x,y){const N=OWN,tt=OW.T[y*N+x];let col=(O3OC[tt]||[90,160,80
  if(tt==0||tt==1||tt==2){col[0]+=hv*16-reg*26;col[1]+=hv*20+reg*12;col[2]+=hv*10+reg*16;if(tt==2)col=col.map(v=>v*.86)}
  if(window.o3BioCol&&(tt==0||tt==1||tt==2||tt==5||tt==6||tt==8||tt==17))col=o3BioCol(col,x,y,hv,tt,0);
  else if(tt==3)col=[58,92,104];else if(tt==4)col=[196,184,140];
- else if(tt==7){const hh=o3H(x+.5,y+.5);col=hh>3.6?o3Mix(col,[245,248,255],o3cl((hh-3.6)/1.2,0,1)):hh<1.2?o3Mix(col,[70,96,60],.55):o3Mix(col,[120,112,108],.2);col=col.map(v=>v+hv*22)}
+ else if(tt==7){const hh=o3H(x+.5,y+.5),al=o3Mix([88,118,62],[112,120,82],o3cl(hh/90,0,1));col=hh>110?o3Mix(al,[245,248,255],o3cl((hh-110)/30,0,1)):o3Mix(al,[132,124,110],o3cl((hh-60)/60,0,1)*.6);col=col.map(v=>v+hv*22)}
  else if(tt==17||tt==5||tt==10||tt==20||tt==21||tt==9)col=col.map((v,i)=>v+hv*(i==2?8:16));
  else if(tt==18)col=o3Mix(col,[255,60,160],.35);
  return col}
@@ -40,8 +40,14 @@ function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
   sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;varying vec3 vWN;\n"+W3N).replace("#include <map_fragment>",`#include <map_fragment>
   {float n=w3f(vWP.xz*1.7),n2=w3n(vWP.xz*9.),n3=w3n(vWP.xz*.21);float sl=1.-vWN.y;
    diffuseColor.rgb*=.84+.2*n+.1*n2+.08*(n3-.5);
-   float rk=smoothstep(.32,.58,sl+(n-.5)*.15)*step(${(O3WL+.05).toFixed(2)},vWP.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.39,.36)*(.75+.4*n2),rk*.85);
-   float sn=smoothstep(3.3,4.2,vWP.y+(n-.5)*.8)*(1.-smoothstep(.55,.8,sl));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.79,.86)*(.9+.12*n2),sn*.92);
+   float rk=smoothstep(.38,.62,sl+(n-.5)*.15)*step(${(O3WL+.05).toFixed(2)},vWP.y);
+   vec3 an=abs(vWN)+.001;an/=an.x+an.y+an.z;float tri=w3f(vWP.zy*vec2(.45,.9))*an.x+w3f(vWP.xy*vec2(.45,.9))*an.z+w3f(vWP.xz*.45)*an.y;
+   float str=.5+.5*sin(vWP.y*.62+tri*9.+w3n(vWP.xz*.045)*11.)*(.55+.45*w3n(vWP.xz*.11+vWP.y*.05));float fine=w3n(vWP.xy*2.3+vWP.zy*2.1);
+   vec3 rc=mix(vec3(.1,.088,.076),vec3(.22,.195,.16),str*.4+tri*.6);rc=mix(rc,vec3(.16,.125,.09),smoothstep(.55,.9,w3n(vWP.xz*.05+vWP.y*.02)));rc*=.78+.32*fine;float rel=w3f((vWP.xz+vWP.y*vec2(.4,.3))*.9+vec2(.25,.18))-w3f((vWP.xz+vWP.y*vec2(.4,.3))*.9);rc*=.82+rel*2.6;
+   rc=mix(rc,vec3(.06,.11,.04),smoothstep(.6,.85,tri)*(1.-smoothstep(.7,1.,sl))*.5);
+   diffuseColor.rgb=mix(diffuseColor.rgb,rc,rk*.95);
+   float edge=smoothstep(.25,.38,sl)*(1.-rk);diffuseColor.rgb*=1.-edge*.12;
+   float sn=smoothstep(105.,135.,vWP.y+(n-.5)*14.)*(1.-smoothstep(.62,.9,sl));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.74)*(.9+.12*n2),sn*.92);
    float wt=1.-smoothstep(${O3WL.toFixed(2)},${(O3WL+.3).toFixed(2)},vWP.y);diffuseColor.rgb*=1.-.28*wt;}`)};
  // ---- 分塊幾何 ----
  const CN=Math.ceil(N/C),cache=new Map();
@@ -125,9 +131,9 @@ function w3Chunks(px,py){const C=W3.C,CN=W3.CN,pcx=Math.floor(px/C),pcy=Math.flo
  for(const m of W3.tg.children.slice())if(!want.has(m.userData.k))W3.tg.remove(m);
  if(W3.cache.size>700){const L=[...W3.cache.entries()].filter(e=>!e[1].parent).sort((a,b)=>a[1].userData.t-b[1].userData.t);for(let i=0;i<L.length-500;i++){L[i][1].geometry.dispose();W3.cache.delete(L[i][0])}}}
 function w3Props(px,py){const key=(px/8|0)+","+(py/8|0);if(W3.lastP==key)return;W3.lastP=key;const N=OWN,PR=W3Q.pr,ix=px|0,iy=py|0,L={},M=new THREE.Matrix4();
- const add=(n,x,z,s)=>{const m=WP_M[n];if(!m)return;(L[n]||(L[n]=[])).push(x,o3G(x,z)-m[2]*s,z,m[0]*s,m[1]*s)};
+ const add=(n,x,z,s)=>{const m=WP_M[n];if(!m)return;if(Math.abs(o3G(x+.4,z)-o3G(x-.4,z))+Math.abs(o3G(x,z+.4)-o3G(x,z-.4))>1.5)return;(L[n]||(L[n]=[])).push(x,o3G(x,z)-m[2]*s,z,m[0]*s,m[1]*s)};
  for(let ty=Math.max(0,iy-PR);ty<Math.min(N,iy+PR);ty++)for(let tx=Math.max(0,ix-PR);tx<Math.min(N,ix+PR);tx++){const dx=tx-ix,dy=ty-iy;if(dx*dx+dy*dy>PR*PR)continue;const tt=OW.T[ty*N+tx];if(tt==3||tt==4)continue;const h1=owh(tx,ty,41);
-  if(tt==2||tt==17&&h1<.12){const h4=owh(tx,ty,44),kind=tt==17?"snow":(window.o3BioKind?o3BioKind(tx,ty):""),n=wpName(kind,h4);add(n,tx+.5+(owh(tx,ty,42)-.5)*.3,ty+.5+(owh(tx,ty,43)-.5)*.3,(.85+h4*.5)*(kind=="cactus"?.9:.82)*1.3)}
+  if(tt==2||tt==17&&h1<.12||(tt==0||tt==1||tt==7)&&typeof TRN!='undefined'&&TRN.mm&&TRN.mm[ty*N+tx]>.25&&h1<.11&&o3G(tx+.5,ty+.5)<105){const h4=owh(tx,ty,44),kind=tt==17?"snow":(window.o3BioKind?o3BioKind(tx,ty):""),n=wpName(kind,h4);add(n,tx+.5+(owh(tx,ty,42)-.5)*.3,ty+.5+(owh(tx,ty,43)-.5)*.3,(.85+h4*.5)*(kind=="cactus"?.9:.82)*1.3)}
   else if((tt==0||tt==1)&&owh(tx,ty,77)<.014){const h7=owh(tx,ty,78),x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;add(h7<.35?"stump0":h7<.6?"log0":h7<.85?"mush0":"pillar0",x,z,h7<.85?.7:.9)}
   else if((tt==0||tt==1)&&(h1>.955||h1<.06&&tt==0)){const x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;if(h1>.955)add("flower"+(owh(tx,ty,45)>.5?1:0),x,z,.5);else add("bush"+(owh(tx,ty,45)>.5?1:0),x,z,.62)}
   else if(window.EX&&EX.rk[tx+","+ty]>Date.now())continue;else if((tt==6||tt==8)&&h1<.16||tt==5&&h1<.05||tt==7&&h1<.025){const h4=owh(tx,ty,44);add("rock"+(h4>.5?1:0),tx+.5+(owh(tx,ty,42)-.5)*.6,ty+.5+(owh(tx,ty,43)-.5)*.6,.45+h4*.7)}}
@@ -136,8 +142,8 @@ function w3Props(px,py){const key=(px/8|0)+","+(py/8|0);if(W3.lastP==key)return;
 function w3Grass(px,py){const key=(px/3|0)+","+(py/3|0);if(W3.lastG==key)return;W3.lastG=key;const N=OWN,GR=W3Q.gr,ix=px|0,iy=py|0,M=new THREE.Matrix4(),gi=W3.gi,col=gi.instanceColor.array;let n=0;
  for(let ty=Math.max(0,iy-GR);ty<Math.min(N,iy+GR)&&n<W3.GCAP;ty++)for(let tx=Math.max(0,ix-GR);tx<Math.min(N,ix+GR)&&n<W3.GCAP;tx++){const dx=tx-ix,dy=ty-iy;if(dx*dx+dy*dy>GR*GR)continue;const tt=OW.T[ty*N+tx];if(tt!=0&&tt!=1&&tt!=10)continue;if(window.EX&&EX.burn[tx+","+ty]>Date.now())continue;
   const b=window.o3BioId?o3BioId(tx,ty):0;if(b==3||b==7||tt==10&&owTown&&owTown(tx,ty))continue;const cnt=tt==1?6:b==2?1:3,ci=(ty*N+tx)*4;
-  for(let k=0;k<cnt&&n<W3.GCAP;k++){const x=tx+owh(tx*7+k,ty,71),z=ty+owh(tx,ty*7+k,72),hh=(tt==1?.62:.36)*(.75+owh(tx+k,ty+k,73)*.6)*(b==2?.7:1),ww=.9+owh(tx,ty+k,74)*.5;
-   M.makeScale(ww,hh,ww);M.setPosition(x,o3G(x,z)-.02,z);gi.setMatrixAt(n,M);const v=.85+owh(tx+k,ty,75)*.3;col[n*3]=W3.cd[ci]/255*v*1.05;col[n*3+1]=W3.cd[ci+1]/255*v*1.08;col[n*3+2]=W3.cd[ci+2]/255*v;n++}}
+  for(let k=0;k<cnt&&n<W3.GCAP;k++){const x=tx+owh(tx*7+k,ty,71),z=ty+owh(tx,ty*7+k,72),_sl=Math.abs(o3G(x+.4,z)-o3G(x-.4,z))+Math.abs(o3G(x,z+.4)-o3G(x,z-.4)),hh=(tt==1?.62:.36)*(.75+owh(tx+k,ty+k,73)*.6)*(b==2?.7:1),ww=.9+owh(tx,ty+k,74)*.5;
+   if(_sl>1.3)continue;M.makeScale(ww,hh,ww);M.setPosition(x,o3G(x,z)-.02,z);gi.setMatrixAt(n,M);const v=.85+owh(tx+k,ty,75)*.3;col[n*3]=W3.cd[ci]/255*v*1.05;col[n*3+1]=W3.cd[ci+1]/255*v*1.08;col[n*3+2]=W3.cd[ci+2]/255*v;n++}}
  for(let i=0;i<n*3;i++)col[i]=Math.pow(col[i],2.2);gi.count=n;gi.instanceMatrix.needsUpdate=true;gi.instanceColor.needsUpdate=true}
 // ---- 日夜 ----
 function w3Light(t){const U=W3.U,dk=OW.dk||0,night=o3cl(dk/.55,0,1),sky=o3Sky(),ph=Date.now()/1000/300*6.2832;let el=O3.fixdk!=null?(night>0?-.4:.75):-Math.sin(ph)+.25;const az=ph*.5+.6;

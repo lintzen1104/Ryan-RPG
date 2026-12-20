@@ -13,19 +13,19 @@ O3.alt=0;let altV=0;
 {const st=document.createElement("style");st.textContent=`#altW{position:fixed;z-index:61;display:flex;flex-direction:column;gap:6px;align-items:center}
 #altW button{width:46px;height:46px;border-radius:50%;margin:0;padding:0;font-size:20px;border:2px solid #9ae8ff;background:radial-gradient(circle at 40% 35%,#6ad0ff,#1a5a9a);color:#fff;box-shadow:0 3px 10px #0008}
 #altW b{font:bold 11px sans-serif;color:#fff;text-shadow:0 1px 2px #000;background:#0008;border-radius:8px;padding:2px 6px}`;document.head.appendChild(st)}
-let altW=null;const ALT_MAX=7;
-setInterval(()=>{try{const fly=S=="world"&&G.ow&&G.ow.m==2&&!document.querySelector(".mnp")&&!document.getElementById("gimOv");if(!(G.ow&&G.ow.m==2))O3.alt=Math.max(0,(O3.alt||0)-.4);
+let altW=null;const ALT_MAX=260;
+setInterval(()=>{try{const fly=S=="world"&&G.ow&&G.ow.m==2&&!document.querySelector(".mnp")&&!document.getElementById("gimOv");if(!(G.ow&&G.ow.m==2)){O3.alt=Math.max(0,(O3.alt||0)-.4);O3.fA=null}
   if(!fly){if(altW){altW.remove();altW=null}return}
   if(!altW){altW=document.createElement("div");altW.id="altW";altW.innerHTML='<button id=altU>⬆</button><b id=altT></b><button id=altD>⬇</button>';document.body.appendChild(altW);
    const hold=(id,v)=>{const b=altW.querySelector(id);b.addEventListener("pointerdown",e=>{e.preventDefault();altV=v});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>altV=0))};hold("#altU",1);hold("#altD",-1)}
-  O3.alt=Math.max(0,Math.min(ALT_MAX,(O3.alt||0)+altV*.35));const q=o3Scr(14,118);if(q){altW.style.left=q.x+"px";altW.style.top=q.y+"px"}
-  altW.querySelector("#altT").textContent="高度 "+Math.round(O3.alt*10)+"m"}catch(e){}},50);
+  {const g=o3G(OW.px,OW.py);if(O3.fA==null||O3.alt!==O3._la)O3.fA=g+(O3.alt||0);O3.fA+=altV*.6;O3.fA=Math.max(g,Math.min(ALT_MAX,O3.fA));O3.alt=O3.fA-g;O3._la=O3.alt}const q=o3Scr(14,118);if(q){altW.style.left=q.x+"px";altW.style.top=q.y+"px"}
+  altW.querySelector("#altT").textContent="海拔 "+Math.round((O3.fA||0)-O3WL)+"m"}catch(e){}},50);
 addEventListener("keydown",e=>{if(S=="world"&&G.ow&&G.ow.m==2){if(e.key=="r"||e.key=="R")altV=1;if(e.key=="f"||e.key=="F")altV=-1}});addEventListener("keyup",e=>{if("rRfF".includes(e.key))altV=0});
 // 高空雲層
 {const _h=owHud;owHud=function(c,tm){try{const a=O3.alt||0;if(S=="world"&&a>2.5){const t=performance.now()/1000,k=Math.min(1,(a-2.5)/3);c.save();for(let i=0;i<7;i++){const x=((i*97+t*22)%(420))-40-O3X,y=40+((i*53)%260);c.fillStyle=`rgba(255,255,255,${.18*k})`;c.beginPath();c.ellipse(x,y,60,14,0,0,6.283);c.fill()}c.restore()}}catch(e){}_h.apply(this,arguments)}}
 // 浮島：高度要夠才能降落
 {const need=s=>Math.max(1.5,s.h-2.6);let tk=0;setInterval(()=>{try{const b=document.getElementById("isleGo");if(!b||typeof ISL=="undefined")return;const s=ISL.find(q=>q.x!=null&&Math.hypot(q.x-OW.px,q.y-OW.py)<4);if(!s||G.ow.m!=2||PL()<s.lv)return;
-  if((O3.alt||0)<need(s)){b.textContent=`☁️ ${s.n} 在上空——按 ⬆ 爬升到 ${Math.round(need(s)*10)}m 才能降落（目前 ${Math.round((O3.alt||0)*10)}m）`;b.style.opacity=.6;b.onclick=()=>owMsg(`☁️ 再飛高一點！需要 ${Math.round(need(s)*10)}m`)}}catch(e){}},120)}
+  if((O3.alt||0)<need(s)){b.textContent=`☁️ ${s.n} 在上空——按 ⬆ 爬升到離地 ${Math.round(need(s))}m 才能降落（目前離地 ${Math.round(O3.alt||0)}m）`;b.style.opacity=.6;b.onclick=()=>owMsg(`☁️ 再飛高一點！需要離地 ${Math.round(need(s))}m`)}}catch(e){}},120)}
 // ---------- 3. 神域巨像：最佳戰績、傷害里程碑、神域之證（保底收服） ----------
 const CZMS=[[.25,"星之砂 ×3000",()=>{if(G.ss)G.ss.sd+=3000}],[.5,"祈願碎片 +0.5、神域之證 +1",()=>{G.ow.wf=Math.round(((G.ow.wf||0)+.5)*10)/10;G.ow.czp=(G.ow.czp||0)+1}],[.75,"$1,000,000、神域之證 +2",()=>{G.money+=1e6;G.ow.czp=(G.ow.czp||0)+2}]],CZP_NEED=10;
 function czRec(k,f){try{const pct=Math.max(0,Math.min(1,1-Math.max(0,f.hp)/mh(f))),o=G.ow;o.czb=o.czb||{};o.czm=o.czm||{};const prev=o.czb[k]||0;if(pct>prev)o.czb[k]=pct;const got=o.czm[k]=o.czm[k]||[],msg=[];
