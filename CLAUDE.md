@@ -589,3 +589,12 @@
 - ⛈️ 雷暴異常：中心 26 格內每 tick 把 `WX.tg` 設成雷雨（離開時 `WX.slot=-1` 恢復），電屬性 55% 出沒；9 格內生成雷暴核心（topL+6、bst 強化、`f.evb`）。`start` 包裝記下 `WEV.bB=B`，回大世界時判定擊倒（hp<=0）或捕捉（B.log「捕捉成功」）→ 完成；逃跑可再挑戰。天空暗雲漩渦（torus）。
 - 🌌 極光（夜晚）：三片 ShaderMaterial 帷幕（頂點正弦起伏、綠→紫漸層流動條紋，加法混合、fog:false），中心極光結晶；30 格內冰／妖精／超能力 50%、色違 +1/48；結晶 4 格內靜止 10 秒（`G.ow.wev.au`）→ 極光的祝福。
 - 存檔：`G.ow.wev.d` 新 key（treasure／storm／aurora）、`G.ow.wev.au`。測試：/tmp/ev5.py、/tmp/ev6.py。
+
+## v218（流暢度與防卡死：layer_perf.js，接在 layer_events2 後）
+- **主迴圈防卡死**：base 的 `owLoop`／`duLoop` 沒有 try/catch，任何一層丟例外就不會再排 rAF → 畫面完全停住。layer_perf 以同樣邏輯改寫成 try/catch 版本，錯誤只記一次到 `MM.err`（`pfErr`）。測試：故意讓 owUpd 丟 3 次例外，迴圈照跑。
+- **角色 LOD**：`chars/npcboy_lo.glb`／`npcgirl_lo.glb`（/tmp/gt/lo.mjs：gltf-transform weld＋meshopt simplify 22%、刪動畫與貼圖、保留同一副 skin；約 7–8k 面、0.6 MB）。crInst 包裝把減面網格綁到同一副骨架（`bind(hi.skeleton,hi.bindMatrix)`，動作同步），鏡頭 14 m 外切成減面、描邊外殼 16 m（低畫質 ×.55）外關閉；劇情演出中一律原模型。切換用 **圖層**（`layers.set(1)`，鏡頭只看 0）不用 visible，避免和其他程式的顯示／隱藏打架。
+- **視錐剔除**：所有 W3 場景蒙皮網格（crInst 角色＋每秒掃描的寶可夢／坐騎／演員，`pfScan`）改 `frustumCulled=true`，幾何包圍球半徑 ×2.2（涵蓋站立／動作姿勢；r147 的 SkinnedMesh 用 geometry.boundingSphere 判斷）。主角 N12 不動。
+- **建築合併** `pfMerge(root,cell)`：bld3Build 之後把 W3.bld 底下的小網格依「材質外觀簽名＋24 格區塊」合併（toNonIndexed＋套矩陣，position/normal/uv），336 個→72 個。窗戶夜光仍可用（同一個 winM 材質）。
+- **事件預熱／釋放**：進大世界 4 秒後 `pfWarm` 把所有 EV_T 事件的 3D 物件建一次並 `R.compile`（約 250 ms，一次性），之後事件出現不再卡；`evClear3` 改成會 dispose 幾何／材質（Sprite 共用幾何不 dispose、EV_GLOW 不 dispose）。
+- **自動畫質** `pfGov`：每 2.5 秒算 fps，<38（第 2 級以上 <30）降一級、>52 連續 4 次升一級（升級後冷卻 15 秒）。等級 `PF.q.lv` 0–3：解析度倍率 原始／×0.8（最低 1）／1／0.8，第 2 級起陰影 512、描邊距離 ×.55。存 localStorage `pfq`；`navigator.webdriver`（Playwright）時關閉，測試要開就設 `PF.q.on=true`。
+- 實測（town，swiftshader）：draw call 405→271、三角形 71 萬→28 萬。注意 swiftshader 的 fps 主要卡在 GPU 模擬，JS 每幀約 9 ms。
