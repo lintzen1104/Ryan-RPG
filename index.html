@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=216;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=217;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -14272,6 +14272,7 @@ function psbPhase(){const dk=OW.dk||0,h=new Date().getHours();return dk>.45?"n":
 // 存檔新欄位 G.ow.wev={s:時段,d:{事件已完成},c:[已撿碎片索引]}（換時段重置）。
 const EV_RARE=[147,246,371,443,633,704,782,885,133,280,607,610,179,246,447,349,173,175,374,736,696,698,840,906,909,912,996,1000];
 const EV_OUT=[1,4,7,25,133,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912,129,92,66,74,63,41,52,37,58];
+const EV_INIT={},EV_SUB={},EV_ACT={};
 const EV_T={rare:["🌟","稀有寶可夢出沒","#ffd25a"],out:["🐾","寶可夢大量出現","#7aff9a"],star:["☄️","流星雨","#9ad8ff"],rift:["🌀","時空裂隙","#c88aff"]};
 const WEV={slot:-1,e:null,o:null,lt:0,said:-1};
 function evG(){G.ow.wev=G.ow.wev||{s:-1,d:{},c:[]};const g=G.ow.wev;if(g.s!==WEV.slot){g.s=WEV.slot;g.d={};g.c=[]}return g}
@@ -14279,11 +14280,12 @@ function evSlot(){return Math.floor(Date.now()/36e4)}
 function evLeft(){return 36e4-(Date.now()%36e4)}
 function evFind(x0,y0,seed,need){for(let k=0;k<80;k++){const a=owh(seed,k,3)*6.283,r=30+owh(seed,k,5)*25,x=x0+Math.cos(a)*r,y=y0+Math.sin(a)*r;try{if(x<5||y<5||x>OWN-5||y>OWN-5)continue;const t=owT(Math.floor(x),Math.floor(y));if(!owFree(x,y)||owTown(x,y)||t==7||t==3)continue;if(need&&!(t in OWA))continue;return{x:Math.floor(x)+.5,y:Math.floor(y)+.5}}catch(e){}}return null}
 function evMake(){const s=evSlot();if(s===WEV.slot&&WEV.e)return;WEV.slot=s;const night=(OW.dk||0)>.35,h=owh(s,1,7);
- let k=h<.36?"rare":h<.68?"out":h<.86?"rift":"star";if(k=="star"&&!night)k="rare";
+ let k=h<.22?"rare":h<.42?"out":h<.56?"rift":h<.7?"treasure":h<.82?"storm":"sky";if(k=="sky")k=night?(owh(s,6,29)<.5?"star":"aurora"):"treasure";if(!EV_T[k])k="rare";
  const p=evFind(OW.px,OW.py,s*7+3,k=="out");if(!p){WEV.e=null;return}
  const e={k,x:p.x,y:p.y,s};if(k=="rare"){e.id=EV_RARE[Math.floor(owh(s,2,9)*EV_RARE.length)];e.sh=owh(s,3,11)<.125}
  if(k=="out"){const pool=EV_OUT.filter(id=>id<=ALL.length);e.id=pool[Math.floor(owh(s,4,13)*pool.length)]}
  if(k=="star"){e.pts=[];for(let i=0;i<6;i++){const a=owh(s,10+i,17)*6.283,r=4+owh(s,20+i,19)*14;let x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;try{if(!owFree(x,y)){x=p.x;y=p.y}}catch(_){}e.pts.push([x,y])}}
+ try{EV_INIT[k]&&EV_INIT[k](e,s,p)}catch(_){}
  WEV.e=e;evG();evClear3();if(WEV.said!==s&&S=="world"){WEV.said=s;const T=EV_T[k];try{gnItem(`${T[0]} 附近出現了「${T[1]}」${k=="rare"||k=="out"?"："+N[e.id-1]:""}（約 6 分鐘）`)}catch(_){}}}
 function evDone(k){const g=evG();return!!g.d[k]}
 function evNameOf(e){const T=EV_T[e.k];return T[1]+(e.k=="rare"||e.k=="out"?"・"+N[e.id-1]+(e.k=="rare"&&e.sh?"✨":""):"")}
@@ -14293,10 +14295,10 @@ let EV_GLOW=null;function evGlow(){if(EV_GLOW)return EV_GLOW;const c=document.cr
 function evClear3(){const o=WEV.o;if(!o)return;for(const m of o.all)if(m.parent)m.parent.remove(m);WEV.o=null}
 function evBuild3(){const e=WEV.e;if(!e||WEV.o||!window.W3||!W3.sc)return;const T=EV_T[e.k],col=new THREE.Color(T[2]),o=WEV.o={all:[],stars:[],s:e.s};
  const pil=new THREE.Mesh(new THREE.CylinderGeometry(.5,1.2,60,20,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
- pil.position.set(e.x,o3G(e.x,e.y)+30,e.y);W3.sc.add(pil);o.all.push(pil);o.pil=pil;
+ const ex=e.mx??e.x,ey=e.my??e.y;pil.position.set(ex,o3G(ex,ey)+30,ey);W3.sc.add(pil);o.all.push(pil);o.pil=pil;
  const core=new THREE.Mesh(new THREE.CylinderGeometry(.16,.3,60,10,1,true),new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(.85),transparent:true,opacity:.8,depthWrite:false,fog:false}));core.position.copy(pil.position);W3.sc.add(core);o.all.push(core);o.core=core;
- const gr=new THREE.Mesh(new THREE.RingGeometry(1.1,1.5,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide}));gr.rotation.x=-Math.PI/2;gr.position.set(e.x,o3G(e.x,e.y)+.08,e.y);W3.sc.add(gr);o.all.push(gr);o.gr=gr;
- const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:evIcon(T[0]),transparent:true,depthTest:false}));sp.scale.set(1.6,1.6,1);sp.position.set(e.x,o3G(e.x,e.y)+3.4,e.y);sp.renderOrder=5;W3.sc.add(sp);o.all.push(sp);o.ic=sp;
+ const gr=new THREE.Mesh(new THREE.RingGeometry(1.1,1.5,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide}));gr.rotation.x=-Math.PI/2;gr.position.set(ex,o3G(ex,ey)+.08,ey);if(e.k=="treasure")gr.visible=false;W3.sc.add(gr);o.all.push(gr);o.gr=gr;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:evIcon(T[0]),transparent:true,depthTest:false}));sp.scale.set(1.6,1.6,1);sp.position.set(ex,o3G(ex,ey)+3.4,ey);sp.renderOrder=5;W3.sc.add(sp);o.all.push(sp);o.ic=sp;
  if(e.k=="rift"){const rg=new THREE.Mesh(new THREE.TorusGeometry(1.4,.12,12,48),new THREE.MeshBasicMaterial({color:0xd8a0ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));rg.position.set(e.x,o3G(e.x,e.y)+1.8,e.y);W3.sc.add(rg);o.all.push(rg);o.ring=rg;
   const cT=document.createElement("canvas");cT.width=cT.height=128;const cx=cT.getContext("2d"),g=cx.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.35,"rgba(190,120,255,.9)");g.addColorStop(1,"rgba(40,0,80,0)");cx.fillStyle=g;cx.fillRect(0,0,128,128);
   const disk=new THREE.Mesh(new THREE.CircleGeometry(1.35,40),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cT),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));disk.position.copy(rg.position);W3.sc.add(disk);o.all.push(disk);o.disk=disk}
@@ -14304,7 +14306,7 @@ function evBuild3(){const e=WEV.e;if(!e||WEV.o||!window.W3||!W3.sc)return;const 
   const h=new THREE.Sprite(new THREE.SpriteMaterial({map:evGlow(),color:0x9ad8ff,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));h.scale.set(1.4,1.4,1);h.position.copy(m.position);W3.sc.add(h);o.all.push(h);o.stars.push([m,h,i])});
   // 天空流星
   o.met=[];for(let i=0;i<14;i++){const g=new THREE.PlaneGeometry(9,.18);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xdff2ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));W3.sc.add(m);o.all.push(m);o.met.push({m,t:Math.random()*4})}}}
-function evStep3(t,dt){const e=WEV.e,o=WEV.o;if(!e||!o)return;const g=evG(),done=evDone(e.k);o.pil.visible=o.core.visible=o.gr.visible=!done;o.ic.visible=!done;o.gr.scale.setScalar(1+.25*Math.sin(t*2.4));o.core.material.opacity=.6+.25*Math.sin(t*3);{const dd=Math.hypot(OW.px-e.x,OW.py-e.y),nf=Math.min(1,Math.max(.25,(dd-3)/14));o.pil.material.opacity=(.22+.08*Math.sin(t*2))*nf;o.core.scale.x=o.core.scale.z=o.pil.scale.x=o.pil.scale.z=.55+.45*nf+Math.min(2,dd/60)}o.ic.position.y=o3G(e.x,e.y)+3.4+Math.sin(t*1.6)*.2;
+function evStep3(t,dt){const e=WEV.e,o=WEV.o;if(!e||!o)return;const g=evG(),done=evDone(e.k);o.pil.visible=o.core.visible=!done;o.gr.visible=!done&&e.k!="treasure";o.ic.visible=!done;o.gr.scale.setScalar(1+.25*Math.sin(t*2.4));o.core.material.opacity=.6+.25*Math.sin(t*3);{const dd=Math.hypot(OW.px-(e.mx??e.x),OW.py-(e.my??e.y)),nf=Math.min(1,Math.max(.25,(dd-3)/14));o.pil.material.opacity=(.22+.08*Math.sin(t*2))*nf;o.core.scale.x=o.core.scale.z=o.pil.scale.x=o.pil.scale.z=.55+.45*nf+Math.min(2,dd/60)}o.ic.position.y=o3G(e.mx??e.x,e.my??e.y)+3.4+Math.sin(t*1.6)*.2;
  if(o.ring){o.ring.rotation.y=t*.8;o.ring.rotation.x=Math.sin(t*.7)*.3;o.disk.lookAt(W3.cam.position);o.disk.material.opacity=.7+.3*Math.sin(t*3);o.ring.visible=o.disk.visible=!done}
  for(const[m,h,i]of o.stars){const got=g.c.includes(i);m.visible=h.visible=!got;m.rotation.y=t*1.5+i;m.position.y=o3G(e.pts[i][0],e.pts[i][1])+.6+Math.sin(t*2+i)*.1}
  if(o.met){const cp=W3.cam.position;for(const M of o.met){M.t-=dt;if(M.t<=0){M.t=1.2+Math.random()*3.5;M.x0=cp.x+(Math.random()-.5)*160;M.z0=cp.z+(Math.random()-.5)*160;M.y0=50+Math.random()*25;M.a=Math.random()*6.283;M.l=0}
@@ -14324,18 +14326,114 @@ function evRift(){const e=WEV.e;if(!e||e.k!="rift")return;const m=duLead();if(!m
 {const _e=a3End;a3End=function(res){const r=A3&&A3.run,ev=r&&r.evr;if(ev&&res=="win")r.guards=[];const x=_e.apply(this,arguments);if(ev&&!ev.fin){ev.fin=1;const won=res=="win";let rw="";
  if(won){const g=evG(),first=!g.d.rift;g.d.rift=1;const m=Math.round((first?120000:20000)*(1+topL()/60));G.money+=m;if(G.ss)G.ss.sd+=first?200:40;if(first)G.ow.wf=Math.round(((G.ow.wf||0)+.5)*10)/10;try{if(first&&typeof bdRelic=="function")bdRelic(null,5)}catch(_){}try{save()}catch(_){}rw=`💰 $${m.toLocaleString()}・✨ ${first?200:40}${first?"・🌟 碎片 +0.5・🏺 5★ 遺珍":""}`}
  setTimeout(()=>{try{a3Over(`<div class=card style="text-align:center"><h3 style="margin:4px 0">${won?"🌀 裂隙封閉了":"💀 被裂隙吞沒"}</h3>${rw}</div><button class=a3c onclick="a3Menu();go('world')"><span class=a3i>🌍</span><span><b>回到大世界</b></span></button>`)}catch(_){go("world")}},1400)}return x}}
-{const _a=actCur;actCur=function(){try{const e=WEV.e;if(e&&e.k=="rift"&&S=="world"&&!evDone("rift")&&Math.hypot(OW.px-e.x,OW.py-e.y)<2.8)return{isConnected:true,textContent:"🌀 進入時空裂隙",style:{opacity:1},onclick:evRift}}catch(_){}return _a.apply(this,arguments)}}
+{const _a=actCur;actCur=function(){try{const e=WEV.e;if(e&&EV_ACT[e.k]&&S=="world"&&!evDone(e.k)){const r=EV_ACT[e.k](e);if(r)return r}if(e&&e.k=="rift"&&S=="world"&&!evDone("rift")&&Math.hypot(OW.px-e.x,OW.py-e.y)<2.8)return{isConnected:true,textContent:"🌀 進入時空裂隙",style:{opacity:1},onclick:evRift}}catch(_){}return _a.apply(this,arguments)}}
 // ---------- HUD ----------
 function evHud(){let q=document.getElementById("evQ");if(!q){q=document.createElement("div");q.id="evQ";q.style.cssText="position:fixed;left:10px;z-index:30;max-width:230px;padding:6px 12px 7px;border-left:3px solid #7aff9a;background:linear-gradient(90deg,rgba(8,10,22,.78),rgba(8,10,22,0));color:#eef;font:13px/1.45 'Noto Serif TC',serif;cursor:pointer;text-shadow:0 1px 3px #000";document.body.appendChild(q);q.onclick=()=>{try{mapOpen()}catch(e){}}}
  const e=WEV.e,show=!!(e&&S=="world"&&!(typeof SXR!="undefined"&&SXR.on)&&!evDone(e.k)&&!document.querySelector(".mnp,#mapOv,#gimOv,#heroOv,#migOv"));q.style.display=show?"block":"none";if(!show)return;
  const sq=document.getElementById("sxQ"),sqr=sq&&sq.style.display!="none"?sq.getBoundingClientRect():null;q.style.top=(sqr?sqr.bottom+6:184)+"px";const T=EV_T[e.k];q.style.borderLeftColor=T[2];
- const d=Math.hypot(e.x-OW.px,e.y-OW.py),a=Math.atan2(e.x-OW.px,e.y-OW.py)-(O3.yaw||0)+Math.PI,arr=["↑","↗","→","↘","↓","↙","←","↖"][((Math.round(-a/(Math.PI/4))%8)+8)%8],L=evLeft(),mm=Math.floor(L/6e4),ss=Math.floor(L/1e3)%60;
- const sub=e.k=="star"?`星之碎片 ${evG().c.length}/6`:e.k=="rift"?"靠近後按 ✋ 進入":e.k=="out"?(d<14?"你在大量出現的範圍內！":"範圍內 65% 遇到同一種"):"靠近就會現身";
+ const tx=e.mx??e.x,ty=e.my??e.y,d=Math.hypot(tx-OW.px,ty-OW.py),a=Math.atan2(tx-OW.px,ty-OW.py)-(O3.yaw||0)+Math.PI,arr=["↑","↗","→","↘","↓","↙","←","↖"][((Math.round(-a/(Math.PI/4))%8)+8)%8],L=evLeft(),mm=Math.floor(L/6e4),ss=Math.floor(L/1e3)%60;
+ const sub=EV_SUB[e.k]?EV_SUB[e.k](e,d):e.k=="star"?`星之碎片 ${evG().c.length}/6`:e.k=="rift"?"靠近後按 ✋ 進入":e.k=="out"?(d<14?"你在大量出現的範圍內！":"範圍內 65% 遇到同一種"):"靠近就會現身";
  q.innerHTML=`<div style="color:${T[2]};font-size:11px;letter-spacing:1px">${T[0]} 限時事件・剩 ${mm}:${String(ss).padStart(2,"0")}</div><div>${evNameOf(e)}</div><div style="color:#b9c3dd;font-size:11px">${arr} ${Math.round(d)} m・${sub}</div>`}
-{const _m=mapPOI;mapPOI=function(){const P=_m.apply(this,arguments);try{const e=WEV.e;if(e&&!evDone(e.k)){const T=EV_T[e.k];P.push({x:e.x,y:e.y,ic:T[0],n:evNameOf(e),c:T[2],k:"ev"})}}catch(_){}return P}}
+{const _m=mapPOI;mapPOI=function(){const P=_m.apply(this,arguments);try{const e=WEV.e;if(e&&!evDone(e.k)){const T=EV_T[e.k];P.push({x:e.mx??e.x,y:e.my??e.y,ic:T[0],n:evNameOf(e),c:T[2],k:"ev"})}}catch(_){}return P}}
 // ---------- 迴圈 ----------
 setInterval(()=>{try{if(typeof OW=="undefined"||!OW.T||S!="world")return evHud&&document.getElementById("evQ")&&(document.getElementById("evQ").style.display="none");if(evSlot()!==WEV.slot)WEV.e=null;evMake();evLogic();evHud()}catch(e){console.error("ev",e)}},400);
 {const _w=w3Frame;w3Frame=function(tm){try{if(WEV.e&&S=="world"){evBuild3();const t=tm/1000,dt=Math.min(.1,Math.max(0,t-(WEV.lt||t)));WEV.lt=t;evStep3(t,dt)}if(WEV.o&&(!WEV.e||WEV.o.s!==WEV.e.s||S!="world"&&false))evClear3()}catch(e){}return _w.apply(this,arguments)}}
+
+// ===== v217 動態世界事件 第二批（規範 13.3：隱藏寶藏、天氣異常、區域事件）=====
+// 接在 layer_events.js（WEV／EV_T／EV_INIT／EV_SUB／EV_ACT）後面。
+// ・🧭 隱藏寶藏：地圖與光柱只標「大致範圍」（寶箱在範圍中心 4–8 格內），靠近後 HUD 以冷／溫／熱提示，
+//   很近時地面冒出金色光點；站在正上方按 ✋ 挖掘 → 3D 寶箱從土裡升起、開蓋、光爆＋金幣粒子 → 獎勵。
+// ・⛈️ 雷暴異常：中心 26 格內強制轉成雷雨（離開後恢復原本天氣），電屬性寶可夢大量出沒；
+//   靠近中心（9 格）出現「雷暴核心」寶可夢（高等級＋強化）。擊倒或捕捉後異常散去，給大獎。天空有旋轉的暗雲漩渦。
+// ・🌌 極光（只在夜晚）：中心上空掛著會流動的極光帷幕（自訂 shader），30 格內冰／妖精／超能力寶可夢更常出現、色違機率提高；
+//   在中心的極光結晶旁靜待 10 秒 → 極光的祝福。
+// 存檔沿用 G.ow.wev（d 加新 key：treasure／storm／aurora；新增 wev.au 靜待秒數）——只新增，不改舊欄位。
+const EV_STORM_ID=[135,466,462,604,310,405,523,738,777,939,181,26,642];
+const EV_AUR_ID=[471,700,282,478,196,615,712,872,875,577,517,36,358,584,478,124,131];
+Object.assign(EV_T,{treasure:["🧭","隱藏寶藏","#ffc94a"],storm:["⛈️","雷暴異常","#7fb6ff"],aurora:["🌌","極光","#7dffd0"]});
+// ---------- 生成 ----------
+EV_INIT.treasure=(e,s,p)=>{for(let k=0;k<20;k++){const a=owh(s,40+k,31)*6.283,r=4+owh(s,60+k,37)*4,mx=p.x+Math.cos(a)*r,my=p.y+Math.sin(a)*r;try{if(owFree(mx,my)){e.mx=mx;e.my=my;break}}catch(_){}}if(e.mx==null){e.mx=p.x+3;e.my=p.y}};
+EV_INIT.storm=(e,s)=>{e.id=EV_STORM_ID[Math.floor(owh(s,8,41)*EV_STORM_ID.length)];e.sh=owh(s,9,43)<.0625};
+EV_INIT.aurora=()=>{};
+// ---------- HUD 副標 ----------
+EV_SUB.treasure=(e)=>{const r=Math.hypot(OW.px-e.x,OW.py-e.y),inA=Math.hypot(OW.px-e.mx,OW.py-e.my)<11;
+ if(!inA)return"寶藏在光柱附近的範圍內";return r>8?"❄️ 感應很弱…再找找":r>4?"🌡️ 有點溫度了":r>1.6?"🔥 很近了！":"✋ 就在腳下！按 ✋ 挖掘"};
+EV_SUB.storm=(e,d)=>d<26?(WEV.sp?"⚡ 雷暴核心就在中心！":"你在雷暴範圍內・電屬性大量出沒"):"中心 26 格內會轉成雷雨";
+EV_SUB.aurora=(e,d)=>{const g=evG();if(d<4)return`✨ 在極光下靜待…${Math.min(10,Math.floor(g.au||0))}/10 秒`;return d<30?"範圍內冰／妖精／超能力更常出現・色違機率提高":"夜空出現了極光"};
+const _evNm=evNameOf;evNameOf=function(e){if(e.k=="storm")return EV_T.storm[1]+"・"+N[e.id-1]+(e.sh?"✨":"");return _evNm(e)};
+// ---------- ✋ ----------
+EV_ACT.treasure=(e)=>Math.hypot(OW.px-e.x,OW.py-e.y)<1.6&&!WEV.dig?{isConnected:true,textContent:"⛏️ 挖出寶藏",style:{opacity:1},onclick:evDig}:null;
+function evDig(){const e=WEV.e;if(!e||e.k!="treasure"||WEV.dig||evDone("treasure"))return;WEV.dig={t:0,e};try{SQ&&SQ.push("item")}catch(_){}try{if(navigator.vibrate)navigator.vibrate(30)}catch(_){}}
+function evDigDone(){const g=evG();if(g.d.treasure)return;g.d.treasure=1;const L=typeof topL=="function"?topL():20,m=Math.round(6000*(1+L/30)),sd=60+Math.floor(Math.random()*60),wf=Math.random()<.3?.2:0;
+ G.money+=m;if(G.ss)G.ss.sd+=sd;if(wf)G.ow.wf=Math.round(((G.ow.wf||0)+wf)*10)/10;let bon="";try{if(Math.random()<.35){const c=addCandy(3);bon="・🍬 糖果 ×3"}}catch(_){}
+ try{owXp(120)}catch(_){}try{save()}catch(_){}try{gnItem(`🧭 挖到寶藏！💰 $${m.toLocaleString()}・✨ 星之砂 ${sd}${wf?"・🌟 碎片 +0.2":""}${bon}`)}catch(_){}}
+// ---------- 邏輯 ----------
+let EV_WXON=0;
+{const _l=evLogic;evLogic=function(){_l.apply(this,arguments);try{const e=WEV.e;
+ // 雷暴：區域天氣
+ const inSt=!!(e&&e.k=="storm"&&S=="world"&&!evDone("storm")&&Math.hypot(OW.px-e.x,OW.py-e.y)<26);
+ if(typeof WX!="undefined"){if(inSt){WX.k=3;const P=WX_P[3];for(const n in WX.tg)WX.tg[n]=P[n]||0;EV_WXON=1}else if(EV_WXON){EV_WXON=0;WX.slot=-1}}
+ if(!e||S!="world")return;const g=evG(),d=Math.hypot(OW.px-e.x,OW.py-e.y);
+ if(e.k=="storm"&&!g.d.storm){
+  if(WEV.bB){const b=WEV.bB,f=b.foes&&b.foes.find(f=>f.evb);const won=f&&f.hp<=0,cap=(b.log||[]).some(t=>/捕捉成功/.test(t));WEV.bB=null;WEV.sp=null;
+   if(won||cap){g.d.storm=1;const L=typeof topL=="function"?topL():20,m=Math.round(30000*(1+L/40));G.money+=m;if(G.ss)G.ss.sd+=120;G.ow.wf=Math.round(((G.ow.wf||0)+.3)*10)/10;try{owXp(600)}catch(_){}try{save()}catch(_){}
+    try{gnItem(`⛈️ 雷暴散去了！💰 $${m.toLocaleString()}・✨ 120・🌟 碎片 +0.3`)}catch(_){}EV_WXON=1}}
+  if(!WEV.sp&&d<9&&!OW.W.some(w=>w.evb)){const L=(typeof topL=="function"?topL():20)+6,f=mk(e.id,L);try{bst(f,1)}catch(_){}f.s=e.sh?1:0;f.evb=1;f.hp=mh(f);const w={f,x:e.x,y:e.y,a:0,vx:0,vy:0,t:0,evb:1};OW.W.push(w);try{ecoInit(w).tp="agg"}catch(_){}WEV.sp=w}}
+ if(e.k=="aurora"&&!g.d.aurora){const lp=WEV.lp||[OW.px,OW.py],mv=Math.hypot(OW.px-lp[0],OW.py-lp[1]);WEV.lp=[OW.px,OW.py];if(d<4&&mv<.05){g.au=(g.au||0)+.4;if(g.au>=10){g.d.aurora=1;const sd=150;if(G.ss)G.ss.sd+=sd;G.ow.wf=Math.round(((G.ow.wf||0)+.3)*10)/10;try{owXp(200)}catch(_){}try{save()}catch(_){}try{gnItem(`🌌 得到極光的祝福：✨ 星之砂 ${sd}・🌟 碎片 +0.3`)}catch(_){}}}}
+ }catch(err){console.error("ev2",err)}}}
+// 戰鬥開始時記住雷暴核心那場戰鬥（結束後回大世界時判定）
+{const _s=start;start=function(k,f){const x=_s.apply(this,arguments);try{if(f&&f.some&&f.some(q=>q&&q.evb))WEV.bB=B}catch(_){}return x}}
+// 野生：雷暴區電屬性、極光區冰／妖精／超能力＋色違
+{const _w=wildFoe;wildFoe=function(i){let f=_w.apply(this,arguments);try{const e=WEV.e;if(e&&S=="world"&&!evDone(e.k)){const d=Math.hypot(OW.px-e.x,OW.py-e.y);
+ if(e.k=="storm"&&d<26&&Math.random()<.55){const id=EV_STORM_ID[Math.floor(Math.random()*(EV_STORM_ID.length-1))];if(id<=ALL.length){f=mk(id,Math.max(2,f.L+1));try{bst(f,1)}catch(_){}}}
+ if(e.k=="aurora"&&d<30){if(Math.random()<.5){const id=EV_AUR_ID[Math.floor(Math.random()*EV_AUR_ID.length)];if(id<=ALL.length){f=mk(id,Math.max(2,f.L+1));try{bst(f,1)}catch(_){}}}if(Math.random()<1/48)f.s=1}}}catch(_){}return f}}
+// ---------- 3D ----------
+function evWood(){const c=document.createElement("canvas");c.width=128;c.height=64;const x=c.getContext("2d");x.fillStyle="#7a4b26";x.fillRect(0,0,128,64);
+ for(let i=0;i<40;i++){x.strokeStyle=`rgba(${40+Math.random()*30|0},${20+Math.random()*15|0},8,${.25+Math.random()*.35})`;x.lineWidth=.6+Math.random()*1.4;x.beginPath();const y=Math.random()*64;x.moveTo(0,y);for(let k=0;k<=8;k++)x.lineTo(k*16,y+Math.sin(k*.9+i)*1.6);x.stroke()}
+ x.fillStyle="rgba(0,0,0,.35)";for(let k=1;k<4;k++)x.fillRect(0,k*16-1,128,2);const T=new THREE.CanvasTexture(c);T.wrapS=T.wrapT=THREE.RepeatWrapping;return T}
+function evChest(){const g=new THREE.Group(),wd=new THREE.MeshStandardMaterial({map:evWood(),roughness:.85}),au=new THREE.MeshStandardMaterial({color:0xd9a93a,metalness:.85,roughness:.32,emissive:0x2a1800});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1,.55,.68),wd);body.position.y=.275;body.castShadow=true;g.add(body);
+ for(const x of[-.38,.38]){const b=new THREE.Mesh(new THREE.BoxGeometry(.08,.57,.7),au);b.position.set(x,.275,0);g.add(b)}
+ const rim=new THREE.Mesh(new THREE.BoxGeometry(1.03,.06,.71),au);rim.position.y=.55;g.add(rim);
+ const lid=new THREE.Group();lid.position.set(0,.55,-.34);g.add(lid);
+ const lg=new THREE.CylinderGeometry(.34,.34,1,20,1,false,0,Math.PI);lg.rotateZ(Math.PI/2);const lm=new THREE.Mesh(lg,wd);lm.position.z=.34;lm.castShadow=true;lid.add(lm);
+ for(const x of[-.38,.38]){const bg=new THREE.CylinderGeometry(.36,.36,.08,20,1,true,0,Math.PI);bg.rotateZ(Math.PI/2);const b=new THREE.Mesh(bg,au);b.position.set(x,0,.34);lid.add(b)}
+ const lk=new THREE.Mesh(new THREE.BoxGeometry(.16,.2,.06),au);lk.position.set(0,.47,.36);g.add(lk);g.userData.lid=lid;
+ const inner=new THREE.Mesh(new THREE.PlaneGeometry(.9,.6),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));inner.rotation.x=-Math.PI/2;inner.position.y=.52;g.add(inner);g.userData.inner=inner;
+ return g}
+const EV_AUR_VS="varying vec2 vU;uniform float uT;void main(){vU=uv;vec3 p=position;p.z+=sin(p.x*.035+uT*.25)*14.+sin(p.x*.11-uT*.4)*4.;p.y+=sin(p.x*.05+uT*.3)*3.;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}";
+const EV_AUR_FS="varying vec2 vU;uniform float uT;uniform float uA;void main(){float b=pow(1.-vU.y,1.6)*smoothstep(0.,.12,vU.y);float r=.55+.45*sin(vU.x*60.+uT*.9+sin(vU.x*13.-uT*.5)*3.);r*=.6+.4*sin(vU.x*170.-uT*1.7);vec3 c=mix(vec3(.15,1.,.6),vec3(.55,.3,1.),smoothstep(.35,1.,vU.y));c=mix(c,vec3(1.,.35,.6),smoothstep(.85,1.,vU.y)*.4);float e=smoothstep(0.,.08,vU.x)*smoothstep(1.,.92,vU.x);gl_FragColor=vec4(c*b*r*e*uA,1.);}";
+{const _b=evBuild3;evBuild3=function(){const had=!!WEV.o;_b.apply(this,arguments);const e=WEV.e,o=WEV.o;if(had||!e||!o)return;try{
+ if(e.k=="treasure"){const ch=evChest();ch.position.set(e.x,o3G(e.x,e.y)-1.1,e.y);ch.rotation.y=owh(e.s,3,47)*6.283;ch.visible=false;W3.sc.add(ch);o.all.push(ch);o.ch=ch;
+  // 地面金光點
+  const n=26,gp=new THREE.BufferGeometry(),pos=new Float32Array(n*3);gp.setAttribute("position",new THREE.BufferAttribute(pos,3));const pm=new THREE.PointsMaterial({map:evGlow(),color:0xffd36a,size:.32,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  const pts=new THREE.Points(gp,pm);pts.frustumCulled=false;W3.sc.add(pts);o.all.push(pts);o.spk={pts,seed:[...Array(n)].map(()=>[Math.random()*6.283,Math.random()*.9,Math.random()*2+1,Math.random()])};
+  const lt=new THREE.PointLight(0xffd48a,0,7);lt.position.set(e.x,o3G(e.x,e.y)+1,e.y);W3.sc.add(lt);o.all.push(lt);o.lt=lt;
+  // 金幣爆發
+  const cn=40,cg=new THREE.BufferGeometry(),cp=new Float32Array(cn*3);cg.setAttribute("position",new THREE.BufferAttribute(cp,3));const cm=new THREE.PointsMaterial({map:evGlow(),color:0xffe07a,size:.42,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  const cpts=new THREE.Points(cg,cm);cpts.frustumCulled=false;W3.sc.add(cpts);o.all.push(cpts);o.coin={pts:cpts,v:[...Array(cn)].map(()=>{const a=Math.random()*6.283,s=1.5+Math.random()*2.5;return[Math.cos(a)*s*.5,4+Math.random()*4,Math.sin(a)*s*.5]})}}
+ if(e.k=="storm"){const tg=new THREE.TorusGeometry(16,5,10,48);const vm=new THREE.MeshBasicMaterial({color:0x2a3040,transparent:true,opacity:.55,depthWrite:false,fog:false});
+  const vx=new THREE.Mesh(tg,vm);vx.rotation.x=Math.PI/2;vx.position.set(e.x,o3G(e.x,e.y)+32,e.y);W3.sc.add(vx);o.all.push(vx);o.vx=vx;
+  const eye=new THREE.Mesh(new THREE.CircleGeometry(11,40),new THREE.MeshBasicMaterial({color:0x8fb8ff,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));eye.rotation.x=Math.PI/2;eye.position.copy(vx.position);W3.sc.add(eye);o.all.push(eye);o.eye=eye}
+ if(e.k=="aurora"){o.aur=[];for(let i=0;i<3;i++){const m=new THREE.ShaderMaterial({vertexShader:EV_AUR_VS,fragmentShader:EV_AUR_FS,uniforms:{uT:{value:i*7},uA:{value:0}},transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
+   const pl=new THREE.Mesh(new THREE.PlaneGeometry(260,46,96,1),m);pl.position.set(e.x+(i-1)*22,o3G(e.x,e.y)+34+i*7,e.y-36+i*30);pl.rotation.y=(i-1)*.35;pl.frustumCulled=false;pl.renderOrder=-1;W3.sc.add(pl);o.all.push(pl);o.aur.push(pl)}
+  const cr=new THREE.Mesh(new THREE.OctahedronGeometry(.45,0),new THREE.MeshStandardMaterial({color:0xaaffe6,emissive:0x2affb0,emissiveIntensity:.8,metalness:.1,roughness:.15,transparent:true,opacity:.9}));cr.scale.y=1.6;cr.position.set(e.x,o3G(e.x,e.y)+1.3,e.y);W3.sc.add(cr);o.all.push(cr);o.cr=cr;
+  const hl=new THREE.Sprite(new THREE.SpriteMaterial({map:evGlow(),color:0x7dffd0,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));hl.scale.set(3,3,1);hl.position.copy(cr.position);W3.sc.add(hl);o.all.push(hl);o.hl=hl}
+ }catch(err){console.error("ev2b",err)}}}
+{const _st=evStep3;evStep3=function(t,dt){_st.apply(this,arguments);const e=WEV.e,o=WEV.o;if(!e||!o)return;try{const done=evDone(e.k);
+ if(e.k=="treasure"&&o.ch){const r=Math.hypot(OW.px-e.x,OW.py-e.y),gy=o3G(e.x,e.y),D=WEV.dig;
+  // 光點：越近越亮
+  const a=done&&!D?0:Math.max(0,Math.min(1,(10-r)/8));o.spk.pts.material.opacity=a*.9;const P=o.spk.pts.geometry.attributes.position;
+  o.spk.seed.forEach((s,i)=>{const u=(t*.35*s[2]+s[3])%1,ang=s[0]+t*.6;P.setXYZ(i,e.x+Math.cos(ang)*s[1],gy+.05+u*1.4,e.y+Math.sin(ang)*s[1])});P.needsUpdate=true;
+  if(D){D.t+=dt;const k=D.t,rise=Math.min(1,k/1.1),ez=1-Math.pow(1-rise,3);o.ch.visible=true;o.ch.position.y=gy-1.1+ez*1.1;o.ch.rotation.z=k<1.1?Math.sin(k*40)*.04*(1-rise):0;
+   const op=Math.max(0,Math.min(1,(k-1.3)/.5));o.ch.userData.lid.rotation.x=-op*1.9;o.ch.userData.inner.material.opacity=op*.9;o.lt.intensity=op*3*(1+.2*Math.sin(t*8));
+   if(k>1.5){if(!D.c0){D.c0=1;evDigDone()}const C=o.coin,Pc=C.pts.geometry.attributes.position,u=k-1.5;C.pts.material.opacity=Math.max(0,1-u/1.6);C.v.forEach((v,i)=>Pc.setXYZ(i,e.x+v[0]*u,gy+.6+v[1]*u-9.8*u*u*.5,e.y+v[2]*u));Pc.needsUpdate=true}
+   if(k>6){WEV.dig=null}}
+  else if(done){o.ch.visible=true;o.ch.position.y=gy;o.ch.userData.lid.rotation.x=-1.9;o.lt.intensity=0;o.ch.userData.inner.material.opacity=.4}}
+ if(e.k=="storm"&&o.vx){o.vx.rotation.z=t*.12;o.eye.rotation.z=-t*.2;o.vx.material.opacity=done?Math.max(0,o.vx.material.opacity-dt*.2):.55;o.eye.visible=!done}
+ if(e.k=="aurora"&&o.aur){const nt=Math.min(1,Math.max(0,((OW.dk||0)-.25)/.3)),fade=done?.6:1;for(const p of o.aur){p.material.uniforms.uT.value+=dt;p.material.uniforms.uA.value=nt*.85*fade}
+  o.cr.rotation.y=t*.8;o.cr.position.y=o3G(e.x,e.y)+1.3+Math.sin(t*1.4)*.15;const g=evG(),q=Math.min(1,(g.au||0)/10);o.hl.scale.setScalar(3+q*3+Math.sin(t*2)*.3);o.hl.material.opacity=.5+q*.5;o.cr.visible=o.hl.visible=!done||Math.sin(t)>-2}
+ }catch(err){console.error("ev2s",err)}}}
 
 // ===== 大世界畫面放大：橫拿往左右延伸（O3X）、直拿往上下延伸（O3Y）；HUD 永遠是 352 正方形，直拿時上半貼頂、下半貼底 =====
 {const st=document.createElement("style");st.textContent=`
