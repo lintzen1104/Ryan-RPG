@@ -30,19 +30,21 @@ function mapOpen(){if(document.getElementById("mapOv")){mapClose();return}if(!O3
   // 羊皮紙暗角＋經緯線
   c.strokeStyle="rgba(255,240,200,.08)";c.lineWidth=1;for(let g=0;g<=OWN;g+=60){c.beginPath();c.moveTo(ox+g*z,oy);c.lineTo(ox+g*z,oy+OWN*z);c.moveTo(ox,oy+g*z);c.lineTo(ox+OWN*z,oy+g*z);c.stroke()}
   const vg=c.createRadialGradient(cv.width/2,cv.height/2,Math.min(cv.width,cv.height)*.35,cv.width/2,cv.height/2,Math.max(cv.width,cv.height)*.75);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(10,6,0,.55)");c.fillStyle=vg;c.fillRect(0,0,cv.width,cv.height);
+  try{if(typeof mapUnder=="function")mapUnder(c,ox,oy,z,dpr,cv)}catch(e){console.error(e)}
   c.textAlign="center";c.textBaseline="middle";for(const p of P){const X=ox+p.x*z,Y=oy+p.y*z;if(X<-20||Y<-20||X>cv.width+20||Y>cv.height+20)continue;if(p.sm&&MAPV.z<1.6)continue;const s=(p.sm?11:p.k=="vp"?19:16)*dpr;
    c.fillStyle="rgba(10,8,16,.75)";c.beginPath();c.arc(X,Y,s*.75,0,6.283);c.fill();c.strokeStyle=p.c;c.lineWidth=1.5*dpr;c.stroke();c.fillStyle=p.c;c.font=`${s}px sans-serif`;c.fillText(p.ic,X,Y+1);
    if(MAPV.z>2.6&&!p.sm||p===sel){c.font=`700 ${11*dpr}px "Noto Serif TC",serif`;c.fillStyle="#fff6dc";c.strokeStyle="rgba(0,0,0,.8)";c.lineWidth=3*dpr;c.strokeText(p.n,X,Y+s*1.1);c.fillText(p.n,X,Y+s*1.1)}}
   // 玩家
   const X=ox+OW.px*z,Y=oy+OW.py*z,a=Math.atan2(O3.fy||1,O3.fx||0),ca=Math.atan2(-Math.cos(O3.yaw),-Math.sin(O3.yaw));c.save();c.translate(X,Y);
   const fv=c.createRadialGradient(0,0,0,0,0,60*dpr);fv.addColorStop(0,"rgba(255,240,180,.35)");fv.addColorStop(1,"rgba(255,240,180,0)");c.fillStyle=fv;c.beginPath();c.moveTo(0,0);c.arc(0,0,60*dpr,ca-.55,ca+.55);c.closePath();c.fill();
-  c.rotate(a);c.fillStyle="#ffd25a";c.strokeStyle="#3a2400";c.lineWidth=2*dpr;c.beginPath();c.moveTo(12*dpr,0);c.lineTo(-8*dpr,-8*dpr);c.lineTo(-4*dpr,0);c.lineTo(-8*dpr,8*dpr);c.closePath();c.fill();c.stroke();c.restore()};
+  c.rotate(a);c.fillStyle="#ffd25a";c.strokeStyle="#3a2400";c.lineWidth=2*dpr;c.beginPath();c.moveTo(12*dpr,0);c.lineTo(-8*dpr,-8*dpr);c.lineTo(-4*dpr,0);c.lineTo(-8*dpr,8*dpr);c.closePath();c.fill();c.stroke();c.restore();try{if(typeof mapOver=="function")mapOver(c,ox,oy,z,dpr,cv,sel)}catch(e){console.error(e)}};
  MAPV.draw=draw;draw();const P2={};let pinch=0;
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P2[e.pointerId]={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()}};
  cv.onpointermove=e=>{const p=P2[e.pointerId];if(!p)return;const ids=Object.keys(P2);if(ids.length==2){const[a,b]=ids.map(i=>P2[i]),d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-b.x,a.y-b.y);if(d0>0)MAPV.z=Math.max(.6,Math.min(12,MAPV.z*d1/d0));pinch=1;draw();return}
   MAPV.cx-=(e.clientX-p.x)/MAPV.z;MAPV.cy-=(e.clientY-p.y)/MAPV.z;p.x=e.clientX;p.y=e.clientY;draw()};
  cv.onpointerup=cv.onpointercancel=e=>{const p=P2[e.pointerId];delete P2[e.pointerId];if(!p||pinch){if(!Object.keys(P2).length)pinch=0;return}if(Math.hypot(e.clientX-p.x0,e.clientY-p.y0)>8)return;
   const r=cv.getBoundingClientRect(),mx=MAPV.cx+(e.clientX-r.left-r.width/2)/MAPV.z,my=MAPV.cy+(e.clientY-r.top-r.height/2)/MAPV.z;let b=null,bd=22/MAPV.z;for(const q of P){const d=Math.hypot(q.x-mx,q.y-my);if(d<bd){bd=d;b=q}}sel=b;draw();
+  if(typeof mapTap=="function"&&mapTap(mx,my,b,tip,draw))return;
   if(!b){tip.style.display="none";return}tip.style.display="block";tip.innerHTML=`${b.ic} ${b.n}${b.tp?`<button>傳送</button>`:b.k=="vp"?"（尚未造訪）":""}`;const bt=tip.querySelector("button");if(bt)bt.onclick=()=>{mapTp(b);mapClose()}};
  cv.onwheel=e=>{e.preventDefault();MAPV.z=Math.max(.6,Math.min(12,MAPV.z*(e.deltaY<0?1.15:.87)));draw()};
  ov.querySelector(".x").onclick=mapClose;ov.querySelectorAll(".zb button").forEach(b=>b.onclick=()=>{if(b.dataset.c){MAPV.cx=OW.px;MAPV.cy=OW.py}else MAPV.z=Math.max(.6,Math.min(12,MAPV.z*+b.dataset.z));draw()});
