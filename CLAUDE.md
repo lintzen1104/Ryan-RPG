@@ -598,3 +598,9 @@
 - **事件預熱／釋放**：進大世界 4 秒後 `pfWarm` 把所有 EV_T 事件的 3D 物件建一次並 `R.compile`（約 250 ms，一次性），之後事件出現不再卡；`evClear3` 改成會 dispose 幾何／材質（Sprite 共用幾何不 dispose、EV_GLOW 不 dispose）。
 - **自動畫質** `pfGov`：每 2.5 秒算 fps，<38（第 2 級以上 <30）降一級、>52 連續 4 次升一級（升級後冷卻 15 秒）。等級 `PF.q.lv` 0–3：解析度倍率 原始／×0.8（最低 1）／1／0.8，第 2 級起陰影 512、描邊距離 ×.55。存 localStorage `pfq`；`navigator.webdriver`（Playwright）時關閉，測試要開就設 `PF.q.on=true`。
 - 實測（town，swiftshader）：draw call 405→271、三角形 71 萬→28 萬。注意 swiftshader 的 fps 主要卡在 GPU 模擬，JS 每幀約 9 ms。
+
+## v219（道路與橋，規範 2.6：layer_roads.js，接在 layer_events2 後、layer_perf 前）
+- 道路網：Web Worker（Blob）內 Dijkstra，從城鎮出發依距離把 12 村落＋WPT 錨點逐一接到「最近的既有道路」（坡度×9、貼障礙 +.6、水 tile 3／4 +9、既有道路 ×.3；OWB 擋住的格與山／森林不可走；連續水 >16 格放棄）。約 1.3 秒，結果快取 localStorage `rdCache`（key 含 OW.T 取樣雜湊＋`RD.ver`，改演算法要改 ver）。`RD.paths=[{k:"m"幹道|"t"支線,raw,s(Chaikin 平滑)}]`。
+- 外觀：道路遮罩 1536² canvas（R＝石板、G＝土路，三層筆刷柔邊）→ **CanvasTexture（RGBA）**；注意 `LuminanceAlphaFormat` 的 DataTexture 在 WebGL2（texStorage2D）會變成空貼圖，不要用。`rdPatch` 包裝 `W3.tm.onBeforeCompile`，在 `color_fragment` 前混入程序化圓石（voronoi）／土路（車轍、碎石），`customProgramCacheKey="w3terrRoad"`。草叢材質（InstancedMesh、onBeforeCompile 含 uPl）頂點著色器讀同一張遮罩，路上的草縮成 0（`rdGrass`）。大地圖 `mapBase` 包裝畫道路與橋。
+- 橋：路徑上連續水格（3／4）＝一座橋 `RD.br[{a,b,ha,hb,L,arch}]`，直線，`RD.brT`（沿 a→b 線取樣 ±1 格的 tile→橋索引）。3D：InstancedMesh 木板（拱形、微隨機）、欄杆柱、扶手、側樑、石墩（`RD.grp`）。可走：`o3G` 包裝回傳橋面高度 `rdDeck`、`exFree`（tile 3）、`wxDeep`（橋上不游泳）。
+- 走在路上（遮罩 >.5、步行）移動多 8%（owUpd 包裝）。不新增存檔欄位。測試：/tmp/rd.py（重算、俯視截圖、橋上站立、地圖）。
