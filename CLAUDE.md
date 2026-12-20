@@ -604,3 +604,10 @@
 - 外觀：道路遮罩 1536² canvas（R＝石板、G＝土路，三層筆刷柔邊）→ **CanvasTexture（RGBA）**；注意 `LuminanceAlphaFormat` 的 DataTexture 在 WebGL2（texStorage2D）會變成空貼圖，不要用。`rdPatch` 包裝 `W3.tm.onBeforeCompile`，在 `color_fragment` 前混入程序化圓石（voronoi）／土路（車轍、碎石），`customProgramCacheKey="w3terrRoad"`。草叢材質（InstancedMesh、onBeforeCompile 含 uPl）頂點著色器讀同一張遮罩，路上的草縮成 0（`rdGrass`）。大地圖 `mapBase` 包裝畫道路與橋。
 - 橋：路徑上連續水格（3／4）＝一座橋 `RD.br[{a,b,ha,hb,L,arch}]`，直線，`RD.brT`（沿 a→b 線取樣 ±1 格的 tile→橋索引）。3D：InstancedMesh 木板（拱形、微隨機）、欄杆柱、扶手、側樑、石墩（`RD.grp`）。可走：`o3G` 包裝回傳橋面高度 `rdDeck`、`exFree`（tile 3）、`wxDeep`（橋上不游泳）。
 - 走在路上（遮罩 >.5、步行）移動多 8%（owUpd 包裝）。不新增存檔欄位。測試：/tmp/rd.py（重算、俯視截圖、橋上站立、地圖）。
+
+## v220（寶可夢跟隨，規範 3.8：layer_follow.js，接在 layer_roads 後）
+- 包裝 `o3Fx`：先記下夥伴 `O3.cp` 位置、跑原本邏輯（衝刺攻擊 O3.dash 等）、再還原位置改由 `flStep` 控制（條件：已派出、非 dash、非 `p.stay`、步行、非游泳）。
+- 沿玩家足跡 `FL.tr`（每 .25 格一點，最多 80）走到身後 1.7 格；足跡不夠長時停在原地或往玩家靠到 1.7；目標不會在玩家 1.1 格內；最少間距 .95（被擋就試左右讓開，卡在擋路格直接瞬移）。速度＝玩家速度 ×(1+落後×.35，最多 1.8)。
+- 停下 1.2 秒後在玩家 1.4–2.6 格內閒逛（`FL.wt`，直線可達 `flLine`），停住時看玩家，30% 看附近野生寶可夢。朝向寫入 `p.vx/p.vy`（w3obj 的 atPose 用）。
+- `flWarp`：玩家一幀移動 >3（傳送）、距離 >11、卡在不可走格、移動中 2 秒沒拉近且 >3.5 格、騎乘／游泳結束 → 光點特效瞬移到玩家身後空地（`flBehind`）。`flFree` 判斷：OWB 擋住或深水（不在橋上）不可走。
+- 測試：/tmp/fl.py（要先移到空曠草地並清掉野生寶可夢，不然按 W 會撞進寶可夢中心或遇敵）。
