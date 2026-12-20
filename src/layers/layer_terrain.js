@@ -129,7 +129,7 @@ function trFar(){if(TRN.far||!window.W3||!W3.tm||!O3.hv)return;const N=OWN,st=4,
  const vh=(i,j)=>typeof w3VH=="function"?w3VH(i,j):o3VH(i,j);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i,x=i*st,y=j*st;let h=-1e9;for(let b=0;b<=0;b++)h=vh(x,y);P[k*3]=x;P[k*3+1]=h-.35;P[k*3+2]=y;UV[k*2]=x/N;UV[k*2+1]=y/N}
  for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i;I.push(a,a+n,a+1,a+1,a+n,a+n+1)}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(P,3));g.setAttribute("uv",new THREE.BufferAttribute(UV,2));g.setIndex(I);g.computeVertexNormals();
- const m=new THREE.MeshLambertMaterial({map:W3.tm.map,side:THREE.FrontSide});const U={uFP:{value:new THREE.Vector2()},uFR:{value:100}};TRN.fu=U;
+ const m=typeof flGrad=="function"?new THREE.MeshToonMaterial({map:W3.tm.map,side:THREE.FrontSide,gradientMap:flGrad()}):new THREE.MeshLambertMaterial({map:W3.tm.map,side:THREE.FrontSide});const U={uFP:{value:new THREE.Vector2()},uFR:{value:100}};TRN.fu=U;
  m.onBeforeCompile=sh=>{try{W3.tm.onBeforeCompile(sh)}catch(e){}Object.assign(sh.uniforms,U);sh.fragmentShader=sh.fragmentShader.replace("void main() {","uniform vec2 uFP;uniform float uFR;\nvoid main() {\n if(distance(vWP.xz,uFP)<uFR)discard;")};
  m.customProgramCacheKey=()=>"w3far";const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;W3.sc.add(me);TRN.far=me}
 {const _w=w3Frame;w3Frame=function(){try{if(window.W3&&W3.ok&&W3.on){trFar();if(TRN.fu){TRN.fu.uFP.value.set(OW.px,OW.py);TRN.fu.uFR.value=Math.max(40,W3Q.dr-6)}if(W3.wp&&!TRN.wps){TRN.wps=1;const s=3200/(W3Q.dr*2+60);W3.wp.scale.set(s,1,s)}}}catch(e){console.error("trfar",e)}return _w.apply(this,arguments)}}
