@@ -42,7 +42,7 @@ function inrPlant(g,x,z,s,seed){const R=inrRng(seed||5),G0=new THREE.Group();G0.
 function inrLabel(t,w,h,bg,fg,sz){return inrTex(w,h,(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=6;x.strokeRect(6,6,W-12,H-12);x.fillStyle=fg;x.font=`900 ${sz||H*.42}px "Noto Serif TC",serif`;x.textAlign="center";x.textBaseline="middle";x.fillText(t,W/2,H/2)})}
 // ---------- 房間外殼 ----------
 function inrShell(g,W,D,H,st){const n=inrNight();
- const fl=inrTex(512,512,inrMarble(st.f1,st.f2,st.fv,st.seed),[W/2,D/2]);inrAdd(g,new THREE.PlaneGeometry(W,D),inrM(0xdedad2,{map:fl,roughness:.22,metalness:.05}),0,0,0,{rx:-Math.PI/2,ns:1});
+ const fl=st.wf?inrTex(512,512,inrWood(st.wf[0],st.wf[1],st.seed||3),[W/2,D/2]):inrTex(512,512,inrMarble(st.f1,st.f2,st.fv,st.seed),[W/(st.ft||2),D/(st.ft||2)]);inrAdd(g,new THREE.PlaneGeometry(W,D),inrM(st.fc||0xdedad2,{map:fl,roughness:st.wf?.62:.22,metalness:.05}),0,0,0,{rx:-Math.PI/2,ns:1});
  const wal=inrTex(256,256,inrPlaster(st.wall),[W/3,H/3]),wm=inrM(0xffffff,{map:wal,roughness:.9}),wood=inrTex(512,512,inrWood(st.w1,st.w2,4),[W/2,1]),wdm=inrM(0xffffff,{map:wood,roughness:.55}),mold=inrM(st.mold,{roughness:.4});
  const ceil=inrM(st.ceil,{roughness:.95});inrAdd(g,new THREE.PlaneGeometry(W,D),ceil,0,H,0,{rx:Math.PI/2,ns:1});
  const wall=(len,x,z,ry,door)=>{const seg=(l,cx)=>{const G1=new THREE.Group();G1.position.set(x,0,z);G1.rotation.y=ry;g.add(G1);
@@ -141,7 +141,7 @@ function inrBuildPC(g){const W=14,D=11,H=4.4;inrShell(g,W,D,H,{f1:"#f3efe6",f2:"
  inrNpc("npcgirl",0,cz+2.05,0,"喬伊小姐",1);inrNpc("npcboy",5.35,1.4,Math.PI/2,"旅行訓練家",0);
  INR.act.push({x:0,z:-1.4,r:1.55,lab:"💬 喬伊小姐",fn:inrHeal});
  INR.act.push({x:5.35,z:1.4,r:1.25,lab:"💬 旅行訓練家",fn:()=>{const T=INR_TIPS;inrSay("旅行訓練家",T[(INR.tip=(INR.tip||Math.random()*T.length|0)+1)%T.length])}});
- INR.cir.push([5.35,1.4,.36]);INR.title=["寶可夢中心","POKÉMON CENTER"];INR.spawn=[0,4.3]}
+ INR.cir.push([5.35,1.4,.36]);INR.title=["寶可夢中心","POKÉMON CENTER"];INR.spawn=[0,3.3]}
 const INR_TIPS=["在斷崖邊往下跳也不用怕，只要帶著會飛的坐騎，牠會在半空中接住你。","晚上野外的寶可夢種類會變，有些只在夜裡出現。","觀景點登上去之後，在大地圖上就能看到更多地方。","遠方那些發光的石碑是傳送錨點，走近一次就能在大地圖上傳送過去。","打不過的魔王就先放著，等夥伴更強了再回來挑戰吧。","寶可夢的好感度變高之後，戰鬥時會更有力量喔。","聽說高空上有漂浮的島嶼……要飛得夠高才看得到。","櫃台後面那台機器，可以一次回復六隻寶可夢，很厲害吧？"];
 // ---------- 商店 ----------
 function inrBuildShop(g){const W=12,D=10,H=4.0;inrShell(g,W,D,H,{f1:"#e8eef6",f2:"#d6dee8",fv:"#7a8a9a",wall:"#eef3f8",w1:"#5a6a8a",w2:"#4a5a7a",mold:0xffffff,ceil:0xf2f4f8,seed:13,win:[-2.2,1.6]});
@@ -175,7 +175,7 @@ function inrBuildShop(g){const W=12,D=10,H=4.0;inrShell(g,W,D,H,{f1:"#e8eef6",f2
  inrPlant(g,-5.4,4.3,1.2,8);inrPlant(g,5.4,4.3,1.2,9);
  INR.lamps=[];inrLamp(g,0,0,H,0x3a6ad8);inrLamp(g,3.6,-2.0,H,0x3a6ad8);inrLamp(g,-3,2.6,H,0x3a6ad8);
  inrNpc("npcboy",3.6,-3.95,0,"店員",1);INR.act.push({x:3.6,z:-2.1,r:1.4,lab:"💬 店員",fn:inrShopTalk});
- INR.title=["友好商店","POKÉ MART"];INR.spawn=[0,3.8]}
+ INR.title=["友好商店","POKÉ MART"];INR.spawn=[0,3.3]}
 // ---------- NPC ----------
 function inrNpc(id,x,z,ry,nm,clerk){const o={id,x,z,ry,nm,clerk,I:null};INR.npc.push(o);
  crLoad(id).then(R=>{if(!INR.on)return;const I=crInst(R);I.g.position.set(x,0,z);I.g.rotation.y=ry;I.g.scale.setScalar(clerk&&id=="npcgirl"?1.66:1.72);I.g.traverse(n=>{if(n.isMesh)n.castShadow=true});INR.sc.add(I.g);
@@ -226,16 +226,16 @@ function inrCss(){if(document.getElementById("inrCss"))return;const s=document.c
 #inrDlg .inrCh{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}#inrDlg .inrC{padding:5px 14px;border-radius:14px;border:1px solid #e8c87a;background:#ffffff10;cursor:pointer;font-size:13.5px}
 #inrDlg .inrC:hover{background:#e8c87a44}
 #inrHint{position:absolute;left:12px;bottom:12px;z-index:5;font-size:11.5px;color:#fff9;pointer-events:none}`;document.head.appendChild(s)}
-async function inrEnter(k,keep){if(INR.on)return;INR.on=1;INR.k=k;INR.ret=null;S="inr";try{draw()}catch(e){}inrCss();
+async function inrEnter(k,keep,opt){if(INR.on)return;INR.on=1;INR.k=k;if(!keep)INR.opt=opt||{};INR.ret=null;S="inr";try{draw()}catch(e){}inrCss();
  let r=document.getElementById("inrRoot");if(r)r.remove();r=document.createElement("div");r.id="inrRoot";
  r.innerHTML=`<canvas id="inrCv"></canvas><div id="inrTop"><span class="inrBt" id="inrX">🚪 離開</span></div><div id="inrTitle"></div><div id="inrAct"></div><div id="inrRun">跑</div><div id="inrJoy"><i></i></div><div id="inrHint">左半拖曳移動・右半拖曳轉鏡頭・走回門口離開</div><div id="inrFade"></div>`;
  document.body.appendChild(r);const fade=r.querySelector("#inrFade");fade.style.opacity=1;
  try{await d3Lib();await n12Load()}catch(e){console.warn("inr",e);inrAbort();return}if(!INR.on)return;
  const cv=r.querySelector("#inrCv"),Rr=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});Rr.setPixelRatio(Math.min(devicePixelRatio||1,1.6));Rr.outputEncoding=THREE.sRGBEncoding;Rr.toneMapping=THREE.ACESFilmicToneMapping;Rr.toneMappingExposure=.82;Rr.shadowMap.enabled=true;Rr.shadowMap.type=THREE.PCFSoftShadowMap;
  INR.R=Rr;const sc=INR.sc=new THREE.Scene(),n=inrNight();sc.background=new THREE.Color(0x0a0a10);INR.cam=new THREE.PerspectiveCamera(55,1,.05,80);
- INR.cpos=null;INR.lkp=null;INR.tc=null;INR.col=[];INR.cir=[];INR.act=[];INR.npc=[];INR.lamps=[];
+ INR.cpos=null;INR.lkp=null;INR.tc=null;INR.anim=[];INR.col=[];INR.cir=[];INR.act=[];INR.npc=[];INR.lamps=[];
  INR.haloT=inrTex(64,64,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.3,"rgba(255,255,255,.35)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,w,h)});
- const room=INR.room=new THREE.Group();sc.add(room);if(k=="shop")inrBuildShop(room);else inrBuildPC(room);
+ const room=INR.room=new THREE.Group();sc.add(room);const B=(typeof INR_B!="undefined"&&INR_B[k])||(k=="shop"?inrBuildShop:inrBuildPC);B(room,INR.opt||{});
  sc.add(new THREE.HemisphereLight(0xfff2e0,0x5a4a3a,.42));const amb=new THREE.AmbientLight(0xffffff,.08);sc.add(amb);
  const sun=new THREE.DirectionalLight(new THREE.Color(0xfff0d8).lerp(new THREE.Color(0x8aa0ff),n),.75*(1-n*.7));sun.position.set(-INR.W*.45,INR.H*1.4,INR.D*.15);sun.target.position.set(1,0,0);sc.add(sun);sc.add(sun.target);
  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);const sh=sun.shadow.camera;sh.left=-INR.W/2-1;sh.right=INR.W/2+1;sh.top=INR.D/2+2;sh.bottom=-INR.D/2-2;sh.far=40;sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;
@@ -256,7 +256,7 @@ function inrLeaveTo(page){const r=document.getElementById("inrRoot");if(!r)retur
 // 從商店／存放系統回來 → 回到室內原位
 {const _g=go;go=function(s){if(INR.ret&&!INR.on&&(s=="home"||s=="world")&&(S=="shop"||S=="box")){const k=INR.ret;INR.ret=null;try{OW.ret=0}catch(e){}inrEnter(k,1);return}if(INR.on&&S=="inr"&&s!="inr"){inrCleanup();const r=document.getElementById("inrRoot");if(r)r.remove()}return _g.apply(this,arguments)}}
 // 大世界踩到門：真 3D＋主角模型時進入室內
-{const _d=owDoor;owDoor=function(t){if((t==12||t==14)&&inrOk()){inrEnter(t==12?"pc":"shop");return}return _d.apply(this,arguments)}}
+{const _d=owDoor;owDoor=function(t){if((t==12||t==14||t==16)&&inrOk()){inrEnter(t==12?"pc":t==14?"shop":"gym");return}return _d.apply(this,arguments)}}
 // ---------- 輸入 ----------
 function inrKey(e){if(!INR.on)return;const k=e.key.toLowerCase(),dn=e.type=="keydown";INR.K[k]=dn;if(dn&&k=="shift")INR.run=1;if(!dn&&k=="shift")INR.run=0;
  if(dn&&(k=="e"||k=="enter"||k==" ")){e.preventDefault();if(document.getElementById("inrDlg"))INR.dlgNext&&INR.dlgNext();else if(INR.near&&!INR.busy)INR.near.fn()}if(dn&&k=="escape"&&!INR.busy)inrExit();if(/^(w|a|s|d|arrow)/.test(k))e.preventDefault()}
@@ -289,7 +289,8 @@ function inrStep(tm){const R=INR.R,N=N12.R;if(!R||!N)return;const t=tm/1000,dt=M
  const cyc=(W.w*(v/vw)/N.dur.Walk+W.r*(v/vr)/N.dur.Run)/Math.max(.001,W.w+W.r);if(W.w+W.r>.01)P.ph=(P.ph+dt*Math.max(.35,Math.min(1.8,cyc*N.dur.Walk))/N.dur.Walk)%1;
  for(const n in N.act){if(n!="Idle"&&n!="Walk"&&n!="Run")N.act[n].setEffectiveWeight(0)}N.act.Walk.time=P.ph*N.dur.Walk;N.act.Run.time=P.ph*N.dur.Run;n12W(N,"Idle",W.i);n12W(N,"Walk",W.w);n12W(N,"Run",W.r);N.mx.update(dt);
  // 鏡頭：第三人稱，限制在房間內
- const tx=P.x,ty=1.3,tz=P.z,cd=INR.cd,cp=INR.cp;let cx=tx+Math.sin(INR.cy)*Math.cos(cp)*cd,cy=ty+Math.sin(cp)*cd,cz=tz+Math.cos(INR.cy)*Math.cos(cp)*cd;
+ const tx=P.x,ty=1.3,tz=P.z,cd=INR.cd,cp=INR.cp;const dx0=Math.sin(INR.cy)*Math.cos(cp),dy0=Math.sin(cp),dz0=Math.cos(INR.cy)*Math.cos(cp);let ce=cd;{const Wq=INR.W/2-.3,Dq=INR.D/2-.3,Hq=INR.H-.3;if(dx0>1e-4)ce=Math.min(ce,(Wq-tx)/dx0);if(dx0<-1e-4)ce=Math.min(ce,(-Wq-tx)/dx0);if(dz0>1e-4)ce=Math.min(ce,(Dq-tz)/dz0);if(dz0<-1e-4)ce=Math.min(ce,(-Dq-tz)/dz0);if(dy0>1e-4)ce=Math.min(ce,(Hq-ty)/dy0);ce=Math.max(.9,ce)}
+ let cx=tx+dx0*ce,cy=ty+dy0*ce,cz=tz+dz0*ce;
  const Wm=INR.W/2-.25,Dm=INR.D/2-.25;cx=Math.max(-Wm,Math.min(Wm,cx));cz=Math.max(-Dm,Math.min(Dm,cz));cy=Math.max(.5,Math.min(INR.H-.35,cy));
  if(INR.tc){const ax=INR.tc.x-P.x,az=INR.tc.z-P.z,L=Math.hypot(ax,az)||1,mx2=(P.x+INR.tc.x)/2,mz2=(P.z+INR.tc.z)/2;let px=-az/L,pz=ax/L;const s1=Math.abs(mx2+px*2.8)<Wm&&Math.abs(mz2+pz*2.8)<Dm?1:-1;cx=Math.max(-Wm,Math.min(Wm,mx2+px*s1*2.8-ax/L*.6));cz=Math.max(-Dm,Math.min(Dm,mz2+pz*s1*2.8-az/L*.6));cy=1.75;INR.lk=[mx2,1.3,mz2]}else INR.lk=null;
  const C=INR.cam,sp=Math.min(1,dt*(INR.tc?4:10));if(!INR.cpos)INR.cpos=new THREE.Vector3(cx,cy,cz);INR.cpos.lerp(new THREE.Vector3(cx,cy,cz),sp);C.position.copy(INR.cpos);const lk=INR.lk||[tx,ty,tz];if(!INR.lkp)INR.lkp=new THREE.Vector3(...lk);INR.lkp.lerp(new THREE.Vector3(...lk),sp);C.lookAt(INR.lkp);
@@ -301,4 +302,5 @@ function inrStep(tm){const R=INR.R,N=N12.R;if(!R||!N)return;const t=tm/1000,dt=M
  if(INR.pop)INR.pop=INR.pop.filter(p=>{p[1]+=dt*4;const s=p[1]<1?Math.sin(p[1]*Math.PI*.5)*1.15:1+(1.15-1)*Math.max(0,1-(p[1]-1)*4);p[0].scale.setScalar(Math.max(.01,s));return p[1]<1.3});
  if(INR.balls){const hT=INR.healT?(performance.now()-INR.healT)/1000:-1;INR.balls.forEach(([b,sl],i)=>{const on=hT>=0&&Math.sin(hT*9-i*.7)>0;sl.material.emissive.setRGB(on?.4:.06,on?.9:.22,on?1:.29);if(b.visible&&hT>=0)b.userData.top.material.emissive.setRGB(on?.6:.2,on?.2:.05,on?.2:.05)})}
  if(INR.emC)INR.emC.material.color.setRGB(1,.96+.04*Math.sin(t*2),.9+.1*Math.sin(t*2));
+ if(INR.anim)for(const f of INR.anim){try{f(t,dt)}catch(e){}}
  R.render(INR.sc,C)}
