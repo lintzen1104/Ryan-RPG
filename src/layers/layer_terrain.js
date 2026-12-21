@@ -95,10 +95,10 @@ function trRoadPlan(tb,DW){const N=OWN,S=3,G=N/S|0,T=OW.T,c=N/2;const cost=new F
  res.forEach((pth,i)=>{if(!pth)return;const pts=pth.map(k=>[(k%G)*S+1,(k/G|0)*S+1]);const P=trDense(pts);let run=0,bad=0;for(const[x,y]of P){const t=T[y*N+x];if(t==3||t==4){run++;if(run>22)bad=1}else run=0}if(bad)return;trCarve(tb,N,P,.32,1.7,7);roads.push({k:tg[i].k,p:P})});
  TRN.roads=roads;TRN.net=net;TRN.G=G;TRN.rw=tb._w?Float32Array.from(tb._w):null;return roads}
 // 山徑：從路網到觀景點（高山頂），坡度二次懲罰 → 自然之字形；較窄、可較陡
-function trTrails(){const N=OWN,V=O3.V,hv=O3.hv,S=2,G=N/S|0,T=OW.T;if(!TRN.net)return;const ch=new Float32Array(G*G),cost=new Float32Array(G*G);
+function trTrails(){const N=OWN,V=O3.V,hv=O3.hv,S=(typeof WP!="undefined"&&WP.H)?3:2,G=N/S|0,T=OW.T;if(!TRN.net)return;const ch=new Float32Array(G*G),cost=new Float32Array(G*G);
  for(let j=0;j<G;j++)for(let i=0;i<G;i++){const x=i*S+1,y=j*S+1,t=T[y*N+x],q=j*G+i;ch[q]=hv[y*V+x];cost[q]=t==3?1e9:t==4?14:(t>=11&&t<=19&&t!=17)?1e9:1}
  const net=new Uint8Array(G*G);const CG=TRN.G,CS=N/CG;for(let k=0;k<CG*CG;k++)if(TRN.net[k]){const x=(k%CG)*CS+1,y=(k/CG|0)*CS+1;net[Math.min(G-1,y/S|0)*G+Math.min(G-1,x/S|0)]=1}
- const edge=(k,q,dg)=>{const L=dg?1.414:1,gr=Math.abs(ch[q]-ch[k])/(S*L);return((cost[k]+cost[q])*.5+gr*gr*16+(gr>1.1?80:0))*L};
+ const edge=(k,q,dg)=>{const L=dg?1.414:1,gr=Math.abs(ch[q]-ch[k])/(S*L);return((cost[k]+cost[q])*.5+gr*gr*16+(gr>1.1?80:0)+((typeof WP!="undefined"&&WP.H&&gr>1.0)?1e7:0))*L};
  let vp=[];try{vp=vpList()}catch(e){}const tg=vp.map(v=>({x:v.x,y:v.y,c:Math.min(G-1,v.y/S|0)*G+Math.min(G-1,v.x/S|0)}));const res=trPlan(G,cost,edge,net,tg);
  const tb=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)tb[y*N+x]=o3H(x+.5,y+.5);const tb0=Float32Array.from(tb);if(TRN.rw)tb._w=Float32Array.from(TRN.rw);let n=0;
  res.forEach(pth=>{if(!pth)return;const P=trDense(pth.map(k=>[(k%G)*S+1,(k/G|0)*S+1]).reverse());trCarve(tb,N,P,.6,.9,3.2);TRN.roads.push({k:"p",p:P});n++});

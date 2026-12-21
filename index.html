@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=227;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=228;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -13966,10 +13966,10 @@ function trRoadPlan(tb,DW){const N=OWN,S=3,G=N/S|0,T=OW.T,c=N/2;const cost=new F
  res.forEach((pth,i)=>{if(!pth)return;const pts=pth.map(k=>[(k%G)*S+1,(k/G|0)*S+1]);const P=trDense(pts);let run=0,bad=0;for(const[x,y]of P){const t=T[y*N+x];if(t==3||t==4){run++;if(run>22)bad=1}else run=0}if(bad)return;trCarve(tb,N,P,.32,1.7,7);roads.push({k:tg[i].k,p:P})});
  TRN.roads=roads;TRN.net=net;TRN.G=G;TRN.rw=tb._w?Float32Array.from(tb._w):null;return roads}
 // 山徑：從路網到觀景點（高山頂），坡度二次懲罰 → 自然之字形；較窄、可較陡
-function trTrails(){const N=OWN,V=O3.V,hv=O3.hv,S=2,G=N/S|0,T=OW.T;if(!TRN.net)return;const ch=new Float32Array(G*G),cost=new Float32Array(G*G);
+function trTrails(){const N=OWN,V=O3.V,hv=O3.hv,S=(typeof WP!="undefined"&&WP.H)?3:2,G=N/S|0,T=OW.T;if(!TRN.net)return;const ch=new Float32Array(G*G),cost=new Float32Array(G*G);
  for(let j=0;j<G;j++)for(let i=0;i<G;i++){const x=i*S+1,y=j*S+1,t=T[y*N+x],q=j*G+i;ch[q]=hv[y*V+x];cost[q]=t==3?1e9:t==4?14:(t>=11&&t<=19&&t!=17)?1e9:1}
  const net=new Uint8Array(G*G);const CG=TRN.G,CS=N/CG;for(let k=0;k<CG*CG;k++)if(TRN.net[k]){const x=(k%CG)*CS+1,y=(k/CG|0)*CS+1;net[Math.min(G-1,y/S|0)*G+Math.min(G-1,x/S|0)]=1}
- const edge=(k,q,dg)=>{const L=dg?1.414:1,gr=Math.abs(ch[q]-ch[k])/(S*L);return((cost[k]+cost[q])*.5+gr*gr*16+(gr>1.1?80:0))*L};
+ const edge=(k,q,dg)=>{const L=dg?1.414:1,gr=Math.abs(ch[q]-ch[k])/(S*L);return((cost[k]+cost[q])*.5+gr*gr*16+(gr>1.1?80:0)+((typeof WP!="undefined"&&WP.H&&gr>1.0)?1e7:0))*L};
  let vp=[];try{vp=vpList()}catch(e){}const tg=vp.map(v=>({x:v.x,y:v.y,c:Math.min(G-1,v.y/S|0)*G+Math.min(G-1,v.x/S|0)}));const res=trPlan(G,cost,edge,net,tg);
  const tb=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)tb[y*N+x]=o3H(x+.5,y+.5);const tb0=Float32Array.from(tb);if(TRN.rw)tb._w=Float32Array.from(TRN.rw);let n=0;
  res.forEach(pth=>{if(!pth)return;const P=trDense(pth.map(k=>[(k%G)*S+1,(k/G|0)*S+1]).reverse());trCarve(tb,N,P,.6,.9,3.2);TRN.roads.push({k:"p",p:P});n++});
@@ -15540,7 +15540,10 @@ function wpBuild(){const N=OWN,c=N/2,S=trS,F=wF;const t0=performance.now();WP.tm
   const H2=Float32Array.from(H);for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!land[i]||cliff[i]||M[i]<.05)continue;H2[i]=H[i]*.7+(H[i-1]+H[i+1]+H[i-N]+H[i+N])*.075}H.set(H2)}
  for(let it=0;it<10;it++){const D=new Float32Array(N*N);for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!land[i]||cliff[i])continue;const T0=M[i]>.3?1.25+H[i]/70:.9;
    for(const j of[i+1,i+N]){if(!land[j]||cliff[j])continue;const d=H[i]-H[j];if(d>T0){const mv=(d-T0)*.22;D[i]-=mv;D[j]+=mv}else if(-d>T0){const mv=(-d-T0)*.22;D[i]+=mv;D[j]-=mv}}}for(let i=0;i<N*N;i++)H[i]+=D[i]}
- mk('erosion');// ---- 峽谷 ----
+ mk('erosion');// ---- 山腰岩棚：山核的陡坡分段，每 18–24 m 一層可以走的平台（原神璃月式層疊山壁）----
+ for(let i=0;i<N*N;i++){if(!land[i]||cliff[i])continue;const m=M[i],h=H[i];if(m<.25||h<26)continue;const x=i%N,y=(i/N)|0;const st=19+6*F(x/90,y/90,871,2),t=h/st,fl=Math.floor(t),f=t-fl;
+  const sh=(fl+S(.34,.94,f))*st;const w=S(.25,.55,m)*S(26,44,h)*(.45+.55*S(.3,.7,F(x/46,y/46,872,3)));H[i]=h*(1-w)+sh*w}
+ // ---- 峽谷 ----
  {const P=WPCANYON;for(let y=500;y<N;y++)for(let x=200;x<380;x++){const i=y*N+x;if(!land[i])continue;const wx=x+5*(F(x/14,y/14,801)-.5);const[d,si,u]=wpSeg(wx,y,P);const t=(si+u)/(P.length-1),hw=12+3*F(x/20,y/20,802),fl=7-6*t;
    const basin=wHy(x-287,y-621);const hw2=basin<26?Math.max(hw,26-basin*.2):hw;if(d<hw2){const k=Math.pow(S(hw2*.35,hw2,d),2.2);const nh=fl+(H[i]-fl)*k;if(nh<H[i]){H[i]=nh;if(k>.05&&k<.95)cliff[i]=1}}}}
  // ---- 冰蝕谷（U 型）：從冰湖往北切進霜冠山脈 ----
@@ -15610,7 +15613,7 @@ function vilPlace(){if(VIL.length||!OW||!OW.T)return;const N=OWN,T=OW.T,g=(x,y)=
   let c0=(owh(sx,sy,94)*5)|0;for(let i=0;i<A.length&&v.h.length<5;i++){const[ox,oy]=A[i],[t,w,d]=H[(i+c0)%H.length];if(!ok2(sx+ox,sy+oy,w,d))continue;for(let j=0;j<d;j++)for(let q=0;q<w;q++)T[(sy+oy+j)*N+sx+ox+q]=t;v.h.push([sx+ox,sy+oy,w,d])}
   if(v.h.length<2){for(const[x0,y0,w,d]of v.h)for(let j=0;j<d;j++)for(let q=0;q<w;q++)T[(y0+j)*N+x0+q]=0;return}
   VIL.push(v)})}
-function ruSpots(){if(RU.ok)return;RU.ok=1;RU.forEach((r,i)=>{const b=WPRU[i]||[OWN/2+40,OWN/2];const p=wpNear(b[0],b[1],(x,y)=>{for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const t=owT(x+k,y+j);if(!(t in OWA)||t==2||t==3||t==4||t==7)return false}return true},30)||b;r.x=p[0]+.5;r.y=p[1]+.5})}
+function ruSpots(){if(RU.ok)return;RU.ok=1;RU.forEach((r,i)=>{const b=WPRU[i]||[OWN/2+40,OWN/2];const p=wpNear(b[0],b[1],(x,y)=>{for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const t=owT(x+k,y+j);if(!(t in OWA)||t==2||t==3||t==4||t==7)return false}return i!=4||!WP.H||WP.H[y*OWN+x]>120},40)||b;r.x=p[0]+.5;r.y=p[1]+.5})}
 function dgSpots(){if(DG.sp)return DG.sp;const out=[];DGD.forEach((d,i)=>{const b=WPDG[i];if(!b)return;const p=wpNear(b[0],b[1],(x,y)=>{for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(!flFree(x+k,y+j))return false;try{for(const r of RU)if(r.x&&wHy(r.x-x,r.y-y)<16)return false}catch(e){}try{for(const v of VIL)if(wHy(v.x-x,v.y-y)<16)return false}catch(e){}return true},36);if(p)out.push({x:p[0]+.5,y:p[1]+.5,i})});return DG.sp=out}
 // 浮島：至少比下方地形最高處高 35 m
 {const _f=islFind;islFind=function(){const r=_f.apply(this,arguments);try{if(WP.H&&O3.hv)ISL.forEach((s,i)=>{let mx=-9;for(let y=-24;y<=24;y+=4)for(let x=-24;x<=24;x+=4)mx=Math.max(mx,o3G(s.x+x,s.y+y));const g=o3G(s.x,s.y);s.h=Math.max(s.h||36,mx-g+35+(i%3)*12)})}catch(e){}return r}}
@@ -15626,6 +15629,46 @@ try{if(typeof ALT_MAX!="undefined")ALT_MAX=440}catch(e){}
   const dk=typeof OW!="undefined"?OW.dk||0:0;if(!thick&&dk<.3){F.color.lerp(new THREE.Color(.62,.74,.9),.35*(1-dk/.3))}
   if(W3.wm){W3.wm.uniforms.uFN.value=F.near;W3.wm.uniforms.uFF.value=F.far}}}catch(e){}return r}}
 setInterval(()=>{try{if(WP.on&&S=="world"&&G.ow&&G.ow.cam186&&!G.ow.cam227){G.ow.cam227=1;O3.dist=Math.max(O3.dist||0,5);O3.pit=Math.max(O3.pit||0,.22)}}catch(e){}},900);
+// ===== v228 Phase W2：山路工程（消除台階、石階、護欄、天然石橋）=====
+// 1) wpRoadFix：所有道路最後再沿路取樣一次高度，前後夾坡度（幹道 .28／支線 .34／山徑 .5），把路面兩側頂點寫成路面高度；山徑先做、幹道最後（交叉口以幹道為準）。
+function wpRoadFix(){if(!TRN.roads||!O3.hv)return;const V=O3.V,hv=O3.hv,N=OWN,T=OW.T;const isB=(x,y)=>{const t=T[Math.max(0,Math.min(N-1,y))*N+Math.max(0,Math.min(N-1,x))];return t>=11&&t<=19&&t!=17&&t!=18};
+ const pin=new Uint8Array(V*V);const ord=TRN.roads.slice().sort((a,b)=>({m:0,t:1,p:2}[a.k])-({m:0,t:1,p:2}[b.k]));
+ for(const r of ord){const P=r.p,L=P.length;if(L<3)continue;const gm=r.k=="m"?.28:r.k=="t"?.34:.85,R0=r.k=="m"?2:r.k=="t"?1.6:1.1,R1=R0+(r.k=="p"?1.6:3);
+  const S=new Float32Array(L),fix=new Uint8Array(L);for(let i=0;i<L;i++){const[x,y]=P[i],t=T[y*N+x];S[i]=o3H(x+.5,y+.5);if(t==3||t==4||pin[Math.round(y+.5)*V+Math.round(x+.5)])fix[i]=1}
+  {const up=Float32Array.from(S),lo=Float32Array.from(S);for(let i=1;i<L;i++){up[i]=Math.min(up[i],up[i-1]+gm);lo[i]=Math.max(lo[i],lo[i-1]-gm)}for(let i=L-2;i>=0;i--){up[i]=Math.min(up[i],up[i+1]+gm);lo[i]=Math.max(lo[i],lo[i+1]-gm)}
+   const F=Float32Array.from(S);for(let i=0;i<L;i++)if(!fix[i])F[i]=(up[i]+lo[i])/2;{const uf=new Float32Array(L).fill(1e9),lf=new Float32Array(L).fill(-1e9);for(let i=0;i<L;i++)if(fix[i]){uf[i]=lf[i]=S[i]}for(let i=1;i<L;i++){uf[i]=Math.min(uf[i],uf[i-1]+gm);lf[i]=Math.max(lf[i],lf[i-1]-gm)}for(let i=L-2;i>=0;i--){uf[i]=Math.min(uf[i],uf[i+1]+gm);lf[i]=Math.max(lf[i],lf[i+1]-gm)}for(let i=0;i<L;i++)if(!fix[i]&&lf[i]<=uf[i])F[i]=Math.min(Math.max(F[i],lf[i]),uf[i])}for(let i=2;i<L-2;i++)if(!fix[i]&&!fix[i-1]&&!fix[i+1])S[i]=(F[i-2]+F[i-1]*2+F[i]*3+F[i+1]*2+F[i+2])/9;else S[i]=F[i];S[0]=F[0];S[1]=F[1];S[L-1]=F[L-1];S[L-2]=F[L-2]}
+  const best=new Map();for(let i=0;i<L;i++){const[x,y]=P[i],t=T[y*N+x];if(t==3||t==4)continue;const R=Math.ceil(R1);for(let b=-R;b<=R+1;b++)for(let a=-R;a<=R+1;a++){const X=x+a,Y=y+b;if(X<1||Y<1||X>=V-1||Y>=V-1)continue;const k=Y*V+X;if(O3.wat[k]||pin[k])continue;if(isB(X,Y)||isB(X-1,Y-1))continue;
+    const d=Math.hypot(X-(x+.5),Y-(y+.5));if(d>=R1)continue;const o=best.get(k);if(!o||d<o[0])best.set(k,[d,S[i]])}}
+  for(const[k,[d,v]]of best){const w=1-trS(R0,R1,d);hv[k]=hv[k]*(1-w)+v*w;if(w>.98)pin[k]=1}}}
+// 2) 天然石橋：跨紫晶峽谷（可走；只有角色本來就在橋面高度附近時才踩在橋上，谷底的人照樣從橋下穿過）
+const WPBR=[{a:[275,573],b:[319,577],w:2.6}];
+function wpBrInit(){for(const B of WPBR){B.ha=o3H(B.a[0],B.a[1]);B.hb=o3H(B.b[0],B.b[1])}}
+function wpDeck(x,y){for(const B of WPBR){if(B.ha==null)continue;const dx=B.b[0]-B.a[0],dy=B.b[1]-B.a[1],L2=dx*dx+dy*dy,t=((x-B.a[0])*dx+(y-B.a[1])*dy)/L2;if(t<0||t>1)continue;const px=B.a[0]+dx*t,py=B.a[1]+dy*t;if(Math.hypot(x-px,y-py)>B.w)continue;return B.ha+(B.hb-B.ha)*t+1.2*Math.sin(t*Math.PI)}return null}
+{const _g=o3G;o3G=function(x,y){const g=_g(x,y);try{if(WP.brOn&&typeof OW!="undefined"&&x===OW.px&&y===OW.py){const d=wpDeck(x,y);if(d!=null&&d>g&&(WP.pg==null||WP.pg>d-4))return d}}catch(e){}return g}}
+{const _u=owUpd;owUpd=function(){const r=_u.apply(this,arguments);try{if(WP.brOn&&typeof OW!="undefined")WP.pg=o3G(OW.px,OW.py)}catch(e){}return r}}
+// 3) 3D：石階（山徑陡段）、護欄（外側落差 >3 m）、石橋
+function wpRoad3D(){if(WP.r3||!window.W3||!W3.sc||!TRN.roads)return;WP.r3=1;const g=new THREE.Group();W3.sc.add(g);WP.r3g=g;
+ const stone=new THREE.MeshToonMaterial({color:new THREE.Color(.42,.4,.37),gradientMap:typeof flGrad=="function"?flGrad():null});const wood=new THREE.MeshToonMaterial({color:new THREE.Color(.36,.24,.14),gradientMap:typeof flGrad=="function"?flGrad():null});
+ const stepG=new THREE.BoxGeometry(1,1,1),postG=new THREE.BoxGeometry(.16,1,.16),railG=new THREE.BoxGeometry(1,.1,.1);const steps=[],posts=[],rails=[];
+ for(const r of TRN.roads){const P=r.p;const half=r.k=="m"?1.9:r.k=="t"?1.5:1.05;let acc=0,lastY=null;
+  for(let i=1;i<P.length-1;i++){const x=P[i][0]+.5,y=P[i][1]+.5,h0=o3G(P[i-1][0]+.5,P[i-1][1]+.5),h1=o3G(P[i+1][0]+.5,P[i+1][1]+.5),gr=Math.abs(h1-h0)/2;const dx=P[i+1][0]-P[i-1][0],dy=P[i+1][1]-P[i-1][1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+   const t=OW.T[P[i][1]*OWN+P[i][0]];if(t==3||t==4)continue;const h=o3G(x,y);
+   if(r.k!="m"&&gr>.26&&(lastY==null||Math.abs(h-lastY)>.22)){lastY=h;steps.push([x,h-.12,y,Math.atan2(ux,uy),half*2,.3,.55])}
+   // 護欄：路的左右各看 3 格外
+   if((acc+=1)%3==0)for(const sd of[-1,1]){const ox=-uy*sd,oy=ux*sd,qx=x+ox*(half+.4),qy=y+oy*(half+.4),out=o3G(x+ox*(half+3.2),y+oy*(half+3.2));if(h-out>3&&!(OW.T[(qy|0)*OWN+(qx|0)]>=11&&OW.T[(qy|0)*OWN+(qx|0)]<=19)){posts.push([qx,o3G(qx,qy),qy]);rails.push([qx,o3G(qx,qy)+.78,qy,Math.atan2(ux,uy)])}}}}
+ const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),Sv=new THREE.Vector3(),Pv=new THREE.Vector3();
+ const mk=(geo,mat,arr,f)=>{if(!arr.length)return;const I=new THREE.InstancedMesh(geo,mat,arr.length);arr.forEach((a,i)=>{f(a);I.setMatrixAt(i,M4)});I.castShadow=I.receiveShadow=true;g.add(I);return I};
+ mk(stepG,stone,steps,a=>{E.set(0,a[3],0);Q.setFromEuler(E);Sv.set(a[4],a[5],a[6]);Pv.set(a[0],a[1],a[2]);M4.compose(Pv,Q,Sv)});
+ mk(postG,wood,posts,a=>{Q.identity();Sv.set(1,1,1);Pv.set(a[0],a[1]+.45,a[2]);M4.compose(Pv,Q,Sv)});
+ mk(railG,wood,rails,a=>{E.set(0,a[3]+Math.PI/2,0);Q.setFromEuler(E);Sv.set(3.1,1,1);Pv.set(a[0],a[1],a[2]);M4.compose(Pv,Q,Sv)});
+ // 石橋：拱形岩體
+ const rockM=TRN.rm||stone;for(const B of WPBR){if(B.ha==null)continue;const n=28,dx=B.b[0]-B.a[0],dy=B.b[1]-B.a[1],L=Math.hypot(dx,dy),ang=Math.atan2(dx,dy);
+  for(let k=0;k<=n;k++){const t=k/n,x=B.a[0]+dx*t,y=B.a[1]+dy*t,top=B.ha+(B.hb-B.ha)*t+1.2*Math.sin(t*Math.PI),th=2.2+9*Math.pow(Math.abs(t-.5)*2,2.6);const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),rockM);
+   m.scale.set(B.w*1.35+trHash(k,1,7)*.6,th/2,L/n*1.4);m.position.set(x,top-th/2,y);m.rotation.set((trHash(k,2,7)-.5)*.2,ang,(trHash(k,3,7)-.5)*.2);m.castShadow=m.receiveShadow=true;g.add(m)}
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(B.w*2,.25,L),stone);deck.position.set((B.a[0]+B.b[0])/2,(B.ha+B.hb)/2+1.05,(B.a[1]+B.b[1])/2);deck.rotation.y=ang;g.add(deck)}
+ WP.r3n={steps:steps.length,posts:posts.length}}
+{const _i=o3Init;o3Init=function(){const had=!!O3.hv;const r=_i.apply(this,arguments);try{if(!had&&WP.H){const t0=performance.now();wpRoadFix();WP.rf=Math.round(performance.now()-t0);wpBrInit();WP.brOn=1}}catch(e){console.error("roadfix",e)}return r}}
+{const _w=w3Frame;w3Frame=function(){try{if(WP.on&&WP.H&&window.W3&&W3.ok&&W3.on)wpRoad3D()}catch(e){console.error("road3d",e)}return _w.apply(this,arguments)}}
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。
