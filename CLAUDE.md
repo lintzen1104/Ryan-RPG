@@ -681,3 +681,9 @@
 ## v229（Phase W3：地區特色）＋v230（Phase W4：隱藏洞穴）
 - W3（layer_worldplan.js）：火山改寬大圓錐（R 150）＋火山煙柱（40 個 Sprite，fog:false，遠處可見）、紫晶谷半透明自發光六角晶簇（`WP.cmesh` InstancedMesh，跟著玩家每 16 格重算，台地斷崖上大晶、地面小晶）、冰湖冰面（voronoi 冰裂＋菲涅耳；湖面地塊改 10，不長樹草）、霧沼低霧（16 片漂動霧面）、海蝕柱 7 根（`cliff`、地區 3）、紫晶峽谷天然石橋改成沿跨距放樣的拱形岩體。地形 shader：岩壁依地表色相染色（沙漠紅褐、火山黑、水晶紫），沙漠岩壁有橫向沉積紋。
 - W4：`WPCAVE` 9 處隱藏洞穴（每區一處，`wpCaveSpots()` 在指定點附近找「旁邊 3 格內高 6 m 以上」的山壁腳；洞口＝岩拱＋黑洞＋主題微光，不畫地圖標記）。✋「🕳 進入…」→ `inrEnter("cave",0,{id,th,n})`，`INR_B.cave=inrBuildCave`：岩石穹頂（頂點擾動、BackSide）、牆邊岩塊、鐘乳石／石筍、主題發光物、水池（海／冰／沼）、寶箱（一次，$60k＋星之砂 150＋碎片 .3＋四星遺珍；存檔新欄位 `G.ow.cav[id]`；全找到給稱號）、石壁記述 `WPCT[th].lore`（只寫環境敘事，不碰主線）。洞內把半球光／太陽光調暗。
+
+## v231（Phase W5：地區故事示範，layer_regionstory.js，接在 layer_worldplan 後）
+- 霜冠山脈地區故事 `REG_SNOW_001`（四幕：晨霧村嚮導 → 山肩小屋 → 冰湖戰鬥 → 冰洞頭目＋抉擇 → 回村），解鎖條件主線第 3 章完成（`sqDn("c3")`）。場景 `rs1a`–`rs1e`，演員 `rg_guide`／`rg_climb`；地點 `SXA.sn_vil/sn_hut/sn_lake/sn_lakeB/sn_cave`（藍圖高度與冰洞 `wpCaveSpots` 決定）。
+- 劇情引擎新增步驟（包裝 sxStep）：`{ask,opts:[[文字,值]],set}` 選項卡（寫入 `sxG().f[set]`，重播時略過）、`{if,is,then,else}` 依旗標分支。選擇結果 `f.sn_choice`（calm／force）改變頭目戰後與結局台詞。
+- 世界變化：完成前山肩小屋是破屋＋裂鐘；完成後（`f.sn_done`）修好屋頂、積雪、暖爐火光＋煙、鐘擺動，小屋 4.5 格內 ✋「🔥 在山肩小屋休息」全隊回復＋體力回滿。
+- 測試：SQ=1 AUTO=1 story.py 以第 26 章存檔跑完 REG_SNOW_001，無錯誤（AUTO 選第一個選項）。
