@@ -19,7 +19,7 @@ const WPPEAK=[{n:"霜冠峰",x:330,y:104},{n:"東冠",x:560,y:120},{n:"西牙",x
 // 台地：[x, y, rx, ry, 頂高, 傾斜(每格往 +x 增加), 斷崖寬]
 const WPPLAT=[[232,252,80,54,64,0,6],[600,334,84,96,56,.12,7],[262,626,62,78,66,0,6]];
 const WPMESA=[[392,596,16,46],[472,652,14,60],[494,604,11,40],[420,672,10,36],[506,650,8,30]];
-const WPVOL={x:568,y:565,R:132,h:268,cr:19,cd:40};
+const WPVOL={x:568,y:565,R:150,h:262,cr:20,cd:38};
 const WPCANYON=[[306,532],[294,586],[286,620],[281,662],[272,712]];
 const WPRIVER=[{n:"星脈河",p:[[358,212],[372,252],[392,300],[394,360],[381,420],[370,480],[362,560],[356,632],[362,716]],w0:3.5,w1:9},
  {n:"翠溪",p:[[208,418],[262,432],[322,446],[384,452]],w0:2.5,w1:4.5}];
@@ -72,11 +72,13 @@ function wpBuild(){const N=OWN,c=N/2,S=trS,F=wF;const t0=performance.now();WP.tm
   for(const[mx,my,mr,mh]of WPMESA){if(Math.abs(x-mx)>mr+9||Math.abs(y-my)>mr+9)continue;const d=wHy(x-mx,y-my)+4*(F(x/9,y/9,771)-.5);if(d>mr+6)continue;const ed=1-S(mr-3,mr+3,d);const ph=lo+(mh-lo)*ed;if(ph>h){h=ph;if(ed>.06&&ed<.94)cliff[i]=1}}
   if(rg=="desert")h+=2.6*Math.pow(Math.abs(Math.sin((x*.8+y*.6)/8+F(x/30,y/30,772)*6)),2)*S(4,12,ds);
   // 火山
-  {const d=wHy(x-WPVOL.x,y-WPVOL.y);if(d<WPVOL.R){const k=1-d/WPVOL.R;let vh=WPVOL.h*(.5*Math.pow(k,1.05)+.5*Math.pow(Math.max(0,(k-.5)/.5),1.25))+6*(F(x/10,y/10,781)-.5)*k;if(d<WPVOL.cr+8)vh-=WPVOL.cd*(1-S(WPVOL.cr-8,WPVOL.cr+4,d));if(vh>m)m=vh}}
+  {const d=wHy(x-WPVOL.x,y-WPVOL.y);if(d<WPVOL.R){const k=1-d/WPVOL.R;let vh=WPVOL.h*(.6*Math.pow(k,1.15)+.4*Math.pow(Math.max(0,(k-.62)/.38),1.35))+6*(F(x/10,y/10,781)-.5)*k;if(d<WPVOL.cr+8)vh-=WPVOL.cd*(1-S(WPVOL.cr-8,WPVOL.cr+4,d));if(vh>m)m=vh}}
   // 海蝕崖
   if(rg=="forest"||rg=="snow"||rg=="autumn"||rg=="crystal"||rg=="sakura"){const q=F(x/52,y/52,791);const ch=(rg=="snow"?34:24)*S(.42,.56,q)*S(1.5,6,ds);if(ch>2&&lo+ch>h){h=Math.max(h,lo+ch);if(ds<6)cliff[i]=1}}
   M[i]=S(4,40,m);h=Math.max(h,lo+m);H[i]=h}
- mk('height');// 主峰保證高度
+ mk('height');// 海蝕柱（近岸海中的岩柱）
+ for(const[sx,sy,sr,sh]of[[46,300,5,34],[34,352,4,26],[70,150,4,30],[118,52,5,38],[22,470,4,24],[660,640,5,28],[698,420,4,22]]){for(let y=sy-sr-3;y<=sy+sr+3;y++)for(let x=sx-sr-3;x<=sx+sr+3;x++){if(x<4||y<4||x>N-5||y>N-5)continue;const i=y*N+x,d=wHy(x-sx,y-sy)+1.6*(F(x/5,y/5,881)-.5);if(d<sr){land[i]=1;H[i]=Math.max(H[i],sh*(1-.25*S(sr*.6,sr,d))+3*(F(x/4,y/4,882)-.5));cliff[i]=1;reg[i]=3}}}
+ // 主峰保證高度
  for(const p of WPPEAK){if(p.n=="赤焰火山")continue;let mx=0,mi=-1;for(let y=p.y-14;y<=p.y+14;y++)for(let x=p.x-14;x<=p.x+14;x++){const i=y*N+x;if(H[i]>mx){mx=H[i];mi=i}}p.ix=mi%N;p.iy=(mi/N)|0;p.h=mx}
  // ---- 侵蝕：D8 匯流刻谷（兩輪）＋熱力崩落 ----
  const idx=new Int32Array(N*N),A=new Float32Array(N*N);
@@ -120,6 +122,7 @@ function wpBuild(){const N=OWN,c=N/2,S=trS,F=wF;const t0=performance.now();WP.tm
   else{const fd=rg=="forest"?.5:rg=="autumn"?.58:rg=="sakura"?.64:rg=="swamp"?.6:.72;if(M[i]>.35&&s>.55)t=6;else if(f>fd&&dc>48)t=2;else if(g2>.66)t=1;else t=0}
   T[i]=t}
  // 河邊、城鎮周圍不要森林
+ for(const[lx,ly,lr]of WPLAKE)for(let y=ly-lr-2;y<=ly+lr+2;y++)for(let x=lx-lr-2;x<=lx+lr+2;x++)if(wHy(x-lx,y-ly)<lr+1.2)T[y*N+x]=10;
  const DR=wpDT(N,i=>riv[i]>0);for(let i=0;i<N*N;i++)if(T[i]==2&&DR[i]<5)T[i]=0;
  WP.H=H;WP.M=M;mk('tiles');WP.cliff=cliff;WP.reg=reg;WP.bio=bio;WP.land=land;WP.DS=DS;WP.ms=Math.round(performance.now()-t0);
  for(const p of WPPEAK){const i=p.iy*N+p.ix;p.h=H[i]}
@@ -209,11 +212,106 @@ function wpRoad3D(){if(WP.r3||!window.W3||!W3.sc||!TRN.roads)return;WP.r3=1;cons
  mk(stepG,stone,steps,a=>{E.set(0,a[3],0);Q.setFromEuler(E);Sv.set(a[4],a[5],a[6]);Pv.set(a[0],a[1],a[2]);M4.compose(Pv,Q,Sv)});
  mk(postG,wood,posts,a=>{Q.identity();Sv.set(1,1,1);Pv.set(a[0],a[1]+.45,a[2]);M4.compose(Pv,Q,Sv)});
  mk(railG,wood,rails,a=>{E.set(0,a[3]+Math.PI/2,0);Q.setFromEuler(E);Sv.set(3.1,1,1);Pv.set(a[0],a[1],a[2]);M4.compose(Pv,Q,Sv)});
- // 石橋：拱形岩體
- const rockM=TRN.rm||stone;for(const B of WPBR){if(B.ha==null)continue;const n=28,dx=B.b[0]-B.a[0],dy=B.b[1]-B.a[1],L=Math.hypot(dx,dy),ang=Math.atan2(dx,dy);
-  for(let k=0;k<=n;k++){const t=k/n,x=B.a[0]+dx*t,y=B.a[1]+dy*t,top=B.ha+(B.hb-B.ha)*t+1.2*Math.sin(t*Math.PI),th=2.2+9*Math.pow(Math.abs(t-.5)*2,2.6);const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),rockM);
-   m.scale.set(B.w*1.35+trHash(k,1,7)*.6,th/2,L/n*1.4);m.position.set(x,top-th/2,y);m.rotation.set((trHash(k,2,7)-.5)*.2,ang,(trHash(k,3,7)-.5)*.2);m.castShadow=m.receiveShadow=true;g.add(m)}
-  const deck=new THREE.Mesh(new THREE.BoxGeometry(B.w*2,.25,L),stone);deck.position.set((B.a[0]+B.b[0])/2,(B.ha+B.hb)/2+1.05,(B.a[1]+B.b[1])/2);deck.rotation.y=ang;g.add(deck)}
+ // 石橋：沿跨距放樣的拱形岩體（上緣＝橋面，下緣＝拱）
+ const rockM=TRN.rm||stone;for(const B of WPBR){if(B.ha==null)continue;const n=40,m=12,dx=B.b[0]-B.a[0],dy=B.b[1]-B.a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,P=[],I=[];
+  for(let k=0;k<=n;k++){const t=k/n,cx=B.a[0]+dx*t,cy=B.a[1]+dy*t,top=B.ha+(B.hb-B.ha)*t+1.2*Math.sin(t*Math.PI)-.05,th=1.8+10*Math.pow(Math.abs(t-.5)*2,2.4),hw=B.w*1.25+(1-Math.sin(t*Math.PI))*2.2;
+   for(let j=0;j<m;j++){const a=j/m*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a);const r=1+.12*(trHash(k,j,77)-.5);const side=ca*hw*r,up=sa>0?sa*.15:sa*th*r;P.push(cx+nx*side,top+up,cy+ny*side)}}
+  for(let k=0;k<n;k++)for(let j=0;j<m;j++){const a=k*m+j,b=k*m+(j+1)%m,c2=(k+1)*m+j,d=(k+1)*m+(j+1)%m;I.push(a,c2,b,b,c2,d)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(P,3));geo.setIndex(I);geo.computeVertexNormals();const me=new THREE.Mesh(geo,rockM);me.castShadow=me.receiveShadow=true;g.add(me)}
  WP.r3n={steps:steps.length,posts:posts.length}}
 {const _i=o3Init;o3Init=function(){const had=!!O3.hv;const r=_i.apply(this,arguments);try{if(!had&&WP.H){const t0=performance.now();wpRoadFix();WP.rf=Math.round(performance.now()-t0);wpBrInit();WP.brOn=1}}catch(e){console.error("roadfix",e)}return r}}
 {const _w=w3Frame;w3Frame=function(){try{if(WP.on&&WP.H&&window.W3&&W3.ok&&W3.on)wpRoad3D()}catch(e){console.error("road3d",e)}return _w.apply(this,arguments)}}
+// ===== v229 Phase W3：各地區特色 =====
+// 火山煙柱（遠處可見的地標）、紫晶谷晶簇（半透明自發光六角晶柱，跟著玩家分區生成）、冰湖冰面、霧沼低霧、雪山飄雪由天氣系統負責。
+function wpRadTex(){if(WP.rt)return WP.rt;const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.5,"rgba(255,255,255,.45)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return WP.rt=new THREE.CanvasTexture(c)}
+function wpRegion3D(){if(WP.g3||!window.W3||!W3.sc||!O3.hv)return;const g=new THREE.Group();W3.sc.add(g);WP.g3=g;
+ // ---- 火山煙柱 ----
+ {const top=o3H(WPVOL.x+WPVOL.cr,WPVOL.y),n=26,pl=[];for(let i=0;i<n;i++){const m=new THREE.SpriteMaterial({map:wpRadTex(),color:new THREE.Color(.34,.31,.3),transparent:true,depthWrite:false,opacity:.5,fog:true});const s=new THREE.Sprite(m);g.add(s);pl.push({s,ph:i/n,sd:trHash(i,4,9)})}
+  WP.plume={pl,top}}
+ // ---- 冰湖 ----
+ for(const[lx,ly,lr]of WPLAKE){const h=o3H(lx,ly)+.06,geo=new THREE.CircleGeometry(lr+3.2,48);geo.rotateX(-Math.PI/2);const m=new THREE.ShaderMaterial({transparent:true,fog:true,uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{uT:{value:0}}]),
+   vertexShader:`varying vec3 vP;
+#include <fog_pars_vertex>
+void main(){vP=(modelMatrix*vec4(position,1.)).xyz;vec4 mvPosition=viewMatrix*vec4(vP,1.);gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,
+   fragmentShader:`varying vec3 vP;uniform float uT;
+#include <fog_pars_fragment>
+${W3N}
+void main(){vec3 c=vec3(.62,.8,.92);vec3 v=w3v(vP.xz*.35);c=mix(c*1.08,vec3(.32,.5,.66),smoothstep(.06,0.,v.x)*.7);c*=.92+.16*v.y;float r=1.-smoothstep(${(lr*.85).toFixed(1)},${(lr+3.2).toFixed(1)},distance(vP.xz,vec2(${lx.toFixed(1)},${ly.toFixed(1)})));
+ vec3 V=normalize(cameraPosition-vP);float fr=pow(1.-max(V.y,0.),3.);c=mix(c,vec3(.85,.92,1.),fr*.6);gl_FragColor=vec4(c,.92*r+.05);
+#include <fog_fragment>
+}`});const me=new THREE.Mesh(geo,m);me.position.set(lx,h,ly);me.renderOrder=2;g.add(me)}
+ // ---- 霧沼低霧 ----
+ {const R=WPR.find(r=>r[5]=="swamp");if(R){const mats=[];for(let i=0;i<16;i++){const sz=40+30*trHash(i,1,5),geo=new THREE.PlaneGeometry(sz,sz);geo.rotateX(-Math.PI/2);const m=new THREE.MeshBasicMaterial({map:wpRadTex(),color:new THREE.Color(.86,.9,.88),transparent:true,opacity:.5,depthWrite:false,fog:true});const me=new THREE.Mesh(geo,m);
+   {const mx=R[2]+(trHash(i,2,5)-.5)*R[4]*1.4,my=R[3]+(trHash(i,3,5)-.5)*R[4]*1.4;me.position.set(mx,Math.max(1.2,o3H(mx,my))+1.6+(i%4)*.5,my)};me.renderOrder=3;g.add(me);mats.push(me)}WP.mist=mats}}
+ // ---- 紫晶晶簇材質 ----
+ const cg=new THREE.CylinderGeometry(.5,.5,1,6,1);cg.translate(0,.5,0);const tip=new THREE.ConeGeometry(.5,.6,6);tip.translate(0,1.3,0);
+ const merge=(a,b)=>{const A=a.toNonIndexed(),B=b.toNonIndexed(),P=new Float32Array(A.attributes.position.array.length+B.attributes.position.array.length);P.set(A.attributes.position.array);P.set(B.attributes.position.array,A.attributes.position.array.length);const G2=new THREE.BufferGeometry();G2.setAttribute("position",new THREE.BufferAttribute(P,3));G2.computeVertexNormals();return G2};
+ WP.cgeo=merge(cg,tip);WP.cmat=new THREE.ShaderMaterial({transparent:true,fog:true,uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{uT:{value:0},uN:{value:0}}]),
+  vertexShader:`varying vec3 vN,vP;varying float vY;
+#include <fog_pars_vertex>
+void main(){vY=position.y;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vP=w.xyz;vN=normalize(mat3(modelMatrix*instanceMatrix)*normal);vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,
+  fragmentShader:`varying vec3 vN,vP;varying float vY;uniform float uT,uN;
+#include <fog_pars_fragment>
+void main(){vec3 V=normalize(cameraPosition-vP),n=normalize(vN);float fr=pow(1.-abs(dot(n,V)),2.2);float l=max(dot(n,normalize(vec3(.4,.8,.3))),0.);
+ vec3 base=mix(vec3(.36,.2,.62),vec3(.62,.5,.95),vY/1.6);vec3 c=base*(.55+.45*l)+vec3(.75,.7,1.)*fr*.8+vec3(.5,.3,.9)*(.25+.35*uN)*(.6+.4*sin(uT*1.3+vP.x*.4+vP.z*.3));
+ gl_FragColor=vec4(c,.78+.2*fr);
+#include <fog_fragment>
+}`});WP.cmesh=new THREE.InstancedMesh(WP.cgeo,WP.cmat,1400);WP.cmesh.count=0;WP.cmesh.frustumCulled=false;g.add(WP.cmesh)}
+function wpCrystals(px,py){if(!WP.cmesh)return;const key=(px/16|0)+","+(py/16|0);if(WP.ck==key)return;WP.ck=key;const N=OWN,R=110,M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),Sv=new THREE.Vector3(),P=new THREE.Vector3();let n=0;
+ for(let y=Math.max(2,(py|0)-R);y<Math.min(N-2,(py|0)+R);y+=2)for(let x=Math.max(2,(px|0)-R);x<Math.min(N-2,(px|0)+R);x+=2){if(n>=1390)break;const i=y*N+x;if(WP.bio[i]!=7)continue;const t=OW.T[i];if(t==3||t==4||t>=10&&t<=19&&t!=17)continue;const h=trHash(x,y,911);
+  const big=WP.cliff[i]&&h<.05,sm=(t==9&&h<.22)||(h<.018);if(!big&&!sm)continue;const k=big?2+3*trHash(x,y,912):.35+.9*trHash(x,y,913);const cl=big?3:2+(trHash(x,y,914)*3|0);
+  for(let c=0;c<cl&&n<1390;c++){const ox=(trHash(x,y,920+c)-.5)*k*1.4,oy=(trHash(x,y,930+c)-.5)*k*1.4,s=k*(.6+.6*trHash(x,y,940+c));E.set((trHash(x,y,950+c)-.5)*.9,trHash(x,y,960+c)*6.28,(trHash(x,y,970+c)-.5)*.9);Q.setFromEuler(E);Sv.set(s*.55,s*(1.4+trHash(x,y,980+c)),s*.55);P.set(x+.5+ox,o3G(x+.5+ox,y+.5+oy)-.15*s,y+.5+oy);M4.compose(P,Q,Sv);WP.cmesh.setMatrixAt(n++,M4)}}
+ WP.cmesh.count=n;WP.cmesh.instanceMatrix.needsUpdate=true}
+function wpRegionStep(){if(!WP.g3)return;const t=performance.now()/1000,night=typeof OW!="undefined"?Math.min(1,(OW.dk||0)*2.2):0;
+ if(WP.plume){const{pl,top}=WP.plume;for(const p of pl){const k=(t*.035+p.ph)%1,s=p.s;s.position.set(WPVOL.x+Math.sin(k*5+p.sd*6)*(4+k*26)+k*30,top+4+k*170,WPVOL.y+Math.cos(k*4+p.sd*5)*(4+k*22));const sc=16+k*80;s.scale.set(sc,sc,1);s.material.opacity=.8*Math.sin(Math.PI*Math.min(1,k*1.15))*(1-night*.4);s.material.color.setRGB(.32+.25*(1-k)*night,.29,.28)}}
+ if(WP.cmat){WP.cmat.uniforms.uT.value=t;WP.cmat.uniforms.uN.value=night}
+ if(WP.mist)WP.mist.forEach((m,i)=>{m.position.x+=Math.sin(t*.05+i)*.01;m.material.opacity=.42+.12*Math.sin(t*.2+i)+.15*night});
+ try{wpCrystals(OW.px,OW.py)}catch(e){}}
+{const _w=w3Frame;w3Frame=function(){try{if(WP.on&&WP.H&&window.W3&&W3.ok&&W3.on){wpRegion3D();wpRegionStep()}}catch(e){console.error("region3d",e)}return _w.apply(this,arguments)}}
+// ===== v230 Phase W4：隱藏洞穴（不在地圖上標記，靠觀察山壁上的洞口發現）=====
+// 每個地區一處：洞口＝山壁腳下的 3D 岩拱＋黑暗洞口＋微光；✋ 進入可走的洞穴室內（INR 引擎的 cave 建造），裡面有主題造景、寶箱（每處一次，存 G.ow.cav[id]）與石碑記述。
+const WPCAVE=[{id:"ice",n:"霜冠冰洞",th:"ice",at:[262,176]},{id:"root",n:"翠苔樹根洞",th:"root",at:[160,330]},{id:"lava",n:"赤焰熔岩管",th:"lava",at:[515,595]},{id:"geode",n:"紫晶晶洞",th:"geode",at:[250,655]},
+ {id:"sea",n:"西岸海蝕洞",th:"sea",at:[72,330]},{id:"sand",n:"黃沙風蝕洞",th:"sand",at:[400,585]},{id:"maple",n:"紅葉崖洞",th:"maple",at:[176,262]},{id:"petal",n:"櫻花岩窟",th:"petal",at:[525,350]},{id:"mire",n:"霧沼沉窟",th:"mire",at:[120,520]}];
+const WPCT={ice:{rock:"#8a9aaa",light:0x9ad8ff,fl:"#b8c8d8",acc:0xbfe8ff,lore:"冰壁裡封著一層層的細沙，像是很久以前這裡曾經是一片溫暖的湖。"},root:{rock:"#5a5040",light:0x9ae07a,fl:"#4a4434",acc:0x7ac05a,lore:"巨大的樹根從頂上垂下來，根上掛著褪色的布條，像是有人在這裡祈願過。"},
+ lava:{rock:"#3a2e2c",light:0xff7a2a,fl:"#2a2220",acc:0xff5a1a,lore:"岩壁上有被熱氣燻黑的手印，大小和人類差不多。"},geode:{rock:"#5a4a70",light:0xb08aff,fl:"#3a3048",acc:0xc09aff,lore:"晶簇排列得太整齊了，看起來不像自然長成的。"},
+ sea:{rock:"#5a6a6e",light:0x7ad0e0,fl:"#7a8a80",acc:0x6ac0d0,lore:"潮水退去後，石壁上露出一行被磨平的刻字，只剩幾個字還看得出來。"},sand:{rock:"#a07850",light:0xffc070,fl:"#c8a070",acc:0xffb060,lore:"風把沙子吹成一圈圈的紋路，中央埋著一只生鏽的旅行水壺。"},
+ maple:{rock:"#7a5a44",light:0xffa050,fl:"#6a4a34",acc:0xff8a3a,lore:"洞頂的縫隙透進紅色的光，地上鋪滿了不知道哪一年落下的楓葉。"},petal:{rock:"#8a7a80",light:0xffb0d0,fl:"#7a6a70",acc:0xff9ac0,lore:"花瓣被風帶進洞裡，在角落堆成一座小小的丘。"},
+ mire:{rock:"#3e4a3a",light:0x8ad0a0,fl:"#2e3a2a",acc:0x6ab08a,lore:"水面下沉著一座小小的石像，表情看起來很溫和。"}};
+function wpCaveSpots(){if(WP.cs)return WP.cs;const out=[];for(const c of WPCAVE){const p=wpNear(c.at[0],c.at[1],(x,y)=>{const t=owT(x,y);if(OWB(t)||t==3||t==4||t>=10&&t<=19)return false;const g=o3G(x+.5,y+.5);let best=null;for(let a=0;a<16;a++){const an=a/16*6.283,dx=Math.cos(an),dy=Math.sin(an),g2=o3G(x+.5+dx*3,y+.5+dy*3);if(g2-g>6&&(!best||g2>best[1]))best=[an,g2]}if(!best)return false;c._an=best[0];return true},40);
+  if(p)out.push({id:c.id,n:c.n,th:c.th,x:p[0]+.5,y:p[1]+.5,an:c._an})}return WP.cs=out}
+function wpCave3D(){if(WP.cv3||!window.W3||!W3.sc||!O3.hv)return;WP.cv3=1;const g=new THREE.Group();W3.sc.add(g);const rock=TRN.rm||new THREE.MeshToonMaterial({color:0x605850});const dark=new THREE.MeshBasicMaterial({color:0x050505});
+ for(const s of wpCaveSpots()){const gy=o3G(s.x,s.y),ux=Math.cos(s.an),uy=Math.sin(s.an),px=s.x+ux*1.6,py=s.y+uy*1.6,ang=Math.atan2(ux,uy);const G1=new THREE.Group();G1.position.set(px,gy,py);G1.rotation.y=ang;g.add(G1);
+  const mouth=new THREE.Mesh(new THREE.CircleGeometry(1.7,20,0,Math.PI),dark);mouth.scale.set(1,1.5,1);mouth.position.set(0,0,.2);mouth.rotation.y=Math.PI;G1.add(mouth);
+  for(let k=0;k<11;k++){const a=k/10*Math.PI,r=2.3+.5*trHash(k,5,9),m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),rock);m.position.set(Math.cos(a)*r,Math.sin(a)*r*1.35,-.2+trHash(k,6,9)*.6);m.scale.set(.9+.6*trHash(k,7,9),.8+.5*trHash(k,8,9),1.2);m.rotation.set(trHash(k,1,9)*3,trHash(k,2,9)*3,0);m.castShadow=true;G1.add(m)}
+  const L=new THREE.PointLight(WPCT[s.th].light,.9,7,2);L.position.set(0,1.2,-.4);G1.add(L);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:wpRadTex(),color:WPCT[s.th].light,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(3,3,1);sp.position.set(0,1.2,-.6);G1.add(sp)}}
+function wpCavG(){G.ow.cav=G.ow.cav||{};return G.ow.cav}
+function inrBuildCave(g,o){const th=WPCT[o.th]||WPCT.root,W=14,D=18,H=7.5,R=inrRng((o.id||"x").length*131+7);INR.W=W;INR.D=D;INR.H=H;
+ const ft=inrTex(256,256,(x,w,h)=>{x.fillStyle=th.fl;x.fillRect(0,0,w,h);for(let i=0;i<500;i++){const r=1+R()*6;{const v=R()<.55?0:255;x.fillStyle=`rgba(${v},${v},${v},${(.04+R()*.08).toFixed(3)})`};x.beginPath();x.arc(R()*w,R()*h,r,0,6.3);x.fill()}},[W/4,D/4]);
+ inrAdd(g,new THREE.PlaneGeometry(W+6,D+6),inrM(0xffffff,{map:ft,roughness:.95}),0,0,0,{rx:-Math.PI/2,ns:1});
+ const rm=inrM(new THREE.Color(th.rock),{roughness:.95,flatShading:true});
+ // 洞頂穹窿（內面朝內、頂點擾動）
+ {const geo=new THREE.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI/2);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.82+.3*R();p.setXYZ(i,x*k,y*k,z*k)}geo.computeVertexNormals();const dome=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(th.rock),roughness:1,side:THREE.BackSide,flatShading:true}));dome.scale.set(W*.72,H,D*.7);g.add(dome)}
+ // 牆邊岩塊（視覺＋碰撞）
+ for(let i=0;i<34;i++){const t=i/34,peri=2*(W+D);let d=t*peri,x,z;if(d<W){x=-W/2+d;z=-D/2}else if((d-=W)<D){x=W/2;z=-D/2+d}else if((d-=D)<W){x=W/2-d;z=D/2}else{d-=W;x=-W/2;z=D/2-d}if(z>D/2-2.5&&Math.abs(x)<2.2)continue;
+  const s=1.4+R()*1.8,m=inrAdd(g,new THREE.DodecahedronGeometry(s,0),rm,x*.96,s*.55,z*.96);m.rotation.set(R()*3,R()*3,R()*3);m.scale.y=1.4+R()}
+ // 鐘乳石＋石筍
+ for(let i=0;i<26;i++){const x=(R()-.5)*W*.8,z=(R()-.5)*D*.8,h=.6+R()*1.8;const st=inrAdd(g,new THREE.ConeGeometry(.18+R()*.25,h,6),rm,x,H*.86-h/2,z);st.rotation.x=Math.PI;if(i%3==0&&Math.hypot(x,z-D/2)>4&&Math.hypot(x,z+D/2-2)>3){const h2=.4+R()*.9;inrAdd(g,new THREE.ConeGeometry(.2+R()*.2,h2,6),rm,x,h2/2,z);INR.cir.push([x,z,.4])}}
+ // 主題發光物
+ const em=inrM(th.acc,{emissive:th.acc,emissiveIntensity:.8,roughness:.2,transparent:true,opacity:.92});
+ for(let i=0;i<14;i++){const side=i%2?1:-1,x=side*(W/2-1.2-R()*1.5),z=(R()-.5)*D*.8,s=.3+R()*.6;const c=inrAdd(g,o.th=="root"||o.th=="maple"||o.th=="petal"||o.th=="mire"?new THREE.SphereGeometry(s*.6,10,8):new THREE.OctahedronGeometry(s,0),em,x,s*(o.th=="root"?2.5:1),z);c.scale.y=o.th=="geode"||o.th=="ice"?2.2:1}
+ for(const[x,z]of[[-3,-3],[3,2],[0,-6]]){const L=new THREE.PointLight(th.light,1.1,10,1.6);L.position.set(x,2.2,z);g.add(L);INR.anim.push(t=>{L.intensity=1+.2*Math.sin(t*1.7+x)})}
+ if(o.th=="sea"||o.th=="ice"||o.th=="mire"){const pool=inrAdd(g,new THREE.CircleGeometry(2.6,24),inrM(o.th=="ice"?0xbfe8ff:o.th=="mire"?0x2a4a3a:0x2a7a8a,{roughness:.05,metalness:.3,transparent:true,opacity:.85}),-2.5,.03,-1,{rx:-Math.PI/2,ns:1});INR.cir.push([-2.5,-1,2.4])}
+ // 寶箱
+ const cg=wpCavG(),done=!!cg[o.id],cz=-D/2+2.2;const wood=inrM(0x6a4424,{roughness:.8}),gold=inrM(0xd8b060,{metalness:.6,roughness:.3});inrBox(g,1.2,.6,.8,wood,0,.3,cz,1);const lid=inrAdd(g,new THREE.BoxGeometry(1.24,.3,.84),wood,0,.75,cz);inrAdd(g,new THREE.BoxGeometry(.14,.2,.06),gold,0,.55,cz+.42);if(done)lid.rotation.x=-1.1;
+ INR.act.push({x:0,z:cz+1.1,r:1.3,lab:done?"📦 空寶箱":"📦 打開寶箱",fn:()=>{const c=wpCavG();if(c[o.id])return inrSay("","寶箱已經空了。");c[o.id]=1;let k=0;INR.anim.push(t=>{if(k<1){k=Math.min(1,k+.04);lid.rotation.x=-1.1*k}});const m=60000,sd=150;try{G.m=(G.m||0)+m}catch(e){}try{if(G.ss)G.ss.sd+=sd}catch(e){}G.ow.wf=Math.round(((G.ow.wf||0)+.3)*10)/10;let rel="";try{if(typeof bdRelic=="function"){bdRelic(null,4);rel="・四星遺珍"}}catch(e){}
+   const n=Object.keys(c).length;if(n>=WPCAVE.length){try{G.ss&&(G.ss.ti=G.ss.ti||[]).push&&G.ss.ti.push("洞窟探險家")}catch(e){}}try{save()}catch(e){}inrSay("",`寶箱裡有：💰 ${m.toLocaleString()}・✨ 星之砂 ${sd}・🌟 祈願碎片 +0.3${rel}\n（已發現的隱藏洞穴：${n}／${WPCAVE.length}）`)}});
+ INR.act.push({x:2.6,z:-D/2+3,r:1.2,lab:"📜 調查石壁",fn:()=>inrSay("",th.lore)});inrBox(g,.8,1.4,.3,rm,2.6,.7,-D/2+2.2,1);
+ {let dn=0;INR.anim.push(()=>{if(dn)return;dn=1;const SC=INR.room&&INR.room.parent;SC&&SC.traverse(q=>{if(q.isHemisphereLight)q.intensity=.13;if(q.isDirectionalLight)q.intensity*=.2;if(q.isAmbientLight)q.intensity=.05})})}
+ INR.title=[o.n||"洞穴",o.th.toUpperCase()+" CAVE"];INR.spawn=[0,D/2-1.6]}
+INR_B.cave=inrBuildCave;
+{const _a=actCur;actCur=function(){const r=_a.apply(this,arguments);if(r||S!="world")return r;try{if(WP.on&&inrOk())for(const s of wpCaveSpots())if(Math.hypot(OW.px-s.x,OW.py-s.y)<3.2)return{isConnected:true,textContent:`🕳 進入${s.n}${wpCavG()[s.id]?"（已探索）":""}`,style:{opacity:1},onclick:()=>inrEnter("cave",0,{id:s.id,th:s.th,n:s.n})}}catch(e){}return r}}
+{const _w=w3Frame;w3Frame=function(){try{if(WP.on&&WP.H&&window.W3&&W3.ok&&W3.on)wpCave3D()}catch(e){console.error("cave3d",e)}return _w.apply(this,arguments)}}
