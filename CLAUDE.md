@@ -687,3 +687,9 @@
 - 劇情引擎新增步驟（包裝 sxStep）：`{ask,opts:[[文字,值]],set}` 選項卡（寫入 `sxG().f[set]`，重播時略過）、`{if,is,then,else}` 依旗標分支。選擇結果 `f.sn_choice`（calm／force）改變頭目戰後與結局台詞。
 - 世界變化：完成前山肩小屋是破屋＋裂鐘；完成後（`f.sn_done`）修好屋頂、積雪、暖爐火光＋煙、鐘擺動，小屋 4.5 格內 ✋「🔥 在山肩小屋休息」全隊回復＋體力回滿。
 - 測試：SQ=1 AUTO=1 story.py 以第 26 章存檔跑完 REG_SNOW_001，無錯誤（AUTO 選第一個選項）。
+
+## v232（W5 第二批：三條地區故事＋村落平台，layer_regionstory2.js，接在 layer_regionstory 後）
+- 地區故事：赤焰火山 `REG_VOLC_001`（燈籠村，主線 c5 後）、紫晶峽谷 `REG_CRYS_001`（霞谷村，c6 後）、霧沼低地 `REG_SWMP_001`（湖畔村，c4 後）。各四幕：委託→地點調查→小怪戰→洞穴頭目（`ask` 抉擇，旗標 `vo_choice`／`cr_choice`／`sw_choice`）→回村結局（依選擇分支）。場景 `rv1*`／`rc1*`／`rw1*`，委託人 `rg_lamp`／`rg_echo`／`rg_ferry`。頭目：噴火駝 323、晶光花 970、龍王蠍 452。
+- 地點工具 `rsFind(key,x,y,最低,最高,半徑,坡度)`（快取 `RSC`）、`rsCave(洞id,備援)`（用 `wpCaveSpots`）。
+- 世界變化 `RSW`：完成後在對應地點建休息點（古爐火盆／共鳴晶柱／碼頭引路燈，`RSWS.g`），4.5 格內 ✋ 休息全隊回復＋體力回滿。旗標 `vo_done`／`cr_done`／`sw_done`。
+- `wpVilFlat()`（layer_worldplan，o3Init 外層、wpRoadFix 之前）：每個村落以中心 5 格中位數高度整平半徑 10（19 漸變）成一塊平台；霞谷村接路落差 4.7 → 1.6 m。實測 12 村落都在道路 1–2 格內（之前「3 村沒接路」是量測方式錯誤）。

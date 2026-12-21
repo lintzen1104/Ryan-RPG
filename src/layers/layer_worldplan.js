@@ -219,7 +219,11 @@ function wpRoad3D(){if(WP.r3||!window.W3||!W3.sc||!TRN.roads)return;WP.r3=1;cons
   for(let k=0;k<n;k++)for(let j=0;j<m;j++){const a=k*m+j,b=k*m+(j+1)%m,c2=(k+1)*m+j,d=(k+1)*m+(j+1)%m;I.push(a,c2,b,b,c2,d)}
   const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(P,3));geo.setIndex(I);geo.computeVertexNormals();const me=new THREE.Mesh(geo,rockM);me.castShadow=me.receiveShadow=true;g.add(me)}
  WP.r3n={steps:steps.length,posts:posts.length}}
-{const _i=o3Init;o3Init=function(){const had=!!O3.hv;const r=_i.apply(this,arguments);try{if(!had&&WP.H){const t0=performance.now();wpRoadFix();WP.rf=Math.round(performance.now()-t0);wpBrInit();WP.brOn=1}}catch(e){console.error("roadfix",e)}return r}}
+// 村落平台：整村一塊平地（避免村落坐在谷底斜坡、房子各自一個高度，路接進村時出現落差）
+function wpVilFlat(){if(typeof VIL=="undefined"||!O3.hv)return;const V=O3.V,hv=O3.hv;WP.vf=[];
+ for(const v of VIL){const a=[];for(let b=-5;b<=5;b++)for(let c=-5;c<=5;c++){const X=Math.round(v.x)+c,Y=Math.round(v.y)+b,k=Y*V+X;if(c*c+b*b>25||O3.wat[k])continue;a.push(hv[k])}if(!a.length)continue;a.sort((p,q)=>p-q);const ht=Math.max(1.4,a[a.length>>1]);
+  const r0=10,r1=19;for(let Y=Math.round(v.y-r1);Y<=Math.round(v.y+r1);Y++)for(let X=Math.round(v.x-r1);X<=Math.round(v.x+r1);X++){if(X<1||Y<1||X>=V-1||Y>=V-1)continue;const k=Y*V+X;if(O3.wat[k])continue;const d=Math.sqrt((X-v.x)**2+(Y-v.y)**2);if(d>=r1)continue;const w=1-trS(r0,r1,d);hv[k]=hv[k]*(1-w)+ht*w}WP.vf.push(Math.round(ht))}}
+{const _i=o3Init;o3Init=function(){const had=!!O3.hv;const r=_i.apply(this,arguments);try{if(!had&&WP.H){const t0=performance.now();try{wpVilFlat()}catch(e){console.error("vilflat",e)}wpRoadFix();WP.rf=Math.round(performance.now()-t0);wpBrInit();WP.brOn=1}}catch(e){console.error("roadfix",e)}return r}}
 {const _w=w3Frame;w3Frame=function(){try{if(WP.on&&WP.H&&window.W3&&W3.ok&&W3.on)wpRoad3D()}catch(e){console.error("road3d",e)}return _w.apply(this,arguments)}}
 // ===== v229 Phase W3：各地區特色 =====
 // 火山煙柱（遠處可見的地標）、紫晶谷晶簇（半透明自發光六角晶柱，跟著玩家分區生成）、冰湖冰面、霧沼低霧、雪山飄雪由天氣系統負責。
