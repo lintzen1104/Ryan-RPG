@@ -8,7 +8,7 @@
 //  ・海：淺灘 −0.8 m、深海依離岸距離下到約 −28 m，夾雜暗礁。
 // 其他系統配合：攀爬改依坡度（任何陸地坡度 >1 都是攀爬，速度沿坡面、耗體力 9/秒）、陸行坐騎不能衝上陡壁、
 // 飛行改成絕對高度（高度上限 160 m）、天空浮島抬到地面上 36–60 m、遠景整島低模＋霧距隨高度拉遠＋大海面、鏡頭被山擋住時拉近。
-const TRN={ver:2,ok:0};
+const TRN={ver:3,ok:0};
 function trHash(x,y,s){let h=(x|0)*374761393+(y|0)*668265263+(s|0)*982451653;h=(h^(h>>>13))*1274126177;return((h^(h>>>16))>>>0)/4294967295}
 function trVN(x,y,s){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3-2*a),v=b*b*(3-2*b);const h00=trHash(i,j,s),h10=trHash(i+1,j,s),h01=trHash(i,j+1,s),h11=trHash(i+1,j+1,s);return(h00*(1-u)+h10*u)*(1-v)+(h01*(1-u)+h11*u)*v}
 function trF(x,y,s,o){let a=.5,t=0,n=0;for(let i=0;i<(o||5);i++){t+=a*trVN(x,y,s+i*17);n+=a;x=x*2.03+11.3;y=y*2.03+7.1;a*=.5}return t/n}
@@ -20,7 +20,7 @@ function trBlur(A,N,r){const B=new Float32Array(N*N),C=new Float32Array(N*N);for
  for(let x=0;x<N;x++){let s=0;for(let y=-r;y<=r;y++)s+=B[Math.max(0,Math.min(N-1,y))*N+x];for(let y=0;y<N;y++){C[y*N+x]=s/(2*r+1);s+=B[Math.min(N-1,y+r+1)*N+x]-B[Math.max(0,y-r)*N+x]}}return C}
 // 低地起伏（城鎮／村落整平時的目標高度也用它）
 function trLow(x,y,dw){return .25+9*trS(0,22,dw)+8*(trF(x/48,y/48,11)-.45)*trS(1,10,dw)+3*(trF(x/14,y/14,12)-.5)*trS(1,6,dw)}
-function trGen(){const N=OWN,T=OW.T,bio=O3.bio||new Uint8Array(N*N),tb=new Float32Array(N*N);
+function trGen(){if(typeof WP!="undefined"&&WP.on&&WP.H)return wpTrGen();const N=OWN,T=OW.T,bio=O3.bio||new Uint8Array(N*N),tb=new Float32Array(N*N);
  const isW=t=>t==3||t==4;const DW=trBFS(N,i=>isW(T[i])),DS=trBFS(N,i=>!isW(T[i]));const dp=new Float32Array(N*N);for(let i=0;i<N*N;i++)dp[i]=T[i]==3?1:0;const DPB=trBlur(trBlur(dp,N,7),N,7);
  const m0=new Float32Array(N*N);for(let i=0;i<N*N;i++)m0[i]=T[i]==7?1:0;
  // 山塊：把零碎山格擴成寬厚山體（模糊→門檻），再用「離山體邊緣距離」長出山脊（沿中軸＝自然稜線）

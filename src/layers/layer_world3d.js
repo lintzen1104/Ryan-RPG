@@ -39,8 +39,8 @@ function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
  // ---- 地形材質：顏色貼圖＋細節噪聲＋坡度岩石＋高處積雪＋岸邊濕沙 ----
  const tm=typeof flGrad=="function"?new THREE.MeshToonMaterial({map:ct,side:THREE.DoubleSide,gradientMap:flGrad()}):new THREE.MeshLambertMaterial({map:ct,side:THREE.DoubleSide});
  tm.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;varying vec3 vWN;").replace("#include <worldpos_vertex>","#include <worldpos_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;vWN=normalize(objectNormal);");
-  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;varying vec3 vWN;\n"+W3N).replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n"+(typeof FL_NRM!="undefined"?FL_NRM:"")).replace("#include <map_fragment>",`#include <map_fragment>
-  {float n=w3f(vWP.xz*1.7),n2=w3n(vWP.xz*9.),n3=w3n(vWP.xz*.21);float sl=1.-vWN.y;
+  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vWP;varying vec3 vWN;float wLava=0.;\n"+W3N).replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n"+(typeof FL_NRM!="undefined"?FL_NRM:"")).replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.95,.26,.04)*wLava*.75;").replace("#include <map_fragment>",`#include <map_fragment>
+  {vec3 base0=diffuseColor.rgb;float n=w3f(vWP.xz*1.7),n2=w3n(vWP.xz*9.),n3=w3n(vWP.xz*.21);float sl=1.-vWN.y;
    diffuseColor.rgb*=.84+.2*n+.1*n2+.08*(n3-.5);
    float rk=smoothstep(.38,.62,sl+(n-.5)*.15)*step(${(O3WL+.05).toFixed(2)},vWP.y);
    if(rk>.005){vec3 vc=w3v(w3ruv(vWP,vWN));float ly=vWP.y+w3n(vWP.xz*.03)*7.;float bd=fract(ly/8.5);vec3 vc2=w3v(w3ruv(vWP,vWN)*3.1+7.);
@@ -50,9 +50,13 @@ function w3Build(){const N=OWN,V=O3.V,C=W3.C;if(!O3.hv)o3Init();
    rc*=mix(.55,1.,smoothstep(.0,.025,bd));rc=mix(rc,rc*1.25+vec3(.015),smoothstep(.025,.04,bd)*(1.-smoothstep(.04,.09,bd)));
    float ms=smoothstep(.03,.05,bd)*(1.-smoothstep(.05,.11,bd))*(1.-smoothstep(60.,110.,vWP.y))*smoothstep(.45,.6,w3n(vWP.xz*.2+vWP.y*.1));rc=mix(rc,vec3(.1,.17,.06),ms*.6);
    rc=mix(rc,vec3(.07,.13,.04),smoothstep(.55,.8,w3n(vWP.xz*.13))*(1.-smoothstep(.55,.9,sl))*.45);
-   diffuseColor.rgb=mix(diffuseColor.rgb,rc,rk*.95);}
+   rc*=mix(1.,.72,smoothstep(.45,.7,dot(base0,vec3(.3,.59,.11))));diffuseColor.rgb=mix(diffuseColor.rgb,rc,rk*.95);}
    float edge=smoothstep(.25,.38,sl)*(1.-rk);diffuseColor.rgb*=1.-edge*.12;
-   float sn=smoothstep(105.,135.,vWP.y+(n-.5)*14.)*(1.-smoothstep(.62,.9,sl));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.74)*(.9+.12*n2),sn*.92);
+   float sn=smoothstep(105.,135.,vWP.y+(n-.5)*14.)*(1.-smoothstep(.5,.78,sl+(n2-.5)*.25))*smoothstep(.04,.08,dot(base0,vec3(.3,.59,.11)))${typeof WPVOL!='undefined'?`*smoothstep(${(WPVOL.R*.85).toFixed(1)},${(WPVOL.R*1.15).toFixed(1)},distance(vWP.xz,vec2(${WPVOL.x.toFixed(1)},${WPVOL.y.toFixed(1)})))`:''};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.74)*(.9+.12*n2),sn*.92);
+${typeof WPVOL!='undefined'?`{float vd=distance(vWP.xz,vec2(${WPVOL.x.toFixed(1)},${WPVOL.y.toFixed(1)}));float vk=1.-smoothstep(${(WPVOL.R*.7).toFixed(1)},${(WPVOL.R*1.05).toFixed(1)},vd);
+    vec3 bas=vec3(.05,.042,.045)*(.75+.5*n)+vec3(.02,.01,0.)*n2;diffuseColor.rgb=mix(diffuseColor.rgb,bas,vk*.88);
+    float ang=atan(vWP.z-${WPVOL.y.toFixed(1)},vWP.x-${WPVOL.x.toFixed(1)});float vein=abs(w3n(vec2(ang*9.+w3n(vWP.xz*.05)*1.5,vd*.06))-.5);float lv=(1.-smoothstep(.008,.022,vein))*smoothstep(${(WPVOL.cr+4).toFixed(1)},${(WPVOL.cr+14).toFixed(1)},vd)*(1.-smoothstep(${(WPVOL.R*.55).toFixed(1)},${(WPVOL.R*.8).toFixed(1)},vd));
+    float pool=1.-smoothstep(${(WPVOL.cr*.55).toFixed(1)},${(WPVOL.cr*.8).toFixed(1)},vd);wLava=max(lv*.9,pool)*vk;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.07,.01),wLava*.9);}`:''}
    float wt=1.-smoothstep(${O3WL.toFixed(2)},${(O3WL+.3).toFixed(2)},vWP.y);diffuseColor.rgb*=1.-.28*wt;}`)};
  // ---- 分塊幾何 ----
  const CN=Math.ceil(N/C),cache=new Map();
