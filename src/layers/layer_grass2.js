@@ -7,7 +7,7 @@ function gr2Geo(){const P=[],C=[],I=[];let s=12345;const rnd=()=>{s=(s*16807)%21
  for(let b=0;b<9;b++){const a=rnd()*6.283,r=Math.sqrt(rnd())*.32,ox=Math.cos(a)*r,oz=Math.sin(a)*r,h=.55+rnd()*.45,w=.024+rnd()*.02,fa=rnd()*6.283,ca=Math.cos(fa),sa=Math.sin(fa),
   bend=(.12+rnd()*.22)*h,bx=Math.cos(a)*bend,bz=Math.sin(a)*bend,o=P.length/3;
   const lv=[[0,1],[.55,.72],[1,0]];// [高度比例, 寬度比例]
-  for(const[v,wk]of lv){const cx=ox+bx*v*v,cz=oz+bz*v*v,y=h*v;if(wk>0){P.push(cx-ca*w*wk,y,cz-sa*w*wk,cx+ca*w*wk,y,cz+sa*w*wk);const k=.66+.42*v;C.push(k*(1+.06*v),k*(1+.04*v),k*(1-.16*v),k*(1+.06*v),k*(1+.04*v),k*(1-.16*v))}
+  for(const[v,wk]of lv){const cx=ox+bx*v*v,cz=oz+bz*v*v,y=h*v;if(wk>0){P.push(cx-ca*w*wk,y,cz-sa*w*wk,cx+ca*w*wk,y,cz+sa*w*wk);const k=.8+.32*v;C.push(k*(1+.06*v),k*(1+.04*v),k*(1-.16*v),k*(1+.06*v),k*(1+.04*v),k*(1-.16*v))}
    else{P.push(cx,y,cz);const k=1.08;C.push(k*1.05,k*1.04,k*.86)}}
   I.push(o,o+1,o+2,o+1,o+3,o+2,o+2,o+3,o+4)}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("color",new THREE.Float32BufferAttribute(C,3));

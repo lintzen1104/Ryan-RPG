@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=252;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=253;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -16996,7 +16996,7 @@ function gr2Geo(){const P=[],C=[],I=[];let s=12345;const rnd=()=>{s=(s*16807)%21
  for(let b=0;b<9;b++){const a=rnd()*6.283,r=Math.sqrt(rnd())*.32,ox=Math.cos(a)*r,oz=Math.sin(a)*r,h=.55+rnd()*.45,w=.024+rnd()*.02,fa=rnd()*6.283,ca=Math.cos(fa),sa=Math.sin(fa),
   bend=(.12+rnd()*.22)*h,bx=Math.cos(a)*bend,bz=Math.sin(a)*bend,o=P.length/3;
   const lv=[[0,1],[.55,.72],[1,0]];// [高度比例, 寬度比例]
-  for(const[v,wk]of lv){const cx=ox+bx*v*v,cz=oz+bz*v*v,y=h*v;if(wk>0){P.push(cx-ca*w*wk,y,cz-sa*w*wk,cx+ca*w*wk,y,cz+sa*w*wk);const k=.66+.42*v;C.push(k*(1+.06*v),k*(1+.04*v),k*(1-.16*v),k*(1+.06*v),k*(1+.04*v),k*(1-.16*v))}
+  for(const[v,wk]of lv){const cx=ox+bx*v*v,cz=oz+bz*v*v,y=h*v;if(wk>0){P.push(cx-ca*w*wk,y,cz-sa*w*wk,cx+ca*w*wk,y,cz+sa*w*wk);const k=.8+.32*v;C.push(k*(1+.06*v),k*(1+.04*v),k*(1-.16*v),k*(1+.06*v),k*(1+.04*v),k*(1-.16*v))}
    else{P.push(cx,y,cz);const k=1.08;C.push(k*1.05,k*1.04,k*.86)}}
   I.push(o,o+1,o+2,o+1,o+3,o+2,o+2,o+3,o+4)}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("color",new THREE.Float32BufferAttribute(C,3));
@@ -17012,6 +17012,19 @@ function w3Grass(px,py){gr2Init();const key=(px/3|0)+","+(py/3|0);if(W3.lastG==k
    const v=.82+owh(tx+k,ty,75)*.32,dry=owh(tx*3+k,ty*5,77)<.12?1:0;// 少量偏黃的乾草叢，打破整片同色
    col[n*3]=W3.cd[ci]/255*v*(1.02+dry*.18);col[n*3+1]=W3.cd[ci+1]/255*v*(1.05+dry*.02);col[n*3+2]=W3.cd[ci+2]/255*v*(1-dry*.25);n++}}
  for(let i=0;i<n*3;i++)col[i]=Math.pow(col[i],2.2);gi.count=n;gi.instanceMatrix.needsUpdate=true;gi.instanceColor.needsUpdate=true}
+
+// ===== v253 草地地表色彩層次（原神式粉彩草原）=====
+// 綠色地區平地原本是一整片飽和綠。加上：大尺度（約 35 m）暖黃綠／冷藍綠斑塊交錯、中尺度（9 m）明暗、小尺度（2 m）細碎變化，
+// 整體往亮度方向降一點彩度（粉彩感）。只作用在綠色地區（tgB，layer_terrain4 給的）、非岩壁、海平面以上。
+function tg5Patch(m){if(!m||m.userData.tg5||!m.userData.tg4)return;m.userData.tg5=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;
+ m.onBeforeCompile=function(sh){o&&o.call(this,sh);const A="float wt=1.-smoothstep(";if(sh.fragmentShader.indexOf(A)<0){console.warn("tg5: anchor");return}
+  sh.fragmentShader=sh.fragmentShader.replace(A,`{float gF=(1.-smoothstep(.02,.3,rk))*tgB*step(${(O3WL+.6).toFixed(2)},vWP.y);
+   if(gF>0.){float L1=w3n(vWP.xz*.028),L2=w3n(vWP.xz*.11+7.),L3=w3n(vWP.xz*.45+3.);vec3 dc=diffuseColor.rgb;
+    float pw=smoothstep(.32,.78,L1);dc=mix(dc*vec3(.8,.93,.98),dc*vec3(1.14,1.08,.74),pw);dc*=.88+.24*L2;dc*=.95+.1*L3;
+    dc=mix(vec3(dot(dc,vec3(.3,.59,.11))),dc,.84);diffuseColor.rgb=mix(diffuseColor.rgb,dc,gF);}}
+  `+A)};
+ m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|tg5";m.needsUpdate=true}
+{const _w=w3Frame;w3Frame=function(){try{if(window.W3&&W3.tm&&!W3.tm.userData.tg5)tg5Patch(W3.tm)}catch(e){}return _w.apply(this,arguments)}}
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。
