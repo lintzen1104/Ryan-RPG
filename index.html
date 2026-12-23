@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=263;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=264;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -17643,8 +17643,8 @@ const VG_STY={plain:{w:[[.96,.92,.82],[.94,.9,.86],[.98,.95,.88]],r:[[.66,.3,.22
  autumn:{w:[[.95,.88,.74],[.9,.84,.72]],r:[[.62,.28,.14],[.7,.42,.16]],t:[.34,.2,.12],fl:2},
  forest:{w:[[.86,.8,.66],[.82,.78,.68]],r:[[.28,.4,.26],[.36,.3,.22]],t:[.28,.2,.14],fl:1},
  swamp:{w:[[.48,.4,.32],[.52,.44,.34]],r:[[.3,.34,.26],[.36,.3,.2]],t:[.22,.16,.12],fl:1,wood:1},
- sakura:{w:[[.97,.96,.94]],r:[[.22,.22,.26],[.28,.26,.3]],t:[.55,.16,.14],fl:1},
- volc:{w:[[.42,.38,.36]],r:[[.24,.2,.2],[.5,.2,.14]],t:[.2,.16,.14],fl:1,stone:1},
+ sakura:{w:[[.97,.96,.94]],r:[[.44,.46,.52],[.4,.42,.5]],t:[.55,.16,.14],fl:1},
+ volc:{w:[[.42,.38,.36]],r:[[.36,.3,.3],[.5,.2,.14]],t:[.2,.16,.14],fl:1,stone:1},
  desert:{w:[[.9,.76,.56],[.86,.7,.5],[.94,.82,.62]],r:[[.8,.66,.46]],t:[.4,.28,.18],fl:1,flat:1},
  crystal:{w:[[.86,.84,.9],[.8,.78,.86]],r:[[.4,.32,.56],[.32,.3,.48]],t:[.26,.2,.26],fl:2},
  east:{w:[[.94,.92,.86]],r:[[.3,.38,.5],[.26,.4,.36]],t:[.3,.22,.16],fl:2}};
@@ -17731,6 +17731,13 @@ function vgFlat(o){const W=o.W,D=o.D,H=o.fl>1?5.4:3.4,F=new THREE.Matrix4(),R=TW
 {const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);try{if(!VG.ok||typeof SXR!="undefined"&&SXR.on||!vgIn(OW.px,OW.py)||twIn(OW.px,OW.py))return;const c=O3.cam,px=OW.px,pz=OW.py,py=o3G(px,pz)+1.2,dx=c.x-px,dy=c.y-py,dz=c.z-pz;let tm=1;
   for(const b of TW.box){if(Math.abs(b[0]-px)>30||Math.abs(b[1]-pz)>30)continue;let t0=0,t1=1,ok=1;for(const[o,d,lo,hi]of[[px,dx,b[0],b[2]],[pz,dz,b[1],b[3]],[py,dy,-1e9,b[4]]]){if(Math.abs(d)<1e-6){if(o<lo||o>hi){ok=0;break}continue}let a=(lo-o)/d,bb=(hi-o)/d;if(a>bb){const q=a;a=bb;bb=q}t0=Math.max(t0,a);t1=Math.min(t1,bb);if(t0>t1){ok=0;break}}if(ok&&t0<tm)tm=t0}
   if(tm<1){const L=Math.hypot(dx,dy,dz)||1,k=Math.max(1.3/L,tm-.06);VG.ck=VG.ck==null?k:Math.min(VG.ck+.05,k)}else VG.ck=VG.ck==null?1:Math.min(1,VG.ck+.05);if(VG.ck<.999){c.x=px+dx*VG.ck;c.y=py+dy*VG.ck;c.z=pz+dz*VG.ck}}catch(e){}}}
+// ---------- 村內不長樹：裝飾樹（山林遮罩／樹格）實例落在村落半徑內就剔除（只動實例，不改地形資料） ----------
+function vgFilt(px,py){try{if(typeof VIL=="undefined"||!VIL.length||!W3.PM)return;const near=VIL.filter(v=>Math.hypot(v.x-px,v.y-py)<(W3Q.pr||60)+16);if(!near.length)return;const M=new THREE.Matrix4(),P=new THREE.Vector3();
+ for(const n in W3.PM){if(!/tree|pine|autumn|sakura|swamp|snow|cactus|bush|stump|log|pillar|rock/.test(n))continue;const m=W3.PM[n].m;if(!m||!m.count)continue;let w=0;const R=/tree|pine|autumn|sakura|swamp|snow|cactus/.test(n)?13.5:11;
+  for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);P.setFromMatrixPosition(M);let out=1;for(const v of near){if(Math.hypot(P.x-v.x,P.z-v.y)<R){out=0;break}}if(out){if(w!==i)m.setMatrixAt(w,M);w++}}
+  if(w!==m.count){m.count=w;m.instanceMatrix.needsUpdate=true}}}catch(e){if(!VG.perr){VG.perr=String(e);console.error("vg props",e)}}}
+if(typeof flSync=="function"){const _s=flSync;flSync=function(){vgFilt(OW.px,OW.py);return _s.apply(this,arguments)}}
+{const _p=w3Props;w3Props=function(px,py){const k0=W3.lastP;const r=_p.apply(this,arguments);if(W3.lastP!==k0)vgFilt(px,py);return r}}
 
 // ===== v262 其餘地標精緻化（twKit：世界尺度貼圖、頂點色 AO、依材質合併）=====
 // 千年楓神木＝放大的程序化紅葉樹（與森林同一套樹冠＋葉片卡，風吹）；東丘風之塔＝石砌風車塔＋格子帆；沙中巨像＝風化砂岩巨像頭＋斷柱；
