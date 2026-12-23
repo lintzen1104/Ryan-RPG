@@ -863,3 +863,9 @@
 ## v267（古代遺跡入口重建：layer_dgate.js `ruwKit`）
 - `lm3Build`（layer_w3more）包裝：五座遺跡石門（`W3.lm3` 前幾個子群組，順序＝`RU.filter(q=>q.x)`）的方盒網格移除，保留傳送門平面（PlaneGeometry，抬到 y 2.95）與浮空晶石（Octahedron，+1 m）。新造型（twKit）：三層石台＋邊緣崩缺＋前方四級石階、兩根 16 稜槽紋古典柱（灰泥材質，柱基／柱頭／方托）、楣樑＋主題色符文光帶（InstancedMesh MeshBasic）＋檐口＋三角山牆（圓形徽飾）、斷柱與倒下的柱鼓、散落石塊、兩座燈座＋旋轉光晶（`RUW.g`，w3Frame 動畫）、地面 12 塊符文石環。主題 `RUW_T`：翠苔＝藤蔓苔蘚；熔心＝熔岩縫＋柱身裂光；沉潮＝水窪＋藤壺；紫晶＝晶簇；天穹＝金飾線。
 - 遺跡周圍 9.5 m 的樹木／散石也剔除（`dgwFilt` 加 RU）。
+
+## v268（天空浮島、極巨大冒險洞窟口重建：layer_dgate.js 末段）
+- `lm3Build` 再包一層（`W3.lm3` 子群組順序：遺跡 → 洞窟口（LMS[0] 有座標時）→ 浮島 ISL）。
+- 浮島 `islKit`：原本倒圓錐＋綠圓柱＋三角錐樹 → 草頂（雜訊扁圓＋草叢）＋土層邊緣＋五層往下收窄的懸浮岩體（各帶側塊）＋垂石、小石、六根石柱環（部分有頂石）＋兩層祭壇＋主題色旋轉光晶（`userData.isOrb`）；樹用森林同款 `flTreeGeo("broad")`＋`flMat()`（InstancedMesh，`islTrees`）。原本的光柱保留；瀑布面換成捲動條紋貼圖（`islWfMat`，頂點 alpha 上下淡出，`RUW.wft` 每幀捲動）。
+- 洞窟口 `dacKit`：岩拱＋背後岩丘＋粉紫晶簇＋碎石，保留原本粉色漩渦（CircleGeometry）。
+- 遺跡浮空晶石改成 `cryR`（自己的高度 7.7 m 起，不會插進新山牆）。

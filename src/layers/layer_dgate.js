@@ -156,3 +156,47 @@ function ruwKit(r,R){const T=RUW_T[r.id]||RUW_T.moss,st=T.st,dk=T.dk,col=new THR
    G.add(ruwKit(q,twRnd(i*53+5)));RUW.g.push(G)})}catch(e){console.error("ruw",e)}}return r}}
 const RUW={g:[]};
 {const _w=w3Frame;w3Frame=function(){try{if(RUW.g.length){const t=performance.now()/1000;RUW.g.forEach((G,i)=>G.traverse(o=>{if(o.userData&&o.userData.ruOrb){o.rotation.y=t*1.2+i;o.position.y=2.55+Math.sin(t*1.7+i+o.position.x)*.08}}))}}catch(e){}return _w.apply(this,arguments)}}
+// ===== 天空浮島＋極巨大冒險洞窟口重建（lm3Build 的其餘部分） =====
+// 浮島：原本倒圓錐＋綠色圓柱＋三角錐樹 → 草頂（雜訊扁圓）＋土層邊緣＋往下逐層收窄的懸浮岩體＋垂石＋小石、森林同款程序化樹（InstancedMesh）、
+// 主題色石柱環與祭壇光晶；原本的瀑布面與光柱保留（瀑布移到新邊緣）。洞窟口：岩拱（同隱藏洞穴做法）＋原本粉色漩渦＋紫晶簇。
+function islKit(s,R,trees){const rk=[.56,.56,.6],col=new THREE.Color(s.c||"#9ae");lm3RockMat();
+ const G=twKit(()=>{
+  twAdd("leaf",dgwBlob(),twM(0,-.25,0,0,R()*3,0,6.4,.85,5.8),[.16,.32,.09]);for(let k=0;k<10;k++){const a=R()*6.283,d=R()*4.5;twAdd("leaf",dgwBlob(),twM(Math.cos(a)*d,.15,Math.sin(a)*d*.9,0,R()*3,0,.5+R()*.5,.18,.5+R()*.5),[.13,.28,.07])}
+  twAdd("rock",dgwBlob(),twM(0,-.95,0,0,R()*3,0,6.2,1.4,5.6),[.5,.4,.32]);
+  let y=-2.6,rx=5.2,rz=4.7;for(let k=0;k<5;k++){const ox=(R()-.5)*1.2,oz=(R()-.5)*1.2;twAdd("rock",dgwBlob(),twM(ox,y,oz,R(),R()*3,R(),rx,2.4+R(),rz),rk.map(c=>c*(1-k*.07)));
+   for(let j=0;j<3;j++){const a=R()*6.283;twAdd("rock",dgwBlob(),twM(ox+Math.cos(a)*rx*.8,y-.4,oz+Math.sin(a)*rz*.8,R(),R(),R(),rx*.35,1.4,rz*.35),rk.map(c=>c*(.9-k*.06)))}
+   y-=2.3;rx*=.7;rz*=.7}
+  for(let k=0;k<8;k++){const a=R()*6.283,d=1+R()*3,L=1.2+R()*2.6;twAdd("rock",twGeo("cone6",()=>new THREE.ConeGeometry(1,1,6)),twM(Math.cos(a)*d,-3.6-R()*3-L/2,Math.sin(a)*d,Math.PI,R(),0,.35+R()*.3,L,.35+R()*.3),rk.map(c=>c*.8))}
+  for(let k=0;k<9;k++){const a=R()*6.283,d=1.5+R()*3.8;twAdd("rock",dgwBlob(),twM(Math.cos(a)*d,.2,Math.sin(a)*d*.9,R(),R(),R(),.25+R()*.35,.2+R()*.2,.25+R()*.3),rk)}
+  // 石柱環＋祭壇
+  for(let k=0;k<6;k++){const a=k/6*6.283+.3,h=1+R()*1.6,x=Math.cos(a)*3.6,z=Math.sin(a)*3.2;twBox("stone",.55,h,.55,x,h/2+.1,z,[.82,.8,.74],null,0,a,(R()-.5)*.1);if(R()<.5)twBox("stone",.7,.16,.7,x,h+.18,z,[.7,.68,.62],null,0,a,0)}
+  twAdd("stone",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,.35,0,0,0,0,2.2,.5,2.2),[.8,.78,.72]);twAdd("stone",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,.75,0,0,0,0,1.2,.4,1.2),[.74,.72,.66]);
+  for(let k=0;k<5;k++){const a=R()*6.283,d=2+R()*3;trees.push([Math.cos(a)*d,0,Math.sin(a)*d*.9,4.2+R()*2.6])}
+ });
+ const c=new THREE.Mesh(new THREE.OctahedronGeometry(.45,0),new THREE.MeshBasicMaterial({color:col}));c.position.set(0,1.7,0);c.userData.isOrb=1;G.add(c);
+ G.traverse(o=>{if(o.isMesh&&!o.material.isMeshBasicMaterial){o.castShadow=true;o.receiveShadow=true}});return G}
+function islTrees(G,list,R){try{if(typeof flTreeGeo!="function"||!list.length)return;const mt=flMat(),m=new THREE.InstancedMesh(flTreeGeo("broad"),[mt[0],mt[1]],list.length);m.customDepthMaterial=mt[2];m.castShadow=m.receiveShadow=true;m.frustumCulled=false;
+  const M=new THREE.Matrix4(),q=new THREE.Quaternion();list.forEach(([x,y,z,s],i)=>{q.setFromAxisAngle(new THREE.Vector3(0,1,0),R()*6.283);M.compose(new THREE.Vector3(x,y,z),q,new THREE.Vector3(s,s*1.1,s));m.setMatrixAt(i,M)});G.add(m)}catch(e){}}
+function dacKit(R){const rk=[.42,.36,.44];lm3RockMat();return twKit(()=>{const ox=1.9,oy=2.4;
+  for(let k=0;k<13;k++){const a=k/12*Math.PI,r=.8+R()*.5,x=Math.cos(a)*(ox+r*.95),y=Math.max(r*.45,Math.sin(a)*(oy+r*.85));twAdd("rock",dgwBlob(),twM(x,y,-.3+(R()-.5)*.3,R()*3,R()*3,R()*3,r*1.15,r,r*1.25),rk.map(c=>c*(.85+R()*.25)))}
+  twAdd("rock",dgwBlob(),twM(0,2.4,-2.8,0,R(),0,4.6,3.6,2.8),rk.map(c=>c*.9));for(const sx of[-1,1])twAdd("rock",dgwBlob(),twM(sx*3.6,1.3,-1.6,R(),R(),R(),1.8,2.2,2),rk);
+  for(let k=0;k<12;k++){const sx=R()<.5?-1:1,x=sx*(2.2+R()*2),z=.4+R()*2;for(let j=0;j<3;j++)twAdd("flat",twGeo("hex",()=>new THREE.CylinderGeometry(1,1,1,6)),twM(x+(R()-.5)*.5,.45,z+(R()-.5)*.5,(R()-.5)*.7,R(),(R()-.5)*.7,.14,.8+R()*1.4,.14),[.92,.6,1])}
+  for(let k=0;k<12;k++){const x=(R()-.5)*6,z=1+R()*3,r=.12+R()*.3;twAdd("rock",dgwBlob(),twM(x,r*.3,z,R()*3,R()*3,R()*3,r*1.3,r,r*1.1),rk)}})}
+{const _b=lm3Build;lm3Build=function(){const had=!!W3.lm3;const r=_b.apply(this,arguments);if(!had&&W3.lm3&&typeof twKit=="function"){try{
+  const nR=RU.filter(q=>q.x).length,ch=W3.lm3.children;let idx=nR;
+  // 遺跡晶石：改用自己的高度（避開山牆）
+  for(const a of W3.lmA)if(a[0]=="cry"){a[0]="cryR"}
+  // 洞窟口
+  const L=LMS&&LMS[0];if(L&&L.x!=null){const G=ch[idx++];if(G){const kill=[];G.children.forEach(o=>{if(o.isMesh&&o.geometry&&o.geometry.type!="CircleGeometry")kill.push(o)});kill.forEach(o=>G.remove(o));
+    G.children.forEach(o=>{if(o.geometry&&o.geometry.type=="CircleGeometry"){o.position.set(0,1.7,-.5);o.scale.set(1.15,1.45,1)}});const K=dacKit(twRnd(808));K.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}});G.add(K)}}
+  // 浮島
+  ISL.forEach((s,i)=>{if(s.x==null)return;const G=ch[idx++];if(!G)return;const kill=[];G.children.forEach(o=>{if(o.isMesh&&!o.material.isMeshBasicMaterial)kill.push(o)});kill.forEach(o=>G.remove(o));
+   G.children.forEach(o=>{if(o.geometry&&o.geometry.type=="PlaneGeometry"){o.position.set(5.75,-6.5,0);o.scale.set(1.5,1.9,1);o.material=islWfMat();const P=o.geometry.attributes.position,C=new Float32Array(P.count*4);for(let j=0;j<P.count;j++){const v=(P.getY(j)+4)/8;C[j*4]=C[j*4+1]=C[j*4+2]=1;C[j*4+3]=Math.min(1,Math.max(0,v<.92?v*1.3-.05:(1-v)*12))}o.geometry.setAttribute("color",new THREE.BufferAttribute(C,4))}});const R=twRnd(i*71+3),T=[];G.add(islKit(s,R,T));islTrees(G,T,R);RUW.g.push(G)})
+ }catch(e){console.error("isl3",e)}}return r}}
+{const _w=w3Frame;w3Frame=function(){try{if(W3.lmA){const t=performance.now()/1000;for(const a of W3.lmA)if(a[0]=="cryR"){a[1].position.y=7.7+a[2]*.6+Math.sin(t*1.4+a[2])*.2;a[1].rotation.y=t}}
+  if(RUW.g.length){const t=performance.now()/1000;RUW.g.forEach((G,i)=>G.traverse(o=>{if(o.userData&&o.userData.isOrb){o.rotation.y=t*.9+i;o.position.y=1.7+Math.sin(t*1.3+i)*.15}}))}}catch(e){}return _w.apply(this,arguments)}}
+function islWfMat(){if(RUW.wf)return RUW.wf;const cv=document.createElement("canvas");cv.width=64;cv.height=256;const x=cv.getContext("2d");const R=twRnd(5);
+ for(let i=0;i<70;i++){const px=R()*64,w=1+R()*4,a=.25+R()*.5;const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.5,`rgba(220,240,255,${a*.8})`);g.addColorStop(1,`rgba(255,255,255,${a})`);x.fillStyle=g;x.fillRect(px,0,w,256)}
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,2);
+ const m=new THREE.MeshBasicMaterial({map:t,vertexColors:true,color:0xe8f6ff,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide});RUW.wf=m;RUW.wft=t;return m}
+{const _w=w3Frame;w3Frame=function(){try{if(RUW.wft)RUW.wft.offset.y=(performance.now()/1000*1.6)%1}catch(e){}return _w.apply(this,arguments)}}
