@@ -62,9 +62,53 @@ function dgwBuild(){if(DGW.done||!DG.wg||!TW||typeof twKit!="function")return;DG
 {const _w=w3Frame;w3Frame=function(){try{if(DG.wg&&!DGW.done&&TW&&typeof twMats=="function")dgwBuild();if(DGW.done&&DG.wg){const t=performance.now()/1000;DG.wg.children.forEach((G0,i)=>{G0.traverse(o=>{if(o.userData&&o.userData.gem){const g=o.userData.gem;g.rotation.y=t*.8+i;const s=1+.08*Math.sin(t*2.4+i);g.scale.set(s,1.35*s,.6*s)}})})}}catch(e){if(!DGW.err){DGW.err=String(e);console.error("dgw",e)}}return _w.apply(this,arguments)}}
 {const _u=owUpd;owUpd=function(){const r=_u.apply(this,arguments);try{if(DGW.col.length&&S=="world"&&!G.ow.m)for(const q of DGW.col){const dx=OW.px-q[0],dy=OW.py-q[1];if(Math.abs(dx)>4||Math.abs(dy)>4)continue;const d=Math.hypot(dx,dy),R=q[2]+.28;if(d<R&&d>1e-4){OW.px=q[0]+dx/d*R;OW.py=q[1]+dy/d*R}}}catch(e){}return r}}
 // 入口前方與岩丘範圍不長樹、不放散石
-function dgwFilt(){try{if(typeof DG=="undefined"||!DG.sp||!W3.PM)return;const L=DG.sp;const M=new THREE.Matrix4(),P=new THREE.Vector3();
+function dgwFilt(){try{if(typeof DG=="undefined"||!DG.sp||!W3.PM)return;let L=DG.sp;try{if(WP.cs)L=L.concat(WP.cs)}catch(e){}const M=new THREE.Matrix4(),P=new THREE.Vector3();
  for(const n in W3.PM){if(!/tree|pine|autumn|sakura|swamp|snow|cactus|bush|stump|log|pillar|rock|flower|mush/.test(n))continue;const m=W3.PM[n].m;if(!m||!m.count)continue;let w=0;
   for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);P.setFromMatrixPosition(M);let out=1;for(const s of L){if(Math.hypot(P.x-s.x,P.z-s.y)<9.5){out=0;break}}if(out){if(w!==i)m.setMatrixAt(w,M);w++}}
   if(w!==m.count){m.count=w;m.instanceMatrix.needsUpdate=true}}}catch(e){}}
 if(typeof flSync=="function"){const _s=flSync;flSync=function(){dgwFilt();return _s.apply(this,arguments)}}
 {const _p=w3Props;w3Props=function(px,py){const k0=W3.lastP;const r=_p.apply(this,arguments);if(W3.lastP!==k0)dgwFilt();return r}}
+// ===== 隱藏洞穴洞口重建（原本：白色十二面體＋半圓黑板） =====
+// 自然岩拱（雜訊岩塊，依洞穴主題染色）＋上方懸垂巨岩＋往內遞暗的岩壁＋最深處黑色洞穴面＋洞口碎石；
+// 主題：冰＝冰柱積雪、樹根＝垂根與苔、熔岩＝發光岩縫、晶洞＝紫晶柱、海＝藤壺與濕苔、沙＝風蝕層紋、紅葉＝落葉、櫻花＝花瓣、沼＝垂苔。原本的點光與光暈保留。
+const CVW_T={ice:[.62,.7,.8],root:[.4,.36,.3],lava:[.27,.23,.22],geode:[.42,.38,.5],sea:[.44,.46,.46],sand:[.74,.56,.38],maple:[.5,.4,.33],petal:[.6,.56,.56],mire:[.34,.36,.3]};
+function cvwKit(th,R,hf){hf=hf||(()=>0);const rk=CVW_T[th]||[.5,.48,.44],glow=[];lm3RockMat();
+ const G=twKit(()=>{
+  // 洞口：半橢圓開口（半寬 1.75、高 2.5），岩塊都排在開口外側
+  const ox=1.75,oy=2.5;for(let k=0;k<13;k++){const a=k/12*Math.PI,r=.75+R()*.45,ca=Math.cos(a),sa=Math.sin(a),x=ca*(ox+r*.95),y=Math.max(r*.45,sa*(oy+r*.85));twAdd("rock",dgwBlob(),twM(x,y,-.15+(R()-.5)*.3,R()*3,R()*3,R()*3,r*1.15,r,r*1.25),rk.map(c=>c*(.85+R()*.25)))}
+  twAdd("rock",dgwBlob(),twM(0,oy+1.55,-.7,.15,R(),0,2.9,1.2,2),rk.map(c=>c*.92));
+  for(const sx of[-1,1])twAdd("rock",dgwBlob(),twM(sx*(ox+1.9),1.1,-.8,R(),R(),R(),1.3,1.7,1.7),rk);
+  twAdd("rock",dgwBlob(),twM(0,1.9,-2.9,0,R(),0,4.4,3.6,2.6),rk.map(c=>c*.9));for(const sx of[-1,1])twAdd("rock",dgwBlob(),twM(sx*3.2,1.2,-2.3,R(),R(),R(),2.2,2.1,2.2),rk.map(c=>c*.95));
+  // 洞內岩壁：不規則半橢圓環擠出（深色）
+  {const g=twGeo("cvTun",()=>{const sh=new THREE.Shape(),hole=new THREE.Path(),N=18,o=[],h=[];for(let i=0;i<=N;i++){const a=i/N*Math.PI,j=1+.06*Math.sin(i*2.7)+.05*Math.cos(i*5.1);o.push([Math.cos(a)*(ox+.5)*j,Math.sin(a)*(oy+.5)*j]);h.push([Math.cos(a)*ox*.98*j,Math.sin(a)*oy*.98*j])}
+    sh.moveTo(o[0][0],0);o.forEach(p=>sh.lineTo(p[0],Math.max(0,p[1])));sh.lineTo(h[N][0],0);for(let i=N;i>=0;i--)sh.lineTo(h[i][0],Math.max(0,h[i][1]));sh.lineTo(o[0][0],0);
+    const e=new THREE.ExtrudeGeometry(sh,{depth:.75,bevelEnabled:false});e.translate(0,0,-.75);return e});
+   twAdd("rock",g,twM(0,0,0),rk.map(c=>c*.28))}
+  // 門檻岩（開口下緣往下接到地面）＋踏石
+  twAdd("rock",dgwBlob(),twM(0,-.45,.05,0,R(),0,ox*1.15,.6,1.1),rk.map(c=>c*.5));for(let t=1;t<=3;t++){const z=.35+t*.55,g=hf(0,z);if(g<-.15&&g>-1.6)twAdd("rock",dgwBlob(),twM((R()-.5)*.6,g*.5,z,0,R()*3,0,.7+R()*.3,Math.max(.25,-g*.55),.45),rk.map(c=>c*.8))}
+  // 洞口碎石
+  for(let k=0;k<14;k++){const x=(R()-.5)*5,z=.6+R()*2.4,r=.12+R()*.35;twAdd("rock",dgwBlob(),twM(x,hf(x,z)+r*.3,z,R()*3,R()*3,R()*3,r*1.3,r,r*1.1),rk)}
+  if(th=="ice"){for(let i=0;i<16;i++){const a=.15+i/15*2.84,L=.3+R()*.8;twAdd("flat",twGeo("cone6",()=>new THREE.ConeGeometry(1,1,6)),twM(Math.cos(a)*1.75,Math.sin(a)*2.5-L/2+.05,.1,Math.PI,0,0,.09,L,.09),[.8,.92,1])}
+   twAdd("plaster",dgwBlob(),twM(0,4.6,-.7,0,0,0,2.7,.45,1.8),[.97,.98,1])}
+  if(th=="root"||th=="mire"){for(let i=0;i<10;i++){const a=.3+R()*2.5,x=Math.cos(a)*1.65,y=Math.sin(a)*2.45,L=.8+R()*1.6;if(th=="root")lm3Tube("wood",[[x,y,.2],[x+(R()-.5)*.3,y-L*.5,.25+R()*.2],[x+(R()-.5)*.4,y-L,.2]],.07,.025,twWd([.42,.3,.2]),8);else twBox("leaf",.08,L,.08,x,y-L/2,.25,[.3,.38,.2])}
+   for(let k=0;k<12;k++){const a=R()*Math.PI;twAdd("leaf",dgwBlob(),twM(Math.cos(a)*2.4,Math.sin(a)*3+.2,.25,R(),R(),R(),.45+R()*.3,.18,.45),th=="mire"?[.26,.34,.2]:[.24,.42,.14])}}
+  if(th=="geode"){for(let k=0;k<9;k++){const sx=R()<.5?-1:1,x=sx*(1.3+R()*1.2),z=.3-R()*1.6;for(let j=0;j<3;j++)twAdd("flat",twGeo("hex",()=>new THREE.CylinderGeometry(1,1,1,6)),twM(x+(R()-.5)*.4,.4,z+(R()-.5)*.4,(R()-.5)*.7,R(),(R()-.5)*.7,.13,.7+R()*1.2,.13),[.75,.55,1])}}
+  if(th=="sea"){for(let k=0;k<26;k++){const a=R()*Math.PI;twAdd("plaster",twGeo("cone6",()=>new THREE.ConeGeometry(1,1,6)),twM(Math.cos(a)*2.3,Math.sin(a)*1.3+.2,.35,0,0,0,.07,.08,.07),[.86,.84,.78])}
+   for(let k=0;k<10;k++){const a=R()*Math.PI;twAdd("leaf",dgwBlob(),twM(Math.cos(a)*2.2,Math.sin(a)*1.1+.15,.3,R(),R(),R(),.4,.12,.35),[.2,.34,.24])}}
+  if(th=="maple"||th=="petal")for(let k=0;k<40;k++){const x=(R()-.5)*6,z=.2+R()*3;twBox("leaf",.16,.012,.12,x,hf(x,z)+.03,z,th=="maple"?[.9,.4+R()*.2,.12]:[1,.72,.82],null,0,R()*3,0)}
+  if(th=="lava"){for(let k=0;k<14;k++){const x=(R()-.5)*6,z=.2+R()*2.6;glow.push(twM(x,hf(x,z)+.05,z,0,R()*3,0,.07,.05,.8+R()*1.4))}for(let k=0;k<8;k++){const a=R()*Math.PI;glow.push(twM(Math.cos(a)*2.6,Math.sin(a)*2.8+.3,-.3,R(),R(),R(),.05,.6+R()*.8,.05))}}
+ });
+ const sh=new THREE.Shape();sh.moveTo(-1.8,0);sh.absellipse(0,0,1.8,2.55,Math.PI,0,true);sh.lineTo(-1.8,0);const bk=new THREE.Mesh(new THREE.ShapeGeometry(sh,18),new THREE.MeshBasicMaterial({color:0x020203,side:THREE.DoubleSide}));bk.position.z=-.72;G.add(bk);
+ if(glow.length){const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xff7a2a}),glow.length);glow.forEach((M,i)=>m.setMatrixAt(i,M));G.add(m)}
+ G.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return G}
+{const _c=wpCave3D;wpCave3D=function(){const had=WP.cv3;const r=_c.apply(this,arguments);if(!had&&WP.cv3&&typeof twKit=="function"){try{const sp=wpCaveSpots();
+  let root=null;W3.sc.children.forEach(g=>{if(!root&&g.isGroup&&g.children.length==sp.length&&g.children.every(c=>c.children.some(m=>m.isPointLight)))root=g});
+  if(root)root.children.forEach((G1,i)=>{const s=sp[i];if(!s)return;const kill=[];G1.children.forEach(o=>{if(o.isMesh&&!o.isSprite)kill.push(o)});kill.forEach(o=>G1.remove(o));
+   const gy=G1.position.y,ux=Math.cos(s.an),uy=Math.sin(s.an),px=G1.position.x,pz=G1.position.z,ang=G1.rotation.y;const gL=(gx,gz)=>o3G(px+gx*Math.cos(ang)+gz*Math.sin(ang),pz-gx*Math.sin(ang)+gz*Math.cos(ang))-gy;let kz=-.6;for(const c of[-2.5,-2,-1.5,-1.1]){if(gL(0,c-1.6)>-1.2&&gL(-1.5,c-1)>-1.5&&gL(1.5,c-1)>-1.5){kz=c;break}}
+   const hf=(lx,lz)=>gL(-lx,kz-lz);
+   const g0=hf(0,.6),g1=hf(0,1.6),ky=Math.min(g0+.9,Math.max(g0-.05,hf(0,.2),hf(0,-.3),hf(0,-.7)));const K=cvwKit(s.th,twRnd(i*97+11),(x,z)=>hf(x,z)-ky);K.rotation.y=Math.PI;K.position.z=kz;K.position.y=ky;G1.add(K);G1.children.forEach(o=>{if(o.isPointLight)o.position.set(0,1.1,K.position.z-.8);if(o.isSprite){o.position.set(0,1.1,K.position.z-.3);o.material.opacity=.14}})})}catch(e){console.error("cvw",e)}}return r}}
+// 洞穴位置挑選加條件：洞口前方要有平台（外側 1.5／3 m 不陡降、往壁 1.2 m 內起伏 <1.2 m），不再選到懸崖窄簷上
+function wpCaveSpots(){if(WP.cs)return WP.cs;const out=[];for(const c of WPCAVE){const ok=(x,y,strict)=>{const t=owT(x,y);if(OWB(t)||t==3||t==4||t>=10&&t<=19)return false;const g=o3G(x+.5,y+.5);let best=null;for(let a=0;a<16;a++){const an=a/16*6.283,dx=Math.cos(an),dy=Math.sin(an),g2=o3G(x+.5+dx*3,y+.5+dy*3);
+   if(g2-g>6&&(!strict||(o3G(x+.5-dx*1.5,y+.5-dy*1.5)-g>-1&&o3G(x+.5-dx*3,y+.5-dy*3)-g>-2.2&&Math.abs(o3G(x+.5+dx*1.2,y+.5+dy*1.2)-g)<1.2))&&(!best||g2>best[1]))best=[an,g2]}if(!best)return false;c._an=best[0];return true};
+  let p=wpNear(c.at[0],c.at[1],(x,y)=>ok(x,y,1),40);if(!p)p=wpNear(c.at[0],c.at[1],(x,y)=>ok(x,y,0),40);
+  if(p)out.push({id:c.id,n:c.n,th:c.th,x:p[0]+.5,y:p[1]+.5,an:c._an})}return WP.cs=out}
