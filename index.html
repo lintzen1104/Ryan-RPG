@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=245;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=246;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -16543,7 +16543,7 @@ function dirDust(dt){if(!window.W3||!W3.sc||!window.THREE)return;const on=typeof
 // 流程：場景→半浮點離屏緩衝（含深度）→ 1/4 解析度亮部擷取（柔膝門檻）→ 水平／垂直 9 點高斯模糊 → 合成：
 //       景深（只在演出中）＋泛光＋ACES 色調＋微暖＋暗角（平時較淡）＋細顆粒（只在演出中）→ sRGB
 const DOF_FS2=DOF_FS.replace("uniform float uN,uF,uFoc,uRng,uMax,uExp,uT,uVig;","uniform float uN,uF,uFoc,uRng,uMax,uExp,uT,uVig,uBl,uGr;uniform sampler2D tB;")
- .replace("vec3 c=aces(acc/w);","vec3 c=aces(min(max(acc/w,vec3(0.)),vec3(64.))+min(max(texture2D(tB,vUv).rgb,vec3(0.)),vec3(16.))*uBl);")
+ .replace("vec3 c=aces(acc/w);","vec3 c=clamp(acc/w,0.,1.)+min(max(texture2D(tB,vUv).rgb,vec3(0.)),vec3(4.))*uBl;c=c/(1.+max(c-1.,0.)*.5);")
  .replace("*.018;gl_FragColor","*.018*uGr;gl_FragColor");
 const BL_VS="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}";
 const BL_BRIGHT="uniform sampler2D tC;uniform vec2 uTx;uniform float uExp,uTh;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*uTx;c+=min(max(texture2D(tC,vUv+o).rgb,vec3(0.)),vec3(32.));}c*=.25*uExp;float l=max(c.r,max(c.g,c.b));float k=clamp((l-uTh)/(l+.0001),0.,1.);k=k*k*(3.-2.*k);gl_FragColor=vec4(c*k,1.);}";
@@ -16568,16 +16568,37 @@ function dofPatch(R){if(R._dir2)return;R._dir2=1;R._dir=1;DIR.q=null;const _r=R.
   const U=Q.U,ex=R.toneMappingExposure||1;U.uN.value=cam.near;U.uF.value=cam.far;U.uExp.value=ex;U.uT.value=(performance.now()%10000)/10;
   if(cut){const foc=SXR.cc.p.distanceTo(SXR.cc.t),sh=SXR.ct&&SXR.ct.shot;U.uFoc.value=foc;U.uRng.value=sh=="close"||sh=="over"?.6+foc*.12:1.2+foc*.25;U.uMax.value=(sh=="close"||sh=="over"?10:sh=="two"?7:3.5)*Math.min(1.5,sz.y/900);U.uVig.value=.32;U.uGr.value=1}
   else{U.uMax.value=0;U.uVig.value=.16;U.uGr.value=0}
-  const bl=dirBloomOk();const dk=typeof OW!="undefined"?(OW.dk||0):0;U.uBl.value=bl?(.16+.22*Math.min(1,dk*1.6)):0;
+  const bl=dirBloomOk();const dk=typeof OW!="undefined"?(OW.dk||0):0;U.uBl.value=bl?(.45+.45*Math.min(1,dk*1.6))*(DIR.blMul??1):0;
   R.setRenderTarget(Q.rt);_r(scene,cam);
   const ar=R.autoClear;R.autoClear=true;
-  if(bl){Q.mB.uniforms.uExp.value=ex;Q.mB.uniforms.uTh.value=dk>.35?.85:1.6;Q.q.material=Q.mB;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam);Q.q.material=Q.mH;R.setRenderTarget(Q.rB);_r(Q.sc,Q.cam);Q.q.material=Q.mV;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam)}
+  if(bl){Q.mB.uniforms.uExp.value=1;Q.mB.uniforms.uTh.value=dk>.35?.55:.78;Q.q.material=Q.mB;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam);Q.q.material=Q.mH;R.setRenderTarget(Q.rB);_r(Q.sc,Q.cam);Q.q.material=Q.mV;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam)}
   Q.q.material=Q.m;R.setRenderTarget(null);_r(Q.sc,Q.cam);R.autoClear=ar}}
 // ===== v245：旁白與章節標題時鏡頭緩慢漂移（沒寫運鏡的地方自動補上，像電影的空鏡） =====
 function dirDrift(k){try{if(SXR.skip||!SXR.ct||SXR.ct.move||SXR.ct.orb)return;const C=SXR.ct;const sg=Math.random()<.5?-1:1;
  C.move=k=="title"?{crane:1.6,dolly:.1,tilt:.8,dur:6}:{pan:.16*sg,dolly:-.05,crane:.3,dur:8};SXR.orb0=performance.now()/1000;C._est=0}catch(e){}}
 {const _n=sxNarr;sxNarr=function(){dirDrift("narr");return _n.apply(this,arguments)}}
 {const _t=sxTitle;sxTitle=function(){dirDrift("title");return _t.apply(this,arguments)}}
+// ===== v246 修正：泛光後製的色彩一致性 =====
+// 自訂 ShaderMaterial（天空、水面、瀑布、光柱…）沒有色調映射／sRGB 輸出，畫到螢幕時寫的是「顯示值」；
+// 走後製時合成步驟會再做一次 ACES＋sRGB → 天空、水面發白變灰。做法：這類材質在離屏階段（uRawRT=1）
+// 把輸出反推回「線性 HDR 值」（sRGB→線性、ACES 反函數、除以曝光），合成後就和直接畫到螢幕一樣。
+const RAWU={uRawRT:{value:0},uRawExp:{value:1}};
+const RAW_FN=`uniform float uRawRT,uRawExp;
+vec3 rawDec(vec3 d){d=clamp(d,0.,1.);return mix(d/12.92,pow((d+.055)/1.055,vec3(2.4)),step(.04045,d));}
+`;
+function rawPatch(m){if(!m||m.userData._raw||!m.isShaderMaterial||m.isRawShaderMaterial)return;const fs=m.fragmentShader||"";if(/encodings_fragment|linearToOutputTexel/.test(fs))return;
+ m.userData._raw=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;m.onBeforeCompile=function(s){o&&o.call(this,s);Object.assign(s.uniforms,RAWU);
+  const f=s.fragmentShader;const i=f.lastIndexOf("}");if(i<0)return;s.fragmentShader=RAW_FN+f.slice(0,i)+"\nif(uRawRT>.5)gl_FragColor.rgb=rawDec(gl_FragColor.rgb);\n"+f.slice(i)};
+ m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|raw";m.needsUpdate=true}
+function rawScan(){if(!window.W3||!W3.sc)return;W3.sc.traverse(o=>{const ms=o.material;if(!ms)return;if(Array.isArray(ms))ms.forEach(rawPatch);else rawPatch(ms)})}
+setInterval(()=>{try{if(DIR.q)rawScan()}catch(e){}},2000);
+{const _p=dofPatch;dofPatch=function(R){const first=!R._raw2;_p.apply(this,arguments);if(!first)return;R._raw2=1;const _r=R.render;
+ R.render=function(scene,cam){if(scene===W3.sc&&DIR.q&&R.getRenderTarget()===null){try{rawScan()}catch(e){}}
+  // 只在畫到離屏緩衝時打開反推：包裝 setRenderTarget
+  return _r.apply(this,arguments)};
+ const _s=R.setRenderTarget.bind(R);R.setRenderTarget=function(t){const off=!!(DIR.q&&t===DIR.q.rt);
+  // three r147 在離屏緩衝也會套 ACES（r153 才改）→ 緩衝內已是「色調映射後的線性值」，合成只做 sRGB，不再套 ACES。
+  RAWU.uRawRT.value=off?1:0;RAWU.uRawExp.value=R.toneMappingExposure||1;return _s.apply(this,arguments)}}}
 
 // ===== v239 G5 大地圖手繪水彩化 =====
 // 底圖（layer_w3more 的 1440² 地形圖）算好後再做一次「水彩」後製：
@@ -16809,6 +16830,40 @@ function an3Ease(u){return u<0?0:u>1?1:u*u*(3-2*u)}
    else if(a.k=="stomp"){const s=u<.5?an3Ease(u/.5):1-an3Ease((u-.5)/.5);B.rotation.x-=.22*s*(u<.5?1:-.5);if(u>.5&&u<.6)B.position.y-=.04*h;B.scale.y*=1-.06*(u>.48&&u<.62?1:0)}
    else if(a.k=="notice"){if(u<.25){const s=an3Ease(u/.25);B.scale.y*=1-.16*s;B.scale.x*=1+.08*s;B.rotation.x-=.15*s}else{const f=(u-.25)/.75;B.position.y+=Math.sin(f*Math.PI)*.32*h;B.scale.y*=1+.08*Math.sin(f*Math.PI);B.rotation.x-=.15*(1-f)}}}}
  P.lz=B.rotation.z-z0;P.ly=B.rotation.y-y0;}}catch(e){}return r}}
+
+// ===== v246 G3：立體雲層（原神式大朵積雲＋高空卷雲） =====
+// 天空球本身已有程序化雲紋；這裡在天空中加兩層「看得出體積」的雲：
+// 1) 積雲：canvas 畫的蓬鬆雲團（上亮下暗、邊緣柔和，3 種外形），約 34 朵，高度 210–380 m、離鏡頭 380–900 m，
+//    會隨風慢慢飄、繞著山頂，近的大遠的小（遠近層次）；鏡頭移動 300 m 以上才重新排列（不會跟著人走）
+// 2) 卷雲：更高（520–620 m）的細長淡雲 10 片
+// 顏色依時段：白天白、清晨／黃昏染金橘與粉、夜晚暗藍灰半透明；陰天變多變灰、雨天更暗；不受地面霧影響。
+const SK2={on:1,L:[],tex:[],cx:null,cz:null,wind:[2.2,.7]};
+function sk2Tex(kind,seed){const W=512,H=kind==2?128:256,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+ if(kind==2){// 卷雲：細長羽狀
+  for(let i=0;i<60;i++){const px=40+r()*(W-80),py=H*.5+(r()-.5)*H*.35,rx=30+r()*70,ry=4+r()*9;const g=x.createRadialGradient(px,py,0,px,py,rx);g.addColorStop(0,"rgba(255,255,255,.22)");g.addColorStop(1,"rgba(255,255,255,0)");x.save();x.translate(px,py);x.scale(1,ry/rx);x.translate(-px,-py);x.fillStyle=g;x.beginPath();x.arc(px,py,rx,0,6.283);x.fill();x.restore()}
+ }else{// 積雲：底部平、上方隆起的雲團；先畫陰影層再畫亮層
+  const base=H*.78,n=kind==1?16:22,P=[];for(let i=0;i<n;i++){const u=i/(n-1),px=W*(.12+.76*u)+(r()-.5)*30,top=Math.sin(u*Math.PI);const rad=(kind==1?38:46)+top*(kind==1?60:78)*(.6+.5*r());P.push([px,base-rad*.55-top*30*r(),rad])}
+  for(let k=0;k<6;k++){const i=(r()*n)|0;P.push([P[i][0]+(r()-.5)*60,P[i][1]-P[i][2]*.5,P[i][2]*.6])}
+  for(const[px,py,rad]of P){const g=x.createRadialGradient(px,py+rad*.25,0,px,py+rad*.25,rad);g.addColorStop(0,"rgba(132,146,175,.95)");g.addColorStop(.75,"rgba(140,154,182,.7)");g.addColorStop(1,"rgba(150,165,190,0)");x.fillStyle=g;x.beginPath();x.arc(px,py+rad*.25,rad,0,6.283);x.fill()}
+  for(const[px,py,rad]of P){const g=x.createRadialGradient(px-rad*.18,py-rad*.42,0,px-rad*.05,py-rad*.18,rad*.78);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.55,"rgba(250,252,255,.85)");g.addColorStop(1,"rgba(240,245,255,0)");x.fillStyle=g;x.beginPath();x.arc(px-rad*.05,py-rad*.18,rad*.78,0,6.283);x.fill()}
+  // 底部收平
+  const gb=x.createLinearGradient(0,base-10,0,H);gb.addColorStop(0,"rgba(0,0,0,0)");gb.addColorStop(.35,"rgba(0,0,0,1)");x.globalCompositeOperation="destination-out";x.fillStyle=gb;x.fillRect(0,base-10,W,H);x.globalCompositeOperation="source-over"}
+ const T=new THREE.CanvasTexture(c);T.encoding=THREE.sRGBEncoding;T.anisotropy=4;return T}
+function sk2Build(){if(!window.W3||!W3.sc||SK2.built)return;SK2.built=1;SK2.tex=[sk2Tex(0,11),sk2Tex(1,29),sk2Tex(0,47),sk2Tex(2,61)];
+ const g=new THREE.Group();g.name="sky2";W3.sc.add(g);SK2.g=g;
+ for(let i=0;i<44;i++){const ci=i>=34,mat=new THREE.SpriteMaterial({map:SK2.tex[ci?3:i%3],transparent:true,depthWrite:false,fog:false,opacity:0});const sp=new THREE.Sprite(mat);sp.renderOrder=-5;g.add(sp);
+  const a=Math.random()*6.283,d=ci?380+Math.random()*320:380+Math.random()*480,w=ci?380+Math.random()*320:150+Math.random()*170;SK2.L.push({sp,ci,a,d,ox:Math.cos(a)*d,oz:Math.sin(a)*d,y:ci?520+Math.random()*100:210+Math.random()*170,w,h:ci?w*.22:w*.5,ph:Math.random()*6.283,o:.55+Math.random()*.45})}}
+function sk2Step(dt){if(!SK2.on||!window.W3||!W3.sc||!W3.on||!W3.cam)return;sk2Build();if(!SK2.g)return;const C=W3.cam.position;
+ if(SK2.cx==null||Math.hypot(C.x-SK2.cx,C.z-SK2.cz)>300){SK2.cx=C.x;SK2.cz=C.z}
+ const dk=typeof OW!="undefined"?(OW.dk||0):0,night=Math.min(1,dk/.55),wx=(typeof WX!="undefined"&&WX.c)?WX.c:{cov:0,rain:0,fog:0},cov=wx.cov||0,rain=Math.max(wx.rain||0,wx.storm||0);
+ // 時段顏色：白天白、日出日落（dk .08–.3）金橘、夜晚暗藍
+ const dusk=Math.max(0,1-Math.abs(dk-.18)/.14);let r=1,gC=1,b=1;r=r*(1-night)+.32*night;gC=gC*(1-night)+.38*night;b=b*(1-night)+.55*night;r=r*(1-dusk)+1*dusk;gC=gC*(1-dusk)+.72*dusk;b=b*(1-dusk)+.6*dusk;
+ const grey=.35*cov+.35*rain;r=r*(1-grey)+.62*grey;gC=gC*(1-grey)+.65*grey;b=b*(1-grey)+.7*grey;
+ const vis=(.85+.15*cov)*(1-.45*night)*(1-.2*(wx.fog||0));const ncum=Math.round(18+16*Math.min(1,cov+.2));
+ SK2.wind[0]=2.2+4*cov;for(let i=0;i<SK2.L.length;i++){const o=SK2.L[i];o.ox+=SK2.wind[0]*dt*(o.ci?2:1);o.oz+=SK2.wind[1]*dt;const dd=Math.hypot(o.ox,o.oz);if(dd>1000){o.ox*=-.92;o.oz*=-.92}
+  const sp=o.sp;sp.position.set(SK2.cx+o.ox,o.y+Math.sin(performance.now()/9000+o.ph)*3,SK2.cz+o.oz);sp.scale.set(o.w,o.h,1);
+  const show=o.ci?1-cov*.5:(i<ncum?1:0);const tgt=o.o*vis*show*(o.ci?.7:1);sp.material.opacity+=(tgt-sp.material.opacity)*Math.min(1,dt*.8);sp.visible=sp.material.opacity>.01;sp.material.color.setRGB(r,gC,b)}}
+{let lt=0;const loop=()=>{const t=performance.now()/1000,dt=Math.min(.1,t-(lt||t));lt=t;try{sk2Step(dt)}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。

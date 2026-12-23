@@ -758,3 +758,10 @@
 
 ## v245
 - layer_director：旁白（sxNarr）與章節標題（sxTitle）時，若目前鏡頭沒寫 move 也不是環繞鏡頭，自動補上緩慢漂移（旁白：橫搖 ±.16＋微後拉＋微升 8 秒；標題：升 1.6 m＋仰 .8＋微推 6 秒），`dirDrift`。
+
+## v246 — 三層雲海＋泛光色彩管線修正
+- **layer_sky2.js（新）**：SK2 立體積雲／卷雲。sk2Tex 用 canvas 畫 3 種積雲（底部偏灰藍、頂部受光）＋1 種卷雲；sk2Build 生 44 個 Sprite（34 積雲 y210–380、距 380–860；10 卷雲 y520–620、距 380–700，都在 1000 m 天空球內）。sk2Step 自己的 rAF：鏡頭移動 >300 m 重新置中、隨風漂移、依時間染色（白天白、黃昏橘粉、夜晚暗藍）、天氣變灰變多。fog:false、renderOrder −5。
+- **泛光色彩管線修正（layer_director.js 末段）**：three r147 畫到離屏緩衝時「仍會套 ACES」（r153 才改），v244 的合成又套一次 ACES → 天空發白偏青、整體變平。現在合成不再套 ACES（緩衝內已是色調映射後的線性值），只做疊泛光＋柔性壓頂＋調色＋sRGB。泛光門檻改用映射後的值：白天 .78、夜晚 .55，強度 .45–.9。
+- **rawPatch**：沒有 encodings_fragment 的自訂 ShaderMaterial（水面、光柱等）直接輸出「顯示值」；在離屏階段（RAWU.uRawRT=1，由包裝 setRenderTarget 切換）把輸出做 sRGB→線性解碼，合成後跟直接上螢幕一致。每 2 s 掃描場景補上。
+- 驗證：同一幀泛光開／關對照，顏色一致（泛光版只多一點對比與光暈）。`DIR.blMul` 可調泛光強度倍率（除錯用）。
+- 注意：**不要在每幀切換 renderer.toneMapping**——r147 會為每個材質建第二個程式，並把 materialProperties.uniforms 換成後建的那份，onBeforeCompile 裡存下來的 uniforms 參照會失效。

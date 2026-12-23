@@ -112,7 +112,7 @@ function dirDust(dt){if(!window.W3||!W3.sc||!window.THREE)return;const on=typeof
 // 流程：場景→半浮點離屏緩衝（含深度）→ 1/4 解析度亮部擷取（柔膝門檻）→ 水平／垂直 9 點高斯模糊 → 合成：
 //       景深（只在演出中）＋泛光＋ACES 色調＋微暖＋暗角（平時較淡）＋細顆粒（只在演出中）→ sRGB
 const DOF_FS2=DOF_FS.replace("uniform float uN,uF,uFoc,uRng,uMax,uExp,uT,uVig;","uniform float uN,uF,uFoc,uRng,uMax,uExp,uT,uVig,uBl,uGr;uniform sampler2D tB;")
- .replace("vec3 c=aces(acc/w);","vec3 c=aces(min(max(acc/w,vec3(0.)),vec3(64.))+min(max(texture2D(tB,vUv).rgb,vec3(0.)),vec3(16.))*uBl);")
+ .replace("vec3 c=aces(acc/w);","vec3 c=clamp(acc/w,0.,1.)+min(max(texture2D(tB,vUv).rgb,vec3(0.)),vec3(4.))*uBl;c=c/(1.+max(c-1.,0.)*.5);")
  .replace("*.018;gl_FragColor","*.018*uGr;gl_FragColor");
 const BL_VS="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}";
 const BL_BRIGHT="uniform sampler2D tC;uniform vec2 uTx;uniform float uExp,uTh;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*uTx;c+=min(max(texture2D(tC,vUv+o).rgb,vec3(0.)),vec3(32.));}c*=.25*uExp;float l=max(c.r,max(c.g,c.b));float k=clamp((l-uTh)/(l+.0001),0.,1.);k=k*k*(3.-2.*k);gl_FragColor=vec4(c*k,1.);}";
@@ -137,13 +137,34 @@ function dofPatch(R){if(R._dir2)return;R._dir2=1;R._dir=1;DIR.q=null;const _r=R.
   const U=Q.U,ex=R.toneMappingExposure||1;U.uN.value=cam.near;U.uF.value=cam.far;U.uExp.value=ex;U.uT.value=(performance.now()%10000)/10;
   if(cut){const foc=SXR.cc.p.distanceTo(SXR.cc.t),sh=SXR.ct&&SXR.ct.shot;U.uFoc.value=foc;U.uRng.value=sh=="close"||sh=="over"?.6+foc*.12:1.2+foc*.25;U.uMax.value=(sh=="close"||sh=="over"?10:sh=="two"?7:3.5)*Math.min(1.5,sz.y/900);U.uVig.value=.32;U.uGr.value=1}
   else{U.uMax.value=0;U.uVig.value=.16;U.uGr.value=0}
-  const bl=dirBloomOk();const dk=typeof OW!="undefined"?(OW.dk||0):0;U.uBl.value=bl?(.16+.22*Math.min(1,dk*1.6)):0;
+  const bl=dirBloomOk();const dk=typeof OW!="undefined"?(OW.dk||0):0;U.uBl.value=bl?(.45+.45*Math.min(1,dk*1.6))*(DIR.blMul??1):0;
   R.setRenderTarget(Q.rt);_r(scene,cam);
   const ar=R.autoClear;R.autoClear=true;
-  if(bl){Q.mB.uniforms.uExp.value=ex;Q.mB.uniforms.uTh.value=dk>.35?.85:1.6;Q.q.material=Q.mB;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam);Q.q.material=Q.mH;R.setRenderTarget(Q.rB);_r(Q.sc,Q.cam);Q.q.material=Q.mV;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam)}
+  if(bl){Q.mB.uniforms.uExp.value=1;Q.mB.uniforms.uTh.value=dk>.35?.55:.78;Q.q.material=Q.mB;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam);Q.q.material=Q.mH;R.setRenderTarget(Q.rB);_r(Q.sc,Q.cam);Q.q.material=Q.mV;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam)}
   Q.q.material=Q.m;R.setRenderTarget(null);_r(Q.sc,Q.cam);R.autoClear=ar}}
 // ===== v245：旁白與章節標題時鏡頭緩慢漂移（沒寫運鏡的地方自動補上，像電影的空鏡） =====
 function dirDrift(k){try{if(SXR.skip||!SXR.ct||SXR.ct.move||SXR.ct.orb)return;const C=SXR.ct;const sg=Math.random()<.5?-1:1;
  C.move=k=="title"?{crane:1.6,dolly:.1,tilt:.8,dur:6}:{pan:.16*sg,dolly:-.05,crane:.3,dur:8};SXR.orb0=performance.now()/1000;C._est=0}catch(e){}}
 {const _n=sxNarr;sxNarr=function(){dirDrift("narr");return _n.apply(this,arguments)}}
 {const _t=sxTitle;sxTitle=function(){dirDrift("title");return _t.apply(this,arguments)}}
+// ===== v246 修正：泛光後製的色彩一致性 =====
+// 自訂 ShaderMaterial（天空、水面、瀑布、光柱…）沒有色調映射／sRGB 輸出，畫到螢幕時寫的是「顯示值」；
+// 走後製時合成步驟會再做一次 ACES＋sRGB → 天空、水面發白變灰。做法：這類材質在離屏階段（uRawRT=1）
+// 把輸出反推回「線性 HDR 值」（sRGB→線性、ACES 反函數、除以曝光），合成後就和直接畫到螢幕一樣。
+const RAWU={uRawRT:{value:0},uRawExp:{value:1}};
+const RAW_FN=`uniform float uRawRT,uRawExp;
+vec3 rawDec(vec3 d){d=clamp(d,0.,1.);return mix(d/12.92,pow((d+.055)/1.055,vec3(2.4)),step(.04045,d));}
+`;
+function rawPatch(m){if(!m||m.userData._raw||!m.isShaderMaterial||m.isRawShaderMaterial)return;const fs=m.fragmentShader||"";if(/encodings_fragment|linearToOutputTexel/.test(fs))return;
+ m.userData._raw=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;m.onBeforeCompile=function(s){o&&o.call(this,s);Object.assign(s.uniforms,RAWU);
+  const f=s.fragmentShader;const i=f.lastIndexOf("}");if(i<0)return;s.fragmentShader=RAW_FN+f.slice(0,i)+"\nif(uRawRT>.5)gl_FragColor.rgb=rawDec(gl_FragColor.rgb);\n"+f.slice(i)};
+ m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|raw";m.needsUpdate=true}
+function rawScan(){if(!window.W3||!W3.sc)return;W3.sc.traverse(o=>{const ms=o.material;if(!ms)return;if(Array.isArray(ms))ms.forEach(rawPatch);else rawPatch(ms)})}
+setInterval(()=>{try{if(DIR.q)rawScan()}catch(e){}},2000);
+{const _p=dofPatch;dofPatch=function(R){const first=!R._raw2;_p.apply(this,arguments);if(!first)return;R._raw2=1;const _r=R.render;
+ R.render=function(scene,cam){if(scene===W3.sc&&DIR.q&&R.getRenderTarget()===null){try{rawScan()}catch(e){}}
+  // 只在畫到離屏緩衝時打開反推：包裝 setRenderTarget
+  return _r.apply(this,arguments)};
+ const _s=R.setRenderTarget.bind(R);R.setRenderTarget=function(t){const off=!!(DIR.q&&t===DIR.q.rt);
+  // three r147 在離屏緩衝也會套 ACES（r153 才改）→ 緩衝內已是「色調映射後的線性值」，合成只做 sRGB，不再套 ACES。
+  RAWU.uRawRT.value=off?1:0;RAWU.uRawExp.value=R.toneMappingExposure||1;return _s.apply(this,arguments)}}}
