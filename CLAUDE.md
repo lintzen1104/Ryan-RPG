@@ -693,3 +693,8 @@
 - 地點工具 `rsFind(key,x,y,最低,最高,半徑,坡度)`（快取 `RSC`）、`rsCave(洞id,備援)`（用 `wpCaveSpots`）。
 - 世界變化 `RSW`：完成後在對應地點建休息點（古爐火盆／共鳴晶柱／碼頭引路燈，`RSWS.g`），4.5 格內 ✋ 休息全隊回復＋體力回滿。旗標 `vo_done`／`cr_done`／`sw_done`。
 - `wpVilFlat()`（layer_worldplan，o3Init 外層、wpRoadFix 之前）：每個村落以中心 5 格中位數高度整平半徑 10（19 漸變）成一塊平台；霞谷村接路落差 4.7 → 1.6 m。實測 12 村落都在道路 1–2 格內（之前「3 村沒接路」是量測方式錯誤）。
+
+## v233（W5 完成：其餘六區地區故事，layer_regionstory3.js，接在 layer_regionstory2 後）
+- 紅葉台地 `REG_AUTM_001`（楓林村，c2 後，頭目朽木妖 709）、翠苔山地 `REG_FRST_001`（鈴蘭村，c3，蘭螳花 754）、櫻花高原 `REG_SAKR_001`（星落村，c4，花潔夫人 671）、黃沙台地 `REG_DSRT_001`（古井村，c5，河馬獸 450）、晨鐘平原 `REG_PLIN_001`（風車村，c1，電龍 181）、東丘 `REG_EAST_001`（蒼松村，c6，月月熊 901）。十個地區每區都有一條地區故事。
+- 產生器 `_rsQ(...)`（五步：talk→go→fight(post)→go(頭目場景含 ask＋battle＋if)→talk 回村）、結局場景 `_rsEnd(...)`（依 `<區>_choice` 分支）。場景 `ra1*`／`rf1*`／`rk1*`／`rd1*`／`rp1*`／`re1*`。晨鐘、東丘沒有洞穴，頭目在野外地點（`pl_tower`、`ea_den`）。
+- 休息點新樣式（`rswBuild` 包裝）：post 楓葉郵亭、shroom 螢光菇圈、pavilion 賞花亭（飄落花瓣）、well 古井＋遮陽棚、mill 轉動的老風車、cabin 守林人小屋＋營火。旗標 `<區>_done`。
