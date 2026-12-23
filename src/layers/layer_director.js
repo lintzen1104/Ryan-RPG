@@ -142,3 +142,8 @@ function dofPatch(R){if(R._dir2)return;R._dir2=1;R._dir=1;DIR.q=null;const _r=R.
   const ar=R.autoClear;R.autoClear=true;
   if(bl){Q.mB.uniforms.uExp.value=ex;Q.mB.uniforms.uTh.value=dk>.35?.85:1.6;Q.q.material=Q.mB;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam);Q.q.material=Q.mH;R.setRenderTarget(Q.rB);_r(Q.sc,Q.cam);Q.q.material=Q.mV;R.setRenderTarget(Q.rA);_r(Q.sc,Q.cam)}
   Q.q.material=Q.m;R.setRenderTarget(null);_r(Q.sc,Q.cam);R.autoClear=ar}}
+// ===== v245：旁白與章節標題時鏡頭緩慢漂移（沒寫運鏡的地方自動補上，像電影的空鏡） =====
+function dirDrift(k){try{if(SXR.skip||!SXR.ct||SXR.ct.move||SXR.ct.orb)return;const C=SXR.ct;const sg=Math.random()<.5?-1:1;
+ C.move=k=="title"?{crane:1.6,dolly:.1,tilt:.8,dur:6}:{pan:.16*sg,dolly:-.05,crane:.3,dur:8};SXR.orb0=performance.now()/1000;C._est=0}catch(e){}}
+{const _n=sxNarr;sxNarr=function(){dirDrift("narr");return _n.apply(this,arguments)}}
+{const _t=sxTitle;sxTitle=function(){dirDrift("title");return _t.apply(this,arguments)}}
