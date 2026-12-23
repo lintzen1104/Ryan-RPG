@@ -26,3 +26,20 @@ function dr2Fov(){requestAnimationFrame(dr2Fov);try{if(!window.W3||!W3.cam)retur
   const on=DR2.punch&&now-DR2.punch<1.2;if(on){if(!DR2.fov0)DR2.fov0=C.fov;const u=now-DR2.punch;const f=u<.08?u/.08:Math.exp(-(u-.08)*4.2)*Math.cos((u-.08)*9);C.fov=DR2.fov0+7*DR2.pw*f;C.updateProjectionMatrix()}
   else if(DR2.fov0){C.fov=DR2.fov0;DR2.fov0=0;DR2.punch=0;C.updateProjectionMatrix()}}catch(e){}}
 requestAnimationFrame(dr2Fov);
+// ===== v248 光束（God rays）：太陽在畫面內或附近時，從天空亮處往太陽方向放射取樣 =====
+// 遮罩＝深度 >700 m 的天空像素亮度（山、樹、雲擋住就自然切出一道道光束）。只在泛光後製開著時（最高畫質）。
+const GRY={U:{uSunP:{value:null},uGRk:{value:0}},ok:0};
+function grPatch(){const Q=DIR.q;if(!Q||!Q.m||Q.m.userData._gr)return;Q.m.userData._gr=1;GRY.U.uSunP.value=new THREE.Vector2(.5,.5);Object.assign(Q.m.uniforms,GRY.U);
+ let fs=Q.m.fragmentShader;fs=fs.replace("uniform sampler2D tB;","uniform sampler2D tB;uniform vec2 uSunP;uniform float uGRk;");
+ fs=fs.replace("vec2 q=vUv-.5;",`if(uGRk>.001){vec2 dl=(uSunP-vUv)/24.*.9;vec2 uv=vUv;float il=1.,a=0.;
+  for(int i=0;i<24;i++){uv+=dl;if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)break;float z=dist(uv);vec3 s=texture2D(tC,uv).rgb;float sk=smoothstep(600.,900.,z);a+=dot(s,vec3(.3,.5,.2))*sk*il;il*=.94;}
+  a/=24.;float fall=1.-smoothstep(.2,1.25,length((vUv-uSunP)*vec2(uRes.x/uRes.y,1.)));c+=vec3(1.,.9,.72)*max(a-.45,0.)*1.3*fall*uGRk;}
+ vec2 q=vUv-.5;`);
+ if(fs===Q.m.fragmentShader)return;Q.m.fragmentShader=fs;Q.m.needsUpdate=true;GRY.ok=1}
+function grStep(){requestAnimationFrame(grStep);try{if(!DIR.q||!window.W3||!W3.cam)return;grPatch();const C=W3.cam;let k=0;
+  const su=W3.sky&&W3.sky.material.uniforms;const sd=su&&su.uSun?su.uSun.value:null;const nt=su&&su.uNight?su.uNight.value:0;
+  if(sd&&sd.y>-.02&&nt<.5&&!(typeof WX!="undefined"&&WX.c&&WX.c.cov>.7)){const p=C.position.clone().addScaledVector(sd,900);const v=p.project(C);
+   const f=new THREE.Vector3(0,0,-1).applyQuaternion(C.quaternion);const ang=f.dot(sd);
+   if(v.z<1&&ang>.1){GRY.U.uSunP.value.set(v.x*.5+.5,v.y*.5+.5);k=Math.min(1,(ang-.1)/.5)*(1-nt*2)*Math.min(1,(sd.y+.02)/.15+.35)*(SXR&&SXR.on?1.25:1)}}
+  const cur=GRY.U.uGRk.value;GRY.U.uGRk.value=cur+(k*.9*(DIR.grMul??1)-cur)*.06}catch(e){}}
+requestAnimationFrame(grStep);
