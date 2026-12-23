@@ -43,3 +43,18 @@ function grStep(){requestAnimationFrame(grStep);try{if(!DIR.q||!window.W3||!W3.c
    if(v.z<1&&ang>.1){GRY.U.uSunP.value.set(v.x*.5+.5,v.y*.5+.5);k=Math.min(1,(ang-.1)/.5)*(1-nt*2)*Math.min(1,(sd.y+.02)/.15+.35)*(SXR&&SXR.on?1.25:1)}}
   const cur=GRY.U.uGRk.value;GRY.U.uGRk.value=cur+(k*.9*(DIR.grMul??1)-cur)*.06}catch(e){}}
 requestAnimationFrame(grStep);
+// ===== v250 對戰前「對峙」鏡頭＋淨化環繞鏡頭（全章節自動套用，不改劇本）=====
+// battle 步驟前：主角過肩看向對手（硬切＋強調推鏡＋輕震）→ 對手低角度仰拍緩慢環繞，約 2 秒後進入戰鬥。
+// unshadow（淨化）步驟後：繞著被淨化的對象慢慢環繞，直到劇本下一個鏡頭接手。
+function dr2Foe(){const A=SXR.act||{};let best=null,bd=1e9,pc;try{pc=sxPos("pc")}catch(e){return null}
+ for(const k in A){const a=A[k];if(!a||k=="partner"||k=="pc")continue;const isPk=a.pk!=null||a.bb;if(!isPk&&!a.sh)continue;let p;try{p=sxPos(k)}catch(e){continue}
+  const d=Math.hypot(p.x-pc.x,p.z-pc.z)-(a.sh?100:0);if(d<bd){bd=d;best=k}}
+ if(!best)return null;const p=sxPos(best);if(Math.hypot(p.x-pc.x,p.z-pc.z)>28)return null;return best}
+function dr2YawFrom(k,from){const a=sxPos(k),b=sxPos(from);return Math.atan2(b.x-a.x,b.z-a.z)}
+{const _s=sxStep;sxStep=async function(st,opt){
+  if(st&&st.battle&&!(opt&&opt.replay)&&!SXR.skip&&SXR.on&&!DR2.noShow){try{const k=dr2Foe();if(k){const A=SXR.act[k],h=Math.max(.6,A.h||1.6);
+    await _s.call(this,{cam:{shot:"over",a:"pc",b:k},cut:1},opt);DIR.kick=performance.now()/1000;DIR.kr=1;await sxSleep(950);
+    if(!SXR.skip){const y=dr2YawFrom(k,"pc");await _s.call(this,{cam:{at:k,dist:h*1.7+2.4,h:Math.max(.35,h*.3),th:h*.62,yaw:y+.55,orb:-.3},cut:1},opt);await sxSleep(1150)}}}catch(e){}}
+  const r=await _s.apply(this,arguments);
+  if(st&&st.unshadow&&!SXR.skip&&SXR.on){try{const k=st.unshadow,A=SXR.act[k];if(A){const h=Math.max(.6,A.h||1.6);sxCam({at:k,dist:h*2+2.6,h:h*.45+.5,th:h*.55,yaw:dr2YawFrom(k,"pc"),orb:.2})}}catch(e){}}
+  return r}}
