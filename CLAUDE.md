@@ -765,3 +765,8 @@
 - **rawPatch**：沒有 encodings_fragment 的自訂 ShaderMaterial（水面、光柱等）直接輸出「顯示值」；在離屏階段（RAWU.uRawRT=1，由包裝 setRenderTarget 切換）把輸出做 sRGB→線性解碼，合成後跟直接上螢幕一致。每 2 s 掃描場景補上。
 - 驗證：同一幀泛光開／關對照，顏色一致（泛光版只多一點對比與光暈）。`DIR.blMul` 可調泛光強度倍率（除錯用）。
 - 注意：**不要在每幀切換 renderer.toneMapping**——r147 會為每個材質建第二個程式，並把 materialProperties.uniforms 換成後建的那份，onBeforeCompile 裡存下來的 uniforms 參照會失效。
+
+## v247（劇情特效驅動鏡頭：layer_director2.js，接在 layer_sky2 後）
+- 包裝 `sxStep`：`{fx}` 步驟觸發鏡頭反應（`DR2`）。flash／crack／impact → 鏡頭衝擊（往後退 10%×力道、FOV 先拉開 7°×力道再阻尼回彈 `dr2Fov` 自己的 rAF、並觸發 DIR.kick 手震）；light → 目標點往光柱偏 42%、抬高 6 m、鏡頭後退升高，1.2 秒進、停 2.2 秒、1.2 秒回（光柱 90 m 外不作用）；pulse → 依心跳次數兩下微推＋整體緩推 10%。
+- 只在 sxCamStep 期間暫時替換 `sxShot` 修改取景，不動劇本資料與存檔；`SXR.skip` 時不作用。
+- 測試：/tmp/dr2r.py（自建測試場景 SXS.t247：flash→light→pulse→impact，記錄 FOV／鏡頭位置／狀態）。注意劇本 `{wait:N}` 單位是秒。
