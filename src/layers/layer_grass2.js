@@ -18,8 +18,10 @@ function w3Grass(px,py){gr2Init();const key=(px/3|0)+","+(py/3|0);if(W3.lastG==k
   const b=window.o3BioId?o3BioId(tx,ty):0;if(b==3||b==7||tt==10&&owTown&&owTown(tx,ty))continue;const cnt=tt==1?7:b==2?1:5,ci=(ty*N+tx)*4;
   const fade=1-Math.max(0,Math.min(1,(Math.sqrt(d2)-(GR-5))/5));if(fade<=.05)continue;
   for(let k=0;k<cnt&&n<W3.GCAP;k++){const x=tx+owh(tx*7+k,ty,71),z=ty+owh(tx,ty*7+k,72),_sl=Math.abs(o3G(x+.4,z)-o3G(x-.4,z))+Math.abs(o3G(x,z+.4)-o3G(x,z-.4));if(_sl>1.3)continue;
-   const hh=(tt==1?.62:.3)*(.65+owh(tx+k,ty+k,73)*.7)*(b==2?.7:1)*(.35+.65*fade),ww=.9+owh(tx,ty+k,74)*.5;
+   const hh=(tt==1?.62:.3)*(.65+owh(tx+k,ty+k,73)*.7)*(b==2?.7:b==1?.8:1)*(.35+.65*fade),ww=.9+owh(tx,ty+k,74)*.5;
    Q.setFromAxisAngle(UP,owh(tx+k*3,ty,76)*6.283);S.set(ww,hh,ww);P.set(x,o3G(x,z)-.02,z);M.compose(P,Q,S);gi.setMatrixAt(n,M);
    const v=.82+owh(tx+k,ty,75)*.32,dry=owh(tx*3+k,ty*5,77)<.12?1:0;// 少量偏黃的乾草叢，打破整片同色
-   col[n*3]=W3.cd[ci]/255*v*(1.02+dry*.18);col[n*3+1]=W3.cd[ci+1]/255*v*(1.05+dry*.02);col[n*3+2]=W3.cd[ci+2]/255*v*(1-dry*.25);n++}}
+   let cr=W3.cd[ci]/255,cg=W3.cd[ci+1]/255,cb=W3.cd[ci+2]/255;
+   if(b==1){const t=.62;cr=cr*(1-t)+.78*t;cg=cg*(1-t)+.66*t;cb=cb*(1-t)+.3*t}// 紅葉台地：草偏金黃橄欖，不是一片橘紅
+   col[n*3]=cr*v*(1.02+dry*.18);col[n*3+1]=cg*v*(1.05+dry*.02);col[n*3+2]=cb*v*(1-dry*.25);n++}}
  for(let i=0;i<n*3;i++)col[i]=Math.pow(col[i],2.2);gi.count=n;gi.instanceMatrix.needsUpdate=true;gi.instanceColor.needsUpdate=true}
