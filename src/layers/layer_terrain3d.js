@@ -20,7 +20,7 @@ function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OW
    const h=H(x+.5,y+.5);if(h>-3.2&&h<-.25&&r<.09){let land=0;for(let k=0;k<8&&!land;k++){const a=k*.785;if(WP.land[((y+Math.sin(a)*3)|0)*N+((x+Math.cos(a)*3)|0)])land=1}if(land){const s=1+r*20;add(4,x+.5+rk3Hash(x,y,8),y+.5,s*1.2,s*.9,s,.55)}}continue}
   if(bi==7&&WP.cliff[i])continue;// 紫晶石柱林已經很密
   const[gx,gy]=sl(x+.5,y+.5),s=Math.sqrt(gx*gx+gy*gy);
-  if(s>.95&&r<.03){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
+  if(s>.95&&r<((bi==0||bi==1||bi==5||bi==6)?.013:.03)){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
    const big=Math.min(1,(s-.95)/1.4),sz=2.6+big*4+rk3Hash(x,y,4)*2.4,k=rk3Hash(x,y,5)<.5?2:rk3Hash(x,y,5)<.8?3:0;const nl=Math.sqrt(1+s*s),al=.95;
    add(k,x+.5+rk3Hash(x,y,6)-.5,y+.5+rk3Hash(x,y,7)-.5,sz*(k==2?1.9:1.3),sz*(k==2?.32:.42),sz*(k==2?1.3:1.05),.62,[-gx*al,-gy*al]);continue}
   if(WP.cliff[i]&&s>.5&&r<.06){// 崖頂外懸岩板：往下坡方向伸出去
