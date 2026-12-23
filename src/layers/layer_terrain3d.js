@@ -2,6 +2,8 @@
 // 高度場本身做不出凸出的岩塊、懸崖凹處，所以沿地形自動散佈切面低模岩塊（5 種外形），顏色依地區、頂面依地區長苔／積雪／積沙。
 // 岩塊也寫進 0.5 m 解析度的「站立高度」柵格：o3G 會回傳岩塊表面，所以可以站上大石、從坡面爬過凸岩（攀爬依 o3G 坡度自動觸發）。
 const RK3={on:1,L:null,r:null,ready:0,cx:-1e9,cy:-1e9,mesh:[],R:150};
+// v240：岩色改成線性值，與地形岩壁著色（約 .13–.27）一致，岩塊不再像貼上去的深色磚
+const RK3_LIN=[[.21,.2,.18],[.23,.17,.12],[.33,.21,.13],[.25,.26,.28],[.075,.065,.065],[.16,.17,.13],[.23,.21,.21],[.19,.16,.23]];
 const RK3_ROCK=["#5e5a52","#62564c","#7a5238","#40454e","#2a2624","#454a3f","#6a625e","#4a4258"],RK3_TOP=["#4f7a32","#8a5228","#b8986a","#c9d2dc","#3a2e2a","#46602c","#5a8038","#7a68a0"];
 function rk3Hash(a,b,c){let h=(a*374761393+b*668265263+(c||0)*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967295}
 function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OWN,T=OW.T,L=[];
@@ -18,9 +20,9 @@ function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OW
    const h=H(x+.5,y+.5);if(h>-3.2&&h<-.25&&r<.09){let land=0;for(let k=0;k<8&&!land;k++){const a=k*.785;if(WP.land[((y+Math.sin(a)*3)|0)*N+((x+Math.cos(a)*3)|0)])land=1}if(land){const s=1+r*20;add(4,x+.5+rk3Hash(x,y,8),y+.5,s*1.2,s*.9,s,.55)}}continue}
   if(bi==7&&WP.cliff[i])continue;// 紫晶石柱林已經很密
   const[gx,gy]=sl(x+.5,y+.5),s=Math.sqrt(gx*gx+gy*gy);
-  if(s>.95&&r<.055){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
+  if(s>.95&&r<.03){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
    const big=Math.min(1,(s-.95)/1.4),sz=2.6+big*4+rk3Hash(x,y,4)*2.4,k=rk3Hash(x,y,5)<.5?2:rk3Hash(x,y,5)<.8?3:0;const nl=Math.sqrt(1+s*s),al=.95;
-   add(k,x+.5+rk3Hash(x,y,6)-.5,y+.5+rk3Hash(x,y,7)-.5,sz*(k==2?1.6:1.1),sz*(k==2?.5:.7),sz*(k==2?1.2:1),.5,[-gx*al,-gy*al]);continue}
+   add(k,x+.5+rk3Hash(x,y,6)-.5,y+.5+rk3Hash(x,y,7)-.5,sz*(k==2?1.9:1.3),sz*(k==2?.32:.42),sz*(k==2?1.3:1.05),.62,[-gx*al,-gy*al]);continue}
   if(WP.cliff[i]&&s>.5&&r<.06){// 崖頂外懸岩板：往下坡方向伸出去
    const ux=-gx/s,uy=-gy/s,sz=2.4+rk3Hash(x,y,9)*2.6;add(2,x+.5+ux*1.2,y+.5+uy*1.2,sz*1.7,sz*.45,sz*1.2,.3);continue}
   if(s<.45&&r<.07){// 坡腳碎石帶：附近有高 4 m 以上的陡壁
@@ -49,7 +51,7 @@ function rk3Geo(k){// 稜角分明的切面岩（原神式：大平面＋銳利�
  g.computeVertexNormals();return g}
 function rk3Mat(){const m=new THREE.MeshToonMaterial({color:0xffffff,gradientMap:typeof flGrad=="function"?flGrad():null});
  m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nattribute vec3 aTop;varying vec3 vTop;varying vec3 vRkN;varying vec3 vRkW;").replace("#include <begin_vertex>","#include <begin_vertex>\nvTop=aTop;vRkN=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal);vRkW=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;");
-  s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vTop;varying vec3 vRkN;varying vec3 vRkW;").replace("#include <color_fragment>","#include <color_fragment>\n{float up=smoothstep(.7,.95,vRkN.y+.1*sin(vRkW.x*1.3+vRkW.z*.9));diffuseColor.rgb=mix(diffuseColor.rgb,vTop,up*.75);float f=fract(sin(dot(floor(vRkW*1.6),vec3(12.9898,78.233,37.719)))*43758.5453);diffuseColor.rgb*=.88+.2*f;diffuseColor.rgb*=.62+.38*smoothstep(-.6,.5,vRkN.y);}")};
+  s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vTop;varying vec3 vRkN;varying vec3 vRkW;").replace("#include <color_fragment>","#include <color_fragment>\n{float tn=fract(sin(dot(floor(vRkW*2.3),vec3(7.13,3.71,5.17)))*4375.85);float up=smoothstep(.42,.72,vRkN.y+.16*sin(vRkW.x*1.3+vRkW.z*.9)+.12*(tn-.5));diffuseColor.rgb=mix(diffuseColor.rgb,vTop*(.85+.3*tn),up*.9);float f=fract(sin(dot(floor(vRkW*1.6),vec3(12.9898,78.233,37.719)))*43758.5453);diffuseColor.rgb*=.88+.2*f;diffuseColor.rgb*=.62+.38*smoothstep(-.6,.5,vRkN.y);}")};
  m.customProgramCacheKey=()=>"rk3";return m}
 function rk3Build(){if(!window.W3||!W3.sc||!RK3.L)return;const mat=RK3.mat||(RK3.mat=rk3Mat());
  if(!RK3.mesh.length)for(let k=0;k<5;k++){const I=new THREE.InstancedMesh(rk3Geo(k),mat,4000);I.count=0;I.castShadow=true;I.receiveShadow=true;I.frustumCulled=false;
@@ -57,8 +59,8 @@ function rk3Build(){if(!window.W3||!W3.sc||!RK3.L)return;const mat=RK3.mat||(RK3
  const UP=new THREE.Vector3(0,1,0),NV=new THREE.Vector3(),QA=new THREE.Quaternion();const px=OW.px,py=OW.py,R=(typeof PF!="undefined"&&PF.q&&PF.q.lv>=2)?100:RK3.R,R2=R*R,M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),S=new THREE.Vector3(),P=new THREE.Vector3(),C=new THREE.Color(),C2=new THREE.Color(),n=[0,0,0,0,0];
  for(const o of RK3.L){const dx=o.x-px,dy=o.y-py;if(dx*dx+dy*dy>R2)continue;const I=RK3.mesh[o.k],j=n[o.k];if(j>=4000)continue;n[o.k]++;
   Q.setFromAxisAngle(UP,o.yaw);if(o.nx||o.nz){NV.set(o.nx,1,o.nz).normalize();QA.setFromUnitVectors(UP,NV);Q.premultiply(QA)}S.set(o.sx,o.sy,o.sz);P.set(o.x,(o.k==4&&o.g<O3WL?Math.max(o.g,O3WL-o.sy*.5):o.g)-o.sy*o.em+o.sy*.08,o.y);M4.compose(P,Q,S);I.setMatrixAt(j,M4);
-  C.set(RK3_ROCK[o.bi]||RK3_ROCK[0]);const v=.86+.28*rk3Hash(o.x*3|0,o.y*3|0,2);C.multiplyScalar(v);I.instanceColor.setXYZ(j,C.r,C.g,C.b);
-  C2.set(o.hi?"#c4ccd6":o.k==4&&o.g<1?"#4a5a3a":RK3_TOP[o.bi]||RK3_TOP[0]);I.geometry.attributes.aTop.setXYZ(j,C2.r,C2.g,C2.b)}
+  {const L=RK3_LIN[o.bi]||RK3_LIN[0];C.setRGB(L[0],L[1],L[2])}const v=.86+.28*rk3Hash(o.x*3|0,o.y*3|0,2);C.multiplyScalar(v);I.instanceColor.setXYZ(j,C.r,C.g,C.b);
+  C2.set(o.hi?"#aeb6c2":o.k==4&&o.g<1?"#4a5a3a":RK3_TOP[o.bi]||RK3_TOP[0]).convertSRGBToLinear();I.geometry.attributes.aTop.setXYZ(j,C2.r,C2.g,C2.b)}
  for(let k=0;k<5;k++){const I=RK3.mesh[k];I.count=n[k];I.instanceMatrix.needsUpdate=true;I.instanceColor.needsUpdate=true;I.geometry.attributes.aTop.needsUpdate=true}
  RK3.cx=px;RK3.cy=py;RK3.vis=n.reduce((a,b)=>a+b,0)}
 function rk3Step(){if(!RK3.on)return;if(!RK3.L){if(WP.H&&O3.hv&&TRN.roads&&WP.brOn)rk3Gen();return}if(Math.hypot(OW.px-RK3.cx,OW.py-RK3.cy)>22)rk3Build();
