@@ -712,3 +712,10 @@
 
 ## v236（G3 大氣第一批：layer_atmo.js，接在 layer_landmark 後）
 - `atmPatch(material,key)` 包裝 onBeforeCompile（保留原本的包裝鏈，cache key 加 `|atm`）：地形 `W3.tm`、岩塊 `RK3.mat`（等 rdPatch 先接上才套）。注入：移動雲影（兩層值噪聲，`uCS` 隨時間平移，`uCSa` 依雲量／夜晚）、低處高度霧（`uHF0` 以上指數衰減、清晨日出前後最濃、霧天加倍）、大氣透視（60–700 m 漸入，逆光偏暖、順光偏藍，依 `uSunD`）。InstancedMesh 的世界座標要乘 instanceMatrix（`#ifdef USE_INSTANCING`），否則會整片發白。
+
+## v237（G4 劇情導演第一批：layer_director.js，接在 layer_atmo 後）
+- 鏡頭：`sxCamStep` 覆寫成臨界阻尼彈簧（`DIR.v/vt`，ω＝`c.sp*1.7` 或 4.4）、手持微晃（環繞鏡頭不晃）、對話鏡頭 7 秒緩推（close 12%／over 8%／two 6%）。劇本可寫 `cam:{…,move:{dolly,crane,pan,tilt,dur}}`（緩入緩出）。
+- 自動分鏡：同一對演員（距離 0.6–7 m、沒有指定 cam、目前是 two 鏡頭）連續對話第 2 句起改過肩正反打（`shot:"over"`，`_auto`），每 5 句回雙人鏡頭。
+- 景深＋調色：演出中包裝 `W3.R.render`（`dofPatch`）先畫到含深度的 HalfFloat 離屏緩衝，再以 16 點黃金角取樣依離焦距離模糊（焦點＝鏡頭到 SXR.cc.t），同一道後製手動做 ACES（r147 不對 render target 做色調映射）、微暖、暗角、細顆粒、轉 sRGB。畫質第 2 級以上（`PF.q.lv>=2`）關閉；失敗自動 `DIR.dof=0`。
+- 表演：說話者在打字期間頭部微點／微側（`DIR.typ`），其他演員緩慢微動；主角在演出中頭轉向說話者（限 ±0.7 rad）。
+- 對話文字逐字淡入（MutationObserver 把最後 7 個字包成 `.ch` span，負延遲保持連續）。
