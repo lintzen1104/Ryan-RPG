@@ -877,3 +877,6 @@
 ## v270（地城內部：肋拱、壁柱、暖色火把：layer_dgin.js，接在 layer_dgate 後）
 - `dgBuild` 包裝：`dgiArch(L,th,R)` 依房間短邊每 4 m 一道橢圓肋拱（牆面起拱 3.0 m、頂 4.35 m，分段方塊沿弧線排列），拱腳下壁柱＋托石＋柱礎（牆後那格是牆才放，門洞不放）；走廊（tile 2）每 4 m 一道小拱＋兩側壁柱。全部一個 InstancedMesh（`dgiStoneTex` 程序化石紋、instanceColor 明暗）。主題：水道＝拱下垂苔、古墓＝冰柱、熔岩＝拱縫餘燼光。
 - 光：水道火把改暖色（`DG_TH.sewer.tl`），火把點光 distance 9／decay 2（火把之間較暗），半球光 .15；古墓曝光 .8（原本整片發白）。水道水渠不再脈動發亮。
+
+## v271（隱藏洞穴內部精緻化：layer_dgin.js 後半）
+- `inrBuildCave` 包裝（**注意 `INR_B.cave` 存的是函式參照，包裝後要重新指定 `INR_B.cave=inrBuildCave`**）：牆邊十二面體岩塊換成 `dgwBlob` 雜訊圓潤岩（縮放 ×半徑），岩塊／鐘乳石／石筍／穹頂改用自然岩紋貼圖（`TW.mats.rock.map` 複製、各自 repeat）＋主題岩色，地板改岩紋（主題地色混岩色）；地面碎石 InstancedMesh（牆邊較多較大，避開入口與中央）；樹根／紅葉／櫻花／沼澤／海洞穴加地面苔蘚斑與洞頂垂苔。

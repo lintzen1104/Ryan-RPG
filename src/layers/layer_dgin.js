@@ -38,3 +38,28 @@ function dgiStoneTex(c1,c2){const cv=document.createElement("canvas");cv.width=c
   if(th=="sewer")DG.anim=DG.anim.filter(f=>!/emissive\.setRGB\(\.04/.test(String(f)));
  }catch(e){console.error("dgi",e)}return r}}
 {const _e=dgEnter;dgEnter=async function(){const r=await _e.apply(this,arguments);try{if(DG.sc)DG.sc.children.forEach(o=>{if(o.isHemisphereLight)o.intensity=.15});if(DG.R)DG.R.toneMappingExposure=DGD[DG.i].th=="ice"?.8:1.0}catch(e){}return r}}
+// ===== 隱藏洞穴內部精緻化 =====
+// 原本：平面著色十二面體岩塊＋圓點地板。改成：雜訊變形圓潤岩塊（自然岩紋貼圖）、穹頂與鐘乳石同材質、岩紋地板（主題色）、
+// 地面碎石＋（綠色主題）苔蘚斑、洞頂垂苔／冰柱；光暈色依主題。
+{const _c=inrBuildCave;inrBuildCave=function(g,o){const r=_c.apply(this,arguments);try{lm3RockMat();const th=WPCT[o.th]||WPCT.root,base=TW.mats.rock.map,R=twRnd(((o.id||"x").length*977)|0);
+  const tex=(rx,ry)=>{const t=base.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.needsUpdate=true;return t};
+  const rc=new THREE.Color(th.rock),rmN=new THREE.MeshStandardMaterial({map:tex(1.5,1.5),color:rc.clone().multiplyScalar(1.45),roughness:.95}),
+   dmN=new THREE.MeshStandardMaterial({map:tex(7,3),color:rc.clone().multiplyScalar(1.2),roughness:1,side:THREE.BackSide}),
+   flN=new THREE.MeshStandardMaterial({map:tex(6,7),color:new THREE.Color(th.fl).lerp(rc,.35).multiplyScalar(1.4),roughness:.95});
+  const blob=dgwBlob();
+  g.traverse(m=>{if(!m.isMesh||!m.geometry)return;const t=m.geometry.type;
+   if(t=="DodecahedronGeometry"){const s=m.geometry.parameters.radius||1;m.geometry=blob;m.scale.multiplyScalar(s*1.08);m.material=rmN}
+   else if(t=="ConeGeometry"&&m.material&&m.material.flatShading)m.material=rmN;
+   else if(t=="SphereGeometry"&&m.material&&m.material.side===THREE.BackSide)m.material=dmN;
+   else if(t=="PlaneGeometry"&&m.material&&m.material.map&&Math.abs(m.rotation.x+Math.PI/2)<.01)m.material=flN});
+  // 地面碎石（InstancedMesh）＋苔蘚斑
+  const W=INR.W||14,D=INR.D||18,n=90,pm=new THREE.InstancedMesh(blob,rmN,n),M=new THREE.Matrix4(),q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3();let k=0;
+  for(let i=0;i<n*3&&k<n;i++){const x=(R()-.5)*W*.92,z=(R()-.5)*D*.92;if(Math.hypot(x,z-D/2)<3.2||Math.hypot(x,z)<2.4)continue;const edge=Math.min(W/2-Math.abs(x),D/2-Math.abs(z));if(edge>3.5&&R()<.7)continue;
+   const s=.08+R()*(edge<2?.38:.18);E.set(R()*3,R()*3,R()*3);q.setFromEuler(E);M.compose(V.set(x,s*.25,z),q,S.set(s*1.3,s*.8,s*1.1));pm.setMatrixAt(k++,M)}
+  pm.count=k;pm.receiveShadow=true;g.add(pm);
+  if(/root|maple|petal|mire|sea/.test(o.th)){const mm=new THREE.MeshStandardMaterial({color:o.th=="sea"?0x15281f:o.th=="petal"?0x283420:0x18300f,roughness:1}),mo=new THREE.InstancedMesh(blob,mm,40);let j=0;
+   for(let i=0;i<120&&j<40;i++){const x=(R()-.5)*W*.9,z=(R()-.5)*D*.9,edge=Math.min(W/2-Math.abs(x),D/2-Math.abs(z));if(edge>3)continue;const s=.4+R()*.8;q.setFromAxisAngle(new THREE.Vector3(0,1,0),R()*6);M.compose(V.set(x,.02,z),q,S.set(s,.06,s*.8));mo.setMatrixAt(j++,M)}
+   mo.count=j;g.add(mo);
+   const hm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mm,30);for(let i=0;i<30;i++){const x=(R()-.5)*W*.7,z=(R()-.5)*D*.7,L=.6+R()*1.8;M.compose(V.set(x,(INR.H||7.5)*.84-L/2,z),q.identity(),S.set(.05,L,.05));hm.setMatrixAt(i,M)}g.add(hm)}
+ }catch(e){console.error("cvi",e)}return r}}
+try{INR_B.cave=inrBuildCave}catch(e){}
