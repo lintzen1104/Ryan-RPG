@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=266;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=267;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -17909,7 +17909,7 @@ function dgwBuild(){if(DGW.done||!DG.wg||!TW||typeof twKit!="function")return;DG
 {const _w=w3Frame;w3Frame=function(){try{if(DG.wg&&!DGW.done&&TW&&typeof twMats=="function")dgwBuild();if(DGW.done&&DG.wg){const t=performance.now()/1000;DG.wg.children.forEach((G0,i)=>{G0.traverse(o=>{if(o.userData&&o.userData.gem){const g=o.userData.gem;g.rotation.y=t*.8+i;const s=1+.08*Math.sin(t*2.4+i);g.scale.set(s,1.35*s,.6*s)}})})}}catch(e){if(!DGW.err){DGW.err=String(e);console.error("dgw",e)}}return _w.apply(this,arguments)}}
 {const _u=owUpd;owUpd=function(){const r=_u.apply(this,arguments);try{if(DGW.col.length&&S=="world"&&!G.ow.m)for(const q of DGW.col){const dx=OW.px-q[0],dy=OW.py-q[1];if(Math.abs(dx)>4||Math.abs(dy)>4)continue;const d=Math.hypot(dx,dy),R=q[2]+.28;if(d<R&&d>1e-4){OW.px=q[0]+dx/d*R;OW.py=q[1]+dy/d*R}}}catch(e){}return r}}
 // 入口前方與岩丘範圍不長樹、不放散石
-function dgwFilt(){try{if(typeof DG=="undefined"||!DG.sp||!W3.PM)return;let L=DG.sp;try{if(WP.cs)L=L.concat(WP.cs)}catch(e){}const M=new THREE.Matrix4(),P=new THREE.Vector3();
+function dgwFilt(){try{if(typeof DG=="undefined"||!DG.sp||!W3.PM)return;let L=DG.sp;try{if(WP.cs)L=L.concat(WP.cs)}catch(e){}try{L=L.concat(RU.filter(q=>q.x))}catch(e){}const M=new THREE.Matrix4(),P=new THREE.Vector3();
  for(const n in W3.PM){if(!/tree|pine|autumn|sakura|swamp|snow|cactus|bush|stump|log|pillar|rock|flower|mush/.test(n))continue;const m=W3.PM[n].m;if(!m||!m.count)continue;let w=0;
   for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);P.setFromMatrixPosition(M);let out=1;for(const s of L){if(Math.hypot(P.x-s.x,P.z-s.y)<9.5){out=0;break}}if(out){if(w!==i)m.setMatrixAt(w,M);w++}}
   if(w!==m.count){m.count=w;m.instanceMatrix.needsUpdate=true}}}catch(e){}}
@@ -17959,6 +17959,50 @@ function wpCaveSpots(){if(WP.cs)return WP.cs;const out=[];for(const c of WPCAVE)
    if(g2-g>6&&(!strict||(o3G(x+.5-dx*1.5,y+.5-dy*1.5)-g>-1&&o3G(x+.5-dx*3,y+.5-dy*3)-g>-2.2&&Math.abs(o3G(x+.5+dx*1.2,y+.5+dy*1.2)-g)<1.2))&&(!best||g2>best[1]))best=[an,g2]}if(!best)return false;c._an=best[0];return true};
   let p=wpNear(c.at[0],c.at[1],(x,y)=>ok(x,y,1),40);if(!p)p=wpNear(c.at[0],c.at[1],(x,y)=>ok(x,y,0),40);
   if(p)out.push({id:c.id,n:c.n,th:c.th,x:p[0]+.5,y:p[1]+.5,an:c._an})}return WP.cs=out}
+// ===== 古代遺跡入口重建（原本：三層方盒台階＋兩根圓柱＋方樑） =====
+// 三層石台（台階、邊緣崩缺）＋兩根有槽紋的古典柱（柱基、柱頭、托石）＋楣樑（符文光帶，遺跡主題色）＋三角山牆＋斷柱殘段、倒下的柱鼓、散落石塊、
+// 兩側光晶燈座、地面符文環；主題：苔（藤蔓苔蘚）、熔（焦黑＋熔岩縫）、潮（藤壺水窪）、晶（紫晶簇）、天（金飾）。原本傳送門平面與浮空晶石保留。
+const RUW_T={moss:{st:[.66,.68,.6],dk:[.42,.46,.38]},forge:{st:[.5,.42,.38],dk:[.28,.22,.2]},tide:{st:[.62,.68,.7],dk:[.4,.46,.5]},amethyst:{st:[.6,.56,.66],dk:[.36,.32,.42]},sky:{st:[.86,.82,.72],dk:[.6,.54,.44]}};
+function ruwKit(r,R){const T=RUW_T[r.id]||RUW_T.moss,st=T.st,dk=T.dk,col=new THREE.Color(r.col||"#9ae"),glow=[];lm3RockMat();
+ const G=twKit(()=>{
+  // 三層台基（前方石階）
+  for(let i=0;i<3;i++){const w=8.2-i*1.4,d=5.4-i*1.1;twBox("stone",w,.3,d,0,.15+i*.3,-.2,st.map(c=>c*(.9+i*.04)));for(let k=0;k<5;k++){const sx=R()<.5?-1:1;twBox("stone",.4+R()*.6,.18,.3+R()*.4,sx*(w/2-.3-R()*.4),.32+i*.3,(R()-.5)*d,dk)}}
+  for(let k=0;k<4;k++)twBox("stone",3.4-k*.2,.15,.42,0,.075+k*.0,2.75+k*.4-(3-k)*0,st.map(c=>c*.86));
+  // 柱：柱基＋槽紋柱身（16 稜）＋柱頭＋方托
+  const fl=twGeo("flute",()=>{const g=new THREE.CylinderGeometry(.36,.42,1,16,1);const P=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const a=Math.atan2(v.z,v.x),k=1-.06*Math.max(0,Math.cos(a*16));P.setXYZ(i,v.x*k,v.y,v.z*k)}g.computeVertexNormals();return g});
+  for(const sx of[-1.9,1.9]){twBox("stone",1.1,.3,1.1,sx,1.05,0,dk);twAdd("stone",twGeo("c16",()=>new THREE.CylinderGeometry(.5,.5,1,16)),twM(sx,1.28,0,0,0,0,1.05,.16,1.05),st);
+   twAdd("plaster",fl,twM(sx,3.05,0,0,0,0,1,3.4,1),st.map(c=>c*1.04));twAdd("stone",twGeo("c16",()=>new THREE.CylinderGeometry(.5,.5,1,16)),twM(sx,4.85,0,0,0,0,1.1,.2,1.1),st);twBox("stone",1.15,.26,1.15,sx,5.08,0,dk)}
+  // 楣樑＋符文帶＋檐口＋山牆
+  twBox("plaster",5.2,.55,1.05,0,5.48,0,st);twBox("stone",5.5,.22,1.25,0,5.87,0,dk);
+  glow.push(twM(0,5.48,.53,0,0,0,3.6,.1,.02));for(let k=0;k<7;k++)glow.push(twM(-1.8+k*.6,5.48,.535,0,0,0,.12,.3,.02));
+  {const g=twGeo("pedi",()=>{const sh=new THREE.Shape();sh.moveTo(-2.7,0);sh.lineTo(2.7,0);sh.lineTo(0,1.15);sh.lineTo(-2.7,0);const e=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:false});e.translate(0,0,-.45);return e});twAdd("plaster",g,twM(0,5.98,0),st);
+   twAdd("stone",twGeo("c16",()=>new THREE.CylinderGeometry(.5,.5,1,16)),twM(0,6.5,.47,Math.PI/2,0,0,.55,.06,.55),dk)}
+  // 斷柱與倒下的柱鼓
+  for(const[x,z,h]of[[-3.7,-1.6,1.2+R()*1.4],[3.8,-1.4,.7+R()*1.6],[-3.2,1.9,.6+R()]]){twBox("stone",1,.26,1,x,1.03,z,dk);twAdd("plaster",fl,twM(x,.9+.26+h/2,z,(R()-.5)*.06,R(),(R()-.5)*.06,1,h,1),st);twAdd("rock",dgwBlob(),twM(x,1.16+h,z,R(),R(),R(),.42,.2,.42),st)}
+  for(let k=0;k<3;k++){const x=4.5+R()*1.5,z=1+R()*2.5;twAdd("plaster",fl,twM(x*(k%2?1:-1),.38,z,Math.PI/2,R()*3,0,1,.9+R()*.5,1),st.map(c=>c*.92))}
+  for(let k=0;k<12;k++){const a=R()*6.283,d=4.6+R()*2.6;twBox("stone",.3+R()*.5,.2+R()*.3,.3+R()*.5,Math.cos(a)*d,.12,Math.sin(a)*d,st.map(c=>c*(.8+R()*.2)),null,R()*.4,R()*3,R()*.4)}
+  // 燈座（頂端光晶）
+  for(const sx of[-1,1]){twBox("stone",.6,1.2,.6,sx*2.9,1.5,1.8,dk);twBox("stone",.8,.16,.8,sx*2.9,2.18,1.8,st)}
+  // 地面符文環
+  for(let k=0;k<12;k++){const a=k/12*6.283;twBox("stone",.7,.06,.36,Math.cos(a)*6.6,.03,Math.sin(a)*6.6+.6,dk,null,0,-a,0);glow.push(twM(Math.cos(a)*6.6,.07,Math.sin(a)*6.6+.6,0,-a,0,.4,.02,.06))}
+  if(r.id=="moss"){for(let k=0;k<14;k++){const sx=R()<.5?-1.9:1.9,y=1.4+R()*3.4;twAdd("leaf",dgwBlob(),twM(sx+(R()-.5)*.5,y,(R()-.5)*.6+.2,R(),R(),R(),.32,.22,.32),[.26,.44,.16])}
+   for(let k=0;k<9;k++){const x=-2.4+R()*4.8,L=.6+R()*1.8;twBox("leaf",.06,L,.06,x,5.2-L/2,.56,[.24,.42,.14])}
+   for(let k=0;k<10;k++)twAdd("leaf",dgwBlob(),twM((R()-.5)*7,1+R()*.1,(R()-.5)*4,R(),R(),R(),.5,.12,.5),[.3,.46,.18])}
+  if(r.id=="forge"){for(let k=0;k<10;k++){const a=R()*6.283,d=3+R()*3.6;glow.push(twM(Math.cos(a)*d,.06,Math.sin(a)*d,0,R()*3,0,.07,.04,.8+R()*1.4))}for(const sx of[-1.9,1.9])glow.push(twM(sx,3,.38,0,0,(R()-.5)*.4,.04,1.6,.02))}
+  if(r.id=="tide"){twAdd("glass",twGeo("disc",()=>new THREE.CircleGeometry(1,20)),twM(-4.4,.03,2,-Math.PI/2,0,0,1.6,1.1,1),[1,1,1]);twAdd("glass",twGeo("disc",()=>new THREE.CircleGeometry(1,20)),twM(4.8,.03,-.6,-Math.PI/2,0,0,1.2,1.4,1),[1,1,1]);
+   for(let k=0;k<30;k++){const sx=R()<.5?-1.9:1.9;twAdd("plaster",twGeo("cone6",()=>new THREE.ConeGeometry(1,1,6)),twM(sx+(R()-.5)*.6,1.2+R()*1.2,(R()-.5)*.6,0,0,0,.06,.07,.06),[.86,.84,.78])}}
+  if(r.id=="amethyst"){for(let k=0;k<8;k++){const a=R()*6.283,d=3.6+R()*2.8;for(let j=0;j<3;j++)twAdd("flat",twGeo("hex",()=>new THREE.CylinderGeometry(1,1,1,6)),twM(Math.cos(a)*d+(R()-.5)*.5,.5,Math.sin(a)*d+(R()-.5)*.5,(R()-.5)*.7,R(),(R()-.5)*.7,.14,.8+R()*1.3,.14),[.78,.6,1])}}
+  if(r.id=="sky"){twBox("metal",5.2,.07,.06,0,5.2,.54,[.95,.75,.3]);twBox("metal",5.5,.06,.06,0,5.98,.64,[.95,.75,.3]);for(const sx of[-1.9,1.9])twAdd("metal",twGeo("c16",()=>new THREE.CylinderGeometry(.5,.5,1,16)),twM(sx,4.72,0,0,0,0,.95,.06,.95),[.95,.75,.3])}
+ });
+ const gm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:col}),glow.length);glow.forEach((M,i)=>gm.setMatrixAt(i,M));G.add(gm);
+ for(const sx of[-1,1]){const o=new THREE.Mesh(new THREE.OctahedronGeometry(.22,0),new THREE.MeshBasicMaterial({color:col}));o.position.set(sx*2.9,2.55,1.8);o.userData.ruOrb=1;G.add(o)}
+ G.traverse(o=>{if(o.isMesh&&!o.material.isMeshBasicMaterial){o.castShadow=true;o.receiveShadow=true}});return G}
+{const _b=lm3Build;lm3Build=function(){const had=!!W3.lm3;const r=_b.apply(this,arguments);if(!had&&W3.lm3&&typeof twKit=="function"){try{const L=RU.filter(q=>q.x);L.forEach((q,i)=>{const G=W3.lm3.children[i];if(!G)return;
+   const kill=[];G.children.forEach(o=>{if(!o.isMesh)return;const t=o.geometry&&o.geometry.type;if(t=="PlaneGeometry"||t=="OctahedronGeometry")return;kill.push(o)});kill.forEach(o=>G.remove(o));
+   G.children.forEach(o=>{if(o.geometry&&o.geometry.type=="PlaneGeometry"){o.position.y=2.95;o.scale.set(1.0,1.0,1)}else if(o.geometry&&o.geometry.type=="OctahedronGeometry")o.position.y+=1});
+   G.add(ruwKit(q,twRnd(i*53+5)));RUW.g.push(G)})}catch(e){console.error("ruw",e)}}return r}}
+const RUW={g:[]};
+{const _w=w3Frame;w3Frame=function(){try{if(RUW.g.length){const t=performance.now()/1000;RUW.g.forEach((G,i)=>G.traverse(o=>{if(o.userData&&o.userData.ruOrb){o.rotation.y=t*1.2+i;o.position.y=2.55+Math.sin(t*1.7+i+o.position.x)*.08}}))}}catch(e){}return _w.apply(this,arguments)}}
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。
