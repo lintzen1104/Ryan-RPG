@@ -64,3 +64,26 @@ function dofPatch(R){if(R._dir)return;R._dir=1;DIR.q=null;const _r=R.render.bind
 {const st=document.createElement("style");st.textContent="@keyframes sxCh{0%{opacity:0;transform:translateY(.25em);filter:blur(2px)}100%{opacity:1;transform:none;filter:none}}#sxTx .ch{display:inline-block;animation:sxCh .2s ease-out both;white-space:pre}";document.head.appendChild(st);
  let busy=0;const fix=tx=>{if(busy)return;const s=tx.textContent;if(tx.children.length||!s)return;const n=Math.min(7,s.length);busy=1;try{tx.textContent="";tx.appendChild(document.createTextNode(s.slice(0,s.length-n)));for(let k=0;k<n;k++){const sp=document.createElement("span");sp.className="ch";sp.textContent=s[s.length-n+k];sp.style.animationDelay=(-(n-1-k)*28)+"ms";tx.appendChild(sp)}}finally{busy=0}};
  const hook=()=>{const tx=document.getElementById("sxTx");if(!tx||tx._dir){if(!tx)setTimeout(hook,800);return}tx._dir=1;new MutationObserver(()=>fix(tx)).observe(tx,{childList:true,characterData:true,subtree:true})};hook()}
+// ===== v238 G4 第二批：轉場、開場定場鏡頭、自動手勢 =====
+// 1) 轉場：場景開場的黑幕改成「光圈展開」（中心先亮、邊緣後亮）；同一場景內鏡頭跳到 30 m 外的地點 → 自動黑場切換（沒寫 cut 的也強制切，不讓鏡頭飛越地形）
+// 2) 定場鏡頭：每個場景第一個鏡頭從較高、較遠處緩緩降下推近（3.8 秒）
+// 3) 手勢：說話沒指定動作時依台詞自動挑（驚嘆→強調手勢、疑問→偶爾聳肩、應答→點頭）
+DIR.est=0;
+const dirIris=(f,d)=>{const t0=performance.now(),D=d*1000;f.style.transition="none";f.style.opacity=1;const tk=()=>{const u=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-u,3),r=e*125;const m=`radial-gradient(circle at 50% 52%,transparent ${r-28}%,#000 ${r}%)`;f.style.webkitMaskImage=m;f.style.maskImage=m;if(u<1)requestAnimationFrame(tk);else{f.style.opacity=0;f.style.webkitMaskImage=f.style.maskImage=""}};tk()};
+{const _f=sxFade;sxFade=function(v,d){const f=document.getElementById("sxFade");try{if(f&&!SXR.skip&&v==0&&+getComputedStyle(f).opacity>.9&&f.style.background!="rgb(255, 255, 255)"){const dd=Math.max(.7,(d==null?.6:d)*1.6);dirIris(f,dd);return sxSleep(dd*1000*.7)}if(f)f.style.transitionTimingFunction="cubic-bezier(.45,0,.2,1)"}catch(e){}return _f.apply(this,arguments)}}
+const dirDip=(d)=>{const f=document.getElementById("sxFade");if(!f||SXR.skip||+getComputedStyle(f).opacity>.5)return;f.style.webkitMaskImage=f.style.maskImage="";f.style.transition="none";f.style.opacity=1;void f.offsetWidth;f.style.transition=`opacity ${d||.5}s cubic-bezier(.3,0,.2,1)`;f.style.opacity=0};
+{const _s=sxScene;sxScene=function(){DIR.est=1;return _s.apply(this,arguments)}}
+{const _c=sxCam;sxCam=function(c,cut){const had=SXR.cc,t0=had?had.t.clone():null;let far=0;
+  try{if(t0&&c&&!SXR.skip){const s=sxShot0(Object.assign({},c),0);far=s.t.distanceTo(t0)>30}}catch(e){}
+  const r=_c.call(this,c,cut||far);
+  try{if(far)dirDip(.55);const C=SXR.ct;
+   if(DIR.est&&!SXR.skip&&C&&!C.move&&C.shot!="close"&&C.shot!="over"&&(!had||cut||far)){const s=sxShot(C),v=s.p.clone().sub(s.t);C._est=performance.now()/1000;SXR.cc.p.copy(s.t).add(v.multiplyScalar(1.4));SXR.cc.p.y+=3.5;DIR.cc=null}
+   DIR.est=0}catch(e){}return r}}
+{const _st=sxCamStep;sxCamStep=function(dt){const C=SXR.ct;if(C&&C._est){const u=dirEase(Math.min(1,(performance.now()/1000-C._est)/3.8));if(u>=1)C._est=0;else{const _sh=sxShot;sxShot=function(c){const s=_sh(c);const v=s.p.clone().sub(s.t);s.p.copy(s.t).add(v.multiplyScalar(1+.4*(1-u)));s.p.y+=3.5*(1-u);return s};try{return _st.call(this,dt)}finally{sxShot=_sh}}}return _st.call(this,dt)}}
+// ---------- 手勢 ----------
+{const _s=sxSay;sxSay=function(st){let pick=null;try{const w=st&&st.say,A=w&&w!="pc"&&SXR.act[w];if(A&&A.I&&!st.anim&&!SXR.skip&&A.I.cur=="Idle"){const t=sxTx(st.t||""),has=n=>A.I.R&&A.I.R.clip&&A.I.R.clip[n];
+   if(/^(嗯|好|是的|是啊|對|沒錯|知道了|明白)/.test(t)&&has("Nod")&&Math.random()<.7)pick="Nod";
+   else if(/[！!]/.test(t)&&has("Talk2")&&Math.random()<.5)pick="Talk2";
+   else if(/[？?]…?$/.test(t)&&has("Shrug")&&Math.random()<.18)pick="Shrug";
+   if(pick)st=Object.assign({},st,{anim:pick})}}catch(e){}
+  const p=_s.call(this,st);if(pick=="Talk2")p.then(()=>{try{const A=SXR.act[st.say];if(A&&A.I&&A.I.cur=="Talk2")crPlay(A.I,"Idle",.4)}catch(e){}});return p}}

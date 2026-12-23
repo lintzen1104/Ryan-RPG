@@ -719,3 +719,8 @@
 - 景深＋調色：演出中包裝 `W3.R.render`（`dofPatch`）先畫到含深度的 HalfFloat 離屏緩衝，再以 16 點黃金角取樣依離焦距離模糊（焦點＝鏡頭到 SXR.cc.t），同一道後製手動做 ACES（r147 不對 render target 做色調映射）、微暖、暗角、細顆粒、轉 sRGB。畫質第 2 級以上（`PF.q.lv>=2`）關閉；失敗自動 `DIR.dof=0`。
 - 表演：說話者在打字期間頭部微點／微側（`DIR.typ`），其他演員緩慢微動；主角在演出中頭轉向說話者（限 ±0.7 rad）。
 - 對話文字逐字淡入（MutationObserver 把最後 7 個字包成 `.ch` span，負延遲保持連續）。
+
+## v238（G4 第二批：layer_director.js 後半）
+- 轉場：場景開場從黑幕「光圈展開」（`dirIris`，CSS mask 由中心往外，白色閃光不套用）；`sxFade` 改緩入緩出曲線。同場景內鏡頭目標移到 30 m 外 → 強制硬切＋黑場淡出（`dirDip`）。
+- 定場鏡頭：`sxScene` 包裝設 `DIR.est`，該場景第一個非近景鏡頭從 1.4 倍距離、高 3.5 m 處 3.8 秒緩降推近（`C._est`，sxCamStep 包裝暫時替換 `sxShot`）。劇本寫了 `move` 的不套用。
+- 自動手勢：說話沒寫 anim 時依台詞挑（開頭「嗯／好／是／對／沒錯…」70% Nod、含「！」50% Talk2、問句結尾 18% Shrug），Talk2 在句子結束後回 Idle。
