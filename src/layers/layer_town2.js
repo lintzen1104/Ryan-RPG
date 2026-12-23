@@ -57,6 +57,10 @@ function rdMask(){const S=1536,N=OWN,k=S/N,cv=document.createElement("canvas");c
   x.globalCompositeOperation="source-over";
   // 柔邊（外圈淡）
   x.globalCompositeOperation="lighter";x.strokeStyle="rgba(120,0,0,.5)";x.lineWidth=1.2*k;x.beginPath();x.arc(c*k,c*k,10.9*k,0,6.283);x.stroke();x.globalCompositeOperation="source-over"}
+ // 村落：中央石板小廣場＋門口土徑
+ try{if(typeof VIL!="undefined"&&typeof vgDoor=="function"){x.globalCompositeOperation="lighter";for(const v of VIL){if(!v.hs)continue;
+   for(const[r0,al]of[[5.6,.35],[5,.7],[4.5,1]]){x.fillStyle=`rgba(255,0,0,${al})`;x.beginPath();x.arc(v.x*k,v.y*k,r0*k,0,6.283);x.fill()}
+   v.h.forEach((h,hi)=>{const[dx,dy]=vgDoor(v,hi);for(const[wm,al]of[[1.5,.3],[1.1,.6],[.8,1]]){x.strokeStyle=`rgba(0,255,0,${al})`;x.lineWidth=1.5*k*wm;x.lineCap="round";x.beginPath();x.moveTo(dx*k,dy*k);x.lineTo(v.x*k,v.y*k);x.stroke()}})}x.globalCompositeOperation="source-over"}}catch(e){console.error("vil mask",e)}
  const id=x.getImageData(0,0,S,S).data,out=new Uint8Array(S*S*2);for(let i=0,j=0;i<id.length;i+=4,j+=2){out[j]=id[i];out[j+1]=Math.max(0,id[i+1]-id[i]*.6)}RD.md=out;RD.S=S;
  const t=new THREE.CanvasTexture(cv);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.flipY=false;t.needsUpdate=true;RD.tex=t;return t}
 // ---------- 4) 舊的 3D 城鎮建築／擺設不建 ----------
