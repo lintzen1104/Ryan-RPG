@@ -347,3 +347,7 @@ function twBridge3D(){const L=twBridges();if(!L.length)return;const st=[.72,.7,.
   // 兩端石柱＋燈
   for(const[t,ya]of[[0,0],[1,Math.PI]]){const x=B.a[0]+dx*t,z=B.a[1]+dy*t,y=dk(t);for(const s of[-1,1]){const M=twM(x,y,z,0,yaw,0);twBox("stone",.55,1.3,.55,s*(B.w+.05),.65,0,[.82,.8,.76],M);twBox("stone",.7,.14,.7,s*(B.w+.05),1.34,0,[.9,.88,.84],M);
    const lm=M.clone().multiply(twM(s*(B.w+.05),1.62,0));twBox("lamp",.24,.34,.24,0,0,0,null,lm);twBox("metal",.32,.06,.32,0,.2,0,[.15,.15,.17],lm);TW.lights.push(new THREE.Vector3(0,0,0).applyMatrix4(lm));TW.col.push([x+Math.cos(yaw)*s*(B.w+.05),z-Math.sin(yaw)*s*(B.w+.05),.4])}}}}
+// 劇情演員不站進噴水池／擺設裡（演員位置由劇本座標決定，不經過圖塊碰撞）
+function twPushAct(){if(typeof SXR=="undefined"||!SXR.act)return;const L=[];if(TW.ok)L.push(...TW.col);if(typeof VG!="undefined"&&VG.ok)L.push(...VG.col);if(!L.length)return;
+ for(const k in SXR.act){const A=SXR.act[k];if(!A||A.x==null||A.fly||A.bb)continue;const r0=(A.h&&A.h>2.5)?.8:.32;for(const q of L){const dx=A.x-q[0],dy=A.y-q[1];if(Math.abs(dx)>4||Math.abs(dy)>4)continue;const d=Math.hypot(dx,dy),R=q[2]+r0;if(d<R){const ux=d>1e-3?dx/d:1,uy=d>1e-3?dy/d:0;A.x=q[0]+ux*R;A.y=q[1]+uy*R;if(A.g&&A.g.position){A.g.position.x=A.x;A.g.position.z=A.y}}}}}
+{const _w=w3Frame;w3Frame=function(){try{if(typeof SXR!="undefined"&&SXR.on)twPushAct()}catch(e){}return _w.apply(this,arguments)}}
