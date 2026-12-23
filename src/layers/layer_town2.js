@@ -351,3 +351,15 @@ function twBridge3D(){const L=twBridges();if(!L.length)return;const st=[.72,.7,.
 function twPushAct(){if(typeof SXR=="undefined"||!SXR.act)return;const L=[];if(TW.ok)L.push(...TW.col);if(typeof VG!="undefined"&&VG.ok)L.push(...VG.col);if(!L.length)return;
  for(const k in SXR.act){const A=SXR.act[k];if(!A||A.x==null||A.fly||A.bb)continue;const r0=(A.h&&A.h>2.5)?.8:.32;for(const q of L){const dx=A.x-q[0],dy=A.y-q[1];if(Math.abs(dx)>4||Math.abs(dy)>4)continue;const d=Math.hypot(dx,dy),R=q[2]+r0;if(d<R){const ux=d>1e-3?dx/d:1,uy=d>1e-3?dy/d:0;A.x=q[0]+ux*R;A.y=q[1]+uy*R;if(A.g&&A.g.position){A.g.position.x=A.x;A.g.position.z=A.y}}}}}
 {const _w=w3Frame;w3Frame=function(){try{if(typeof SXR!="undefined"&&SXR.on)twPushAct()}catch(e){}return _w.apply(this,arguments)}}
+// ---------- 劇情鏡頭透視：鏡頭到焦點之間的城鎮／村落／地標建材以抖動鏤空淡出 ----------
+const TWX={C:{value:null},T:{value:null},R:{value:0}};
+function twXray(m){if(!m||m.userData.twx)return;m.userData.twx=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;
+ m.onBeforeCompile=function(sh){o&&o.apply(this,arguments);sh.uniforms.uXC=TWX.C;sh.uniforms.uXT=TWX.T;sh.uniforms.uXR=TWX.R;
+  sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vXW;").replace("#include <project_vertex>","#include <project_vertex>\n{vec4 xw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nxw=instanceMatrix*xw;\n#endif\nvXW=(modelMatrix*xw).xyz;}");
+  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vXW;uniform vec3 uXC;uniform vec3 uXT;uniform float uXR;").replace("void main() {",`void main() {
+  if(uXR>0.){vec3 ab=uXT-uXC;float L=max(length(ab),.01);vec3 ap=vXW-uXC;float h=dot(ap,ab)/(L*L);
+   if(h>0.&&h<1.-1.4/max(L,1.5)){float d=length(ap-ab*h);float r=uXR*(.55+.45*min(1.,h*L/2.));float a=smoothstep(r,r*.55,d)*smoothstep(0.,.08,h);
+    vec2 g=floor(mod(gl_FragCoord.xy,4.));float bay=(mod(g.x+g.y*2.,4.)*4.+mod(g.y*3.+g.x,4.))/16.;if(bay<a*.96)discard;}}`)};
+ m.customProgramCacheKey=function(){return(ok?ok.call(this):"")+"|twx"};m.needsUpdate=true}
+{const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);try{if(!TW.mats)return;if(!TWX.C.value){TWX.C.value=new THREE.Vector3();TWX.T.value=new THREE.Vector3()}for(const k in TW.mats)twXray(TW.mats[k]);
+ const on=typeof SXR!="undefined"&&SXR.on&&SXR.cc&&O3.cam;if(on){TWX.C.value.set(O3.cam.x,O3.cam.y,O3.cam.z);TWX.T.value.copy(SXR.cc.t);TWX.R.value=1.5}else TWX.R.value=0}catch(e){}}}
