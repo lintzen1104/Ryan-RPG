@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=258;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=259;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -14928,7 +14928,7 @@ function rcTracks(){if(RC.T)return RC.T;if(typeof RD=="undefined"||RD.st!==2)ret
  const mains=RD.paths.filter(r=>r.k==="m").map(r=>{let k=0,bd=1e9;r.s.forEach((p,i)=>{const d=Math.hypot(p[0]-c,p[1]-c);if(d<bd){bd=d;k=i}});return{r,k,bd}}).filter(o=>o.bd<20);
  // 只取從城鎮往外的方向
  const cand=mains.map(o=>{const s=o.r.s.slice(o.k);let L=0;for(let i=1;i<s.length;i++)L+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]);return{s,L}}).sort((a,b)=>b.L-a.L);
- const st=(s)=>{let i=0;while(i<s.length-1&&Math.hypot(s[i][0]-c,s[i][1]-c)<40)i++;return i};
+ const st=(s)=>{let i=0;while(i<s.length-1&&Math.hypot(s[i][0]-c,s[i][1]-c)<54)i++;return i};
  const d1=RC_DEF[0],d2=RC_DEF[1];
  const pick2=cand[0],pick1=cand.find(o=>o!==pick2&&o.L>115)||pick2;
  if(pick1){const i=st(pick1.s),a=rcAlong(pick1.s,i,d1.len,d1.gap);if(a.pts.length>5)T.push({...d1,start:pick1.s[i],dir:pick1.s[Math.min(i+3,pick1.s.length-1)],pts:a.pts,L:a.L})}
@@ -17248,7 +17248,7 @@ function rdMask(){const S=1536,N=OWN,k=S/N,cv=document.createElement("canvas");c
    for(const[wm,al]of[[1.5,.3],[1.1,.6],[.8,1]]){x.strokeStyle=`rgba(0,255,0,${al})`;x.lineWidth=1.3*k*wm;x.beginPath();x.moveTo(d.x*k,d.y*k);x.lineTo(px*k,py*k);x.lineTo(ex*k,ey*k);x.stroke()}}
   x.globalCompositeOperation="source-over";
   // 城門外接到最近的道路（土路）
-  x.globalCompositeOperation="lighter";for(const[gx,gy]of[[0,-1],[0,1],[-1,0],[1,0]]){const sx=c+gx*(R+.5),sy=c+gy*(R+.5);let best=null,bd=1e9;
+  x.globalCompositeOperation="lighter";const BR=twBridges();for(const[gx,gy]of[[0,-1],[0,1],[-1,0],[1,0]]){const br=BR.find(b=>b.g[0]==gx&&b.g[1]==gy);const sx=br?br.b[0]:c+gx*(R+.5),sy=br?br.b[1]:c+gy*(R+.5);let best=null,bd=1e9;
    for(const r of RD.paths||[])for(const p of r.s){const dx=p[0]-sx,dy=p[1]-sy,d=Math.hypot(dx,dy);if(d<8||d>70)continue;if(dx*gx+dy*gy<d*.35)continue;if(Math.max(Math.abs(p[0]-c),Math.abs(p[1]-c))<R+3)continue;if(d<bd){bd=d;best=p}}
    const ex=best?best[0]:sx+gx*22,ey=best?best[1]:sy+gy*22,mx=sx+gx*Math.min(10,bd*.5),my=sy+gy*Math.min(10,bd*.5);
    for(const[wm,al]of[[1.5,.3],[1.15,.6],[.85,1]]){x.strokeStyle=`rgba(0,255,0,${al})`;x.lineWidth=3.4*k*wm;x.beginPath();x.moveTo((c+gx*(R-1))*k,(c+gy*(R-1))*k);x.lineTo(sx*k,sy*k);x.quadraticCurveTo(mx*k,my*k,ex*k,ey*k);x.stroke()}}
@@ -17444,6 +17444,7 @@ function twBuild(){if(TW.g||!TW.on||!W3.sc)return;const c=twC(),R=TW.R,G0=new TH
  for(const[ya,yb]of[[-13,-19],[13,19],[-19,-25],[19,25]]){const A=at(-3.3,ya),Bp=at(3.3,ya);for(let i=0;i<18;i++){const u=(i+.5)/18,px=A.x+(Bp.x-A.x)*u,pz=A.z,py=A.y+4.55-Math.sin(u*Math.PI)*.45;
    twAdd("flag",twGeo("tri",()=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute([-.12,0,0,.12,0,0,0,-.26,0],3));g.setAttribute("normal",new THREE.Float32BufferAttribute([0,0,1,0,0,1,0,0,1],3));return g}),twM(px,py,pz),twLin([[.9,.25,.2],[1,.8,.2],[.25,.5,.85],[.3,.7,.35],[.95,.95,.95]][i%5]))}
   twAdd("metal",twGeo("lp",()=>new THREE.CylinderGeometry(.05,.08,1,8)),twM(A.x+3.3,A.y+4.35,A.z,0,0,Math.PI/2,.2,6.6,.2),[.2,.2,.2])}
+ try{TW.Bm=new THREE.Matrix4();twBridge3D()}catch(e){console.error('bridge',e)}
  // --- 合併成網格 ---
  for(const k in TW.acc){const a=TW.acc[k],g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(a.p,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(a.n,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(a.u,2));g.setAttribute("color",new THREE.Float32BufferAttribute(a.c,3));g.computeBoundingSphere();
   const m=new THREE.Mesh(g,mats[k]||mats.flat);m.castShadow=k!="glass"&&k!="lamp";m.receiveShadow=true;m.name="tw_"+k;G0.add(m)}
@@ -17518,6 +17519,28 @@ function twSmoke(){if(TW.smk||!TW.g||!TW.smoke)return;const cv=document.createEl
 {const _w=w3Frame;w3Frame=function(tm){try{if(TW.ok&&TW.smoke&&TW.smoke.length&&!TW.smkW){TW.smkW=1;twSmokeW()}if(TW.smk&&TW.g&&TW.g.visible){const t=tm/1000,wx=Math.sin(t*.05)*.6+.8;for(const q of TW.smk){const u=(t*.12+q.ph+q.k*.37)%1,p=q.p;q.sp.position.set(p.x+u*u*1.6*wx,p.y+u*3.2,p.z+u*u*.5);const sc=.35+u*1.5;q.sp.scale.set(sc,sc,1);q.sp.material.opacity=Math.sin(u*Math.PI)*.45}}}catch(e){}return _w.apply(this,arguments)}}
 
 function twSmokeW(){twSmoke()}
+// ---------- 11) 城門外跨河石拱橋 ----------
+function twBridges(){if(TW.brs)return TW.brs;if(typeof O3=="undefined"||!O3.hv||!OW.T)return[];const c=twC(),N=OWN,R=TW.R,L=[];const isW=(x,y)=>{const t=OW.T[(y|0)*N+(x|0)];return t==3||t==4};
+ for(const[gx,gy]of[[0,-1],[0,1],[-1,0],[1,0]]){let sw=-1,se=-1;for(let s=R+1;s<R+48;s++){const x=c+gx*s+.5,y=c+gy*s+.5;const w=isW(x,y)||isW(x+gy,y+gx)||isW(x-gy,y-gx);if(sw<0){if(w)sw=s}else if(!w){let ok=1;for(let q=1;q<=2;q++)if(isW(c+gx*(s+q)+.5,c+gy*(s+q)+.5))ok=0;if(ok){se=s;break}}}
+  if(sw<0||se<0||se-sw>30)continue;const s0=Math.max(R+.5,sw-3),s1=se+2.5,a=[c+gx*s0+.5,c+gy*s0+.5],b=[c+gx*s1+.5,c+gy*s1+.5];if(gx==0){a[0]=b[0]=c+.5}else{a[1]=b[1]=c+.5}
+  const ha=o3G(a[0],a[1]),hb=o3G(b[0],b[1]),wl=(typeof O3WL!="undefined"?O3WL:0);const arch=Math.max(.6,Math.min(2.2,(se-sw)*.08)),mn=wl+1.6;L.push({a,b,ha:Math.max(ha,mn),hb:Math.max(hb,mn),arch:arch+Math.max(0,mn-Math.min(ha,hb))*.3,w:1.75,g:[gx,gy],x0:Math.min(a[0],b[0])-2,x1:Math.max(a[0],b[0])+2,y0:Math.min(a[1],b[1])-2,y1:Math.max(a[1],b[1])+2})}
+ return TW.brs=L}
+function twDeck(x,y){const L=TW.brs;if(!L)return null;for(const B of L){if(x<B.x0||x>B.x1||y<B.y0||y>B.y1)continue;const dx=B.b[0]-B.a[0],dy=B.b[1]-B.a[1],l2=dx*dx+dy*dy||1,t=((x-B.a[0])*dx+(y-B.a[1])*dy)/l2;if(t<0||t>1)continue;
+  const px=B.a[0]+dx*t,py=B.a[1]+dy*t;if(Math.hypot(x-px,y-py)>B.w)continue;return B.ha+(B.hb-B.ha)*t+Math.sin(t*Math.PI)*B.arch}return null}
+{const _g=o3G;o3G=function(x,y){const g=_g(x,y);if(TW.brs&&TW.brs.length){const d=twDeck(x,y);if(d!=null&&(typeof TW.pg!="number"||d-TW.pg<1.6||g>d-.3))return Math.max(d,g)}return g}}
+{const _f=exFree;exFree=function(t,tx,ty){if((t==3||t==4)&&TW.brs&&twDeck(tx+.5,ty+.5)!=null)return true;return _f.apply(this,arguments)}}
+if(typeof wxDeep=="function"){const _d=wxDeep;wxDeep=function(x,y){if(TW.brs&&twDeck(x,y)!=null)return false;return _d.apply(this,arguments)}}
+function twBridge3D(){const L=twBridges();if(!L.length)return;const st=[.72,.7,.66];
+ for(const B of L){const dx=B.b[0]-B.a[0],dy=B.b[1]-B.a[1],len=Math.hypot(dx,dy),yaw=Math.atan2(dx,dy),n=Math.max(8,Math.round(len/1.2)),seg=len/n;
+  const dk=t=>B.ha+(B.hb-B.ha)*t+Math.sin(t*Math.PI)*B.arch;const wl=(typeof O3WL!="undefined"?O3WL:0);
+  for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,tm=(t0+t1)/2,y0=dk(t0),y1=dk(t1),ym=(y0+y1)/2,x=B.a[0]+dx*tm,z=B.a[1]+dy*tm,pit=Math.atan2(y1-y0,seg);
+   const M=twM(x,ym,z,-pit,yaw,0);twBox("stone",B.w*2+.2,.34,seg+.04,0,-.17,0,[.78,.76,.72],M);
+   // 橋身（拱腹：中間薄、兩端厚到地面）
+   const gb=Math.min(o3G(x+B.g[1]*0,z)-.4,ym-.5),under=Math.max(.5,(ym-wl+.6)*(1-Math.sin(tm*Math.PI)*.82));const by=ym-.34-under/2;twBox("stone",B.w*2-.1,under,seg+.04,0,-.34-under/2,0,st,M);
+   for(const s of[-1,1]){twBox("stone",.3,.75,seg+.04,s*(B.w+.02),.37,0,[.8,.78,.74],M);twBox("stone",.4,.1,seg+.06,s*(B.w+.02),.79,0,[.88,.86,.82],M)}}
+  // 兩端石柱＋燈
+  for(const[t,ya]of[[0,0],[1,Math.PI]]){const x=B.a[0]+dx*t,z=B.a[1]+dy*t,y=dk(t);for(const s of[-1,1]){const M=twM(x,y,z,0,yaw,0);twBox("stone",.55,1.3,.55,s*(B.w+.05),.65,0,[.82,.8,.76],M);twBox("stone",.7,.14,.7,s*(B.w+.05),1.34,0,[.9,.88,.84],M);
+   const lm=M.clone().multiply(twM(s*(B.w+.05),1.62,0));twBox("lamp",.24,.34,.24,0,0,0,null,lm);twBox("metal",.32,.06,.32,0,.2,0,[.15,.15,.17],lm);TW.lights.push(new THREE.Vector3(0,0,0).applyMatrix4(lm));TW.col.push([x+Math.cos(yaw)*s*(B.w+.05),z-Math.sin(yaw)*s*(B.w+.05),.4])}}}}
 
 // ===== v258 岩壁改成層狀岩（取代 voronoi「碎石拼貼」）=====
 // 原本岩壁用 voronoi 石塊（約 5 m 一格、粗黑邊）→ 遠看像整面石板路。改成沉積岩層：2.3 m 一層（高度方向有起伏），

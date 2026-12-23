@@ -15,7 +15,7 @@ function rcTracks(){if(RC.T)return RC.T;if(typeof RD=="undefined"||RD.st!==2)ret
  const mains=RD.paths.filter(r=>r.k==="m").map(r=>{let k=0,bd=1e9;r.s.forEach((p,i)=>{const d=Math.hypot(p[0]-c,p[1]-c);if(d<bd){bd=d;k=i}});return{r,k,bd}}).filter(o=>o.bd<20);
  // 只取從城鎮往外的方向
  const cand=mains.map(o=>{const s=o.r.s.slice(o.k);let L=0;for(let i=1;i<s.length;i++)L+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]);return{s,L}}).sort((a,b)=>b.L-a.L);
- const st=(s)=>{let i=0;while(i<s.length-1&&Math.hypot(s[i][0]-c,s[i][1]-c)<40)i++;return i};
+ const st=(s)=>{let i=0;while(i<s.length-1&&Math.hypot(s[i][0]-c,s[i][1]-c)<54)i++;return i};
  const d1=RC_DEF[0],d2=RC_DEF[1];
  const pick2=cand[0],pick1=cand.find(o=>o!==pick2&&o.L>115)||pick2;
  if(pick1){const i=st(pick1.s),a=rcAlong(pick1.s,i,d1.len,d1.gap);if(a.pts.length>5)T.push({...d1,start:pick1.s[i],dir:pick1.s[Math.min(i+3,pick1.s.length-1)],pts:a.pts,L:a.L})}
