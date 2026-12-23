@@ -53,7 +53,7 @@ function exStep(s){if(S!="world")return;const now=Date.now(),px=OW.px,py=OW.py,t
   if(O3.gl<=.04)exLand();return}
  O3.gl=0;
  // 攀爬
- const _sl=Math.hypot(o3G(px+.3,py)-o3G(px-.3,py),o3G(px,py+.3)-o3G(px,py-.3))/.6;EX.sl=_sl;const onM=!G.ow.m&&tt!=3&&tt!=4&&_sl>(EX.cl?.85:1.0);if(onM!=!!EX.cl){EX.cl=onM?1:0;exBtn();if(onM&&now-EX.msgT>8000){EX.msgT=now;exToast("🧗 攀爬中：消耗體力，用完會滑落")}}
+ const _sl=Math.hypot(o3G(px+.3,py)-o3G(px-.3,py),o3G(px,py+.3)-o3G(px,py-.3))/.6;EX.sl=_sl;const onM=!G.ow.m&&tt!=3&&tt!=4&&_sl>(EX.cl?1.15:1.35);if(onM!=!!EX.cl){EX.cl=onM?1:0;exBtn();if(onM&&now-EX.msgT>8000){EX.msgT=now;exToast("🧗 攀爬中：消耗體力，用完會滑落")}}
  if(onM){if(OW.j){const _k=Math.max(.12,Math.min(.55,.55/Math.sqrt(1+_sl*_sl)*1.35));OW.j={x:OW.j.x*_k,y:OW.j.y*_k};if(C){C.st=Math.max(0,C.st-s*9);C.idle=0;if(C.st<=0){C.ex=1;C.run=0}}if(Math.random()<s*6){const E=exE();if(E)vxS(E,{p:"smoke",c:"#c8beb0",n:1,g:[px,py,.2],sz:.6,L:.5,a:.4,gr:[.5,1.2]})}}
   O3.clb=Math.abs(Math.sin(now/120))*.06*(OW.j?1:0);if(C&&C.ex&&EX.safe){EX.slide=EX.safe.slice();exToast("😵 體力耗盡，滑落下來了")}}
  else{O3.clb=0;if(!G.ow.m&&tt!=3&&tt!=2&&_sl<.7)EX.safe=[px,py]}

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=251;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=252;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -9727,7 +9727,7 @@ function exStep(s){if(S!="world")return;const now=Date.now(),px=OW.px,py=OW.py,t
   if(O3.gl<=.04)exLand();return}
  O3.gl=0;
  // 攀爬
- const _sl=Math.hypot(o3G(px+.3,py)-o3G(px-.3,py),o3G(px,py+.3)-o3G(px,py-.3))/.6;EX.sl=_sl;const onM=!G.ow.m&&tt!=3&&tt!=4&&_sl>(EX.cl?.85:1.0);if(onM!=!!EX.cl){EX.cl=onM?1:0;exBtn();if(onM&&now-EX.msgT>8000){EX.msgT=now;exToast("🧗 攀爬中：消耗體力，用完會滑落")}}
+ const _sl=Math.hypot(o3G(px+.3,py)-o3G(px-.3,py),o3G(px,py+.3)-o3G(px,py-.3))/.6;EX.sl=_sl;const onM=!G.ow.m&&tt!=3&&tt!=4&&_sl>(EX.cl?1.15:1.35);if(onM!=!!EX.cl){EX.cl=onM?1:0;exBtn();if(onM&&now-EX.msgT>8000){EX.msgT=now;exToast("🧗 攀爬中：消耗體力，用完會滑落")}}
  if(onM){if(OW.j){const _k=Math.max(.12,Math.min(.55,.55/Math.sqrt(1+_sl*_sl)*1.35));OW.j={x:OW.j.x*_k,y:OW.j.y*_k};if(C){C.st=Math.max(0,C.st-s*9);C.idle=0;if(C.st<=0){C.ex=1;C.run=0}}if(Math.random()<s*6){const E=exE();if(E)vxS(E,{p:"smoke",c:"#c8beb0",n:1,g:[px,py,.2],sz:.6,L:.5,a:.4,gr:[.5,1.2]})}}
   O3.clb=Math.abs(Math.sin(now/120))*.06*(OW.j?1:0);if(C&&C.ex&&EX.safe){EX.slide=EX.safe.slice();exToast("😵 體力耗盡，滑落下來了")}}
  else{O3.clb=0;if(!G.ow.m&&tt!=3&&tt!=2&&_sl<.7)EX.safe=[px,py]}
@@ -10491,7 +10491,7 @@ function n12Step(tm){if(!window.W3||!W3.sc||!W3.on)return;const me=W3O.hero;
  const t=tm/1000,dt=Math.min(.05,Math.max(0,t-(N12.lt||t)));N12.lt=t;
  const px=OW.px,py=OW.py,rd=G.ow.m||0,gl=window.EX&&EX.gl,tt=owT(Math.floor(px),Math.floor(py)),H=1.75*(rd?.92:1);
  // 攀爬：山地格且坡夠陡才算（原神：只有陡壁才攀爬）；量面向方向的坡度
- let climb=false,slope=0,gx=0,gy=0,along=1;if(tt!=3&&tt!=4&&!rd&&!gl&&!N12.air&&!N12.swim){gx=(o3G(px+.3,py)-o3G(px-.3,py))/.6;gy=(o3G(px,py+.3)-o3G(px,py-.3))/.6;slope=Math.hypot(gx,gy);climb=slope>(N12.cl?.85:1.0);
+ let climb=false,slope=0,gx=0,gy=0,along=1;if(tt!=3&&tt!=4&&!rd&&!gl&&!N12.air&&!N12.swim){gx=(o3G(px+.3,py)-o3G(px-.3,py))/.6;gy=(o3G(px,py+.3)-o3G(px,py-.3))/.6;slope=Math.hypot(gx,gy);climb=slope>(N12.cl?1.15:1.35);
   if(N12.lp0){const mx=px-N12.lp0[0],my=py-N12.lp0[1];if(Math.hypot(mx,my)>1e-4)along=Math.sign(mx*gx+my*gy)||1}}
  N12.lp0=[px,py];N12.cl=climb;N12.slope=slope;
  {let up=0;if(!climb&&!rd&&!gl&&OW.moving){const fl=Math.hypot(O3.fx||0,O3.fy||1)||1,ux=(O3.fx||0)/fl,uy=(O3.fy||1)/fl,sl=(o3G(px+ux*.3,py+uy*.3)-o3G(px-ux*.3,py-uy*.3))/.6;up=Math.max(-.06,Math.min(.14,sl*.12))}N12.upT=up}
