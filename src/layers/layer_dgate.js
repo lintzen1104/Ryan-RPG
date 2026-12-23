@@ -200,3 +200,24 @@ function islWfMat(){if(RUW.wf)return RUW.wf;const cv=document.createElement("can
  const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,2);
  const m=new THREE.MeshBasicMaterial({map:t,vertexColors:true,color:0xe8f6ff,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide});RUW.wf=m;RUW.wft=t;return m}
 {const _w=w3Frame;w3Frame=function(){try{if(RUW.wft)RUW.wft.offset.y=(performance.now()/1000*1.6)%1}catch(e){}return _w.apply(this,arguments)}}
+// ===== 傳送錨點／觀景點重建（原本：圓石座＋金色錐柱／四根木條） =====
+function wptKit(R){return twKit(()=>{const st=[.74,.72,.68],dk=[.5,.48,.45],gd=[.86,.66,.3];
+  twAdd("stone",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,.12,0,0,Math.PI/8,0,2.7,.24,2.7),dk);twAdd("stone",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,.34,0,0,Math.PI/8,0,2.1,.22,2.1),st);
+  for(let k=0;k<4;k++){const a=k/4*6.283;twBox("stone",.9,.12,.32,Math.sin(a)*1.45,.06,Math.cos(a)*1.45,st,null,0,a,0)}
+  for(let k=0;k<8;k++){const a=(k+.5)/8*6.283;twBox("stone",.06,.012,.7,Math.sin(a)*.75,.456,Math.cos(a)*.75,dk,null,0,a,0)}
+  twAdd("stone",twGeo("c4t",()=>new THREE.CylinderGeometry(.32,.46,1,4)),twM(0,.98,0,0,Math.PI/4,0,1,1.05,1),st);
+  twAdd("stone",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,1.56,0,0,Math.PI/8,0,1,.14,1),dk);
+  for(let k=0;k<3;k++){const a=k/3*6.283;const M=twM(Math.sin(a)*.3,1.62,Math.cos(a)*.3,0,a,0).multiply(twM(0,0,0,.42,0,0));twBox("metal",.06,.55,.06,0,.27,0,gd,M);twAdd("metal",twGeo("ico0",()=>new THREE.IcosahedronGeometry(1,0)),M.clone().multiply(twM(0,.56,0,0,0,0,.06,.06,.06)),gd)}
+  twAdd("metal",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,1.64,0,0,0,0,.62,.03,.62),gd)})}
+function vptKit(R){return twKit(()=>{const st=[.78,.76,.72],dk=[.52,.5,.47],gd=[.86,.66,.3];
+  twAdd("stone",twGeo("c16",()=>new THREE.CylinderGeometry(.5,.5,1,16)),twM(0,.15,0,0,0,0,3,.3,3),dk);twAdd("stone",twGeo("c16",()=>new THREE.CylinderGeometry(.5,.5,1,16)),twM(0,.4,0,0,0,0,2.5,.22,2.5),st);
+  for(let k=0;k<8;k++){const a=k/8*6.283,L=k%2?.55:.95;twBox("stone",.05,.012,L,Math.sin(a)*L/2,.516,Math.cos(a)*L/2,k==0?gd:dk,null,0,a,0)}
+  twAdd("metal",twGeo("cone6",()=>new THREE.ConeGeometry(1,1,6)),twM(0,.53,1.05,Math.PI/2,0,0,.09,.2,.02),gd);
+  for(let k=0;k<4;k++){const a=k/4*6.283+.785,x=Math.sin(a)*1.05,z=Math.cos(a)*1.05;twBox("stone",.26,1.35,.26,x,1.18,z,st,null,0,a,0);twAdd("metal",twGeo("cone6",()=>new THREE.ConeGeometry(1,1,6)),twM(x,2.02,z,0,0,0,.2,.32,.2),gd)}
+  twAdd("stone",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,.85,0,0,0,0,.55,.7,.55),st);twAdd("metal",twGeo("c8",()=>new THREE.CylinderGeometry(.5,.5,1,8)),twM(0,1.24,0,0,0,0,.7,.08,.7),gd);
+  for(let k=0;k<3;k++){const a=k/3*6.283;const M=twM(Math.sin(a)*.25,1.28,Math.cos(a)*.25,0,a,0).multiply(twM(0,0,0,.35,0,0));twBox("metal",.05,.45,.05,0,.22,0,gd,M)}})}
+{const _b=wp3Build;wp3Build=function(){const had=!!W3.wpG;const r=_b.apply(this,arguments);if(!had&&W3.wpG&&typeof twKit=="function"){try{const K0=wptKit(twRnd(3));
+  W3.wpM.forEach(o=>{const kill=o.m.children.filter(c=>c.isMesh&&c.material&&c.material.isMeshLambertMaterial);kill.forEach(c=>o.m.remove(c));const K=K0.clone();o.m.add(K);
+   const gl=new THREE.InstancedMesh(twGeo("b",()=>new THREE.BoxGeometry(1,1,1)),o.cm,8);const M=new THREE.Matrix4(),q=new THREE.Quaternion();for(let k=0;k<4;k++){const a=k/4*6.283+.785;q.setFromAxisAngle(new THREE.Vector3(0,1,0),a);M.compose(new THREE.Vector3(Math.sin(a)*.39,.98,Math.cos(a)*.39),q,new THREE.Vector3(.07,.62,.02));gl.setMatrixAt(k,M);M.compose(new THREE.Vector3(Math.sin(a)*.42,.62,Math.cos(a)*.42),q,new THREE.Vector3(.22,.04,.02));gl.setMatrixAt(k+4,M)}o.m.add(gl)})}catch(e){console.error("wpt3",e)}}return r}}
+{const _b=vpBuild3;vpBuild3=function(){const had=!!W3.vpG;const r=_b.apply(this,arguments);if(!had&&W3.vpG&&typeof twKit=="function"){try{const K0=vptKit(twRnd(4));
+  W3.vpM.forEach(([v,m])=>{const kill=m.children.filter(c=>c.isMesh&&c.material&&c.material.isMeshLambertMaterial);kill.forEach(c=>m.remove(c));m.add(K0.clone())})}catch(e){console.error("vpt3",e)}}return r}}
