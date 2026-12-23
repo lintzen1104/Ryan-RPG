@@ -12,7 +12,7 @@ function lmkFind(x0,y0){const N=OWN,T=OW.T,H=(x,y)=>o3H(x,y);let road=null;
  for(let r=0;r<=45;r+=1)for(let k=0;k<Math.max(1,r*6);k++){const a=k/Math.max(1,r*6)*6.283,x=Math.round(x0+Math.cos(a)*r),y=Math.round(y0+Math.sin(a)*r);if(x<10||y<10||x>N-10||y>N-10)continue;
   const t=T[y*N+x];if(t==3||t==4||(t>=11&&t<=19&&t!=17))continue;const h=H(x,y);if(h<.8)continue;let ok=1;for(let j=0;j<8&&ok;j++){const b=j*.785;if(Math.abs(H(x+Math.cos(b)*6,y+Math.sin(b)*6)-h)>4.5)ok=0}if(!ok||near(x,y))continue;return[x+.5,y+.5]}
  return[x0+.5,y0+.5]}
-function lmkMat(c,o){const m=new THREE.MeshToonMaterial(Object.assign({color:new THREE.Color(c).multiplyScalar(.72),gradientMap:typeof flGrad=="function"?flGrad():null},o||{}));return m}
+function lmkMat(c,o){const m=new THREE.MeshToonMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),gradientMap:typeof flGrad=="function"?flGrad():null},o||{}));return m}
 function lmkBuild1(d,x,y){const g=new THREE.Group(),gy=o3H(x,y);g.position.set(x,gy,y);const S=[];// S：站立實心 [dx,dy,半徑,高]
  const M=(geo,m,px,py,pz,rx,ry,rz,sx,sy,sz)=>{const o=new THREE.Mesh(geo,m);o.position.set(px||0,py||0,pz||0);o.rotation.set(rx||0,ry||0,rz||0);if(sx)o.scale.set(sx,sy,sz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
  const glow=(c,s,px,py,pz,a)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:wpRadTex(),color:c,transparent:true,opacity:a||.8,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(s,s,1);sp.position.set(px,py,pz);g.add(sp);return sp};
@@ -36,7 +36,7 @@ function lmkBuild1(d,x,y){const g=new THREE.Group(),gy=o3H(x,y);g.position.set(x
   const bark=lmkMat("#4a3426"),leafC=d.k=="maple"?["#c8402a","#e06a2a","#a8282a","#e8902a"]:["#f0a8c0","#f8c0d0","#e890b0"];
   M(new THREE.CylinderGeometry(2.2,4.2,22,9),bark,0,11);for(let i=0;i<6;i++){const a=i/6*6.283+.3;M(new THREE.CylinderGeometry(.5,1.4,14,7),bark,Math.cos(a)*4.5,24,Math.sin(a)*4.5,Math.sin(a)*.8,0,-Math.cos(a)*.8)}
   for(let i=0;i<5;i++){const a=i/5*6.283;M(new THREE.CylinderGeometry(.6,1.8,7,7),bark,Math.cos(a)*4.2,1.2,Math.sin(a)*4.2,Math.sin(a)*1.1,0,-Math.cos(a)*1.1)}
-  for(let i=0;i<48;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*15,h=24+Math.random()*13-r*.4;M(new THREE.IcosahedronGeometry(4.5+Math.random()*3.5,1),lmkMat(leafC[i%leafC.length]),Math.cos(a)*r,h,Math.sin(a)*r)}
+  {const LM=leafC.map(c=>lmkMat(c));for(let i=0;i<96;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*16,h=25+Math.random()*12-r*.45;const top=(h-20)/18;const m=M(new THREE.IcosahedronGeometry(2.8+Math.random()*2.6,1),LM[(i+(top>.6?1:0))%LM.length],Math.cos(a)*r,h,Math.sin(a)*r);if(m&&m.scale)m.scale.y=.72}}
   const P=new Float32Array(240*3);for(let i=0;i<240;i++){P[i*3]=(Math.random()-.5)*36;P[i*3+1]=Math.random()*34;P[i*3+2]=(Math.random()-.5)*36}const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(P,3));
   const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:new THREE.Color(leafC[1]),size:.45,transparent:true,opacity:.9,depthWrite:false}));g.add(pts);
   LMK.an.push((t,dt)=>{const a=pg.attributes.position;for(let i=0;i<a.count;i++){let yy=a.getY(i)-dt*1.6;if(yy<0)yy=34;a.setY(i,yy);a.setX(i,a.getX(i)+Math.sin(t+i)*dt*.8)}a.needsUpdate=true});S.push([0,0,4.2,20])}
