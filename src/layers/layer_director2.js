@@ -58,3 +58,23 @@ function dr2YawFrom(k,from){const a=sxPos(k),b=sxPos(from);return Math.atan2(b.x
   const r=await _s.apply(this,arguments);
   if(st&&st.unshadow&&!SXR.skip&&SXR.on){try{const k=st.unshadow,A=SXR.act[k];if(A){const h=Math.max(.6,A.h||1.6);sxCam({at:k,dist:h*2+2.6,h:h*.45+.5,th:h*.55,yaw:dr2YawFrom(k,"pc"),orb:.2})}}catch(e){}}
   return r}}
+// ===== v255 場景定場空拍＋地名字幕（全章節／委託自動套用，不改劇本）=====
+// 對話量較多的場景（≥7 句），在第一個鏡頭之前先插一個 3.4 秒的高空定場：離主角色 30–40 m、高 14–20 m、緩慢環繞，
+// 左上淡入「地區・村落」字幕（金線＋襯線字），然後黑場切進劇本原本的第一個鏡頭（原本的降落推近定場照常接上）。
+const DR3={sid:null,first:0,cnt:0};
+function dr3Loc(x,y){let reg="",vil="";try{const r=WP.reg[(y|0)*OWN+(x|0)];if(WPR[r])reg=WPR[r][0]}catch(e){}
+ try{let bd=26;for(const v of VIL){const d=Math.hypot(v.x-x,v.y-y);if(d<bd&&v.n){bd=d;vil=v.n}}}catch(e){}
+ if(!vil&&Math.hypot(x-OWN/2,y-OWN/2)<34)vil="起始之鎮";return[reg,vil]}
+function dr3Cap(a,b){let el=document.getElementById("dr3Loc");if(!el){el=document.createElement("div");el.id="dr3Loc";document.body.appendChild(el);
+  const st=document.createElement("style");st.textContent="#dr3Loc{position:fixed;left:6vw;top:13vh;z-index:9500;pointer-events:none;color:#f6edd6;font-family:'Noto Serif TC',serif;opacity:0;transition:opacity 1.1s ease;text-shadow:0 2px 10px rgba(0,0,0,.6)}#dr3Loc .a{font-size:13px;letter-spacing:6px;color:#e8c87a}#dr3Loc .b{font-size:26px;letter-spacing:8px;margin-top:4px}#dr3Loc .l{height:1px;width:0;background:linear-gradient(90deg,#e8c87a,transparent);margin-top:8px;transition:width 1.6s ease}#dr3Loc.on{opacity:1}#dr3Loc.on .l{width:180px}";document.head.appendChild(st)}
+ el.innerHTML=`<div class="a">${a||""}</div><div class="b">${b||a||""}</div><div class="l"></div>`;requestAnimationFrame(()=>el.classList.add("on"));setTimeout(()=>el.classList.remove("on"),3000)}
+{const _sc=sxScene;sxScene=function(id){try{DR3.sid=id;DR3.first=1;const L=SXS[id]||[];DR3.cnt=L.filter(s=>s&&s.say).length}catch(e){}return _sc.apply(this,arguments)}}
+{const _s=sxStep;sxStep=async function(st,opt){
+  if(st&&st.cam&&DR3.first&&SXR.on&&!SXR.skip&&!DR2.noEst){DR3.first=0;
+   if(DR3.cnt>=7&&!st.cam.move&&st.cam.shot!="sky"){try{const c=st.cam,k=c.at||c.who||c.a||"pc";const p=sxPos(k);const L=dr3Loc(p.x,p.z);
+     const yaw=(typeof O3!="undefined"?(O3.yaw||0):0)+.9+((DR3.sid||"").length%3)*.7;
+     await _s.call(this,{cam:{at:k,dist:32+((DR3.sid||"x").charCodeAt(0)%9),h:15+((DR3.sid||"x").length%6),th:1.4,yaw,orb:.07},cut:1},opt);
+     if(L[0]||L[1])dr3Cap(L[1]?L[0]:"",L[1]||L[0]);await sxSleep(3400);
+     if(!SXR.skip&&typeof dirDip=="function")try{dirDip(.6)}catch(e){}
+     return _s.call(this,Object.assign({},st,{cut:1}),opt)}catch(e){}}}
+  return _s.apply(this,arguments)}}

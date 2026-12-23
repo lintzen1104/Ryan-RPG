@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=254;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=255;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -16925,6 +16925,26 @@ function dr2YawFrom(k,from){const a=sxPos(k),b=sxPos(from);return Math.atan2(b.x
   const r=await _s.apply(this,arguments);
   if(st&&st.unshadow&&!SXR.skip&&SXR.on){try{const k=st.unshadow,A=SXR.act[k];if(A){const h=Math.max(.6,A.h||1.6);sxCam({at:k,dist:h*2+2.6,h:h*.45+.5,th:h*.55,yaw:dr2YawFrom(k,"pc"),orb:.2})}}catch(e){}}
   return r}}
+// ===== v255 場景定場空拍＋地名字幕（全章節／委託自動套用，不改劇本）=====
+// 對話量較多的場景（≥7 句），在第一個鏡頭之前先插一個 3.4 秒的高空定場：離主角色 30–40 m、高 14–20 m、緩慢環繞，
+// 左上淡入「地區・村落」字幕（金線＋襯線字），然後黑場切進劇本原本的第一個鏡頭（原本的降落推近定場照常接上）。
+const DR3={sid:null,first:0,cnt:0};
+function dr3Loc(x,y){let reg="",vil="";try{const r=WP.reg[(y|0)*OWN+(x|0)];if(WPR[r])reg=WPR[r][0]}catch(e){}
+ try{let bd=26;for(const v of VIL){const d=Math.hypot(v.x-x,v.y-y);if(d<bd&&v.n){bd=d;vil=v.n}}}catch(e){}
+ if(!vil&&Math.hypot(x-OWN/2,y-OWN/2)<34)vil="起始之鎮";return[reg,vil]}
+function dr3Cap(a,b){let el=document.getElementById("dr3Loc");if(!el){el=document.createElement("div");el.id="dr3Loc";document.body.appendChild(el);
+  const st=document.createElement("style");st.textContent="#dr3Loc{position:fixed;left:6vw;top:13vh;z-index:9500;pointer-events:none;color:#f6edd6;font-family:'Noto Serif TC',serif;opacity:0;transition:opacity 1.1s ease;text-shadow:0 2px 10px rgba(0,0,0,.6)}#dr3Loc .a{font-size:13px;letter-spacing:6px;color:#e8c87a}#dr3Loc .b{font-size:26px;letter-spacing:8px;margin-top:4px}#dr3Loc .l{height:1px;width:0;background:linear-gradient(90deg,#e8c87a,transparent);margin-top:8px;transition:width 1.6s ease}#dr3Loc.on{opacity:1}#dr3Loc.on .l{width:180px}";document.head.appendChild(st)}
+ el.innerHTML=`<div class="a">${a||""}</div><div class="b">${b||a||""}</div><div class="l"></div>`;requestAnimationFrame(()=>el.classList.add("on"));setTimeout(()=>el.classList.remove("on"),3000)}
+{const _sc=sxScene;sxScene=function(id){try{DR3.sid=id;DR3.first=1;const L=SXS[id]||[];DR3.cnt=L.filter(s=>s&&s.say).length}catch(e){}return _sc.apply(this,arguments)}}
+{const _s=sxStep;sxStep=async function(st,opt){
+  if(st&&st.cam&&DR3.first&&SXR.on&&!SXR.skip&&!DR2.noEst){DR3.first=0;
+   if(DR3.cnt>=7&&!st.cam.move&&st.cam.shot!="sky"){try{const c=st.cam,k=c.at||c.who||c.a||"pc";const p=sxPos(k);const L=dr3Loc(p.x,p.z);
+     const yaw=(typeof O3!="undefined"?(O3.yaw||0):0)+.9+((DR3.sid||"").length%3)*.7;
+     await _s.call(this,{cam:{at:k,dist:32+((DR3.sid||"x").charCodeAt(0)%9),h:15+((DR3.sid||"x").length%6),th:1.4,yaw,orb:.07},cut:1},opt);
+     if(L[0]||L[1])dr3Cap(L[1]?L[0]:"",L[1]||L[0]);await sxSleep(3400);
+     if(!SXR.skip&&typeof dirDip=="function")try{dirDip(.6)}catch(e){}
+     return _s.call(this,Object.assign({},st,{cut:1}),opt)}catch(e){}}}
+  return _s.apply(this,arguments)}}
 
 // ===== v249 崖壁垂藤＋崖頂草緣（原神蒙德／璃月式：斷崖頂的草垂下來、岩壁掛著藤蔓）=====
 // 只在綠色地區（平原森林 0、紅葉 1、沼澤 5、櫻花 6）。崖頂邊緣＝本身不陡、往外 3 m 掉 3.5 m 以上的格子。
@@ -17117,6 +17137,21 @@ function cpBuild(){if(!window.W3||!W3.sc||!CP.L)return;const M=CP.mesh;
    P.set(x,o3G(x,z)-.005,z);m4.compose(P,Q,S);M.c.setMatrixAt(n.c,m4);const c=SH[(rn()*SH.length)|0];C.setRGB(c[0],c[1],c[2]).convertSRGBToLinear();M.c.setColorAt(n.c++,C)}}
  for(const k of["w","r","s","c"]){const I=M[k];I.count=n[k];I.instanceMatrix.needsUpdate=true;if(I.instanceColor)I.instanceColor.needsUpdate=true}CP.cx=px;CP.cy=py;CP.n=n}
 {let lt=0;const _w=w3Frame;w3Frame=function(tm){try{if(CP.on&&window.W3&&W3.ok&&W3.on&&typeof OW!="undefined"&&WP.on){if(!CP.L){if(TRN.roads)cpGen()}else{const dt=lt?Math.min(.1,(tm-lt)/1000):.016;lt=tm;CP.uT.value+=dt;if(Math.hypot(OW.px-CP.cx,OW.py-CP.cy)>20)cpBuild()}}}catch(e){if(!CP.err){CP.err=String(e);console.error("coast",e)}}return _w.apply(this,arguments)}}
+
+// ===== v255 主角轉身預備（原神式：眼睛先看、肩膀再帶、身體最後轉）=====
+// 站著或慢走時要轉大角度（>0.9 rad），身體轉向前：頭先轉向目標方向（上限 .7）、上半身跟一半（脊椎三節分攤，上限 .45），
+// 重心往轉向那側微傾、骨盆微沉（像踏步轉身的預備），轉到位後 0.25 秒內放鬆。只疊加在骨頭目前姿勢上，不改動作片段、不碰存檔。
+const AN4={hd:0,sp:0,dip:0,lean:0};
+{const _n=n12Step;n12Step=function(tm){const r=_n.apply(this,arguments);try{if(typeof N12=="undefined"||!N12.R||!N12.R.bone||typeof S=="undefined"||S!="world"||(typeof SXR!="undefined"&&SXR.on))return r;
+  const R=N12.R,B=R.bone,now=performance.now()/1000,dt=Math.min(.05,AN4.t?now-AN4.t:.016);AN4.t=now;
+  const moving=typeof OW!="undefined"&&OW.moving&&!N12.cl&&!N12.air&&!N12.swim&&!(G.ow&&G.ow.m);let want=0;
+  if(moving){const w=Math.atan2(O3.fx||0,O3.fy||1);let d=w-(N12.yaw||0);want=Math.atan2(Math.sin(d),Math.cos(d))}
+  const v=Math.hypot(N12.vx||0,N12.vz||0);const big=Math.abs(want)>.9&&v<2.2?1:0;
+  const tH=big?Math.max(-.7,Math.min(.7,want*.6)):0,tS=big?Math.max(-.45,Math.min(.45,want*.3)):0;const k=Math.min(1,dt*(big?16:9));
+  AN4.hd+=(tH-AN4.hd)*k;AN4.sp+=(tS-AN4.sp)*k;AN4.dip+=((big?.035:0)-AN4.dip)*k;AN4.lean+=((big?Math.sign(want)*.06:0)-AN4.lean)*k;
+  if(Math.abs(AN4.hd)>.002||Math.abs(AN4.sp)>.002){if(B.Spine)B.Spine.rotateY(AN4.sp*.3);if(B.Spine1)B.Spine1.rotateY(AN4.sp*.35);if(B.Spine2)B.Spine2.rotateY(AN4.sp*.35);if(B.Head)B.Head.rotateY(AN4.hd-AN4.sp);
+   if(B.Hips)B.Hips.rotateZ(-AN4.lean)}
+  if(AN4.dip>.001&&R.g)R.g.position.y-=AN4.dip}catch(e){if(!AN4.err){AN4.err=String(e);console.error("an4",e)}}return r}}
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。
