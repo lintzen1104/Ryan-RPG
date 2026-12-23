@@ -3,6 +3,8 @@
 // Mixamo 相容 41 骨（關節對齊三視圖格線）→ 熱擴散蒙皮 → 重定向 mixamo/ 的 28 個動作（對地修正、根位移去除）＋自製 7 個
 // （JumpStart/JumpAir/FallLoop/Land/LandHeavy/Ride/Victory）。chars/num12.json：每個動作的長度與實測步速（stride_speed，公尺/秒）。
 // 存檔新欄位：G.ow.pc（未設定或 1 = 主角 num12；0 = 回到舊的 8 位角色模型）。
+// v243：角色共用的邊緣光／補光強度（劇情演出時由 layer_director 調高，做出電影打光）
+const CRIM={uRimK:{value:.12},uKeyK:{value:0},uRimC:{value:[.85,.9,1]}};
 const N12={B:"chars/",R:null,p:null,fail:0,v:0,lp:null,yaw:null,lean:0,ph:0,w:{i:1,w:0,r:0},top:null,jy:0,jv:0,js:0,air:0,idleT:0,fid:0,lt:0,ld:0};
 function n12On(){try{return G.ow&&G.ow.pc!==0}catch(e){return false}}
 // 一次性動作與各自的淡入／淡出時間（規範 3.11-八：不同動作不同過渡）
@@ -17,9 +19,9 @@ function n12Load(){if(N12.p)return N12.p;
    const U={uTint:{value:new THREE.Color(1,1,1)}};
    const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(m.map){m.map.anisotropy=8}if(o.normalScale)m.normalScale.copy(o.normalScale);
    const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:0},uWind:{value:1}};U.SW=SWU;
-   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;\n"+s.fragmentShader
+   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader
     .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
-    .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*.05+vec3(.85,.9,1.)*rim*.12;")};
+    .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
    m.customProgramCacheKey=()=>"n12m";m.userData.U=U;mesh.material=m;
    // 賽璐珞描邊（反向外殼，跟著骨架動）
    const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});

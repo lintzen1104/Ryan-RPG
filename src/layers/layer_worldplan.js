@@ -40,7 +40,7 @@ function wpDT(N,src){const D=new Float32Array(N*N),Q=1.41421;for(let i=0;i<N*N;i
  for(let y=N-1;y>=0;y--)for(let x=N-1;x>=0;x--){const i=y*N+x;let v=D[i];if(!v)continue;if(x<N-1&&D[i+1]+1<v)v=D[i+1]+1;if(y<N-1){if(D[i+N]+1<v)v=D[i+N]+1;if(x<N-1&&D[i+N+1]+Q<v)v=D[i+N+1]+Q;if(x>0&&D[i+N-1]+Q<v)v=D[i+N-1]+Q}D[i]=v}return D}
 // 折線最近點：回傳 [距離, 參數 t(0..1 全線), 段索引, 段內 u]
 function wpSeg(x,y,P){let bd=1e9,bi=0,bu=0;for(let i=0;i<P.length-1;i++){const ax=P[i][0],ay=P[i][1],bx=P[i+1][0],by=P[i+1][1],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let u=L?((x-ax)*dx+(y-ay)*dy)/L:0;u=u<0?0:u>1?1:u;const ex=ax+dx*u-x,ey=ay+dy*u-y,d=ex*ex+ey*ey;if(d<bd){bd=d;bi=i;bu=u}}return[Math.sqrt(bd),bi,bu]}
-function wpBuild(){const N=OWN,c=N/2,S=trS,F=wF;const t0=performance.now();WP.tm={};let tq=t0;const mk=k=>{const t=performance.now();WP.tm[k]=Math.round(t-tq);tq=t};
+function wpBuild(){const N=OWN,c=N/2,S=trS,F=wF;const t0=performance.now();WP.tm={};let tq=t0;const mk=k=>{const t=performance.now();WP.tm[k]=Math.round(t-tq);if(window.WPDBG&&k!='land'){let n=0,st=0;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!land[i])continue;n++;if(Math.hypot(H[i+1]-H[i-1],H[i+N]-H[i-N])*.5>1)st++}WP.tm[k+'_st']=+(st/n*100).toFixed(1)}tq=performance.now()};
  // ---- 陸地與地區 ----
  const land=new Uint8Array(N*N),reg=new Uint8Array(N*N),bio=new Uint8Array(N*N);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const wx=x+78*(F(x/120,y/120,701,4)-.5)+22*(F(x/30,y/30,702,3)-.5),wy=y+78*(F(x/120,y/120,703,4)-.5)+22*(F(x/30,y/30,704,3)-.5);

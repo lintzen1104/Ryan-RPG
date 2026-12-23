@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=242;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=243;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -10432,6 +10432,8 @@ function mfbStep(){const rd=G.ow.m||0;if(!(rd&&heroSel()&&!W3O.mountOk)){if(MFB.
 // Mixamo 相容 41 骨（關節對齊三視圖格線）→ 熱擴散蒙皮 → 重定向 mixamo/ 的 28 個動作（對地修正、根位移去除）＋自製 7 個
 // （JumpStart/JumpAir/FallLoop/Land/LandHeavy/Ride/Victory）。chars/num12.json：每個動作的長度與實測步速（stride_speed，公尺/秒）。
 // 存檔新欄位：G.ow.pc（未設定或 1 = 主角 num12；0 = 回到舊的 8 位角色模型）。
+// v243：角色共用的邊緣光／補光強度（劇情演出時由 layer_director 調高，做出電影打光）
+const CRIM={uRimK:{value:.12},uKeyK:{value:0},uRimC:{value:[.85,.9,1]}};
 const N12={B:"chars/",R:null,p:null,fail:0,v:0,lp:null,yaw:null,lean:0,ph:0,w:{i:1,w:0,r:0},top:null,jy:0,jv:0,js:0,air:0,idleT:0,fid:0,lt:0,ld:0};
 function n12On(){try{return G.ow&&G.ow.pc!==0}catch(e){return false}}
 // 一次性動作與各自的淡入／淡出時間（規範 3.11-八：不同動作不同過渡）
@@ -10446,9 +10448,9 @@ function n12Load(){if(N12.p)return N12.p;
    const U={uTint:{value:new THREE.Color(1,1,1)}};
    const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(m.map){m.map.anisotropy=8}if(o.normalScale)m.normalScale.copy(o.normalScale);
    const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:0},uWind:{value:1}};U.SW=SWU;
-   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;\n"+s.fragmentShader
+   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader
     .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
-    .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*.05+vec3(.85,.9,1.)*rim*.12;")};
+    .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
    m.customProgramCacheKey=()=>"n12m";m.userData.U=U;mesh.material=m;
    // 賽璐珞描邊（反向外殼，跟著骨架動）
    const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});
@@ -10611,8 +10613,8 @@ function crGet(id){return(CR.list||[]).find(c=>c.id==id)}
 function crToon(mesh,ow){const o=mesh.material,grad=(window.H3&&H3.grad)||null,U={uTint:{value:new THREE.Color(1,1,1)}};
  const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(o.normalScale)m.normalScale.copy(o.normalScale);if(m.map)m.map.anisotropy=8;
  const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:Math.random()*10},uWind:{value:1}};U.SW=SWU;try{n12SwayAttr(mesh)}catch(e){}
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU);if(mesh.geometry.attributes.aSway)n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
-  .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*.05+vec3(.85,.9,1.)*rim*.12;")};
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);if(mesh.geometry.attributes.aSway)n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
+  .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
  m.customProgramCacheKey=()=>"crm";m.userData.U=U;mesh.material=m;
  const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU);s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*"+(ow||.0075).toFixed(4)+";");if(mesh.geometry.attributes.aSway)n12SwayVS(s)};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
  const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale);return U}
@@ -10738,7 +10740,8 @@ function sxActStep(dt){const tt=performance.now()/1000;for(const k in SXR.act){c
   if(A.back&&performance.now()>A.back){A.back=0;crPlay(I,"Idle",.35)}
   I.g.position.set(A.x,o3G(A.x,A.y),A.y);I.g.rotation.y=A.yaw;I.mx.update(dt);
   // 頭看向說話對象
-  const hb=I.bone.Head,lt=SXR.on&&SXR.talkTo?sxAt(SXR.talkTo==k?(SXR.spk||"pc"):SXR.talkTo):null;
+  const hb=I.bone.Head,_tg=SXR.on&&SXR.spk&&SXR.spk!="narr"?(k==SXR.spk?SXR.talkTo:SXR.spk):null,lt=_tg&&(SXR.act[_tg]||_tg=="pc")?sxAt(_tg):null;// v243：說話者看聽者，其餘所有人看說話者
+  if(lt&&!A.mv&&!A.face&&k!=SXR.spk){let a2=Math.atan2(lt.x-A.x,lt.y-A.y)-A.yaw;a2=Math.atan2(Math.sin(a2),Math.cos(a2));if(Math.abs(a2)>1.05)A.yaw=sxTurn(A.yaw,A.yaw+a2*.55,dt*1.6)}
   if(hb&&lt&&Math.hypot(lt.x-A.x,lt.y-A.y)>.3){let a=Math.atan2(lt.x-A.x,lt.y-A.y)-A.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));a=Math.max(-.8,Math.min(.8,a));A.hy=(A.hy||0)+(a-(A.hy||0))*Math.min(1,dt*5)}else A.hy=(A.hy||0)*Math.max(0,1-dt*4);if(hb&&Math.abs(A.hy||0)>.002)hb.rotateY(A.hy);
   try{const nn=W3.U.uNight.value,kc=1-nn*.45;if(I.R.U){I.R.U.uTint.value.setRGB(kc,kc,kc*(1+nn*.2));I.R.U.SW.uSwT.value+=dt*.5}}catch(e){}
   // 任務標記（!）
@@ -15492,7 +15495,7 @@ function wpDT(N,src){const D=new Float32Array(N*N),Q=1.41421;for(let i=0;i<N*N;i
  for(let y=N-1;y>=0;y--)for(let x=N-1;x>=0;x--){const i=y*N+x;let v=D[i];if(!v)continue;if(x<N-1&&D[i+1]+1<v)v=D[i+1]+1;if(y<N-1){if(D[i+N]+1<v)v=D[i+N]+1;if(x<N-1&&D[i+N+1]+Q<v)v=D[i+N+1]+Q;if(x>0&&D[i+N-1]+Q<v)v=D[i+N-1]+Q}D[i]=v}return D}
 // 折線最近點：回傳 [距離, 參數 t(0..1 全線), 段索引, 段內 u]
 function wpSeg(x,y,P){let bd=1e9,bi=0,bu=0;for(let i=0;i<P.length-1;i++){const ax=P[i][0],ay=P[i][1],bx=P[i+1][0],by=P[i+1][1],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let u=L?((x-ax)*dx+(y-ay)*dy)/L:0;u=u<0?0:u>1?1:u;const ex=ax+dx*u-x,ey=ay+dy*u-y,d=ex*ex+ey*ey;if(d<bd){bd=d;bi=i;bu=u}}return[Math.sqrt(bd),bi,bu]}
-function wpBuild(){const N=OWN,c=N/2,S=trS,F=wF;const t0=performance.now();WP.tm={};let tq=t0;const mk=k=>{const t=performance.now();WP.tm[k]=Math.round(t-tq);tq=t};
+function wpBuild(){const N=OWN,c=N/2,S=trS,F=wF;const t0=performance.now();WP.tm={};let tq=t0;const mk=k=>{const t=performance.now();WP.tm[k]=Math.round(t-tq);if(window.WPDBG&&k!='land'){let n=0,st=0;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!land[i])continue;n++;if(Math.hypot(H[i+1]-H[i-1],H[i+N]-H[i-N])*.5>1)st++}WP.tm[k+'_st']=+(st/n*100).toFixed(1)}tq=performance.now()};
  // ---- 陸地與地區 ----
  const land=new Uint8Array(N*N),reg=new Uint8Array(N*N),bio=new Uint8Array(N*N);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const wx=x+78*(F(x/120,y/120,701,4)-.5)+22*(F(x/30,y/30,702,3)-.5),wy=y+78*(F(x/120,y/120,703,4)-.5)+22*(F(x/30,y/30,704,3)-.5);
@@ -16515,6 +16518,27 @@ const dirDip=(d)=>{const f=document.getElementById("sxFade");if(!f||SXR.skip||+g
    else if(/[？?]…?$/.test(t)&&has("Shrug")&&Math.random()<.18)pick="Shrug";
    if(pick)st=Object.assign({},st,{anim:pick})}}catch(e){}
   const p=_s.call(this,st);if(pick=="Talk2")p.then(()=>{try{const A=SXR.act[st.say];if(A&&A.I&&A.I.cur=="Talk2")crPlay(A.I,"Idle",.4)}catch(e){}});return p}}
+// ===== v243 G4 第三批：演出打光、強調推鏡、空氣浮塵 =====
+// 1) 打光：演出中角色邊緣光強度 .12→.32、臉部補光 +.06（共用 CRIM 均勻變數，主角與所有角色模型都套用），
+//    邊緣光顏色依時段：白天暖白、黃昏金橘、夜晚冷藍；離開演出 0.8 秒回到平常
+// 2) 強調推鏡：台詞含「！」或 roar 風格 → 鏡頭 0.35 秒快速前推 7%（roar 再加輕微震動）後緩回
+// 3) 浮塵：演出中鏡頭焦點附近 140 顆緩慢飄動的光塵（受光時發亮，夜晚變成微弱螢光）
+DIR.kick=0;
+{const _s=sxSay;sxSay=function(st){try{if(st&&!SXR.skip){const t=sxTx(st.t||"");if(/[！!]/.test(t)||st.style=="roar"){DIR.kick=performance.now()/1000;DIR.kr=st.style=="roar"?1:0}}}catch(e){}return _s.apply(this,arguments)}}
+{const _st=sxCamStep;sxCamStep=function(dt){const k0=DIR.kick;if(k0){const u=performance.now()/1000-k0;if(u>1.6)DIR.kick=0;else{const f=u<.35?Math.sin(u/.35*Math.PI/2):Math.max(0,1-(u-.35)/1.25);const amt=.07*f;const _sh=sxShot;sxShot=function(c){const s=_sh(c);const v=s.p.clone().sub(s.t);s.p.copy(s.t).add(v.multiplyScalar(1-amt));if(DIR.kr&&u<.5){const a=.05*(1-u/.5);s.p.x+=(Math.random()-.5)*a;s.p.y+=(Math.random()-.5)*a}return s};try{return _st.call(this,dt)}finally{sxShot=_sh}}}return _st.call(this,dt)}}
+function dirLightStep(dt){if(typeof CRIM=="undefined")return;const on=typeof SXR!="undefined"&&SXR.on?1:0;DIR.lk=(DIR.lk||0)+(on-(DIR.lk||0))*Math.min(1,dt*(on?2.5:1.3));const k=DIR.lk;
+ CRIM.uRimK.value=.12+.2*k;CRIM.uKeyK.value=.06*k;
+ const dk=typeof OW!="undefined"?(OW.dk||0):0;let c=[1,.93,.82];if(dk>.35)c=[.62,.76,1];else if(dk>.12)c=[1,.72,.45];
+ const C=CRIM.uRimC.value;for(let i=0;i<3;i++)C[i]+=(((1-k)*[.85,.9,1][i]+k*c[i])-C[i])*Math.min(1,dt*3)}
+function dirDust(dt){if(!window.W3||!W3.sc||!window.THREE)return;const on=typeof SXR!="undefined"&&SXR.on&&SXR.cc;if(!DIR.du){if(!on)return;const n=140,P=new Float32Array(n*3),S=new Float32Array(n);for(let i=0;i<n;i++){P[i*3]=(Math.random()-.5)*14;P[i*3+1]=Math.random()*5;P[i*3+2]=(Math.random()-.5)*14;S[i]=Math.random()}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(P,3));g.setAttribute("aS",new THREE.BufferAttribute(S,1));
+  const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uA:{value:0},uC:{value:new THREE.Color(1,.92,.75)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+   vertexShader:"attribute float aS;uniform float uT;varying float vA;void main(){vec3 p=position;p.y+=mod(uT*.12*(0.5+aS)+aS*5.,5.);p.x+=sin(uT*.4+aS*20.)*.4;p.z+=cos(uT*.33+aS*13.)*.4;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(5.,(0.6+aS*1.2)*(70./-mv.z));vA=.35+.65*sin(uT*1.3+aS*40.)*.5+.3;}",
+   fragmentShader:"uniform float uA;uniform vec3 uC;varying float vA;void main(){vec2 q=gl_PointCoord-.5;float d=dot(q,q);if(d>.25)discard;gl_FragColor=vec4(uC*(1.-d*4.)*vA*uA,1.);}"});
+  const pt=new THREE.Points(g,m);pt.frustumCulled=false;pt.renderOrder=5;W3.sc.add(pt);DIR.du=pt}
+ const pt=DIR.du,U=pt.material.uniforms;U.uT.value+=dt;U.uA.value+=((on?.4:0)-U.uA.value)*Math.min(1,dt*2);pt.visible=U.uA.value>.01;if(on){const t=SXR.cc.t;pt.position.set(t.x,t.y-1.2,t.z)}
+ const dk=typeof OW!="undefined"?(OW.dk||0):0;U.uC.value.setRGB(dk>.35?.55:1,dk>.35?.85:.9,dk>.35?.75:.72)}
+{let lt=0;const loop=()=>{const t=performance.now()/1000,dt=Math.min(.05,t-(lt||t));lt=t;try{dirLightStep(dt);dirDust(dt)}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 // ===== v239 G5 大地圖手繪水彩化 =====
 // 底圖（layer_w3more 的 1440² 地形圖）算好後再做一次「水彩」後製：

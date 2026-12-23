@@ -41,7 +41,8 @@ function sxActStep(dt){const tt=performance.now()/1000;for(const k in SXR.act){c
   if(A.back&&performance.now()>A.back){A.back=0;crPlay(I,"Idle",.35)}
   I.g.position.set(A.x,o3G(A.x,A.y),A.y);I.g.rotation.y=A.yaw;I.mx.update(dt);
   // 頭看向說話對象
-  const hb=I.bone.Head,lt=SXR.on&&SXR.talkTo?sxAt(SXR.talkTo==k?(SXR.spk||"pc"):SXR.talkTo):null;
+  const hb=I.bone.Head,_tg=SXR.on&&SXR.spk&&SXR.spk!="narr"?(k==SXR.spk?SXR.talkTo:SXR.spk):null,lt=_tg&&(SXR.act[_tg]||_tg=="pc")?sxAt(_tg):null;// v243：說話者看聽者，其餘所有人看說話者
+  if(lt&&!A.mv&&!A.face&&k!=SXR.spk){let a2=Math.atan2(lt.x-A.x,lt.y-A.y)-A.yaw;a2=Math.atan2(Math.sin(a2),Math.cos(a2));if(Math.abs(a2)>1.05)A.yaw=sxTurn(A.yaw,A.yaw+a2*.55,dt*1.6)}
   if(hb&&lt&&Math.hypot(lt.x-A.x,lt.y-A.y)>.3){let a=Math.atan2(lt.x-A.x,lt.y-A.y)-A.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));a=Math.max(-.8,Math.min(.8,a));A.hy=(A.hy||0)+(a-(A.hy||0))*Math.min(1,dt*5)}else A.hy=(A.hy||0)*Math.max(0,1-dt*4);if(hb&&Math.abs(A.hy||0)>.002)hb.rotateY(A.hy);
   try{const nn=W3.U.uNight.value,kc=1-nn*.45;if(I.R.U){I.R.U.uTint.value.setRGB(kc,kc,kc*(1+nn*.2));I.R.U.SW.uSwT.value+=dt*.5}}catch(e){}
   // 任務標記（!）

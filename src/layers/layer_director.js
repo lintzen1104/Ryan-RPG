@@ -87,3 +87,24 @@ const dirDip=(d)=>{const f=document.getElementById("sxFade");if(!f||SXR.skip||+g
    else if(/[？?]…?$/.test(t)&&has("Shrug")&&Math.random()<.18)pick="Shrug";
    if(pick)st=Object.assign({},st,{anim:pick})}}catch(e){}
   const p=_s.call(this,st);if(pick=="Talk2")p.then(()=>{try{const A=SXR.act[st.say];if(A&&A.I&&A.I.cur=="Talk2")crPlay(A.I,"Idle",.4)}catch(e){}});return p}}
+// ===== v243 G4 第三批：演出打光、強調推鏡、空氣浮塵 =====
+// 1) 打光：演出中角色邊緣光強度 .12→.32、臉部補光 +.06（共用 CRIM 均勻變數，主角與所有角色模型都套用），
+//    邊緣光顏色依時段：白天暖白、黃昏金橘、夜晚冷藍；離開演出 0.8 秒回到平常
+// 2) 強調推鏡：台詞含「！」或 roar 風格 → 鏡頭 0.35 秒快速前推 7%（roar 再加輕微震動）後緩回
+// 3) 浮塵：演出中鏡頭焦點附近 140 顆緩慢飄動的光塵（受光時發亮，夜晚變成微弱螢光）
+DIR.kick=0;
+{const _s=sxSay;sxSay=function(st){try{if(st&&!SXR.skip){const t=sxTx(st.t||"");if(/[！!]/.test(t)||st.style=="roar"){DIR.kick=performance.now()/1000;DIR.kr=st.style=="roar"?1:0}}}catch(e){}return _s.apply(this,arguments)}}
+{const _st=sxCamStep;sxCamStep=function(dt){const k0=DIR.kick;if(k0){const u=performance.now()/1000-k0;if(u>1.6)DIR.kick=0;else{const f=u<.35?Math.sin(u/.35*Math.PI/2):Math.max(0,1-(u-.35)/1.25);const amt=.07*f;const _sh=sxShot;sxShot=function(c){const s=_sh(c);const v=s.p.clone().sub(s.t);s.p.copy(s.t).add(v.multiplyScalar(1-amt));if(DIR.kr&&u<.5){const a=.05*(1-u/.5);s.p.x+=(Math.random()-.5)*a;s.p.y+=(Math.random()-.5)*a}return s};try{return _st.call(this,dt)}finally{sxShot=_sh}}}return _st.call(this,dt)}}
+function dirLightStep(dt){if(typeof CRIM=="undefined")return;const on=typeof SXR!="undefined"&&SXR.on?1:0;DIR.lk=(DIR.lk||0)+(on-(DIR.lk||0))*Math.min(1,dt*(on?2.5:1.3));const k=DIR.lk;
+ CRIM.uRimK.value=.12+.2*k;CRIM.uKeyK.value=.06*k;
+ const dk=typeof OW!="undefined"?(OW.dk||0):0;let c=[1,.93,.82];if(dk>.35)c=[.62,.76,1];else if(dk>.12)c=[1,.72,.45];
+ const C=CRIM.uRimC.value;for(let i=0;i<3;i++)C[i]+=(((1-k)*[.85,.9,1][i]+k*c[i])-C[i])*Math.min(1,dt*3)}
+function dirDust(dt){if(!window.W3||!W3.sc||!window.THREE)return;const on=typeof SXR!="undefined"&&SXR.on&&SXR.cc;if(!DIR.du){if(!on)return;const n=140,P=new Float32Array(n*3),S=new Float32Array(n);for(let i=0;i<n;i++){P[i*3]=(Math.random()-.5)*14;P[i*3+1]=Math.random()*5;P[i*3+2]=(Math.random()-.5)*14;S[i]=Math.random()}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(P,3));g.setAttribute("aS",new THREE.BufferAttribute(S,1));
+  const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uA:{value:0},uC:{value:new THREE.Color(1,.92,.75)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+   vertexShader:"attribute float aS;uniform float uT;varying float vA;void main(){vec3 p=position;p.y+=mod(uT*.12*(0.5+aS)+aS*5.,5.);p.x+=sin(uT*.4+aS*20.)*.4;p.z+=cos(uT*.33+aS*13.)*.4;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(5.,(0.6+aS*1.2)*(70./-mv.z));vA=.35+.65*sin(uT*1.3+aS*40.)*.5+.3;}",
+   fragmentShader:"uniform float uA;uniform vec3 uC;varying float vA;void main(){vec2 q=gl_PointCoord-.5;float d=dot(q,q);if(d>.25)discard;gl_FragColor=vec4(uC*(1.-d*4.)*vA*uA,1.);}"});
+  const pt=new THREE.Points(g,m);pt.frustumCulled=false;pt.renderOrder=5;W3.sc.add(pt);DIR.du=pt}
+ const pt=DIR.du,U=pt.material.uniforms;U.uT.value+=dt;U.uA.value+=((on?.4:0)-U.uA.value)*Math.min(1,dt*2);pt.visible=U.uA.value>.01;if(on){const t=SXR.cc.t;pt.position.set(t.x,t.y-1.2,t.z)}
+ const dk=typeof OW!="undefined"?(OW.dk||0):0;U.uC.value.setRGB(dk>.35?.55:1,dk>.35?.85:.9,dk>.35?.75:.72)}
+{let lt=0;const loop=()=>{const t=performance.now()/1000,dt=Math.min(.05,t-(lt||t));lt=t;try{dirLightStep(dt);dirDust(dt)}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)}

@@ -744,3 +744,10 @@
 ## v242（動作精緻化第二批：layer_anim3.js，接在 layer_terrain4 後）
 - 野生寶可夢個性小動作（wdStep 包裝，在 atPose＋layer_eco 姿態之後；只改 `A.root.rotation.y` 與 `A.body`）：閒置每 5–11 秒依性格 `w.eco.tp` 挑一個（look 張望、hop／hop2 小跳（體型 h<1.1）、stretch 伸懶腰、shake 甩身、stomp 踏地、tilt 歪頭）；第一次察覺玩家（8 m 內且玩家朝牠移動，或 4.5 m 內）先縮再彈起，10 m 外重置；移動中轉彎內傾、加減速前後傾。`A._p` 狀態；`B.rotation.y`／非生態個體的 `rotation.z` 每幀扣回上一幀的增量（`P.ly`／`P.lz`），不會累積漂移（atPose 不會重設這兩個角度）。
 - layer_landmark：`lmkMat` 顏色改 `convertSRGBToLinear()`（原本 sRGB 當線性 → 粉彩發白）；千年楓神木樹冠改 96 團較小、壓扁、頂層換亮色。
+
+## v243（G4 第三批：演出打光、強調推鏡、浮塵、旁人看說話者）
+- 共用均勻變數 `CRIM={uRimK,uKeyK,uRimC}`（layer_num12 頂端宣告；num12 與 crToon 角色材質的邊緣光／補光改讀它）。layer_director `dirLightStep`：演出中邊緣光 .12→.32、補光 +.06，顏色依時段（白天暖白、黃昏金橘、夜晚冷藍），離開演出漸回。
+- 強調推鏡：台詞含「！」或 roar → 0.35 秒前推 7% 後 1.25 秒緩回（`DIR.kick`；roar 加 0.5 秒輕震）。
+- 浮塵 `dirDust`：演出中鏡頭焦點附近 140 顆光塵（加法混合、點大小上限 5px），白天暖色、夜晚綠螢光。
+- layer_story `sxActStep`：說話者看聽者，**其餘所有演員看說話者**（原本旁人看聽者）；沒在走動、沒指定 face 的旁人角度差 >60° 時身體慢慢轉向說話者。
+- layer_worldplan：`WPDBG=1`（要在頁面載入前設，用 add_init_script）時 `WP.tm.<階段>_st` 記錄各階段陸地陡坡（>45°）比例。實測：陡坡主要來自山脊本體高寬比（約 2），改山腳形狀、丘陵柔化、熱力崩落門檻都只差 1–2%，所以沒有改世界（避免存檔被移回城鎮）。
