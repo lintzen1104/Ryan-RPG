@@ -709,3 +709,6 @@
 - `LMK_DEF` 十座程序化地標（每區一座，`lmkFind` 在指定點附近找平坦、離道路 7／村落 20／城鎮 45／洞口／遺跡夠遠的位置）：晨鐘古塔（三層石塔＋鐘樓搖鐘＋旗）、冰封巨劍（傾斜巨劍＋冰錐＋發光柄石）、千年楓神木（樹冠 48 團＋飄落楓葉 Points）、翠苔根拱（三道樹根拱＋立石環）、沉沒的觀星塔（傾斜＋破穹頂）、浮空鳥居（上下浮動）、熔岩巨像之手（熔岩池＋熔岩脈）、沙中巨像（半埋巨頭）、紫晶天柱（自發光脈動）、東丘風之塔（巨帆緩轉）。材質 `lmkMat`（toon，顏色 ×0.72 配合場景亮度）；動畫在 `LMK.an`。
 - 底座寫進岩塊站立柵格（`lmkStamp`，可站上去／爬上去）。大地圖 `mapOver` 包裝：已探索（`fogHas`）才顯示地標名。
 - 水岸細節 `lmkShore`：河岸／海岸 2 格內卵石（InstancedMesh）、草原／沼澤／雪原水邊蘆葦（頂點色＋shader 風擺，`LMK.uT`）、沙岸浮木。
+
+## v236（G3 大氣第一批：layer_atmo.js，接在 layer_landmark 後）
+- `atmPatch(material,key)` 包裝 onBeforeCompile（保留原本的包裝鏈，cache key 加 `|atm`）：地形 `W3.tm`、岩塊 `RK3.mat`（等 rdPatch 先接上才套）。注入：移動雲影（兩層值噪聲，`uCS` 隨時間平移，`uCSa` 依雲量／夜晚）、低處高度霧（`uHF0` 以上指數衰減、清晨日出前後最濃、霧天加倍）、大氣透視（60–700 m 漸入，逆光偏暖、順光偏藍，依 `uSunD`）。InstancedMesh 的世界座標要乘 instanceMatrix（`#ifdef USE_INSTANCING`），否則會整片發白。
