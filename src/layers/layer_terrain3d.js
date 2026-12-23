@@ -3,7 +3,7 @@
 // 岩塊也寫進 0.5 m 解析度的「站立高度」柵格：o3G 會回傳岩塊表面，所以可以站上大石、從坡面爬過凸岩（攀爬依 o3G 坡度自動觸發）。
 const RK3={on:1,L:null,r:null,ready:0,cx:-1e9,cy:-1e9,mesh:[],R:150};
 // v240：岩色改成線性值，與地形岩壁著色（約 .13–.27）一致，岩塊不再像貼上去的深色磚
-const RK3_LIN=[[.21,.2,.18],[.23,.17,.12],[.33,.21,.13],[.25,.26,.28],[.075,.065,.065],[.16,.17,.13],[.23,.21,.21],[.19,.16,.23]];
+const RK3_LIN=[[.21,.2,.18],[.23,.17,.12],[.33,.21,.13],[.15,.155,.17],[.075,.065,.065],[.16,.17,.13],[.23,.21,.21],[.19,.16,.23]];
 const RK3_ROCK=["#5e5a52","#62564c","#7a5238","#40454e","#2a2624","#454a3f","#6a625e","#4a4258"],RK3_TOP=["#4f7a32","#8a5228","#b8986a","#c9d2dc","#3a2e2a","#46602c","#5a8038","#7a68a0"];
 function rk3Hash(a,b,c){let h=(a*374761393+b*668265263+(c||0)*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967295}
 function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OWN,T=OW.T,L=[];
@@ -20,8 +20,8 @@ function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OW
    const h=H(x+.5,y+.5);if(h>-3.2&&h<-.25&&r<.09){let land=0;for(let k=0;k<8&&!land;k++){const a=k*.785;if(WP.land[((y+Math.sin(a)*3)|0)*N+((x+Math.cos(a)*3)|0)])land=1}if(land){const s=1+r*20;add(4,x+.5+rk3Hash(x,y,8),y+.5,s*1.2,s*.9,s,.55)}}continue}
   if(bi==7&&WP.cliff[i])continue;// 紫晶石柱林已經很密
   const[gx,gy]=sl(x+.5,y+.5),s=Math.sqrt(gx*gx+gy*gy);
-  if(s>.95&&r<((bi==0||bi==1||bi==5||bi==6)?.013:.03)){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
-   const big=Math.min(1,(s-.95)/1.4),sz=2.6+big*4+rk3Hash(x,y,4)*2.4,k=rk3Hash(x,y,5)<.5?2:rk3Hash(x,y,5)<.8?3:0;const nl=Math.sqrt(1+s*s),al=.95;
+  if(s>.95&&r<((bi==0||bi==1||bi==5||bi==6)?.011:bi==3?.016:.022)){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
+   const big=Math.min(1,(s-.95)/1.4),sz=(1.7+big*2.6+rk3Hash(x,y,4)*1.7)*(bi==3?.8:1),k=rk3Hash(x,y,5)<.5?2:rk3Hash(x,y,5)<.8?3:0;const nl=Math.sqrt(1+s*s),al=.95;
    add(k,x+.5+rk3Hash(x,y,6)-.5,y+.5+rk3Hash(x,y,7)-.5,sz*(k==2?1.9:1.3),sz*(k==2?.32:.42),sz*(k==2?1.3:1.05),.62,[-gx*al,-gy*al]);continue}
   if(WP.cliff[i]&&s>.5&&r<.06){// 崖頂外懸岩板：往下坡方向伸出去
    const ux=-gx/s,uy=-gy/s,sz=2.4+rk3Hash(x,y,9)*2.6;add(2,x+.5+ux*1.2,y+.5+uy*1.2,sz*1.7,sz*.45,sz*1.2,.3);continue}
