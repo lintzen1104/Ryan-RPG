@@ -1,0 +1,41 @@
+// ===== v274 剩下的 2D 立牌道具改 3D（接在 layer_dgin 後）=====
+// 岩石 rock0/1 → 雜訊岩塊（岩紋貼圖、依地區染色）；灌木 bush0/1 → 三團葉叢；仙人掌 cactus0/1 → 有稜紋的柱狀仙人掌（側臂）；
+// 火山枯木 volc0 → 焦黑枯樹（主幹＋斷枝）；紫晶 crystal0 → 六角晶簇。讀回 W3.PM 立牌的實例矩陣後把立牌清空（擺放規則不變），
+// 從上方或斜角看不再是白色紙片。
+const P3={m:{},on:1};
+function p3Merge(parts){let n=0;const G=parts.map(([g,M,c])=>{const q=g.index?g.toNonIndexed():g.clone();q.applyMatrix4(M);n+=q.attributes.position.count;return[q,c]});
+ const P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),C=new Float32Array(n*3);let o=0;
+ for(const[q,c]of G){const p=q.attributes.position,nn=q.attributes.normal,uv=q.attributes.uv;for(let i=0;i<p.count;i++){P[(o+i)*3]=p.getX(i);P[(o+i)*3+1]=p.getY(i);P[(o+i)*3+2]=p.getZ(i);if(nn){N[(o+i)*3]=nn.getX(i);N[(o+i)*3+1]=nn.getY(i);N[(o+i)*3+2]=nn.getZ(i)}if(uv){U[(o+i)*2]=uv.getX(i);U[(o+i)*2+1]=uv.getY(i)}C[(o+i)*3]=c[0];C[(o+i)*3+1]=c[1];C[(o+i)*3+2]=c[2]}o+=p.count}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(P,3));g.setAttribute("normal",new THREE.BufferAttribute(N,3));g.setAttribute("uv",new THREE.BufferAttribute(U,2));g.setAttribute("color",new THREE.BufferAttribute(C,3));g.computeBoundingSphere();return g}
+const p3M=(x,y,z,rx,ry,rz,sx,sy,sz)=>{const M=new THREE.Matrix4();M.compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0,"YXZ")),new THREE.Vector3(sx||1,sy||1,sz||1));return M};
+const p3L=c=>c.map(v=>Math.pow(v,2.2));
+function p3Geo(k){if(P3.g&&P3.g[k])return P3.g[k];P3.g=P3.g||{};let g;
+ if(k=="rock"){const b=dgwBlob();g=p3Merge([[b,p3M(0,.35,0,0,0,0,.62,.55,.55),p3L([.62,.6,.56])],[b,p3M(.38,.18,.15,1,2,0,.32,.28,.3),p3L([.58,.56,.52])]])}
+ else if(k=="bush"){const b=dgwBlob();g=p3Merge([[b,p3M(0,.42,0,0,0,0,.55,.46,.55),p3L([.19,.27,.12])],[b,p3M(.34,.3,.1,1,0,0,.36,.32,.36),p3L([.16,.24,.1])],[b,p3M(-.26,.28,-.18,2,0,0,.34,.3,.34),p3L([.22,.3,.14])]])}
+ else if(k=="cactus"){const rib=r=>{const c=new THREE.CylinderGeometry(r,r*1.05,1,12,4);const P=c.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i),a=Math.atan2(z,x),s=1+.12*Math.cos(a*6);P.setX(i,x*s);P.setZ(i,z*s)}c.computeVertexNormals();return c},dome=new THREE.SphereGeometry(1,12,6,0,6.283,0,Math.PI/2);
+  const gc=p3L([.24,.34,.2]),ar=rib(.12);g=p3Merge([[rib(.2),p3M(0,.5,0,0,0,0,1,1,1),gc],[dome,p3M(0,1,0,0,0,0,.2,.16,.2),gc],
+   [ar,p3M(.3,.48,0,0,0,Math.PI/2,1,.26,1),gc],[ar,p3M(.42,.7,0,0,0,0,1,.44,1),gc],[dome,p3M(.42,.92,0,0,0,0,.12,.1,.12),gc],
+   [ar,p3M(-.27,.36,0,0,0,Math.PI/2,1,.2,1),gc],[ar,p3M(-.36,.52,0,0,0,0,1,.34,1),gc],[dome,p3M(-.36,.69,0,0,0,0,.12,.1,.12),gc]])}
+ else if(k=="volc"){const c=new THREE.CylinderGeometry(.5,1,1,6),bk=p3L([.16,.13,.12]),bk2=p3L([.24,.18,.15]);g=p3Merge([[c,p3M(0,.45,0,0,0,.05,.09,.9,.09),bk],[c,p3M(.12,.72,0,0,0,-.9,.04,.36,.04),bk2],[c,p3M(-.1,.62,.04,.3,0,.8,.035,.3,.035),bk2],[c,p3M(.02,.86,-.08,-.7,0,.2,.03,.24,.03),bk],[c,p3M(0,.04,0,0,0,0,.2,.08,.2),bk]])}
+ else if(k=="stump"){const c=new THREE.CylinderGeometry(1,1.15,1,10),bk=p3L([.36,.27,.19]),tp=p3L([.62,.5,.34]),cn=new THREE.ConeGeometry(1,1,5);g=p3Merge([[c,p3M(0,.18,0,0,0,0,.26,.36,.26),bk],[new THREE.CircleGeometry(1,10),p3M(0,.362,0,-Math.PI/2,0,0,.25,.25,1),tp],[cn,p3M(.25,.05,.05,0,0,1.2,.07,.22,.07),bk],[cn,p3M(-.2,.05,-.15,0,0,-1.1,.06,.2,.06),bk]])}
+ else if(k=="log"){const c=new THREE.CylinderGeometry(1,1,1,10),bk=p3L([.34,.25,.17]),tp=p3L([.6,.48,.32]);g=p3Merge([[c,p3M(0,.17,0,0,0,Math.PI/2,.17,1,.17),bk],[new THREE.CircleGeometry(1,10),p3M(.501,.17,0,0,Math.PI/2,0,.16,.16,1),tp],[new THREE.CircleGeometry(1,10),p3M(-.501,.17,0,0,-Math.PI/2,0,.16,.16,1),tp],[c,p3M(.15,.3,.05,.4,0,Math.PI/2-.3,.04,.25,.04),bk]])}
+ else if(k=="crystal"){const h=new THREE.CylinderGeometry(1,1,1,6),cone=new THREE.ConeGeometry(1,1,6),pc=p3L([.78,.6,1]),pd=p3L([.6,.42,.86]),parts=[];
+  for(const[x,z,ht,r,tx,tz]of[[0,0,.8,.13,0,0],[.16,.06,.5,.09,.25,.1],[-.14,.1,.45,.08,-.2,.25],[.05,-.16,.35,.07,.1,-.3],[-.1,-.1,.3,.06,-.25,-.2]]){const M=p3M(x,0,z,tx,0,tz);parts.push([h,M.clone().multiply(p3M(0,ht/2,0,0,0,0,r,ht,r)),pd]);parts.push([cone,M.clone().multiply(p3M(0,ht+r*.8,0,0,0,0,r,r*1.6,r)),pc])}
+  g=p3Merge(parts)}
+ return P3.g[k]=g}
+function p3Mat(k){if(P3.mt&&P3.mt[k])return P3.mt[k];P3.mt=P3.mt||{};let m;const gm=typeof flGrad=="function"?flGrad():null;
+ if(k=="rock"){lm3RockMat();const t=TW.mats.rock.map.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;m=new THREE.MeshToonMaterial({map:t,vertexColors:true,gradientMap:gm})}
+ else if(k=="crystal")m=new THREE.MeshToonMaterial({vertexColors:true,gradientMap:gm,emissive:0x4a2a7a,emissiveIntensity:.5,transparent:true,opacity:.92});
+ else{let mp=null;try{if(k=="bush"&&TW.mats&&TW.mats.leaf&&TW.mats.leaf.map){mp=TW.mats.leaf.map.clone();mp.wrapS=mp.wrapT=THREE.RepeatWrapping;mp.repeat.set(2,2);mp.needsUpdate=true}}catch(e){}m=new THREE.MeshToonMaterial({vertexColors:true,gradientMap:gm,map:mp})}
+ return P3.mt[k]=m}
+const P3K={rock0:"rock",rock1:"rock",bush0:"bush",bush1:"bush",cactus0:"cactus",cactus1:"cactus",stump0:"stump",log0:"log",volc0:"volc",crystal0:"crystal"};
+const P3TINT={rock:[[.98,.96,.92],[.86,.8,.72],[.7,.66,.62]],bush:[[1,1,1],[.9,.96,.84],[1.06,1.02,.9]],cactus:[[1,1,1],[.9,.95,.85]],volc:[[1,1,1]],stump:[[1,1,1],[.9,.85,.8]],log:[[1,1,1],[.9,.85,.8]],crystal:[[1,1,1],[.85,.9,1.1]]};
+function p3Sync(){if(!P3.on||!W3.PM||!W3.sc)return;const acc={};const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3();
+ for(const n in P3K){const e=W3.PM[n];if(!e||!e.m)continue;const k=P3K[n],m=e.m;(acc[k]||(acc[k]=[]));for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);const el=M.elements,w=Math.hypot(el[0],el[1],el[2]),h=Math.hypot(el[4],el[5],el[6]);P.setFromMatrixPosition(M);acc[k].push([P.x,P.z,w,h,n])}m.count=0;m.instanceMatrix.needsUpdate=true}
+ for(const k in acc){const L=acc[k];let I=P3.m[k];if(!I||I.instanceMatrix.count<L.length){if(I){W3.sc.remove(I);I.dispose()}I=new THREE.InstancedMesh(p3Geo(k),p3Mat(k),Math.ceil((L.length+16)*1.3));I.castShadow=k!="crystal";I.receiveShadow=true;I.frustumCulled=false;W3.sc.add(I);P3.m[k]=I}
+  const C=new THREE.Color(),T=P3TINT[k];L.forEach(([x,z,w,h,n],i)=>{const r=(Math.sin(x*12.9898+z*78.233)*43758.5453)%1,rr=Math.abs(r),gy=o3G(x,z);
+   let s;if(k=="rock")s=[w*.95,h*1.05,w*.95];else if(k=="bush")s=[w*.85,h*.9,w*.85];else if(k=="cactus")s=[h*.55,h*.9,h*.55];else if(k=="volc")s=[h*.9,h*.95,h*.9];else if(k=="stump")s=[h*.9,h*.9,h*.9];else if(k=="log")s=[w*.8,h*.9,h*.9];else s=[h*.75,h*.8,h*.75];
+   Q.setFromAxisAngle(new THREE.Vector3(0,1,0),rr*6.283);M.compose(P.set(x,gy-.04,z),Q,S.set(s[0],s[1],s[2]));I.setMatrixAt(i,M);const t=T[Math.floor(rr*T.length)%T.length];C.setRGB(t[0],t[1],t[2]);I.setColorAt(i,C)});
+  I.count=L.length;I.instanceMatrix.needsUpdate=true;if(I.instanceColor)I.instanceColor.needsUpdate=true}
+ for(const k in P3.m)if(!acc[k]){P3.m[k].count=0}}
+{const _p=w3Props;w3Props=function(px,py){const k0=W3.lastP;const r=_p.apply(this,arguments);if(W3.lastP!==k0){try{p3Sync()}catch(e){if(!P3.err){P3.err=String(e);console.error("p3",e)}}}return r}}
