@@ -24,7 +24,7 @@ function sv3Loop(){SV3.raf=0;const st=document.querySelector(".svS");if(!st||typ
   const H=A.H||1.6,cam=A.cam;cam.aspect=w/h;cam.fov=26;cam.updateProjectionMatrix();const dist=(H*.62*(mine?2.1:1.3))/Math.tan(13*Math.PI/180);
   A.root.rotation.y=mine?Math.PI-.45:-.62;A.root.position.y=-(A.fade||0)*H*.8;A.root.scale.setScalar(1-(A.fade||0)*.25);
   cam.position.set(0,H*.62,dist);cam.lookAt(0,H*.46,0);
-  try{if(A.mix)A.mix.update(dt);else if(A.rig&&typeof rgStep=="function")rgStep(A.rig,dt,{mv:0,atk:A.mv&&/dash|bite|swipe|spin|leap|stomp|uppercut/.test(A.mv.k)?1:0});mvApply(A,dt)}catch(x){}
+  try{if(A.mix&&A.cur)A.mix.update(dt);else if(A.rig&&typeof rgStep=="function")rgStep(A.rig,dt,{mv:0,atk:A.mv&&/dash|bite|swipe|spin|leap|stomp|uppercut/.test(A.mv.k)?1:0});mvApply(A,dt)}catch(x){}
   R.setViewport(x,r.height-y-h,w,h);R.setScissor(x,r.height-y-h,w,h);R.render(A.sc,cam)}
  st.classList.toggle("s3",!!any)}
 (function(){const s=document.createElement("style");s.textContent=".svS .spr.s3 .im>img,.svS .spr.s3 .im>canvas{opacity:0!important}";document.head.appendChild(s)})();

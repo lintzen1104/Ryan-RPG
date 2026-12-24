@@ -928,3 +928,7 @@
 
 ## v284
 - layer_props3.js `rkTriPatch(RK3.mat)`：山體散石材質加三向投影岩紋（`TW.mats.rock.map` 複製當 `uRkT`，兩種尺度混合，明暗 .5–1.25）。等 TW.mats 建好才接（注意 `TW` 是 const，要用 `typeof TW`，`window.TW` 永遠是 undefined）。
+
+## v285
+- layer_rig.js：有 AnimationMixer 但 0.7 秒後仍沒有播放中的片段（GLB 有動畫但沒有 idle／run，`A.cur` 為空）的模型，也套用程序化骨架 `rgSetup`（原本會停在 T 字姿勢）。layer_sv3d.js 橫向對戰只有在 `A.cur` 存在時才走 mixer，否則走骨架。
+- 已知：測試環境的橫向對戰顯示的是 m3 2D 算繪圖（路卡利歐的 m3 圖本身就是 T 字姿勢，來自 src/tools/m3/render.py 用綁定姿勢算繪）；遊戲中 3D 模型載入後會蓋過它。

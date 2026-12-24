@@ -44,7 +44,7 @@ function rgStep0(R,dt,st){if(!R||!R.o)return;st=st||{};R.t+=dt;const t=R.t,B=R.B
 // 接到 d3Fit：沒有動作片段 → 建立骨架
 // 材質：遊戲模型的貼圖是手繪底色，PBR 強光下高光會被色調映射洗成米白（噴火龍變奶油色）。統一非金屬＋壓低反照率
 function rgMat(q){q.traverse(n=>{if(!n.isMesh)return;(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{if(!m||m.userData.rgf||!m.isMeshStandardMaterial)return;m.userData.rgf=1;m.metalness=0;m.roughness=Math.max(.62,m.roughness);m.color.multiplyScalar(.74);m.needsUpdate=true})})}
-{const _f=d3Fit;d3Fit=function(A,q,an,h,tall){try{rgMat(q)}catch(e){}const r=_f.apply(this,arguments);try{if(A&&!A.mix)A.rig=rgSetup(q)}catch(e){console.error(e)}return r}}
+{const _f=d3Fit;d3Fit=function(A,q,an,h,tall){try{rgMat(q)}catch(e){}const r=_f.apply(this,arguments);try{if(A&&!A.mix)A.rig=rgSetup(q);else if(A&&A.mix)setTimeout(()=>{try{if(!A.cur&&!A.rig)A.rig=rgSetup(q)}catch(e){}},700)}catch(e){console.error(e)}return r}}
 // 魔王對決
 {const _s=d3ActorStep;d3ActorStep=function(A,o,dt,t,isB,face){// 修正：玩家受擊閃白 p.flash 從來沒有遞減 → 第一次被打後整隻永遠泛白
  try{if(!isB&&DU&&DU.p.flash>0)DU.p.flash=Math.max(0,DU.p.flash-dt)}catch(e){}const r=_s.apply(this,arguments);try{if(A&&A.rig&&DU){const st=isB?DU.b:DU.p;rgStep(A.rig,dt*(DU.hs>0?.1:1),{mv:isB?(Math.hypot(st.vx||0,st.vy||0)>.3||!!st.mv):(st.mv&&st.dash<=0),atk:(st.atkT||0)>0?Math.min(1,st.atkT/.18):(isB&&DU.b.tel?.35:0),hurt:isB?(DU.b.flash||0)*4:(st.hurt||0)*2,ko:isB&&DU.boss.hp<=0})}}catch(e){}return r}}

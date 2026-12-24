@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=284;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=285;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -8326,7 +8326,7 @@ function rgStep0(R,dt,st){if(!R||!R.o)return;st=st||{};R.t+=dt;const t=R.t,B=R.B
 // 接到 d3Fit：沒有動作片段 → 建立骨架
 // 材質：遊戲模型的貼圖是手繪底色，PBR 強光下高光會被色調映射洗成米白（噴火龍變奶油色）。統一非金屬＋壓低反照率
 function rgMat(q){q.traverse(n=>{if(!n.isMesh)return;(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>{if(!m||m.userData.rgf||!m.isMeshStandardMaterial)return;m.userData.rgf=1;m.metalness=0;m.roughness=Math.max(.62,m.roughness);m.color.multiplyScalar(.74);m.needsUpdate=true})})}
-{const _f=d3Fit;d3Fit=function(A,q,an,h,tall){try{rgMat(q)}catch(e){}const r=_f.apply(this,arguments);try{if(A&&!A.mix)A.rig=rgSetup(q)}catch(e){console.error(e)}return r}}
+{const _f=d3Fit;d3Fit=function(A,q,an,h,tall){try{rgMat(q)}catch(e){}const r=_f.apply(this,arguments);try{if(A&&!A.mix)A.rig=rgSetup(q);else if(A&&A.mix)setTimeout(()=>{try{if(!A.cur&&!A.rig)A.rig=rgSetup(q)}catch(e){}},700)}catch(e){console.error(e)}return r}}
 // 魔王對決
 {const _s=d3ActorStep;d3ActorStep=function(A,o,dt,t,isB,face){// 修正：玩家受擊閃白 p.flash 從來沒有遞減 → 第一次被打後整隻永遠泛白
  try{if(!isB&&DU&&DU.p.flash>0)DU.p.flash=Math.max(0,DU.p.flash-dt)}catch(e){}const r=_s.apply(this,arguments);try{if(A&&A.rig&&DU){const st=isB?DU.b:DU.p;rgStep(A.rig,dt*(DU.hs>0?.1:1),{mv:isB?(Math.hypot(st.vx||0,st.vy||0)>.3||!!st.mv):(st.mv&&st.dash<=0),atk:(st.atkT||0)>0?Math.min(1,st.atkT/.18):(isB&&DU.b.tel?.35:0),hurt:isB?(DU.b.flash||0)*4:(st.hurt||0)*2,ko:isB&&DU.boss.hp<=0})}}catch(e){}return r}}
@@ -10172,7 +10172,7 @@ function sv3Loop(){SV3.raf=0;const st=document.querySelector(".svS");if(!st||typ
   const H=A.H||1.6,cam=A.cam;cam.aspect=w/h;cam.fov=26;cam.updateProjectionMatrix();const dist=(H*.62*(mine?2.1:1.3))/Math.tan(13*Math.PI/180);
   A.root.rotation.y=mine?Math.PI-.45:-.62;A.root.position.y=-(A.fade||0)*H*.8;A.root.scale.setScalar(1-(A.fade||0)*.25);
   cam.position.set(0,H*.62,dist);cam.lookAt(0,H*.46,0);
-  try{if(A.mix)A.mix.update(dt);else if(A.rig&&typeof rgStep=="function")rgStep(A.rig,dt,{mv:0,atk:A.mv&&/dash|bite|swipe|spin|leap|stomp|uppercut/.test(A.mv.k)?1:0});mvApply(A,dt)}catch(x){}
+  try{if(A.mix&&A.cur)A.mix.update(dt);else if(A.rig&&typeof rgStep=="function")rgStep(A.rig,dt,{mv:0,atk:A.mv&&/dash|bite|swipe|spin|leap|stomp|uppercut/.test(A.mv.k)?1:0});mvApply(A,dt)}catch(x){}
   R.setViewport(x,r.height-y-h,w,h);R.setScissor(x,r.height-y-h,w,h);R.render(A.sc,cam)}
  st.classList.toggle("s3",!!any)}
 (function(){const s=document.createElement("style");s.textContent=".svS .spr.s3 .im>img,.svS .spr.s3 .im>canvas{opacity:0!important}";document.head.appendChild(s)})();
