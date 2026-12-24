@@ -9,7 +9,7 @@ let WPT=null;
 function wpFind(){if(WPT)return WPT;if(!O3.hv)return[];const N=OWN,L=[],ok=(x,y)=>{const t=owT(x,y);return x>3&&y>3&&x<N-4&&y<N-4&&!OWB(t)&&t!=3&&t!=4&&!(t>=11&&t<=19)&&o3G(x+.5,y+.5)>O3WL+.2};
  const near=(x,y,r)=>{for(let d=0;d<=r;d++)for(let a=0;a<16;a++){const q=a/16*6.283,X=Math.round(x+Math.cos(q)*d),Y=Math.round(y+Math.sin(q)*d);if(ok(X,Y))return[X+.5,Y+.5]}return null};
  const add=(x,y,n,ic,big)=>{const p=near(x,y,8);if(p&&!L.some(w=>Math.hypot(w.x-p[0],w.y-p[1])<6))L.push({x:p[0],y:p[1],n,ic:ic||"⟡",big:!!big,i:L.length})};
- const C=N/2;add(C+3,C+9,"起始城鎮","🏠",1);
+ const C=N/2;add(C+13,C+4.5,"起始城鎮","🏠",1);// v288：移出噴水池廣場（原本在劇情站位正中間）
  try{if(typeof ruSpots=="function")ruSpots();for(const r of RU)if(r.x){const dx=C-r.x,dy=C-r.y,l=Math.hypot(dx,dy)||1;add(r.x+dx/l*5,r.y+dy/l*5,r.n+"・入口",r.ic||"🏛️",1)}}catch(e){}
  try{for(const l of (O3.lm||[])){const dx=C-l.x,dy=C-l.y,d=Math.hypot(dx,dy)||1;add(l.x+dx/d*5,l.y+dy/d*5,(l.n||(l.id=="da"?"極巨大冒險洞窟":l.id=="arena"?"3D 競技場":l.id))+"・入口",l.ic||"📍",1)}}catch(e){}
  const BN=["翠原","秋林","沙原","雪境","焰地","沼澤","櫻谷","晶洞"];let k=1;

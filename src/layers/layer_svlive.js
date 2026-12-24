@@ -19,3 +19,8 @@ function svlYaw(x,z,y0){const N=OWN,g0=o3G(x,z);let best=y0,bs=1e9;for(const d o
   if(sc<bs){bs=sc;best=y}}return best}
 {const _s=start;start=function(k,f,meta){const inW=S=="world";let url=null;if(inW&&(k=="wild"||k=="trainer"))url=svlShot();const r=_s.apply(this,arguments);try{if(B){B.svL=url||null;if(url&&S=="battle")draw()}}catch(e){}return r}}
 {const _b=battle;battle=function(){let h=_b.apply(this,arguments);try{if(B&&B.sv&&B.svL&&!B.cz&&h.indexOf("class=b3d")>=0){h=h.replace(/<div class=b3d style="background-image:url\([^)]*\);[^"]*"><\/div>/,`<div class=b3d style="background-image:url(${B.svL});filter:blur(.5px) saturate(.96)"></div>`).replace(/<div class=b3d style="background:linear-gradient\(rgba\(10,20,70[^"]*"><\/div>/,"")}}catch(e){}return h}}
+// ===== v288 劇情在星脈鎮的站位：舊座標是舊城鎮（20 格）的位置，新城鎮中心是噴水池 → 演員都擠在池邊、鏡頭背景全是噴水池。改到廣場南緣＋南大街 =====
+{if(typeof SXA!="undefined"){const C=()=>OWN/2,F=(x,y)=>sxFree(x,y);
+ SXA.plaza=()=>F(C()+.5,C()+9);SXA.pcA=()=>F(C()+1.8,C()+9.8);SXA.tlA=()=>F(C()+3,C()+10.3);SXA.stage=()=>F(C()+.5,C()+8);
+ SXA.crowd1=()=>F(C()-2,C()+10.4);SXA.crowd2=()=>F(C()-1,C()+11.6);SXA.beast=()=>F(C()+7.5,C()+5);SXA.gate=()=>F(C()+.5,C()+23);
+ SXA.home=()=>F(C()+8,C()+12.5);SXA.plazaE=()=>F(C()+4,C()+8.6);SXA.plazaW=()=>F(C()-3,C()+8.9);SXA.plazaS=()=>F(C()+.5,C()+11.2)}}

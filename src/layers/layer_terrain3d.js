@@ -22,9 +22,11 @@ function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OW
   const[gx,gy]=sl(x+.5,y+.5),s=Math.sqrt(gx*gx+gy*gy);
   if(s>.95&&r<((bi==0||bi==1||bi==5||bi==6)?.011:bi==3?.016:.022)){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
    const big=Math.min(1,(s-.95)/1.4),sz=(1.7+big*2.6+rk3Hash(x,y,4)*1.7)*(bi==3?.8:1),k=rk3Hash(x,y,5)<.5?2:rk3Hash(x,y,5)<.8?3:0;const nl=Math.sqrt(1+s*s),al=.95;
-   add(k,x+.5+rk3Hash(x,y,6)-.5,y+.5+rk3Hash(x,y,7)-.5,sz*(k==2?1.9:1.3),sz*(k==2?.32:.42),sz*(k==2?1.3:1.05),.62,[-gx*al,-gy*al]);continue}
+   const px=x+.5+rk3Hash(x,y,6)-.5,py=y+.5+rk3Hash(x,y,7)-.5,g0=H(px,py);let f=1,ok=0;// v288：岩板要貼得住坡面（彎曲的崖面上太大會懸空）
+   for(let tr=0;tr<4&&!ok;tr++,f*=.7){const th=sz*f*(k==2?.32:.42),rr=sz*f*(k==2?.95:.6);ok=1;for(let q=0;q<8&&ok;q++){const a=q*.785,dx=Math.cos(a)*rr,dy=Math.sin(a)*rr,d=(g0+gx*dx+gy*dy-H(px+dx,py+dy))/nl;if(d>th*.55||d<-th*1.6)ok=0}}
+   if(!ok)continue;f/=.7;add(k,px,py,sz*f*(k==2?1.9:1.3),sz*f*(k==2?.32:.42),sz*f*(k==2?1.3:1.05),.62,[-gx*al,-gy*al]);continue}
   if(WP.cliff[i]&&s>.5&&r<.06){// 崖頂外懸岩板：往下坡方向伸出去
-   const ux=-gx/s,uy=-gy/s,sz=2.4+rk3Hash(x,y,9)*2.6;add(2,x+.5+ux*1.2,y+.5+uy*1.2,sz*1.7,sz*.45,sz*1.2,.3);continue}
+   const ux=-gx/s,uy=-gy/s,sz=2.4+rk3Hash(x,y,9)*2.6,gt=H(x+.5,y+.5);add(2,x+.5+ux*1.2,y+.5+uy*1.2,sz*1.7,sz*.45,sz*1.2,.3);const o=L[L.length-1];o.g=Math.max(o.g,gt-sz*.12);continue}// v288：岩板固定在崖頂高度往外伸，不會掛在半空
   if(s<.45&&r<.07){// 坡腳碎石帶：附近有高 4 m 以上的陡壁
    let up=0;for(let k=0;k<6&&!up;k++){const a=k*1.047+r,qx=x+Math.cos(a)*4,qy=y+Math.sin(a)*4;if(H(qx,qy)-H(x,y)>4)up=1}
    if(up){const n=2+(rk3Hash(x,y,10)*3|0);for(let j=0;j<n;j++){const sz=.3+rk3Hash(x,y,20+j)*1.1;add(rk3Hash(x,y,30+j)<.5?4:0,x+rk3Hash(x,y,40+j)*2,y+rk3Hash(x,y,50+j)*2,sz*1.2,sz*.8,sz,.3)}}}
@@ -37,7 +39,7 @@ function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OW
  // 站立高度柵格（0.5 m，單位 0.1 m，相對於當地地面）
  const RN=N*2,R=new Uint8Array(RN*RN);for(const o of L){if(o.k==4&&o.g<O3WL)continue;const top=o.sy*(1-o.em)*.92,Rr=Math.min(o.sx,o.sz)*.8;if(Rr<.35)continue;const cg=o.g,pgx=(H(o.x+1,o.y)-H(o.x-1,o.y))/2,pgy=(H(o.x,o.y+1)-H(o.x,o.y-1))/2;
   for(let Y=Math.max(0,((o.y-Rr)*2)|0);Y<=Math.min(RN-1,((o.y+Rr)*2)|0);Y++)for(let X=Math.max(0,((o.x-Rr)*2)|0);X<=Math.min(RN-1,((o.x+Rr)*2)|0);X++){const wx=X/2+.25,wy=Y/2+.25,d2=((wx-o.x)**2+(wy-o.y)**2)/(Rr*Rr);if(d2>=1)continue;
-   const abs=cg+pgx*(wx-o.x)+pgy*(wy-o.y)+top*(1-d2),rel=abs-H(wx,wy);if(rel<=.05)continue;const rc=Math.min(rel,o.sy*.9+.4);const v=Math.min(255,Math.round(rc*10)),k=Y*RN+X;if(v>R[k])R[k]=v}}
+   const abs=cg+pgx*(wx-o.x)+pgy*(wy-o.y)+top*(1-d2),rel=abs-H(wx,wy);if(rel<=.05||rel>o.sy*1.3+.5)continue;const rc=Math.min(rel,o.sy*.9+.4);const v=Math.min(255,Math.round(rc*10)),k=Y*RN+X;if(v>R[k])R[k]=v}}
  RK3.r=R;RK3.RN=RN;RK3.ms=Math.round(performance.now()-t0);RK3.n=L.length}
 {const _g=o3G;o3G=function(x,y){const g=_g(x,y);const R=RK3.r;if(!R)return g;const fx=x*2-.5,fy=y*2-.5,ix=Math.floor(fx),iy=Math.floor(fy),RN=RK3.RN;if(ix<0||iy<0||ix>=RN-1||iy>=RN-1)return g;const k=iy*RN+ix,a=R[k],b=R[k+1],c=R[k+RN],d=R[k+RN+1];if(!(a|b|c|d))return g;
  const u=fx-ix,v=fy-iy;return g+((a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v)/10}}
