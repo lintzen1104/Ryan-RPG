@@ -151,7 +151,7 @@ function inrBuildShop(g){const W=12,D=10,H=4.0;inrShell(g,W,D,H,{f1:"#e8eef6",f2
  inrAdd(g,new THREE.BoxGeometry(.4,.22,.34),dark,4.6,1.2,-3.25);inrAdd(g,new THREE.BoxGeometry(.3,.16,.02),new THREE.MeshBasicMaterial({color:0x7affc8}),4.6,1.38,-3.12,{rx:-.4});
  const sg=new THREE.Mesh(new THREE.PlaneGeometry(3.0,.55),new THREE.MeshBasicMaterial({map:inrLabel("友好商店",512,92,"#3a6ad8","#ffffff",54)}));sg.position.set(3.6,3.3,-4.97);g.add(sg);
  // 貨架（三排）＋商品（實例化）
- const geoB=new THREE.BoxGeometry(1,1,1),geoC=new THREE.CylinderGeometry(.5,.5,1,12),nB=420,nC=260,imB=new THREE.InstancedMesh(geoB,inrM(0xffffff,{roughness:.5}),nB),imC=new THREE.InstancedMesh(geoC,inrM(0xffffff,{roughness:.25}),nC),m4=new THREE.Matrix4(),c=new THREE.Color(),R=inrRng(17),q=new THREE.Quaternion();let kb=0,kc=0;
+ const geoB=new THREE.BoxGeometry(1,1,1),geoC=new THREE.CylinderGeometry(.5,.5,1,12),nB=420,nC=260,imB=new THREE.InstancedMesh(geoB,inrM(0xffffff,{roughness:.5,map:inrProdTex(0)}),nB),imC=new THREE.InstancedMesh(geoC,inrM(0xffffff,{roughness:.25,map:inrProdTex(1)}),nC),m4=new THREE.Matrix4(),c=new THREE.Color(),R=inrRng(17),q=new THREE.Quaternion();let kb=0,kc=0;
  const shelf=(x,z,len,ry,two)=>{const G1=new THREE.Group();G1.position.set(x,0,z);G1.rotation.y=ry;g.add(G1);G1.updateMatrixWorld();
   inrAdd(G1,new THREE.BoxGeometry(len,1.9,.06),metal,0,.95,0);for(const s of[-1,1])inrAdd(G1,new THREE.BoxGeometry(.05,1.95,two?.9:.48),metal,s*len/2,.97,two?0:.21);
   for(const sd of(two?[-1,1]:[1]))for(let lv=0;lv<4;lv++){const y=.12+lv*.5;inrAdd(G1,new THREE.BoxGeometry(len,.035,.42),white,0,y,sd*.24,{ns:1});inrAdd(G1,new THREE.BoxGeometry(len,.06,.01),blue,0,y+.02,sd*.45,{ns:1});
@@ -304,3 +304,11 @@ function inrStep(tm){const R=INR.R,N=N12.R;if(!R||!N)return;const t=tm/1000,dt=M
  if(INR.emC)INR.emC.material.color.setRGB(1,.96+.04*Math.sin(t*2),.9+.1*Math.sin(t*2));
  if(INR.anim)for(const f of INR.anim){try{f(t,dt)}catch(e){}}
  R.render(INR.sc,C)}
+
+// 商品包裝貼圖（白色標籤帶＋品名線條＋圖示圓點＋上下色帶；實例顏色再染色）
+function inrProdTex(k){INR.pt=INR.pt||{};if(INR.pt[k])return INR.pt[k];const cv=document.createElement("canvas");cv.width=128;cv.height=128;const x=cv.getContext("2d"),R=inrRng(31+k);
+ x.fillStyle="#d8d8d8";x.fillRect(0,0,128,128);x.fillStyle="#9a9a9a";x.fillRect(0,0,128,14);x.fillRect(0,114,128,14);
+ x.fillStyle="#ffffff";x.fillRect(0,38,128,52);x.fillStyle="#555";for(let i=0;i<3;i++)x.fillRect(14+R()*20,48+i*12,40+R()*50,4);
+ x.fillStyle="#e04040";x.beginPath();x.arc(100,64,11,0,6.3);x.fill();x.fillStyle="#fff";x.fillRect(89,62,22,4);
+ if(k)for(let i=0;i<4;i++){x.fillStyle="rgba(255,255,255,.55)";x.fillRect(8+i*30,16,6,20)}
+ const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return INR.pt[k]=t}

@@ -92,3 +92,8 @@ function dgiDecalTex(k){DGI_T=window.DGI_T||{};if(DGI_T[k])return DGI_T[k];const
   sc.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type=="CircleGeometry"&&o.material&&o.material.transparent&&o.material.color&&o.material.color.getHex()==0x2a5a66){o.material.color.setHex(0x0e2228);o.material.opacity=.82;o.material.metalness=.7;o.material.roughness=.03}
    if(o.isMesh&&o.geometry&&o.geometry.type=="PlaneGeometry"&&o.material&&o.material.emissive&&o.material.color&&o.material.color.getHex()==0x1f4a55){o.material.emissive.setHex(0x020809);o.material.color.setHex(0x0c1e22)}});
  }catch(e){console.error("dgi2",e)}return r}}
+// ===== 室內：牆腳接觸陰影＋暖色調 =====
+{const _e=inrEnter;inrEnter=async function(){const r=await _e.apply(this,arguments);try{const sc=INR.sc,W=INR.W,D=INR.D;if(sc&&W&&D&&INR.k!="cave"){const tex=dgiDecalTex("ao"),m=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,color:0x000000,opacity:.55,polygonOffset:true,polygonOffsetFactor:-2});
+   const add=(x,z,ry,len)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(len,.9),m);p.rotation.set(-Math.PI/2,0,0);p.rotation.order="YXZ";p.rotation.y=ry;p.position.set(x,.008,z);sc.add(p)};
+   add(0,-D/2+.45,0,W);add(0,D/2-.45,Math.PI,W);add(-W/2+.45,0,Math.PI/2,D);add(W/2-.45,0,-Math.PI/2,D);
+   if(INR.R)INR.R.toneMappingExposure=(INR.R.toneMappingExposure||1)*.94}}catch(e){console.warn("inr ao",e)}return r}}

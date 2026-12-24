@@ -912,3 +912,7 @@
 ## v279（粒子不再是方塊）
 - 噴水池水柱粒子加圓形柔邊貼圖、縮小（原本 PointsMaterial 沒貼圖＝白色方塊，劇情近景很明顯）。
 - layer_props3.js：每 2 秒掃描 W3.sc／DG.sc／INR.sc，沒有貼圖的 `PointsMaterial` 自動補共用圓形貼圖 `p3Dot()`（地城浮塵、室內浮塵、楓神木落葉、賞花亭花瓣、影化黑火等）。
+
+## v280（室內：商品包裝、牆腳陰影）
+- layer_interior.js 商店貨架商品（盒裝／罐裝 InstancedMesh）加包裝貼圖 `inrProdTex(k)`（上下色帶、白色標籤帶、品名線條、紅色圖示；罐裝有反光條），實例顏色照樣染色。
+- layer_dgin.js `inrEnter` 包裝：洞穴以外的室內四面牆腳加接觸陰影（地城同款 `ao` 漸層），曝光 ×.94。

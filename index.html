@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=279;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=280;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -13587,7 +13587,7 @@ function inrBuildShop(g){const W=12,D=10,H=4.0;inrShell(g,W,D,H,{f1:"#e8eef6",f2
  inrAdd(g,new THREE.BoxGeometry(.4,.22,.34),dark,4.6,1.2,-3.25);inrAdd(g,new THREE.BoxGeometry(.3,.16,.02),new THREE.MeshBasicMaterial({color:0x7affc8}),4.6,1.38,-3.12,{rx:-.4});
  const sg=new THREE.Mesh(new THREE.PlaneGeometry(3.0,.55),new THREE.MeshBasicMaterial({map:inrLabel("友好商店",512,92,"#3a6ad8","#ffffff",54)}));sg.position.set(3.6,3.3,-4.97);g.add(sg);
  // 貨架（三排）＋商品（實例化）
- const geoB=new THREE.BoxGeometry(1,1,1),geoC=new THREE.CylinderGeometry(.5,.5,1,12),nB=420,nC=260,imB=new THREE.InstancedMesh(geoB,inrM(0xffffff,{roughness:.5}),nB),imC=new THREE.InstancedMesh(geoC,inrM(0xffffff,{roughness:.25}),nC),m4=new THREE.Matrix4(),c=new THREE.Color(),R=inrRng(17),q=new THREE.Quaternion();let kb=0,kc=0;
+ const geoB=new THREE.BoxGeometry(1,1,1),geoC=new THREE.CylinderGeometry(.5,.5,1,12),nB=420,nC=260,imB=new THREE.InstancedMesh(geoB,inrM(0xffffff,{roughness:.5,map:inrProdTex(0)}),nB),imC=new THREE.InstancedMesh(geoC,inrM(0xffffff,{roughness:.25,map:inrProdTex(1)}),nC),m4=new THREE.Matrix4(),c=new THREE.Color(),R=inrRng(17),q=new THREE.Quaternion();let kb=0,kc=0;
  const shelf=(x,z,len,ry,two)=>{const G1=new THREE.Group();G1.position.set(x,0,z);G1.rotation.y=ry;g.add(G1);G1.updateMatrixWorld();
   inrAdd(G1,new THREE.BoxGeometry(len,1.9,.06),metal,0,.95,0);for(const s of[-1,1])inrAdd(G1,new THREE.BoxGeometry(.05,1.95,two?.9:.48),metal,s*len/2,.97,two?0:.21);
   for(const sd of(two?[-1,1]:[1]))for(let lv=0;lv<4;lv++){const y=.12+lv*.5;inrAdd(G1,new THREE.BoxGeometry(len,.035,.42),white,0,y,sd*.24,{ns:1});inrAdd(G1,new THREE.BoxGeometry(len,.06,.01),blue,0,y+.02,sd*.45,{ns:1});
@@ -13740,6 +13740,14 @@ function inrStep(tm){const R=INR.R,N=N12.R;if(!R||!N)return;const t=tm/1000,dt=M
  if(INR.emC)INR.emC.material.color.setRGB(1,.96+.04*Math.sin(t*2),.9+.1*Math.sin(t*2));
  if(INR.anim)for(const f of INR.anim){try{f(t,dt)}catch(e){}}
  R.render(INR.sc,C)}
+
+// 商品包裝貼圖（白色標籤帶＋品名線條＋圖示圓點＋上下色帶；實例顏色再染色）
+function inrProdTex(k){INR.pt=INR.pt||{};if(INR.pt[k])return INR.pt[k];const cv=document.createElement("canvas");cv.width=128;cv.height=128;const x=cv.getContext("2d"),R=inrRng(31+k);
+ x.fillStyle="#d8d8d8";x.fillRect(0,0,128,128);x.fillStyle="#9a9a9a";x.fillRect(0,0,128,14);x.fillRect(0,114,128,14);
+ x.fillStyle="#ffffff";x.fillRect(0,38,128,52);x.fillStyle="#555";for(let i=0;i<3;i++)x.fillRect(14+R()*20,48+i*12,40+R()*50,4);
+ x.fillStyle="#e04040";x.beginPath();x.arc(100,64,11,0,6.3);x.fill();x.fillStyle="#fff";x.fillRect(89,62,22,4);
+ if(k)for(let i=0;i<4;i++){x.fillStyle="rgba(255,255,255,.55)";x.fillRect(8+i*30,16,6,20)}
+ const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return INR.pt[k]=t}
 
 // ===== v212 天氣系統＋游泳＋水流（規範：天氣、游泳／水流）=====
 // 天氣 WX：晴／多雲／雨／雷雨／雪／霧／沙塵。每 8 分鐘一個時段（依時段雜湊＋玩家所在生態區決定：雪原的雨變雪、沙漠是沙塵），
@@ -18163,6 +18171,11 @@ function dgiDecalTex(k){DGI_T=window.DGI_T||{};if(DGI_T[k])return DGI_T[k];const
   sc.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type=="CircleGeometry"&&o.material&&o.material.transparent&&o.material.color&&o.material.color.getHex()==0x2a5a66){o.material.color.setHex(0x0e2228);o.material.opacity=.82;o.material.metalness=.7;o.material.roughness=.03}
    if(o.isMesh&&o.geometry&&o.geometry.type=="PlaneGeometry"&&o.material&&o.material.emissive&&o.material.color&&o.material.color.getHex()==0x1f4a55){o.material.emissive.setHex(0x020809);o.material.color.setHex(0x0c1e22)}});
  }catch(e){console.error("dgi2",e)}return r}}
+// ===== 室內：牆腳接觸陰影＋暖色調 =====
+{const _e=inrEnter;inrEnter=async function(){const r=await _e.apply(this,arguments);try{const sc=INR.sc,W=INR.W,D=INR.D;if(sc&&W&&D&&INR.k!="cave"){const tex=dgiDecalTex("ao"),m=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,color:0x000000,opacity:.55,polygonOffset:true,polygonOffsetFactor:-2});
+   const add=(x,z,ry,len)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(len,.9),m);p.rotation.set(-Math.PI/2,0,0);p.rotation.order="YXZ";p.rotation.y=ry;p.position.set(x,.008,z);sc.add(p)};
+   add(0,-D/2+.45,0,W);add(0,D/2-.45,Math.PI,W);add(-W/2+.45,0,Math.PI/2,D);add(W/2-.45,0,-Math.PI/2,D);
+   if(INR.R)INR.R.toneMappingExposure=(INR.R.toneMappingExposure||1)*.94}}catch(e){console.warn("inr ao",e)}return r}}
 
 // ===== v274 剩下的 2D 立牌道具改 3D（接在 layer_dgin 後）=====
 // 岩石 rock0/1 → 雜訊岩塊（岩紋貼圖、依地區染色）；灌木 bush0/1 → 三團葉叢；仙人掌 cactus0/1 → 有稜紋的柱狀仙人掌（側臂）；
