@@ -47,3 +47,17 @@ function p3Sync(){if(!P3.on||!W3.PM||!W3.sc)return;const acc={};const M=new THRE
   I.count=j;I.instanceMatrix.needsUpdate=true;if(I.instanceColor)I.instanceColor.needsUpdate=true}
  for(const k in P3.m)if(!acc[k]){P3.m[k].count=0}}
 {const _p=w3Props;w3Props=function(px,py){const k0=W3.lastP;const r=_p.apply(this,arguments);if(W3.lastP!==k0){try{p3Sync()}catch(e){if(!P3.err){P3.err=String(e);console.error("p3",e)}}}return r}}
+// 夜晚：草、野花、蕨類、落葉、3D 道具、崖壁垂藤跟著降亮偏藍（原本 Lambert 草葉法線朝上，夜晚仍是鮮綠）
+{const _l=w3Light;w3Light=function(t){const r=_l.apply(this,arguments);try{const nt=Math.max(0,Math.min(1,(OW.dk||0)/.55)),L=[];
+  if(W3.gi)L.push([W3.gi.material,1]);if(typeof FW2!="undefined"&&FW2.mesh)L.push([FW2.mesh.material,1]);if(typeof FN!="undefined"){if(FN.f)L.push([FN.f.material,1]);if(FN.l)L.push([FN.l.material,1])}
+  if(P3.mt)for(const k in P3.mt)L.push([P3.mt[k],1]);
+  for(const[m]of L){if(!m||!m.color)continue;const p3=P3.mt&&Object.values(P3.mt).includes(m),k=p3?.45:1;m.color.setRGB(1-nt*.52*k,1-nt*.46*k,1-nt*.22*k)}}catch(e){}return r}}
+// 地形夜晚降亮：所有地形著色（含草色、道路、城鎮鋪面）之後，依夜晚程度往冷暗調整。原本夜晚草地與道路仍很亮很綠。
+const NTU={uNtM:{value:0}};
+function ntPatch(m){if(!m||m.userData.nt||!m.userData.slp)return;m.userData.nt=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;
+ m.onBeforeCompile=function(sh){o&&o.call(this,sh);sh.uniforms.uNtM=NTU.uNtM;const A="#include <color_fragment>";if(sh.fragmentShader.indexOf(A)<0)return;
+  sh.fragmentShader=sh.fragmentShader.replace("void main() {","uniform float uNtM;\nvoid main() {").replace(A,A+`
+  {float lu=dot(diffuseColor.rgb,vec3(.3,.59,.11));vec3 c=mix(diffuseColor.rgb,vec3(lu),.35)*vec3(.6,.66,.92);diffuseColor.rgb=mix(diffuseColor.rgb,c,uNtM);}`)};
+ m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|nt";m.needsUpdate=true;
+ try{if(typeof TRN!='undefined'&&TRN.far){const f=TRN.far.material;f.customProgramCacheKey=()=>'w3far|rk2|slp|nt';f.needsUpdate=true}}catch(e){}}
+{const _w=w3Frame;w3Frame=function(){try{if(window.W3&&W3.tm&&W3.tm.userData.slp&&!W3.tm.userData.nt)ntPatch(W3.tm);NTU.uNtM.value=Math.max(0,Math.min(1,(OW.dk||0)/.55))}catch(e){}return _w.apply(this,arguments)}}

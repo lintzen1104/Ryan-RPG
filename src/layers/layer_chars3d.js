@@ -61,7 +61,7 @@ function npcTag(txt,col){const c=document.createElement("canvas");c.width=256;c.
  x.font="700 30px 'Noto Serif TC',serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff3d6";x.fillText(txt,128,34);
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=999;sp.scale.set(2.3,.58,1);return sp}
 {const _n=np3Step;np3Step=function(dt){_n.apply(this,arguments);try{for(const[e,N]of NP3.m){const I=N.I;if(!I)continue;
- if(!N.tag){N.tag=npcTag("⚔ 野生訓練家");W3.sc.add(N.tag)}const d=Math.hypot(OW.px-e.x,OW.py-e.y);N.tag.visible=I.g.parent&&d<16&&!(typeof SXR!="undefined"&&SXR.on);N.tag.position.set(e.x,I.g.position.y+2.25,e.y);N.tag.material.opacity=Math.max(0,Math.min(1,(16-d)/4))}
+ if(!N.tag){N.tag=npcTag("⚔ 野生訓練家");W3.sc.add(N.tag)}const d=Math.hypot(OW.px-e.x,OW.py-e.y);N.tag.visible=I.g.parent&&d<16&&!(typeof SXR!="undefined"&&SXR.on);N.tag.position.set(e.x,I.g.position.y+2.25,e.y);N.tag.material.opacity=Math.max(0,Math.min(1,(16-d)/4));try{const dc=W3.cam.position.distanceTo(N.tag.position);if(!N.tag.userData.s0)N.tag.userData.s0=N.tag.scale.clone();N.tag.scale.copy(N.tag.userData.s0).multiplyScalar(Math.max(.08,Math.min(1,dc/14)));if(dc<2.5)N.tag.visible=false}catch(x){}}
  for(const[e,N]of NPCR.gone)if(N.tag){W3.sc.remove(N.tag)}NPCR.gone.clear()}catch(err){}}}
 NPCR.gone=new Map();
 {const _d=NP3.m.delete.bind(NP3.m);NP3.m.delete=k=>{const N=NP3.m.get(k);if(N)NPCR.gone.set(k,N);return _d(k)}}
