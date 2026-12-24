@@ -61,3 +61,6 @@ function ntPatch(m){if(!m||m.userData.nt||!m.userData.slp)return;m.userData.nt=1
  m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|nt";m.needsUpdate=true;
  try{if(typeof TRN!='undefined'&&TRN.far){const f=TRN.far.material;f.customProgramCacheKey=()=>'w3far|rk2|slp|nt';f.needsUpdate=true}}catch(e){}}
 {const _w=w3Frame;w3Frame=function(){try{if(window.W3&&W3.tm&&W3.tm.userData.slp&&!W3.tm.userData.nt)ntPatch(W3.tm);NTU.uNtM.value=Math.max(0,Math.min(1,(OW.dk||0)/.55))}catch(e){}return _w.apply(this,arguments)}}
+// 沒有貼圖的 THREE.Points 會畫成方塊（近看很明顯）：每 2 秒掃描大世界／地城／室內場景，補上共用圓形柔邊貼圖
+function p3Dot(){if(P3.dot)return P3.dot;const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),g=x.createRadialGradient(16,16,0,16,16,15);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.45,"rgba(255,255,255,.65)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,32,32);return P3.dot=new THREE.CanvasTexture(c)}
+setInterval(()=>{try{if(typeof THREE=="undefined")return;const sc=[window.W3&&W3.sc,typeof DG!="undefined"&&DG.sc,typeof INR!="undefined"&&INR.sc];for(const s of sc){if(!s)continue;s.traverse(o=>{if(o.isPoints&&o.material&&o.material.isPointsMaterial&&!o.material.map){o.material.map=p3Dot();o.material.transparent=true;o.material.needsUpdate=true}})}}catch(e){}},2000);
