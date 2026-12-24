@@ -880,3 +880,6 @@
 
 ## v271（隱藏洞穴內部精緻化：layer_dgin.js 後半）
 - `inrBuildCave` 包裝（**注意 `INR_B.cave` 存的是函式參照，包裝後要重新指定 `INR_B.cave=inrBuildCave`**）：牆邊十二面體岩塊換成 `dgwBlob` 雜訊圓潤岩（縮放 ×半徑），岩塊／鐘乳石／石筍／穹頂改用自然岩紋貼圖（`TW.mats.rock.map` 複製、各自 repeat）＋主題岩色，地板改岩紋（主題地色混岩色）；地面碎石 InstancedMesh（牆邊較多較大，避開入口與中央）；樹根／紅葉／櫻花／沼澤／海洞穴加地面苔蘚斑與洞頂垂苔。
+
+## v272（地城牆面／地面貼花：layer_dgin.js 末段）
+- `dgBuild` 再包一層：每段牆內側地面一條接觸陰影（`ao` 漸層貼花），牆面主題貼花（水道 `stain` 往下流水痕＋牆頂青苔、熔岩 `soot` 焦痕＋加法發光裂縫 `crack`（脈動）、古墓 `frost` 牆腳／牆頂霜花）。`dgiDecalTex` canvas 透明貼圖快取在 `window.DGI_T`；InstancedMesh＋`depthWrite:false`＋polygonOffset。水道水窪／水渠改深色反光（依原本顏色 0x2a5a66／0x1f4a55 找出來改）。走廊壁柱變薄（.16），不再在鏡頭前形成大黑塊。

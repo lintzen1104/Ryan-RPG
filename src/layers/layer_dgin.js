@@ -19,8 +19,8 @@ function dgiArch(L,T,R){const box=[],cone=[],glow=[],moss=[],GW=L.GW,M=new THREE
     if(T=="ice")put(cone,x,y-L2/2,z,Math.PI,0,0,.07,L2,.07,null);else if(T=="sewer")put(moss,x,y-L2/2,z,0,R()*3,0,.05,L2*1.4,.05,null);else if(T=="lava"&&R()<.5)put(glow,x,y+.05,z,0,alongZ?Math.PI/2:0,0,.04,.04,.4,null)}}}
  // 走廊小拱
  for(let y=0;y<GW;y++)for(let x=0;x<GW;x++){if(dgW(L,x,y)!=2)continue;const cx=x*2+1,cz=y*2+1;
-  if(!dgW(L,x-1,y)&&!dgW(L,x+1,y)&&y%2==0){rib(cx-1,cz,cx+1,cz,3.2,.9,.28,.42);put(box,cx-.86,1.6,cz,0,0,0,.28,3.2,.46,.75);put(box,cx+.86,1.6,cz,0,0,0,.28,3.2,.46,.75)}
-  else if(!dgW(L,x,y-1)&&!dgW(L,x,y+1)&&x%2==0){rib(cx,cz-1,cx,cz+1,3.2,.9,.28,.42);put(box,cx,1.6,cz-.86,0,0,0,.46,3.2,.28,.75);put(box,cx,1.6,cz+.86,0,0,0,.46,3.2,.28,.75)}}
+  if(!dgW(L,x-1,y)&&!dgW(L,x+1,y)&&y%2==0){rib(cx-1,cz,cx+1,cz,3.2,.9,.28,.42);put(box,cx-.92,1.6,cz,0,0,0,.16,3.2,.42,.75);put(box,cx+.92,1.6,cz,0,0,0,.16,3.2,.42,.75)}
+  else if(!dgW(L,x,y-1)&&!dgW(L,x,y+1)&&x%2==0){rib(cx,cz-1,cx,cz+1,3.2,.9,.28,.42);put(box,cx,1.6,cz-.92,0,0,0,.42,3.2,.16,.75);put(box,cx,1.6,cz+.92,0,0,0,.42,3.2,.16,.75)}}
  return{box,cone,glow,moss}}
 function dgiStoneTex(c1,c2){const cv=document.createElement("canvas");cv.width=cv.height=128;const x=cv.getContext("2d");x.fillStyle=c1;x.fillRect(0,0,128,128);const R=twRnd(9);
  for(let i=0;i<500;i++){x.fillStyle=`rgba(${R()<.5?0:255},${R()<.5?0:255},${R()<.5?0:255},${.03+R()*.05})`;const s=2+R()*10;x.fillRect(R()*128,R()*128,s,s*.6)}
@@ -63,3 +63,32 @@ function dgiStoneTex(c1,c2){const cv=document.createElement("canvas");cv.width=c
    const hm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mm,30);for(let i=0;i<30;i++){const x=(R()-.5)*W*.7,z=(R()-.5)*D*.7,L=.6+R()*1.8;M.compose(V.set(x,(INR.H||7.5)*.84-L/2,z),q.identity(),S.set(.05,L,.05));hm.setMatrixAt(i,M)}g.add(hm)}
  }catch(e){console.error("cvi",e)}return r}}
 try{INR_B.cave=inrBuildCave}catch(e){}
+// ===== v272 地城牆面／地面細節貼花 =====
+// 牆腳地面接觸陰影（每段牆內側一條漸層，增加空間深度）、牆面主題貼花：水道＝往下流的水痕與青苔、熔岩＝焦痕＋發光裂縫、古墓＝牆腳與牆頂霜花；
+// 水道水窪壓暗、更像積水。全部 InstancedMesh＋canvas 透明貼圖（不寫深度、polygonOffset）。
+function dgiDecalTex(k){DGI_T=window.DGI_T||{};if(DGI_T[k])return DGI_T[k];const cv=document.createElement("canvas");cv.width=128;cv.height=256;const x=cv.getContext("2d"),R=twRnd(k.length*31+7);
+ if(k=="ao"){cv.height=64;const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,"rgba(0,0,0,.75)");g.addColorStop(.45,"rgba(0,0,0,.25)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,128,64)}
+ else if(k=="stain"){for(let i=0;i<9;i++){const px=8+R()*112,w=3+R()*10,L=60+R()*190;const g=x.createLinearGradient(0,0,0,L);g.addColorStop(0,"rgba(10,16,14,.5)");g.addColorStop(.7,"rgba(10,16,14,.22)");g.addColorStop(1,"rgba(10,16,14,0)");x.fillStyle=g;x.beginPath();x.moveTo(px-w/2,0);x.quadraticCurveTo(px+(R()-.5)*8,L*.5,px,L);x.quadraticCurveTo(px+(R()-.5)*8,L*.5,px+w/2,0);x.fill()}
+  for(let i=0;i<40;i++){x.fillStyle=`rgba(40,70,30,${.15+R()*.3})`;x.beginPath();x.ellipse(R()*128,R()*30,3+R()*10,2+R()*6,0,0,6.3);x.fill()}}
+ else if(k=="soot"){for(let i=0;i<5;i++){const px=R()*128,py=120+R()*120,g=x.createRadialGradient(px,py,0,px,py,30+R()*50);g.addColorStop(0,"rgba(8,4,2,.55)");g.addColorStop(1,"rgba(8,4,2,0)");x.fillStyle=g;x.fillRect(0,0,128,256)}}
+ else if(k=="crack"){x.lineCap="round";for(let j=0;j<2;j++){x.strokeStyle=j?"rgba(255,220,140,1)":"rgba(255,110,30,.55)";x.lineWidth=j?1.2:4;for(let i=0;i<3;i++){const r2=twRnd(i*17+3);let px=20+r2()*88,py=250;x.beginPath();x.moveTo(px,py);for(let s=0;s<9;s++){px+=(r2()-.5)*26;py-=14+r2()*14;x.lineTo(px,py)}x.stroke()}}}
+ else if(k=="frost"){for(let i=0;i<420;i++){const py=R()<.6?254-Math.pow(R(),3)*80:Math.pow(R(),3)*50,px=R()*128,s=.6+R()*1.8;x.fillStyle=`rgba(235,248,255,${.12+R()*.35})`;x.beginPath();x.arc(px,py,s,0,6.3);x.fill()}
+  x.strokeStyle="rgba(240,250,255,.5)";x.lineWidth=1;for(let i=0;i<30;i++){const px=R()*128,py=230+R()*24;x.beginPath();x.moveTo(px,py);x.lineTo(px+(R()-.5)*14,py-6-R()*20);x.stroke()}}
+ const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return DGI_T[k]=t}
+{const _b=dgBuild;dgBuild=function(sc){const r=_b.apply(this,arguments);try{const L=DG.L,GW=L.GW,th=DGD[DG.i].th,R=twRnd((dgRun().seed|0)^4242);
+  const walls=[];for(let y=0;y<GW;y++)for(let x=0;x<GW;x++){if(!dgW(L,x,y))continue;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){if(dgW(L,x+dx,y+dy))continue;walls.push([x*2+1+dx*.79,y*2+1+dy*.79,Math.atan2(-dx,-dy),x,y])}}
+  const M=new THREE.Matrix4(),q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3();
+  const mk=(tex,n,blend)=>{const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,...(blend||{})}),n);sc.add(m);return m};
+  // 牆腳接觸陰影（平躺在地上、靠牆）
+  {const m=mk(dgiDecalTex("ao"),walls.length);walls.forEach(([x,z,ry],i)=>{const fx=Math.sin(ry),fz=Math.cos(ry);E.set(-Math.PI/2,ry,0,"YXZ");q.setFromEuler(E);M.compose(V.set(x+fx*.38,.012,z+fz*.38),q,S.set(2.05,.8,1));m.setMatrixAt(i,M)});m.material.color.setRGB(1,1,1)}
+  // 牆面主題貼花
+  const pick=walls.filter(()=>R()<.45);
+  if(th=="sewer"){const m=mk(dgiDecalTex("stain"),pick.length);pick.forEach(([x,z,ry],i)=>{E.set(0,ry,0);q.setFromEuler(E);const w=1+R()*.9,h=2.4+R()*1.6;M.compose(V.set(x+Math.cos(ry)*(R()-.5)*.6,4.4-h/2,z-Math.sin(ry)*(R()-.5)*.6),q,S.set(w,h,1));m.setMatrixAt(i,M)})}
+  if(th=="lava"){const m=mk(dgiDecalTex("soot"),pick.length);pick.forEach(([x,z,ry],i)=>{E.set(0,ry,0);q.setFromEuler(E);M.compose(V.set(x,1.8,z),q,S.set(2,3.4,1));m.setMatrixAt(i,M)});
+   const pc=walls.filter(()=>R()<.18),c=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:dgiDecalTex("crack"),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3}),pc.length);
+   pc.forEach(([x,z,ry],i)=>{E.set(0,ry,0);q.setFromEuler(E);const h=1.4+R()*1.6;M.compose(V.set(x+Math.cos(ry)*(R()-.5)*.8,h/2,z-Math.sin(ry)*(R()-.5)*.8),q,S.set(.7+R()*.4,h,1));c.setMatrixAt(i,M)});sc.add(c);DG.anim.push(t=>{c.material.opacity=.7+.3*Math.sin(t*1.3)})}
+  if(th=="ice"){const m=mk(dgiDecalTex("frost"),walls.length);walls.forEach(([x,z,ry],i)=>{E.set(0,ry,0);q.setFromEuler(E);M.compose(V.set(x,2.2,z),q,S.set(2.05,4.4,1));m.setMatrixAt(i,M)})}
+  // 水窪壓暗
+  sc.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type=="CircleGeometry"&&o.material&&o.material.transparent&&o.material.color&&o.material.color.getHex()==0x2a5a66){o.material.color.setHex(0x0e2228);o.material.opacity=.82;o.material.metalness=.7;o.material.roughness=.03}
+   if(o.isMesh&&o.geometry&&o.geometry.type=="PlaneGeometry"&&o.material&&o.material.emissive&&o.material.color&&o.material.color.getHex()==0x1f4a55){o.material.emissive.setHex(0x020809);o.material.color.setHex(0x0c1e22)}});
+ }catch(e){console.error("dgi2",e)}return r}}
