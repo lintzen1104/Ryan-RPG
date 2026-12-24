@@ -64,3 +64,12 @@ function ntPatch(m){if(!m||m.userData.nt||!m.userData.slp)return;m.userData.nt=1
 // 沒有貼圖的 THREE.Points 會畫成方塊（近看很明顯）：每 2 秒掃描大世界／地城／室內場景，補上共用圓形柔邊貼圖
 function p3Dot(){if(P3.dot)return P3.dot;const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),g=x.createRadialGradient(16,16,0,16,16,15);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.45,"rgba(255,255,255,.65)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,32,32);return P3.dot=new THREE.CanvasTexture(c)}
 setInterval(()=>{try{if(typeof THREE=="undefined")return;const sc=[window.W3&&W3.sc,typeof DG!="undefined"&&DG.sc,typeof INR!="undefined"&&INR.sc];for(const s of sc){if(!s)continue;s.traverse(o=>{if(o.isPoints&&o.material&&o.material.isPointsMaterial&&!o.material.map){o.material.map=p3Dot();o.material.transparent=true;o.material.needsUpdate=true}})}}catch(e){}},2000);
+// 山體散石（RK3）加三向投影岩紋（自然岩紋貼圖），大型尖岩不再像一塊塊白色塑膠
+const RKT={uRkT:{value:null}};
+function rkTriPatch(m){if(!m||m.userData.tri)return;m.userData.tri=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;
+ m.onBeforeCompile=function(sh){o&&o.call(this,sh);sh.uniforms.uRkT=RKT.uRkT;if(sh.fragmentShader.indexOf("vRkW")<0)return;
+  sh.fragmentShader=sh.fragmentShader.replace("void main() {","uniform sampler2D uRkT;\nvoid main() {").replace("#include <color_fragment>",`#include <color_fragment>
+  {vec3 bw=pow(abs(normalize(vRkN)),vec3(4.));bw/=bw.x+bw.y+bw.z;vec3 P=vRkW*.18;float t=texture2D(uRkT,P.yz).r*bw.x+texture2D(uRkT,P.xz).r*bw.y+texture2D(uRkT,P.xy).r*bw.z;
+   float t2=texture2D(uRkT,P.zy*.31+.4).r*bw.x+texture2D(uRkT,P.zx*.31+.2).r*bw.y+texture2D(uRkT,P.yx*.31+.7).r*bw.z;diffuseColor.rgb*=.5+.75*mix(t,t2,.4);}`)};
+ m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|tri";m.needsUpdate=true}
+{const _w=w3Frame;w3Frame=function(){try{if(typeof RK3!="undefined"&&RK3.mat&&!RK3.mat.userData.tri&&typeof TW!="undefined"&&TW.mats&&typeof lm3RockMat=="function"){lm3RockMat();const t=TW.mats.rock.map.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;RKT.uRkT.value=t;rkTriPatch(RK3.mat)}}catch(e){}return _w.apply(this,arguments)}}

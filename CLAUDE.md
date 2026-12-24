@@ -925,3 +925,6 @@
 
 ## v283
 - layer_terrain3d.js 山體散石（RK3）材質：世界座標明暗原本用 `floor()` 雜湊（每 0.4–0.6 m 一格的硬方塊，大型尖岩上像馬賽克），改成平滑 3D 值噪聲 `rkN3`（頂面覆蓋邊界抖動＋兩層明暗）。
+
+## v284
+- layer_props3.js `rkTriPatch(RK3.mat)`：山體散石材質加三向投影岩紋（`TW.mats.rock.map` 複製當 `uRkT`，兩種尺度混合，明暗 .5–1.25）。等 TW.mats 建好才接（注意 `TW` 是 const，要用 `typeof TW`，`window.TW` 永遠是 undefined）。
