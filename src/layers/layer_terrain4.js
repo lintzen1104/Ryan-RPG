@@ -12,7 +12,9 @@ function tg4Patch(m){if(!m||m.userData.tg4)return;if(!tg4Tex())return;m.userData
   sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform sampler2D uBio;float tgB=0.;");
   // 綠色地區：岩壁門檻提高（約 60° 以上才露岩），45–60° 的山坡是長草的陡坡（原神蒙德式山坡）
   const rkA="float rk=smoothstep(.38,.62,";if(sh.fragmentShader.indexOf(rkA)<0)console.warn("tg4: rk anchor not found");
-  sh.fragmentShader=sh.fragmentShader.replace(rkA,`{float b0=floor(texture2D(uBio,(vWP.xz+.5)/${OWN.toFixed(1)}).r*255./28.+.5);tgB=(b0==0.||b0==1.||b0==5.||b0==6.)?1.:0.;}
+  sh.fragmentShader=sh.fragmentShader.replace(rkA,`{vec2 P0=vWP.xz-.5;vec2 bb=floor(P0);vec2 ff=clamp(fract(P0)+(vec2(w3n(vWP.xz*.6),w3n(vWP.xz*.6+9.))-.5)*.7,0.,1.);float fl[4];
+  for(int i=0;i<4;i++){vec2 o=vec2(float(i-(i/2)*2),float(i/2));float b0=floor(texture2D(uBio,(bb+o+.5)/${OWN.toFixed(1)}).r*255./28.+.5);fl[i]=(b0==0.||b0==1.||b0==5.||b0==6.)?1.:0.;}
+  tgB=mix(mix(fl[0],fl[1],ff.x),mix(fl[2],fl[3],ff.x),ff.y);}
    float rk=smoothstep(.38+.16*tgB,.62+.12*tgB,`).replace("float rkm=smoothstep(.36,.6,sl2)","float rkm=smoothstep(.36+.16*tgB,.6+.12*tgB,sl2)")
    // 岩面：降低 voronoi 石塊的明暗差與裂縫深度、切面法線傾斜減半 → 從「一塊塊磁磚」變成較整體的岩層
    .replace("rc*=.78+.44*vc.z;","rc*=.9+.2*vc.z;").replace("rc*=mix(.62,1.,smoothstep(.01,.06,vc.x));","rc*=mix(.8,1.,smoothstep(.01,.06,vc.x));")
