@@ -883,3 +883,6 @@
 
 ## v272（地城牆面／地面貼花：layer_dgin.js 末段）
 - `dgBuild` 再包一層：每段牆內側地面一條接觸陰影（`ao` 漸層貼花），牆面主題貼花（水道 `stain` 往下流水痕＋牆頂青苔、熔岩 `soot` 焦痕＋加法發光裂縫 `crack`（脈動）、古墓 `frost` 牆腳／牆頂霜花）。`dgiDecalTex` canvas 透明貼圖快取在 `window.DGI_T`；InstancedMesh＋`depthWrite:false`＋polygonOffset。水道水窪／水渠改深色反光（依原本顏色 0x2a5a66／0x1f4a55 找出來改）。走廊壁柱變薄（.16），不再在鏡頭前形成大黑塊。
+
+## v273
+- 傳送錨點柱身／柱頭、觀景點方尖碑／中央石墩改用灰泥材質（原本石磚紋太重，看起來像砌磚）。
