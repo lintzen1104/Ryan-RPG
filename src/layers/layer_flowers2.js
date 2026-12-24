@@ -39,7 +39,7 @@ function fw2Build(){if(!window.W3||!W3.sc)return;if(!FW2.mesh){if(typeof RD!="un
   // 每個花海區塊主色一致（看起來是一片白花、一片黃花），夾少量其他色
   const main=pal[(owh((tx/12|0)*5,(ty/12|0)*7,93)*pal.length)|0];
   for(let k=0;k<cnt&&n<FW2.cap;k++){const x=tx+owh(tx*3+k,ty,94),z=ty+owh(tx,ty*3+k,95);const g0=o3G(x,z),sl=Math.abs(o3G(x+.4,z)-o3G(x-.4,z))+Math.abs(o3G(x,z+.4)-o3G(x,z-.4));if(sl>1.1||g0<(typeof O3WL!="undefined"?O3WL+.3:0))continue;
-   const sc=(.9+owh(tx+k,ty*2,96)*.6)*(.3+.7*fade);E.set((owh(tx,ty+k,97)-.5)*.35,owh(tx+k,ty,98)*6.283,(owh(tx+k*5,ty,99)-.5)*.35);Q.setFromEuler(E);S.set(sc,sc*(.8+owh(tx*7,ty+k,100)*.6),sc);P.set(x,g0-.01,z);M.compose(P,Q,S);I.setMatrixAt(n,M);
+   const sc=(.62+owh(tx+k,ty*2,96)*.42)*(.3+.7*fade);E.set((owh(tx,ty+k,97)-.5)*.35,owh(tx+k,ty,98)*6.283,(owh(tx+k*5,ty,99)-.5)*.35);Q.setFromEuler(E);S.set(sc,sc*(.8+owh(tx*7,ty+k,100)*.6),sc);P.set(x,g0-.01,z);M.compose(P,Q,S);I.setMatrixAt(n,M);
    const c=owh(tx*9+k,ty,101)<.78?main:pal[(owh(tx,ty*9+k,102)*pal.length)|0],vv=.88+owh(tx+k,ty+k,103)*.2;
    col[n*3]=Math.pow(c[0]*vv,2.2);col[n*3+1]=Math.pow(c[1]*vv,2.2);col[n*3+2]=Math.pow(c[2]*vv,2.2);n++}}
  I.count=n;I.instanceMatrix.needsUpdate=true;I.instanceColor.needsUpdate=true;FW2.cx=px;FW2.cy=py;FW2.n=n}
