@@ -935,3 +935,9 @@
 
 ## v286
 - layer_lmk2.js 晨鐘古塔：八角台基下加 8 m 深的石砌地基（坡地上原本看得到台基底面懸空）。
+
+## v287（橫向對戰背景＝大世界實景：layer_svlive.js，接在 layer_props3 後）
+- 大世界（S=="world"、真 3D）開戰時（wild／trainer），`svlShot()` 從主角身後 1.2 m、高 2.3 m 往前 13 m 拍一張 W3 場景（FOV 46、1024×640 JPEG），存在 `B.svL`，battle 包裝把 v162 的生態區圖 `bio/*.webp` 換成它，並拿掉夜晚藍色疊層（實景本身就有日夜／天氣）。
+- 方向 `svlYaw`：從目前鏡頭方向開始試 ±0.5…π，避開前方 2–16 m 的建築格、`TW.box`（城鎮／村落房子）、陡升地形與近處深水。
+- 算繪時暫時隱藏蒙皮角色（主角、寶可夢、NPC）與 depthTest 關閉的名牌 Sprite；樹木遮擋 uniform（`W3.U.uPl/uCm/uDw/uDk/uDf`）暫時改成「鏡頭→拍攝點」整棵隱藏，拍完還原。renderer 尺寸／pixelRatio 拍完還原。
+- 失敗、非大世界（室內、地城、劇情頁外）或巨像戰時維持原本生態區圖。測試：/tmp/svl.py、/tmp/svl3.py（同一點 8 個方向對照）。

@@ -1,0 +1,21 @@
+// ===== v287 橫向對戰背景＝當下大世界的真實景色（接在 layer_props3 後）=====
+// 大世界開戰（真 3D 開著）時，從主角位置、鏡頭朝向的方向，以低角度（1.6 m、略往下看）把 W3 場景算繪一張（隱藏主角／寶可夢／NPC／名牌），
+// 當作橫向對戰舞台背景，取代固定的 Blender 生態區圖（同一個地點、時間、天氣都一致；夜晚不再額外套濾鏡）。失敗或非大世界就維持原本的生態區圖。
+const SVL={on:1,url:null,t:0};
+function svlShot(Y){try{if(!SVL.on||!window.W3||!W3.on||!W3.R||!W3.sc||!W3.cam)return null;const x=OW.px,z=OW.py,yaw=Y!=null?Y:svlYaw(OW.px,OW.py,O3.yaw||0),fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+  const g=o3G(x,z),cx=x-fx*1.2,cz=z-fz*1.2,cg=Math.max(o3G(cx,cz),g);
+  const cam=new THREE.PerspectiveCamera(46,1.6,.3,2600);cam.position.set(cx,cg+2.3,cz);const tg=o3G(x+fx*13,z+fz*13);cam.lookAt(x+fx*13,Math.min(tg,g+3)+.5,z+fz*13);cam.updateMatrixWorld();
+  const hid=[];W3.sc.children.forEach(o=>{if(!o.visible)return;let sk=0;o.traverse(q=>{if(q.isSkinnedMesh)sk=1});if(sk){o.visible=false;hid.push(o)}});
+  W3.sc.traverse(o=>{if(o.isSprite&&o.visible&&o.material&&o.material.depthTest===false){o.visible=false;hid.push(o)}});
+  const U=W3.U||{},sv=[];['uPl','uCm','uDw','uDk','uDf'].forEach(k=>{if(U[k])sv.push([k,U[k].value&&U[k].value.clone?U[k].value.clone():U[k].value])});try{if(U.uPl)U.uPl.value.set(x+fx*14,z+fz*14);if(U.uCm)U.uCm.value.set(cx,cz);if(U.uDw)U.uDw.value=3.2;if(U.uDk)U.uDk.value=-.05;if(U.uDf)U.uDf.value=1}catch(e){}
+  const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
+  R.setPixelRatio(1);R.setSize(1024,640,false);W3.sky&&W3.sky.position.copy(cam.position);R.render(W3.sc,cam);const url=cv.toDataURL("image/jpeg",.86);
+  R.setPixelRatio(pr);R.setSize(sz.x,sz.y,false);hid.forEach(o=>o.visible=true);sv.forEach(([k,v])=>{if(U[k].value&&U[k].value.copy)U[k].value.copy(v);else U[k].value=v});W3.sky&&W3.cam&&W3.sky.position.copy(W3.cam.position);
+  return url}catch(e){console.warn("svl",e);return null}}
+// 挑一個前方 3–16 m 沒有房子、沒有陡升地形的方向（優先目前鏡頭方向）
+function svlYaw(x,z,y0){const N=OWN,g0=o3G(x,z);let best=y0,bs=1e9;for(const d of [0,.5,-.5,1,-1,1.6,-1.6,2.3,-2.3,Math.PI]){const y=y0+d,fx=-Math.sin(y),fz=-Math.cos(y);let sc=Math.abs(d)*1.2;
+  const bx=(typeof TW!='undefined'&&TW.box)?TW.box.filter(b=>b[0]<x+20&&b[2]>x-20&&b[1]<z+20&&b[3]>z-20):[];const inB=(px,pz)=>bx.some(b=>px>b[0]&&px<b[2]&&pz>b[1]&&pz<b[3]);
+  for(let r=2;r<=16;r+=1.5){const px=x+fx*r,pz=z+fz*r,t=OW.T[(pz|0)*N+(px|0)];if(t==11||t==13||t==15||t==19||t==12||t==14||t==16)sc+=r<9?6:3;for(const q of [-.42,0,.42]){if(inB(px-fz*r*q,pz+fx*r*q))sc+=r<9?4:2}const dh=o3G(px,pz)-g0;if(dh>2.5)sc+=r<8?3:1.2;if(t==3&&r<6)sc+=1.5}
+  if(sc<bs){bs=sc;best=y}}return best}
+{const _s=start;start=function(k,f,meta){const inW=S=="world";let url=null;if(inW&&(k=="wild"||k=="trainer"))url=svlShot();const r=_s.apply(this,arguments);try{if(B){B.svL=url||null;if(url&&S=="battle")draw()}}catch(e){}return r}}
+{const _b=battle;battle=function(){let h=_b.apply(this,arguments);try{if(B&&B.sv&&B.svL&&!B.cz&&h.indexOf("class=b3d")>=0){h=h.replace(/<div class=b3d style="background-image:url\([^)]*\);[^"]*"><\/div>/,`<div class=b3d style="background-image:url(${B.svL});filter:blur(.5px) saturate(.96)"></div>`).replace(/<div class=b3d style="background:linear-gradient\(rgba\(10,20,70[^"]*"><\/div>/,"")}}catch(e){}return h}}

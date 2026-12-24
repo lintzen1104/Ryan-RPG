@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=286;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=287;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18254,6 +18254,28 @@ function rkTriPatch(m){if(!m||m.userData.tri)return;m.userData.tri=1;const o=m.o
    float t2=texture2D(uRkT,P.zy*.31+.4).r*bw.x+texture2D(uRkT,P.zx*.31+.2).r*bw.y+texture2D(uRkT,P.yx*.31+.7).r*bw.z;diffuseColor.rgb*=.5+.75*mix(t,t2,.4);}`)};
  m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|tri";m.needsUpdate=true}
 {const _w=w3Frame;w3Frame=function(){try{if(typeof RK3!="undefined"&&RK3.mat&&!RK3.mat.userData.tri&&typeof TW!="undefined"&&TW.mats&&typeof lm3RockMat=="function"){lm3RockMat();const t=TW.mats.rock.map.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;RKT.uRkT.value=t;rkTriPatch(RK3.mat)}}catch(e){}return _w.apply(this,arguments)}}
+
+// ===== v287 橫向對戰背景＝當下大世界的真實景色（接在 layer_props3 後）=====
+// 大世界開戰（真 3D 開著）時，從主角位置、鏡頭朝向的方向，以低角度（1.6 m、略往下看）把 W3 場景算繪一張（隱藏主角／寶可夢／NPC／名牌），
+// 當作橫向對戰舞台背景，取代固定的 Blender 生態區圖（同一個地點、時間、天氣都一致；夜晚不再額外套濾鏡）。失敗或非大世界就維持原本的生態區圖。
+const SVL={on:1,url:null,t:0};
+function svlShot(Y){try{if(!SVL.on||!window.W3||!W3.on||!W3.R||!W3.sc||!W3.cam)return null;const x=OW.px,z=OW.py,yaw=Y!=null?Y:svlYaw(OW.px,OW.py,O3.yaw||0),fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+  const g=o3G(x,z),cx=x-fx*1.2,cz=z-fz*1.2,cg=Math.max(o3G(cx,cz),g);
+  const cam=new THREE.PerspectiveCamera(46,1.6,.3,2600);cam.position.set(cx,cg+2.3,cz);const tg=o3G(x+fx*13,z+fz*13);cam.lookAt(x+fx*13,Math.min(tg,g+3)+.5,z+fz*13);cam.updateMatrixWorld();
+  const hid=[];W3.sc.children.forEach(o=>{if(!o.visible)return;let sk=0;o.traverse(q=>{if(q.isSkinnedMesh)sk=1});if(sk){o.visible=false;hid.push(o)}});
+  W3.sc.traverse(o=>{if(o.isSprite&&o.visible&&o.material&&o.material.depthTest===false){o.visible=false;hid.push(o)}});
+  const U=W3.U||{},sv=[];['uPl','uCm','uDw','uDk','uDf'].forEach(k=>{if(U[k])sv.push([k,U[k].value&&U[k].value.clone?U[k].value.clone():U[k].value])});try{if(U.uPl)U.uPl.value.set(x+fx*14,z+fz*14);if(U.uCm)U.uCm.value.set(cx,cz);if(U.uDw)U.uDw.value=3.2;if(U.uDk)U.uDk.value=-.05;if(U.uDf)U.uDf.value=1}catch(e){}
+  const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
+  R.setPixelRatio(1);R.setSize(1024,640,false);W3.sky&&W3.sky.position.copy(cam.position);R.render(W3.sc,cam);const url=cv.toDataURL("image/jpeg",.86);
+  R.setPixelRatio(pr);R.setSize(sz.x,sz.y,false);hid.forEach(o=>o.visible=true);sv.forEach(([k,v])=>{if(U[k].value&&U[k].value.copy)U[k].value.copy(v);else U[k].value=v});W3.sky&&W3.cam&&W3.sky.position.copy(W3.cam.position);
+  return url}catch(e){console.warn("svl",e);return null}}
+// 挑一個前方 3–16 m 沒有房子、沒有陡升地形的方向（優先目前鏡頭方向）
+function svlYaw(x,z,y0){const N=OWN,g0=o3G(x,z);let best=y0,bs=1e9;for(const d of [0,.5,-.5,1,-1,1.6,-1.6,2.3,-2.3,Math.PI]){const y=y0+d,fx=-Math.sin(y),fz=-Math.cos(y);let sc=Math.abs(d)*1.2;
+  const bx=(typeof TW!='undefined'&&TW.box)?TW.box.filter(b=>b[0]<x+20&&b[2]>x-20&&b[1]<z+20&&b[3]>z-20):[];const inB=(px,pz)=>bx.some(b=>px>b[0]&&px<b[2]&&pz>b[1]&&pz<b[3]);
+  for(let r=2;r<=16;r+=1.5){const px=x+fx*r,pz=z+fz*r,t=OW.T[(pz|0)*N+(px|0)];if(t==11||t==13||t==15||t==19||t==12||t==14||t==16)sc+=r<9?6:3;for(const q of [-.42,0,.42]){if(inB(px-fz*r*q,pz+fx*r*q))sc+=r<9?4:2}const dh=o3G(px,pz)-g0;if(dh>2.5)sc+=r<8?3:1.2;if(t==3&&r<6)sc+=1.5}
+  if(sc<bs){bs=sc;best=y}}return best}
+{const _s=start;start=function(k,f,meta){const inW=S=="world";let url=null;if(inW&&(k=="wild"||k=="trainer"))url=svlShot();const r=_s.apply(this,arguments);try{if(B){B.svL=url||null;if(url&&S=="battle")draw()}}catch(e){}return r}}
+{const _b=battle;battle=function(){let h=_b.apply(this,arguments);try{if(B&&B.sv&&B.svL&&!B.cz&&h.indexOf("class=b3d")>=0){h=h.replace(/<div class=b3d style="background-image:url\([^)]*\);[^"]*"><\/div>/,`<div class=b3d style="background-image:url(${B.svL});filter:blur(.5px) saturate(.96)"></div>`).replace(/<div class=b3d style="background:linear-gradient\(rgba\(10,20,70[^"]*"><\/div>/,"")}}catch(e){}return h}}
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。
