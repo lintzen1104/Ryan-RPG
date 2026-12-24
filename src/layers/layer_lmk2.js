@@ -6,7 +6,7 @@ function twKit(fn,B){const sa=TW.acc,sb=TW.Bm,sy=TW.ay,sr=TW.rnd;TW.acc={};TW.Bm
 function lmkTower(g,S){const st=[.86,.84,.8],dk=[.62,.6,.57],R=TW.rnd=twRnd(901);const F=new THREE.Matrix4();const oct=(r0,r1,h,y,tint,key)=>twAdd(key||"stone",twGeo("o8_"+r0+"_"+r1,()=>new THREE.CylinderGeometry(r1,r0,1,8)),twM(0,y+h/2,0,0,Math.PI/8,0),tint,1,[1,h,1]);
  const face=(r,i)=>{const a=i/8*6.283,ap=r*Math.cos(Math.PI/8);return twM(Math.cos(a)*ap,0,Math.sin(a)*ap,0,Math.atan2(Math.cos(a),Math.sin(a)),0)};
  // 台基＋階梯
- oct(9.2,8.6,1.4,-.6,dk);oct(8.4,8.1,1,.8,[.78,.76,.72]);for(let i=0;i<4;i++){const a=i/4*6.283,M=twM(Math.cos(a)*9.2,0,Math.sin(a)*9.2,0,Math.atan2(Math.cos(a),Math.sin(a)),0);for(let s=0;s<3;s++)twBox("stone",3.4,.3,.9,0,.15+s*.3,1.6-s*.55,[.8,.78,.74],M)}
+ oct(9.6,9.15,8,-8.55,dk.map(c=>c*.85));oct(9.2,8.6,1.4,-.6,dk);oct(8.4,8.1,1,.8,[.78,.76,.72]);for(let i=0;i<4;i++){const a=i/4*6.283,M=twM(Math.cos(a)*9.2,0,Math.sin(a)*9.2,0,Math.atan2(Math.cos(a),Math.sin(a)),0);for(let s=0;s<3;s++)twBox("stone",3.4,.3,.9,0,.15+s*.3,1.6-s*.55,[.8,.78,.74],M)}
  // 第一層
  const T1=[6.6,1.8,12.5];oct(6.9,6.6,T1[2],T1[1],st);oct(7.25,7.25,.55,T1[1]+T1[2]-.1,dk);oct(7.1,7.1,.5,T1[1],dk);
  for(let i=0;i<8;i++){const M=face(6.78,i);const a=(i+.5)/8*6.283,ap=6.85;// 轉角扶壁
