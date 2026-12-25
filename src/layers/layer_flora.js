@@ -49,7 +49,7 @@ function flTreeGeo(k){if(FLR.geo[k])return FLR.geo[k];const parts=[],C=FLR.col[k
  const leafC=(y0,y1)=>(x,y,z)=>{const t=Math.max(0,Math.min(1,(y-y0)/(y1-y0)));return lerp(C[0],C[1],Math.pow(t,.8)*.9+.1*trHash(Math.round(x*5),Math.round(y*5),Math.round(z*5)))};
  const barkC=(x,y)=>lerp(barkD,bark,Math.min(1,y*3)*.7+.3*trHash(Math.round(x*40),Math.round(y*40),3));
  if(k=="pine"||k=="snowp"){const tr=new THREE.CylinderGeometry(.022,.045,.5,8).translate(0,.25,0).toNonIndexed();parts.push({g:tr,c:barkC});
-  const cen=[0,.55,0],L=8;const snowC=(c,y,ny,x,z)=>{if(k!="snowp")return c;const h=trHash(Math.round(x*22),Math.round(y*22),Math.round(z*22));const t=Math.max(0,Math.min(1,(ny-.62)*5))*(h>.45?1:.25);return lerp(c,[.82,.86,.94],t*.9)};
+  const cen=[0,.55,0],L=8;const snowC=(c,y,ny,x,z)=>{if(k!="snowp")return c;const h=trHash(Math.round(x*22),Math.round(y*22),Math.round(z*22));const t=Math.max(0,Math.min(1,(ny-.62)*5))*(h>.45?1:.25);return lerp(c,[.72,.77,.84],t*.72)};
   for(let i=0;i<L;i++){const t=i/(L-1),y=.2+t*.72,r=.3*(1-t*.82)+.02,h=.2*(1-t*.4);const g=new THREE.ConeGeometry(r,h,14,2,true).translate(0,y,0).toNonIndexed();const a=g.attributes.position;
    for(let j=0;j<a.count;j++){const yy=a.getY(j),x=a.getX(j),z=a.getZ(j);if(yy<y-h*.3){const an=Math.atan2(z,x),wv=1+.16*Math.sin(an*7+i*1.3);a.setXYZ(j,x*wv,yy-.03*(1+Math.sin(an*5+i)),z*wv)}}
    // 法線：整棵樹圓錐外形方向（柔和），不用每片切面
