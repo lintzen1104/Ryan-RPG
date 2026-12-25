@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=288;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=289;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18267,14 +18267,14 @@ function svlShot(Y){try{if(!SVL.on||!window.W3||!W3.on||!W3.R||!W3.sc||!W3.cam)r
   const hid=[];W3.sc.children.forEach(o=>{if(!o.visible)return;let sk=0;o.traverse(q=>{if(q.isSkinnedMesh)sk=1});if(sk){o.visible=false;hid.push(o)}});
   W3.sc.traverse(o=>{if(o.isSprite&&o.visible&&o.material&&o.material.depthTest===false){o.visible=false;hid.push(o)}});
   const U=W3.U||{},sv=[];['uPl','uCm','uDw','uDk','uDf'].forEach(k=>{if(U[k])sv.push([k,U[k].value&&U[k].value.clone?U[k].value.clone():U[k].value])});try{if(U.uPl)U.uPl.value.set(x+fx*14,z+fz*14);if(U.uCm)U.uCm.value.set(cx,cz);if(U.uDw)U.uDw.value=3.2;if(U.uDk)U.uDk.value=-.05;if(U.uDf)U.uDf.value=1}catch(e){}
-  const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
+  SVL.shoot=1;DWS.value=1;if(DWT.value){DWT.value.set(x+fx*12,z+fz*12);DWC.value.set(cx,cz);DWW.value=3}const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
   R.setPixelRatio(1);R.setSize(1024,640,false);W3.sky&&W3.sky.position.copy(cam.position);R.render(W3.sc,cam);const url=cv.toDataURL("image/jpeg",.86);
-  R.setPixelRatio(pr);R.setSize(sz.x,sz.y,false);hid.forEach(o=>o.visible=true);sv.forEach(([k,v])=>{if(U[k].value&&U[k].value.copy)U[k].value.copy(v);else U[k].value=v});W3.sky&&W3.cam&&W3.sky.position.copy(W3.cam.position);
+  R.setPixelRatio(pr);R.setSize(sz.x,sz.y,false);SVL.shoot=0;hid.forEach(o=>o.visible=true);sv.forEach(([k,v])=>{if(U[k].value&&U[k].value.copy)U[k].value.copy(v);else U[k].value=v});W3.sky&&W3.cam&&W3.sky.position.copy(W3.cam.position);
   return url}catch(e){console.warn("svl",e);return null}}
 // 挑一個前方 3–16 m 沒有房子、沒有陡升地形的方向（優先目前鏡頭方向）
 function svlYaw(x,z,y0){const N=OWN,g0=o3G(x,z);let best=y0,bs=1e9;for(const d of [0,.5,-.5,1,-1,1.6,-1.6,2.3,-2.3,Math.PI]){const y=y0+d,fx=-Math.sin(y),fz=-Math.cos(y);let sc=Math.abs(d)*1.2;
   const bx=(typeof TW!='undefined'&&TW.box)?TW.box.filter(b=>b[0]<x+20&&b[2]>x-20&&b[1]<z+20&&b[3]>z-20):[];const inB=(px,pz)=>bx.some(b=>px>b[0]&&px<b[2]&&pz>b[1]&&pz<b[3]);
-  for(let r=2;r<=16;r+=1.5){const px=x+fx*r,pz=z+fz*r,t=OW.T[(pz|0)*N+(px|0)];if(t==11||t==13||t==15||t==19||t==12||t==14||t==16)sc+=r<9?6:3;for(const q of [-.42,0,.42]){if(inB(px-fz*r*q,pz+fx*r*q))sc+=r<9?4:2}const dh=o3G(px,pz)-g0;if(dh>2.5)sc+=r<8?3:1.2;if(t==3&&r<6)sc+=1.5}
+  for(let r=2;r<=16;r+=1.5){const px=x+fx*r,pz=z+fz*r,t=OW.T[(pz|0)*N+(px|0)];if(t==11||t==13||t==15||t==19||t==12||t==14||t==16)sc+=r<9?6:3;for(const q of [-.42,0,.42]){if(inB(px-fz*r*q,pz+fx*r*q))sc+=r<9?4:2}const dh=o3G(px,pz)-g0;if(dh>1.6)sc+=r<8?4:1.2;if(dh>4)sc+=2;if(t==3&&r<6)sc+=1.5}
   if(sc<bs){bs=sc;best=y}}return best}
 {const _s=start;start=function(k,f,meta){const inW=S=="world";let url=null;if(inW&&(k=="wild"||k=="trainer"))url=svlShot();const r=_s.apply(this,arguments);try{if(B){B.svL=url||null;if(url&&S=="battle")draw()}}catch(e){}return r}}
 {const _b=battle;battle=function(){let h=_b.apply(this,arguments);try{if(B&&B.sv&&B.svL&&!B.cz&&h.indexOf("class=b3d")>=0){h=h.replace(/<div class=b3d style="background-image:url\([^)]*\);[^"]*"><\/div>/,`<div class=b3d style="background-image:url(${B.svL});filter:blur(.5px) saturate(.96)"></div>`).replace(/<div class=b3d style="background:linear-gradient\(rgba\(10,20,70[^"]*"><\/div>/,"")}}catch(e){}return h}}
@@ -18283,6 +18283,21 @@ function svlYaw(x,z,y0){const N=OWN,g0=o3G(x,z);let best=y0,bs=1e9;for(const d o
  SXA.plaza=()=>F(C()+.5,C()+9);SXA.pcA=()=>F(C()+1.8,C()+9.8);SXA.tlA=()=>F(C()+3,C()+10.3);SXA.stage=()=>F(C()+.5,C()+8);
  SXA.crowd1=()=>F(C()-2,C()+10.4);SXA.crowd2=()=>F(C()-1,C()+11.6);SXA.beast=()=>F(C()+7.5,C()+5);SXA.gate=()=>F(C()+.5,C()+23);
  SXA.home=()=>F(C()+8,C()+12.5);SXA.plazaE=()=>F(C()+4,C()+8.6);SXA.plazaW=()=>F(C()-3,C()+8.9);SXA.plazaS=()=>F(C()+.5,C()+11.2)}}
+// ===== v289 劇情（與對戰背景拍攝）時，3D 道具（斷柱、灌木、仙人掌…）與山體散石在「鏡頭→焦點」連線上整個隱藏（原本只有樹會讓開，斷柱常常擋在演員正前方）=====
+const DWS={value:0},DWT={value:null},DWC={value:null},DWW={value:2.4};
+function dwPatch(m){if(!m||!m.isMaterial||m.userData.dw)return;m.userData.dw=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;
+ m.onBeforeCompile=function(sh,r){if(o)o.call(this,sh,r);const U=W3.U;U.uDw=U.uDw||{value:1.3};if(!DWT.value){DWT.value=new THREE.Vector2();DWC.value=new THREE.Vector2()}sh.uniforms.uDS=DWS;sh.uniforms.uDwT=DWT;sh.uniforms.uDwC=DWC;sh.uniforms.uDwW=DWW;
+  sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vDwP;varying float vDwR;").replace("#include <begin_vertex>",`#include <begin_vertex>
+  #ifdef USE_INSTANCING
+  vDwP=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;vDwR=length(instanceMatrix[0].xyz);
+  #else
+  vDwP=(modelMatrix*vec4(0.,0.,0.,1.)).xyz;vDwR=1.;
+  #endif`);
+  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vDwP;varying float vDwR;uniform float uDS,uDwW;uniform vec2 uDwT,uDwC;").replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
+  if(uDS>.5){vec2 ab=uDwT-uDwC;float L=dot(ab,ab);float k=L>0.?dot(vDwP.xz-uDwC,ab)/L:0.;vec2 cp=uDwC+ab*clamp(k,0.,1.);if(k>-.05&&k<1.&&length(vDwP.xz-cp)<uDwW+min(vDwR,6.)*.55)discard;}`)};
+ m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|dw";m.needsUpdate=true}
+setInterval(()=>{try{if(typeof P3!="undefined"&&P3.mt)for(const k in P3.mt)dwPatch(P3.mt[k]);if(typeof RK3!="undefined"&&RK3.mat)dwPatch(RK3.mat)}catch(e){}},2000);
+(function dwL(){try{if(SVL.shoot){}else if(typeof SXR!="undefined"&&SXR.on&&DWT.value&&W3.cam){const c=SXR.cc,t=c&&c.t;DWS.value=1;const P=W3.cam.position;DWC.value.set(P.x,P.z);if(t)DWT.value.set(t.x,t.z);else DWT.value.set(OW.px,OW.py);DWW.value=2.2}else DWS.value=0}catch(e){}requestAnimationFrame(dwL)})();
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。
