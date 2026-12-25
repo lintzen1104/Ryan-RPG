@@ -10,7 +10,7 @@ function svlShot(Y){try{if(!SVL.on||!window.W3||!W3.on||!W3.R||!W3.sc||!W3.cam)r
   try{if(typeof SXR!="undefined"&&SXR.act)for(const k in SXR.act){const A=SXR.act[k];const g=A&&(A.g||A.root);if(g&&g.visible){g.visible=false;hid.push(g)}}}catch(e){}// 劇情演員（含影化看板、光暈）也不入鏡
   const U=W3.U||{},sv=[];['uPl','uCm','uDw','uDk','uDf'].forEach(k=>{if(U[k])sv.push([k,U[k].value&&U[k].value.clone?U[k].value.clone():U[k].value])});try{if(U.uPl)U.uPl.value.set(x+fx*14,z+fz*14);if(U.uCm)U.uCm.value.set(cx,cz);if(U.uDw)U.uDw.value=3.2;if(U.uDk)U.uDk.value=-.05;if(U.uDf)U.uDf.value=1}catch(e){}
   SVL.shoot=1;DWS.value=1;if(DWT.value){DWT.value.set(x+fx*12,z+fz*12);DWC.value.set(cx,cz);DWW.value=3;DWK.value=1}const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
-  R.setPixelRatio(1);R.setSize(1024,640,false);W3.sky&&W3.sky.position.copy(cam.position);R.render(W3.sc,cam);const url=cv.toDataURL("image/jpeg",.86);
+  R.setPixelRatio(1);R.setSize(1024,640,false);W3.sky&&W3.sky.position.copy(cam.position);const oD=typeof DIR!="undefined"?[DIR.dof,DIR.bloom]:null;if(oD){DIR.dof=0;DIR.bloom=0}try{R.render(W3.sc,cam)}finally{if(oD){DIR.dof=oD[0];DIR.bloom=oD[1]}}const url=cv.toDataURL("image/jpeg",.86);
   R.setPixelRatio(pr);R.setSize(sz.x,sz.y,false);SVL.shoot=0;hid.forEach(o=>o.visible=true);sv.forEach(([k,v])=>{if(U[k].value&&U[k].value.copy)U[k].value.copy(v);else U[k].value=v});W3.sky&&W3.cam&&W3.sky.position.copy(W3.cam.position);
   return url}catch(e){console.warn("svl",e);return null}}
 // 挑一個前方 3–16 m 沒有房子、沒有陡升地形的方向（優先目前鏡頭方向）
