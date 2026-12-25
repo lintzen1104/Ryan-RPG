@@ -117,3 +117,5 @@ function svlShotScene(R,sc,cam0){try{const cam=cam0.clone();cam.fov=46;cam.aspec
  try{if(url&&B&&!B.svL){B.svL=url;const e=document.querySelector(".svS .b3d");if(e){e.style.backgroundImage=`url(${url})`;e.style.filter="blur(.5px) saturate(.96)";const n=e.nextElementSibling;if(n&&n.classList&&n.classList.contains("b3d")&&/linear-gradient/.test(n.getAttribute("style")||""))n.remove()}document.body.classList.remove("svNt")}}catch(e){}return r}}
 // 橫拿／全螢幕對戰（.svw.full 的 z-index 是 80）時，3D 寶可夢畫布（z 45）被整個舞台蓋住 → 雙方寶可夢都看不見。依舞台模式調整畫布層級。
 setInterval(()=>{try{if(typeof SV3=="undefined"||!SV3.cv)return;const f=document.querySelector(".svw.full"),z=f?String((+getComputedStyle(f).zIndex||80)+1):"45";if(SV3.cv.style.zIndex!==z)SV3.cv.style.zIndex=z}catch(e){}},200);
+// ===== v312 紫晶谷地面（圖塊 9）原本是飽和的塑膠紫：改成帶紫的灰岩苔色（晶簇本身仍是鮮豔的紫晶）=====
+{const _t=w3TileCol;w3TileCol=function(x,y){const c=_t.apply(this,arguments);try{if(OW.T[y*OWN+x]==9&&c&&c.length>=3){const t=[132,126,140];for(let i=0;i<3;i++)c[i]=c[i]*.2+t[i]*.8}}catch(e){}return c}}

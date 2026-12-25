@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=311;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=312;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18381,6 +18381,8 @@ function svlShotScene(R,sc,cam0){try{const cam=cam0.clone();cam.fov=46;cam.aspec
  try{if(url&&B&&!B.svL){B.svL=url;const e=document.querySelector(".svS .b3d");if(e){e.style.backgroundImage=`url(${url})`;e.style.filter="blur(.5px) saturate(.96)";const n=e.nextElementSibling;if(n&&n.classList&&n.classList.contains("b3d")&&/linear-gradient/.test(n.getAttribute("style")||""))n.remove()}document.body.classList.remove("svNt")}}catch(e){}return r}}
 // 橫拿／全螢幕對戰（.svw.full 的 z-index 是 80）時，3D 寶可夢畫布（z 45）被整個舞台蓋住 → 雙方寶可夢都看不見。依舞台模式調整畫布層級。
 setInterval(()=>{try{if(typeof SV3=="undefined"||!SV3.cv)return;const f=document.querySelector(".svw.full"),z=f?String((+getComputedStyle(f).zIndex||80)+1):"45";if(SV3.cv.style.zIndex!==z)SV3.cv.style.zIndex=z}catch(e){}},200);
+// ===== v312 紫晶谷地面（圖塊 9）原本是飽和的塑膠紫：改成帶紫的灰岩苔色（晶簇本身仍是鮮豔的紫晶）=====
+{const _t=w3TileCol;w3TileCol=function(x,y){const c=_t.apply(this,arguments);try{if(OW.T[y*OWN+x]==9&&c&&c.length>=3){const t=[132,126,140];for(let i=0;i<3;i++)c[i]=c[i]*.2+t[i]*.8}}catch(e){}return c}}
 
 // ===== v290 室內氛圍：依房間主題的牆面色調、天花板角落陰影、光線層次、暗角與調色 =====
 // 原本所有室內都是近白色灰泥牆＋均勻半球光，畫面平、像樣品屋。
