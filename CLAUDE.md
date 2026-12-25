@@ -1067,3 +1067,7 @@
 - `chars/npcboy.glb`／`npcgirl.glb`：底色貼圖原本 1024² 且壓到 72–79 KB webp（主角 2048²／381 KB）→ 從使用者原始 FBX（`pokeatomic/output/npc*.fbx` 內嵌 4096² 底色＋法線，用 PNG／JPEG 簽名掃描取出，`/tmp/npct`）重新縮成 2048²（Lanczos）＋皮膚銳化（/tmp/fg/sharp.py）＋全圖 unsharp（r2.2 90%、r6 25%），webp q90；法線 2048² q85（/tmp/gt/settex2.mjs BASE NRM 換兩張並保留 Draco）。每個 GLB 約 2.5 → 3.2–3.4 MB。
 - layer_chars3d.js crToon：底色貼圖 anisotropy 8、法線 4；非皮膚部分也做輕微亮部壓縮（o×.97/(1+.14o)），白衣服不再洗白成一片。
 - layer_mem.js：v326 的手機預設「畫質第 1 級」會把解析度降到 ×0.8（人物變糊）→ 改回第 0 級原解析度（`pfq3` 標記，只修正一次），改成泛光／光束後製在手機上要實測連續兩次 ≥50 fps（`MBL.ok`）才開（包裝 `dirBloomOk`）。
+
+## v328（著色器背景平行編譯：layer_shc.js，build.sh 最後）
+- three r147 新材質第一次畫時編譯後立刻同步查詢，200 多個程式串行等待（進大世界單一卡頓 3.6–4.8 秒）。W3.R：`debug.checkShaderErrors=false`；w3Frame 包裝每 0.4 秒 `R.compile(W3.sc,W3.cam)` 一次送出所有未編譯材質；有 `KHR_parallel_shader_compile` 時查 `COMPLETION_STATUS_KHR`（已完成的存 WeakSet），有未完成就讓 `W3.R.render` 略過主場景（畫面停在上一幀、邏輯照跑），最多連續 2.5 秒。`SHC.on=0` 關閉。
+- 雲端 swiftshader 沒有這個擴充（只能驗證不會壞，看不到改善）；實機 Chrome／新版 Safari 有。注意 checkShaderErrors 關閉後，著色器寫錯不會在 console 印錯誤（除錯時設回 true）。
