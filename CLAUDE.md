@@ -972,3 +972,8 @@
 ## v295–v296（橫向對戰實景背景修正）
 - v295：v287 開戰後為了換背景多呼叫一次 `draw()`，會讓 layer_sv3d 的 3D 模型初始化被打斷 → 大世界開戰時雙方寶可夢都看不見（v287–v294 線上版本受影響）。改成直接改 `.svS .b3d` 的 style，不重畫。
 - v296：`svlYaw` 加射線檢查（城鎮 `TW.g`、45 m 內村落 `VG.L[].g`、`W3.bld`、`W3.lm3`；五條 ±.45 rad、16 m；Raycaster 要設 `camera`，否則遇到 Sprite 會丟例外）；實景背景時雙方腳下加接地陰影（CSS `.svS:has(.b3d[style*="data:image"]) .spr::after`）。
+
+## v297（夜晚道具與夜戰）
+- layer_svlive.js：w3Light 包裝依夜晚程度給 P3 道具材質（原本沒有自發光的）冷色微自發光 (.05,.065,.1)×nt、RK3 散石 (.035,.045,.07)×nt，夜晚灌木／斷柱不再是純黑剪影。
+- 夜晚（OW.dk>.3）用實景背景開戰時 body 加 `svNt`：#sv3cv 與 2D 圖 brightness .72／saturate .82（!important，sv3d 會寫 inline style），寶可夢亮度跟背景一致。
+- `svlShot` 鏡頭往下看的角度有下限（目標高度 ≥ 腳下 −1.4 m），下坡處不會整張拍地面。

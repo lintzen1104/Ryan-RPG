@@ -4,7 +4,7 @@
 const SVL={on:1,url:null,t:0};
 function svlShot(Y){try{if(!SVL.on||!window.W3||!W3.on||!W3.R||!W3.sc||!W3.cam)return null;const x=OW.px,z=OW.py,yaw=Y!=null?Y:svlYaw(OW.px,OW.py,O3.yaw||0),fx=-Math.sin(yaw),fz=-Math.cos(yaw);
   const g=o3G(x,z),cx=x-fx*1.2,cz=z-fz*1.2,cg=Math.max(o3G(cx,cz),g);
-  const cam=new THREE.PerspectiveCamera(46,1.6,.3,2600);cam.position.set(cx,cg+2.3,cz);const tg=o3G(x+fx*13,z+fz*13);cam.lookAt(x+fx*13,Math.min(tg,g+3)+.5,z+fz*13);cam.updateMatrixWorld();
+  const cam=new THREE.PerspectiveCamera(46,1.6,.3,2600);cam.position.set(cx,cg+2.3,cz);const tg=o3G(x+fx*13,z+fz*13);cam.lookAt(x+fx*13,Math.max(Math.min(tg,g+3),g-1.4)+.6,z+fz*13);cam.updateMatrixWorld();
   const hid=[];W3.sc.children.forEach(o=>{if(!o.visible)return;let sk=0;o.traverse(q=>{if(q.isSkinnedMesh)sk=1});if(sk){o.visible=false;hid.push(o)}});
   W3.sc.traverse(o=>{if(o.isSprite&&o.visible&&o.material&&o.material.depthTest===false){o.visible=false;hid.push(o)}});
   const U=W3.U||{},sv=[];['uPl','uCm','uDw','uDk','uDf'].forEach(k=>{if(U[k])sv.push([k,U[k].value&&U[k].value.clone?U[k].value.clone():U[k].value])});try{if(U.uPl)U.uPl.value.set(x+fx*14,z+fz*14);if(U.uCm)U.uCm.value.set(cx,cz);if(U.uDw)U.uDw.value=3.2;if(U.uDk)U.uDk.value=-.05;if(U.uDf)U.uDf.value=1}catch(e){}
@@ -42,3 +42,9 @@ setInterval(()=>{try{if(typeof P3!="undefined"&&P3.mt)for(const k in P3.mt)dwPat
 (function dwL(){try{if(SVL.shoot){}else if(typeof SXR!="undefined"&&SXR.on&&DWT.value&&W3.cam){const c=SXR.cc,t=c&&c.t;DWS.value=1;const P=W3.cam.position;DWC.value.set(P.x,P.z);if(t)DWT.value.set(t.x,t.z);else DWT.value.set(OW.px,OW.py);DWW.value=2.2}else DWS.value=0}catch(e){}requestAnimationFrame(dwL)})();
 // 實景背景時，雙方腳下加柔和接地陰影（原本的生態區圖自帶台座）
 {const st=document.createElement("style");st.textContent=`.svS:has(.b3d[style*="data:image"]) .spr::after{content:"";position:absolute;left:14%;right:14%;bottom:-4%;height:15%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(8,12,6,.62) 0%,rgba(8,12,6,.34) 45%,rgba(10,14,8,0) 72%);pointer-events:none}`;document.head.appendChild(st)}
+// ===== v297 夜晚 3D 道具（灌木、斷柱、樹樁…）不再變成純黑剪影：依夜晚程度加一點冷色自發光當月光環境光 =====
+{const _l=w3Light;w3Light=function(){const r=_l.apply(this,arguments);try{if(typeof P3!="undefined"&&P3.mt){const nt=Math.min(1,Math.max(0,(OW.dk||0)/.55));for(const k in P3.mt){const m=P3.mt[k];if(m&&m.emissive){if(m.userData.e0===undefined)m.userData.e0=m.emissive.getHex();if(m.userData.e0)continue;m.emissive.setRGB(.05*nt,.065*nt,.1*nt)}}
+ if(typeof RK3!="undefined"&&RK3.mat&&RK3.mat.emissive)RK3.mat.emissive.setRGB(.035*nt,.045*nt,.07*nt)}}catch(e){}return r}}
+// 夜晚開戰時，3D 寶可夢也跟著實景降亮偏冷
+{const st=document.createElement("style");st.textContent="body.svNt #sv3cv,body.svNt .svS .spr .im>img{filter:brightness(.72) saturate(.82) contrast(1.05)!important}";document.head.appendChild(st)}
+{const _s=start;start=function(){const r=_s.apply(this,arguments);try{document.body.classList.toggle("svNt",!!(B&&B.svL&&(OW.dk||0)>.3))}catch(e){}return r}}
