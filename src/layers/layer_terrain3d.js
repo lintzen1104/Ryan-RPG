@@ -21,12 +21,13 @@ function rk3Gen(){if(RK3.L||!WP.H||!O3.hv)return;const t0=performance.now(),N=OW
   if(bi==7&&WP.cliff[i])continue;// 紫晶石柱林已經很密
   const[gx,gy]=sl(x+.5,y+.5),s=Math.sqrt(gx*gx+gy*gy);
   if(s>.95&&r<((bi==0||bi==1||bi==5||bi==6)?.011:bi==3?.016:.022)){// 陡坡凸岩：貼著坡面的大岩板／岩塊（像原神山壁一層層凸出的岩層），一半埋進坡裡
+   if(s>2.6||(bi==2&&WP.cliff[i]))continue;// v301：近垂直的崖壁（與沙漠平頂山的柱壁）不放岩板，會像木板插在牆上
    const big=Math.min(1,(s-.95)/1.4),sz=(1.7+big*2.6+rk3Hash(x,y,4)*1.7)*(bi==3?.8:1),k=rk3Hash(x,y,5)<.5?2:rk3Hash(x,y,5)<.8?3:0;const nl=Math.sqrt(1+s*s),al=.95;
    const px=x+.5+rk3Hash(x,y,6)-.5,py=y+.5+rk3Hash(x,y,7)-.5,g0=H(px,py);let f=1,ok=0;// v288：岩板要貼得住坡面（彎曲的崖面上太大會懸空）
    for(let tr=0;tr<4&&!ok;tr++,f*=.7){const th=sz*f*(k==2?.32:.42),rr=sz*f*(k==2?.95:.6);ok=1;for(let q=0;q<8&&ok;q++){const a=q*.785,dx=Math.cos(a)*rr,dy=Math.sin(a)*rr,d=(g0+gx*dx+gy*dy-H(px+dx,py+dy))/nl;if(d>th*.55||d<-th*1.6)ok=0}}
    if(!ok)continue;f/=.7;add(k,px,py,sz*f*(k==2?1.9:1.3),sz*f*(k==2?.32:.42),sz*f*(k==2?1.3:1.05),.62,[-gx*al,-gy*al]);continue}
-  if(WP.cliff[i]&&s>.5&&r<.06){// 崖頂外懸岩板：往下坡方向伸出去
-   const ux=-gx/s,uy=-gy/s,sz=2.4+rk3Hash(x,y,9)*2.6,gt=H(x+.5,y+.5);add(2,x+.5+ux*1.2,y+.5+uy*1.2,sz*1.7,sz*.45,sz*1.2,.3);const o=L[L.length-1];o.g=Math.max(o.g,gt-sz*.12);continue}// v288：岩板固定在崖頂高度往外伸，不會掛在半空
+  if(WP.cliff[i]&&s>.5&&r<.06&&bi!=2&&bi!=4){// 崖頂外懸岩板（v301：沙漠平頂山、火山不放）：往下坡方向伸出去
+   const ux=-gx/s,uy=-gy/s,sz=2.4+rk3Hash(x,y,9)*2.6,gt=H(x+.5,y+.5);add(2,x+.5+ux*.7,y+.5+uy*.7,sz*1.5,sz*.55,sz*1.1,.42);const o=L[L.length-1];o.g=Math.max(o.g,gt-sz*.05);continue}// v288：岩板固定在崖頂高度往外伸，不會掛在半空
   if(s<.45&&r<.07){// 坡腳碎石帶：附近有高 4 m 以上的陡壁
    let up=0;for(let k=0;k<6&&!up;k++){const a=k*1.047+r,qx=x+Math.cos(a)*4,qy=y+Math.sin(a)*4;if(H(qx,qy)-H(x,y)>4)up=1}
    if(up){const n=2+(rk3Hash(x,y,10)*3|0);for(let j=0;j<n;j++){const sz=.3+rk3Hash(x,y,20+j)*1.1;add(rk3Hash(x,y,30+j)<.5?4:0,x+rk3Hash(x,y,40+j)*2,y+rk3Hash(x,y,50+j)*2,sz*1.2,sz*.8,sz,.3)}}}
