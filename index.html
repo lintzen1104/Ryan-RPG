@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=309;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=310;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18272,7 +18272,7 @@ function svlShot(Y){try{if(!SVL.on||!window.W3||!W3.on||!W3.R||!W3.sc||!W3.cam)r
   const hid=[];W3.sc.children.forEach(o=>{if(!o.visible)return;let sk=0;o.traverse(q=>{if(q.isSkinnedMesh)sk=1});if(sk){o.visible=false;hid.push(o)}});
   W3.sc.traverse(o=>{if(o.isSprite&&o.visible&&o.material&&o.material.depthTest===false){o.visible=false;hid.push(o)}});
   const U=W3.U||{},sv=[];['uPl','uCm','uDw','uDk','uDf'].forEach(k=>{if(U[k])sv.push([k,U[k].value&&U[k].value.clone?U[k].value.clone():U[k].value])});try{if(U.uPl)U.uPl.value.set(x+fx*14,z+fz*14);if(U.uCm)U.uCm.value.set(cx,cz);if(U.uDw)U.uDw.value=3.2;if(U.uDk)U.uDk.value=-.05;if(U.uDf)U.uDf.value=1}catch(e){}
-  SVL.shoot=1;DWS.value=1;if(DWT.value){DWT.value.set(x+fx*12,z+fz*12);DWC.value.set(cx,cz);DWW.value=3}const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
+  SVL.shoot=1;DWS.value=1;if(DWT.value){DWT.value.set(x+fx*12,z+fz*12);DWC.value.set(cx,cz);DWW.value=3;DWK.value=1}const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
   R.setPixelRatio(1);R.setSize(1024,640,false);W3.sky&&W3.sky.position.copy(cam.position);R.render(W3.sc,cam);const url=cv.toDataURL("image/jpeg",.86);
   R.setPixelRatio(pr);R.setSize(sz.x,sz.y,false);SVL.shoot=0;hid.forEach(o=>o.visible=true);sv.forEach(([k,v])=>{if(U[k].value&&U[k].value.copy)U[k].value.copy(v);else U[k].value=v});W3.sky&&W3.cam&&W3.sky.position.copy(W3.cam.position);
   return url}catch(e){console.warn("svl",e);return null}}
@@ -18290,20 +18290,20 @@ function svlYaw(x,z,y0){const N=OWN,g0=o3G(x,z),rc={R:Object.assign(new THREE.Ra
  SXA.crowd1=()=>F(C()-2,C()+10.4);SXA.crowd2=()=>F(C()-1,C()+11.6);SXA.beast=()=>F(C()+7.5,C()+5);SXA.gate=()=>F(C()+.5,C()+23);
  SXA.home=()=>F(C()+8,C()+12.5);SXA.plazaE=()=>F(C()+4,C()+8.6);SXA.plazaW=()=>F(C()-3,C()+8.9);SXA.plazaS=()=>F(C()+.5,C()+11.2)}}
 // ===== v289 劇情（與對戰背景拍攝）時，3D 道具（斷柱、灌木、仙人掌…）與山體散石在「鏡頭→焦點」連線上整個隱藏（原本只有樹會讓開，斷柱常常擋在演員正前方）=====
-const DWS={value:0},DWT={value:null},DWC={value:null},DWW={value:2.4};
+const DWS={value:0},DWT={value:null},DWC={value:null},DWW={value:2.4},DWK={value:1};
 function dwPatch(m){if(!m||!m.isMaterial||m.userData.dw)return;m.userData.dw=1;const o=m.onBeforeCompile,ok=m.customProgramCacheKey;
- m.onBeforeCompile=function(sh,r){if(o)o.call(this,sh,r);const U=W3.U;U.uDw=U.uDw||{value:1.3};if(!DWT.value){DWT.value=new THREE.Vector2();DWC.value=new THREE.Vector2()}sh.uniforms.uDS=DWS;sh.uniforms.uDwT=DWT;sh.uniforms.uDwC=DWC;sh.uniforms.uDwW=DWW;
+ m.onBeforeCompile=function(sh,r){if(o)o.call(this,sh,r);const U=W3.U;U.uDw=U.uDw||{value:1.3};if(!DWT.value){DWT.value=new THREE.Vector2();DWC.value=new THREE.Vector2()}sh.uniforms.uDS=DWS;sh.uniforms.uDwT=DWT;sh.uniforms.uDwC=DWC;sh.uniforms.uDwW=DWW;sh.uniforms.uDwK=DWK;
   sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vDwP;varying float vDwR;").replace("#include <begin_vertex>",`#include <begin_vertex>
   #ifdef USE_INSTANCING
   vDwP=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;vDwR=length(instanceMatrix[0].xyz);
   #else
   vDwP=(modelMatrix*vec4(0.,0.,0.,1.)).xyz;vDwR=1.;
   #endif`);
-  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vDwP;varying float vDwR;uniform float uDS,uDwW;uniform vec2 uDwT,uDwC;").replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
-  if(uDS>.5){vec2 ab=uDwT-uDwC;float L=dot(ab,ab);float k=L>0.?dot(vDwP.xz-uDwC,ab)/L:0.;vec2 cp=uDwC+ab*clamp(k,0.,1.);if(k>-.05&&k<1.&&length(vDwP.xz-cp)<uDwW+min(vDwR,6.)*.55)discard;}`)};
+  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vDwP;varying float vDwR;uniform float uDS,uDwW,uDwK;uniform vec2 uDwT,uDwC;").replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
+  if(uDS>.5){vec2 ab=uDwT-uDwC;float L=dot(ab,ab);float k=L>0.?dot(vDwP.xz-uDwC,ab)/L:0.;vec2 cp=uDwC+ab*clamp(k,0.,1.);if(k>-.05&&k<uDwK&&length(vDwP.xz-cp)<uDwW+min(vDwR,6.)*.55)discard;}`)};
  m.customProgramCacheKey=()=>(ok?ok.call(m):"")+"|dw";m.needsUpdate=true}
 setInterval(()=>{try{if(typeof P3!="undefined"&&P3.mt)for(const k in P3.mt)dwPatch(P3.mt[k]);if(typeof RK3!="undefined"&&RK3.mat)dwPatch(RK3.mat)}catch(e){}},2000);
-(function dwL(){try{if(SVL.shoot){}else if(typeof SXR!="undefined"&&SXR.on&&DWT.value&&W3.cam){const c=SXR.cc,t=c&&c.t;DWS.value=1;const P=W3.cam.position;DWC.value.set(P.x,P.z);if(t)DWT.value.set(t.x,t.z);else DWT.value.set(OW.px,OW.py);DWW.value=2.2}else DWS.value=0}catch(e){}requestAnimationFrame(dwL)})();
+(function dwL(){try{if(SVL.shoot){}else if(typeof SXR!="undefined"&&SXR.on&&DWT.value&&W3.cam){const c=SXR.cc,t=c&&c.t;DWS.value=1;const P=W3.cam.position;DWC.value.set(P.x,P.z);if(t)DWT.value.set(t.x,t.z);else DWT.value.set(OW.px,OW.py);DWW.value=2.2;DWK.value=1}else if(S=="world"&&DWT.value&&W3.on&&W3.cam){DWS.value=1;const P=W3.cam.position;DWC.value.set(P.x,P.z);DWT.value.set(OW.px,OW.py);DWW.value=.6;DWK.value=.72}else DWS.value=0}catch(e){}requestAnimationFrame(dwL)})();
 // 實景背景時，雙方腳下加柔和接地陰影（原本的生態區圖自帶台座）
 {const st=document.createElement("style");st.textContent=`.svS:has(.b3d[style*="data:image"]) .spr::after{content:"";position:absolute;left:14%;right:14%;bottom:-4%;height:15%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(8,12,6,.62) 0%,rgba(8,12,6,.34) 45%,rgba(10,14,8,0) 72%);pointer-events:none}`;document.head.appendChild(st)}
 // ===== v297 夜晚 3D 道具（灌木、斷柱、樹樁…）不再變成純黑剪影：依夜晚程度加一點冷色自發光當月光環境光 =====
