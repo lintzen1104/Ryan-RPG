@@ -108,3 +108,5 @@ const MML={t:0,P:[],R:75};
   c.save();c.strokeStyle="rgba(232,205,140,.9)";c.lineWidth=1.4;c.beginPath();c.roundRect(mx,my,S0,S0,7);c.stroke();c.fillStyle="#e8cd8c";c.font="bold 8px serif";c.textAlign="center";c.fillText("N",mx+S0/2,my+7);c.restore()}catch(e){}return r}}
 // 小地圖用：目前主線追蹤目標的位置（每秒算一次）
 const SXT={t:0,p:null};function sxTarget(){const n=performance.now();if(n-SXT.t<1000)return SXT.p;SXT.t=n;try{const g=typeof sxGoal=="function"?sxGoal():null;SXT.p=g&&g.at?sxAt(g.at):null}catch(e){SXT.p=null}return SXT.p}
+// 水彩大地圖底圖約需 1 秒，趁玩家停在靜態畫面（☰ 選單、箱子、商店、圖鑑等頁面）時先產生，小地圖就能提早換成局部水彩地圖
+setInterval(()=>{try{if(typeof MAPV=="undefined"||MAPV.cv||MMW.busy||!O3.hv)return;const st=document.querySelector(".mnp")||["box","shop","dex","bag","team","owcos","season","saga","bond"].includes(S);if(!st)return;MMW.busy=1;setTimeout(()=>{try{if(!MAPV.cv)mapBase()}catch(e){}MMW.busy=0},350)}catch(e){}},1500);
