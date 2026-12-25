@@ -35,3 +35,25 @@ const PKYF={25:Math.PI};
 const PKROT={13:[1.5708,0],23:[1.5708,0],24:[1.5708,0],336:[1.5708,0],350:[1.5708,0],603:[1.5708,0],25:[0,Math.PI]};
 {const _m=d3Model;d3Model=function(id){return _m.apply(this,arguments).then(g=>{try{g.scene.userData.pkId=id}catch(e){}return g})}}
 {const _f=d3Fit;d3Fit=function(A,q){try{const id=q.userData.pkId!=null?q.userData.pkId:A&&A.id;if(id!=null&&q.userData.pkId==null)q.userData.pkId=id;if(!q.userData.pkF&&(PKYF[id]||PKROT[id])){q.userData.pkF=1;if(PKROT[id]){q.rotation.x+=PKROT[id][0];q.rotation.z+=PKROT[id][1]}if(PKYF[id])q.rotation.y+=PKYF[id]}}catch(e){}return _f.apply(this,arguments)}}
+
+// ===== v328 靜態 T 字模型放下手臂 =====
+// 968 個模型裡 376 個是沒有骨架的靜態網格，其中一批是 T 字姿勢（木守宮、小火焰猴、雙斧戰龍、闖拳兔、引夢貘人、迷唇姐…）。
+// 載入時（每種只做一次、在快取的原始場景上，之後所有 clone 共用）找肩膀高度帶：各高度帶 97 百分位寬度最大處＝手臂、往下 30% 內最窄＝軀幹半寬，
+// 手臂帶上下最多 2 格（1/24 身高）；軀幹外側的手臂頂點繞肩點往下轉 1.2 rad（肩部 10% 身高內平滑過渡），法線同轉。
+// 只套用目視確認過的 PKARM；耳朵／袖子跟手臂同高的（花椰猴一族、戰舞郎、猛火猴、投摔鬼…）會變形，不放進來。
+const PKARM={96:1,97:1,106:1,124:1,125:1,126:1,186:1,202:1,217:1,240:1,252:1,294:1,326:1,352:1,354:1,360:1,390:1,453:1,504:1,505:1,552:1,555:1,611:1,612:1,765:1,815:1};
+var pkArmInfo;pkArmInfo=function(o){o.updateMatrixWorld(true);const P=[];const meshes=[];o.traverse(m=>{if(m.isMesh&&!m.isSkinnedMesh&&m.geometry&&m.geometry.attributes.position){meshes.push(m);const a=m.geometry.attributes.position,v=new THREE.Vector3();for(let i=0;i<a.count;i+=1){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);P.push(v.x,v.y,v.z)}}});
+ const n=P.length/3;if(n<50)return null;let mnY=1e9,mxY=-1e9,sx=0;for(let i=0;i<n;i++){mnY=Math.min(mnY,P[i*3+1]);mxY=Math.max(mxY,P[i*3+1]);sx+=P[i*3]}const H=mxY-mnY,x0=sx/n;const B=24,W=new Array(B).fill(0).map(()=>[]);
+ for(let i=0;i<n;i++){const b=Math.min(B-1,Math.floor((P[i*3+1]-mnY)/H*B));W[b].push(Math.abs(P[i*3]-x0))}
+ const pw=a=>{if(!a.length)return 0;a.sort((p,q)=>p-q);return a[Math.floor(a.length*.97)]};const w=W.map(pw);
+ let bs=-1,bw=0;for(let b=Math.floor(B*.35);b<Math.floor(B*.9);b++)if(w[b]>bw){bw=w[b];bs=b}
+ let wt=1e9;for(let b=Math.max(0,bs-Math.round(B*.3));b<=bs-2;b++)if(W[b].length>20)wt=Math.min(wt,w[b]);
+ const thr=wt+.55*(bw-wt);let b0=bs,b1=bs;while(b0>0&&w[b0-1]>thr)b0--;while(b1<B-1&&w[b1+1]>thr)b1++;b0=Math.max(b0,bs-2);b1=Math.min(b1,bs+2);const ys=mnY+(bs+.5)/B*H,y0=mnY+b0/B*H-.02*H,y1=mnY+(b1+1)/B*H+.02*H;return{H,x0,ys,wt,y0,y1,b0,b1,wa:bw,ratio:bw/Math.max(1e-3,wt),meshes:meshes.length,n,w:w.map(v=>+v.toFixed(3))}};var pkArmDrop;pkArmDrop=function(o,ang){const I=pkArmInfo(o);if(!I||I.ratio<1.5)return I;const{H,x0,ys,wt,y0,y1}=I;const th=ang||1.2;
+ const inv=new THREE.Matrix4(),v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3(),nmi=new THREE.Matrix3();
+ o.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh)return;const g=m.geometry,a=g.attributes.position,N=g.attributes.normal;inv.copy(m.matrixWorld).invert();nm.getNormalMatrix(m.matrixWorld);nmi.getNormalMatrix(inv);
+  for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);const dx=v.x-x0,ax=Math.abs(dx);if(ax<=wt*.9||v.y<y0||v.y>y1)continue;
+   const s=Math.min(1,(ax-wt*.9)/(.1*H)),w=s*s*(3-2*s),sg=Math.sign(dx),px=x0+sg*wt*.9,py=ys,an=-sg*th*w,c=Math.cos(an),sn=Math.sin(an),rx=v.x-px,ry=v.y-py;
+   v.x=px+rx*c-ry*sn;v.y=py+rx*sn+ry*c;v.applyMatrix4(inv);a.setXYZ(i,v.x,v.y,v.z);
+   if(N){nv.fromBufferAttribute(N,i).applyMatrix3(nm);const nx=nv.x*c-nv.y*sn,ny=nv.x*sn+nv.y*c;nv.set(nx,ny,nv.z).applyMatrix3(nmi).normalize();N.setXYZ(i,nv.x,nv.y,nv.z)}}
+  a.needsUpdate=true;if(N)N.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere()});I.done=1;return I};
+{const _m=d3Model;d3Model=function(id){return _m.apply(this,arguments).then(g=>{try{if(PKARM[id]&&g&&g.scene&&!g.scene.userData.armd){g.scene.userData.armd=1;pkArmDrop(g.scene,1.2)}}catch(e){}return g})}}

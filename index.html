@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=328;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=329;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18670,6 +18670,28 @@ const PKROT={13:[1.5708,0],23:[1.5708,0],24:[1.5708,0],336:[1.5708,0],350:[1.570
 {const _m=d3Model;d3Model=function(id){return _m.apply(this,arguments).then(g=>{try{g.scene.userData.pkId=id}catch(e){}return g})}}
 {const _f=d3Fit;d3Fit=function(A,q){try{const id=q.userData.pkId!=null?q.userData.pkId:A&&A.id;if(id!=null&&q.userData.pkId==null)q.userData.pkId=id;if(!q.userData.pkF&&(PKYF[id]||PKROT[id])){q.userData.pkF=1;if(PKROT[id]){q.rotation.x+=PKROT[id][0];q.rotation.z+=PKROT[id][1]}if(PKYF[id])q.rotation.y+=PKYF[id]}}catch(e){}return _f.apply(this,arguments)}}
 
+// ===== v328 靜態 T 字模型放下手臂 =====
+// 968 個模型裡 376 個是沒有骨架的靜態網格，其中一批是 T 字姿勢（木守宮、小火焰猴、雙斧戰龍、闖拳兔、引夢貘人、迷唇姐…）。
+// 載入時（每種只做一次、在快取的原始場景上，之後所有 clone 共用）找肩膀高度帶：各高度帶 97 百分位寬度最大處＝手臂、往下 30% 內最窄＝軀幹半寬，
+// 手臂帶上下最多 2 格（1/24 身高）；軀幹外側的手臂頂點繞肩點往下轉 1.2 rad（肩部 10% 身高內平滑過渡），法線同轉。
+// 只套用目視確認過的 PKARM；耳朵／袖子跟手臂同高的（花椰猴一族、戰舞郎、猛火猴、投摔鬼…）會變形，不放進來。
+const PKARM={96:1,97:1,106:1,124:1,125:1,126:1,186:1,202:1,217:1,240:1,252:1,294:1,326:1,352:1,354:1,360:1,390:1,453:1,504:1,505:1,552:1,555:1,611:1,612:1,765:1,815:1};
+var pkArmInfo;pkArmInfo=function(o){o.updateMatrixWorld(true);const P=[];const meshes=[];o.traverse(m=>{if(m.isMesh&&!m.isSkinnedMesh&&m.geometry&&m.geometry.attributes.position){meshes.push(m);const a=m.geometry.attributes.position,v=new THREE.Vector3();for(let i=0;i<a.count;i+=1){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);P.push(v.x,v.y,v.z)}}});
+ const n=P.length/3;if(n<50)return null;let mnY=1e9,mxY=-1e9,sx=0;for(let i=0;i<n;i++){mnY=Math.min(mnY,P[i*3+1]);mxY=Math.max(mxY,P[i*3+1]);sx+=P[i*3]}const H=mxY-mnY,x0=sx/n;const B=24,W=new Array(B).fill(0).map(()=>[]);
+ for(let i=0;i<n;i++){const b=Math.min(B-1,Math.floor((P[i*3+1]-mnY)/H*B));W[b].push(Math.abs(P[i*3]-x0))}
+ const pw=a=>{if(!a.length)return 0;a.sort((p,q)=>p-q);return a[Math.floor(a.length*.97)]};const w=W.map(pw);
+ let bs=-1,bw=0;for(let b=Math.floor(B*.35);b<Math.floor(B*.9);b++)if(w[b]>bw){bw=w[b];bs=b}
+ let wt=1e9;for(let b=Math.max(0,bs-Math.round(B*.3));b<=bs-2;b++)if(W[b].length>20)wt=Math.min(wt,w[b]);
+ const thr=wt+.55*(bw-wt);let b0=bs,b1=bs;while(b0>0&&w[b0-1]>thr)b0--;while(b1<B-1&&w[b1+1]>thr)b1++;b0=Math.max(b0,bs-2);b1=Math.min(b1,bs+2);const ys=mnY+(bs+.5)/B*H,y0=mnY+b0/B*H-.02*H,y1=mnY+(b1+1)/B*H+.02*H;return{H,x0,ys,wt,y0,y1,b0,b1,wa:bw,ratio:bw/Math.max(1e-3,wt),meshes:meshes.length,n,w:w.map(v=>+v.toFixed(3))}};var pkArmDrop;pkArmDrop=function(o,ang){const I=pkArmInfo(o);if(!I||I.ratio<1.5)return I;const{H,x0,ys,wt,y0,y1}=I;const th=ang||1.2;
+ const inv=new THREE.Matrix4(),v=new THREE.Vector3(),nv=new THREE.Vector3(),nm=new THREE.Matrix3(),nmi=new THREE.Matrix3();
+ o.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh)return;const g=m.geometry,a=g.attributes.position,N=g.attributes.normal;inv.copy(m.matrixWorld).invert();nm.getNormalMatrix(m.matrixWorld);nmi.getNormalMatrix(inv);
+  for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);const dx=v.x-x0,ax=Math.abs(dx);if(ax<=wt*.9||v.y<y0||v.y>y1)continue;
+   const s=Math.min(1,(ax-wt*.9)/(.1*H)),w=s*s*(3-2*s),sg=Math.sign(dx),px=x0+sg*wt*.9,py=ys,an=-sg*th*w,c=Math.cos(an),sn=Math.sin(an),rx=v.x-px,ry=v.y-py;
+   v.x=px+rx*c-ry*sn;v.y=py+rx*sn+ry*c;v.applyMatrix4(inv);a.setXYZ(i,v.x,v.y,v.z);
+   if(N){nv.fromBufferAttribute(N,i).applyMatrix3(nm);const nx=nv.x*c-nv.y*sn,ny=nv.x*sn+nv.y*c;nv.set(nx,ny,nv.z).applyMatrix3(nmi).normalize();N.setXYZ(i,nv.x,nv.y,nv.z)}}
+  a.needsUpdate=true;if(N)N.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere()});I.done=1;return I};
+{const _m=d3Model;d3Model=function(id){return _m.apply(this,arguments).then(g=>{try{if(PKARM[id]&&g&&g.scene&&!g.scene.userData.armd){g.scene.userData.armd=1;pkArmDrop(g.scene,1.2)}}catch(e){}return g})}}
+
 // ===== v326 卡頓／當機：大量實例（樹、岩石、灌木）的距離分級＋畫面外剔除 =====
 // 實測大世界每幀 250–330 萬面（主畫面＋陰影）、400–800 次繪製；最大宗是樹（每棵 950 面 ×1000–1500 棵）和岩石／灌木（540 面 ×700–1100），
 // 而且 frustumCulled=false：背後、遠處、畫面外全部照畫，陰影再畫一次。
@@ -18768,6 +18790,20 @@ function shcPending(R){const ext=SHC.ext;if(!ext)return 0;const gl=R.getContext(
  const now=performance.now();if(now-SHC.t>400){SHC.t=now;const n0=R.info.programs.length;try{R.compile(W3.sc,W3.cam)}catch(e){}SHC.n+=R.info.programs.length-n0}
  const pend=shcPending(R);if(pend){if(!SHC.wait)SHC.wait=now;if(now-SHC.wait<2500){SHC.block=1;SHC.pend=pend}}else SHC.wait=0;
  const r=_w.apply(this,arguments);SHC.block=0;return r}}
+// ===== v328 劇情鏡頭依演員實際身高取景 =====
+// sxShot0 的近景／過肩／雙人都假設 1.7 m 的人：大型寶可夢（鎮守風速狗等）近景時鏡頭在牠頭裡、過肩時鏡頭卡進背後的鬃毛；小寶可夢則拍到頭頂上方的空氣。
+function sxActH(k){if(k=="pc"||!k)return 1.7;const A=SXR.act&&SXR.act[k];if(!A)return 1.7;if(A.pk)return A.h||1.6;if(A.bb&&typeof SXART!="undefined"&&SXART[A.bb])return SXART[A.bb].h||1.9;return 1.7}
+function sxActPk(k){const A=k&&SXR.act&&SXR.act[k];return!!(A&&(A.pk||A.bb))}
+{const _s=sxShot0;sxShot0=function(c,vr){const r=_s.apply(this,arguments);try{if(!r||!r.p||!r.t)return r;const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ if(c.shot=="close"&&sxActPk(c.who)){const H=sxActH(c.who),a=sxPos(c.who),gx=a.x,gz=a.z,dir=r.p.clone().sub(V(gx,r.p.y,gz));dir.y=0;const L0=dir.length()||1;dir.normalize();
+  const d=Math.max(1.2,(c.d||1.75)*Math.max(.75,H/1.7))+H*.45;r.p.set(gx,0,gz).addScaledVector(dir,d);r.p.y=a.y+Math.max(.55,H*.9);r.t.y=a.y+Math.max(.4,H*.72);r.t.x=gx;r.t.z=gz}
+ else if(c.shot=="over"){const Ha=sxActH(c.a),Hb=sxActH(c.b);if(sxActPk(c.a)&&Ha>1.1){const a=sxPos(c.a),b=sxPos(c.b),d=V(b.x-a.x,0,b.z-a.z).normalize(),rt=V(d.z,0,-d.x).multiplyScalar(c.side||1);
+   r.p=V(a.x,a.y+Ha*1.08+.25,a.z).addScaledVector(d,-(1.05+Ha*.55)).addScaledVector(rt,.5+Ha*.35)}
+  if(sxActPk(c.b)){const b=sxPos(c.b);r.t.y=b.y+Math.max(.4,Hb*.75)}}
+ else if(c.shot=="two"&&(sxActPk(c.a)||sxActPk(c.b))){const H=Math.max(sxActH(c.a),sxActH(c.b));if(H>1.8){const m=r.t.clone();const v=r.p.clone().sub(m);v.y=0;const L=v.length();v.normalize();
+   r.p.x=m.x+v.x*(L+(H-1.7)*.8);r.p.z=m.z+v.z*(L+(H-1.7)*.8);r.p.y+=(H-1.7)*.45;r.t.y+=(H-1.7)*.3}}}catch(e){}return r}}
+// 自動過肩：聽者是大型寶可夢／看板角色時不用過肩（鏡頭會在牠背後被擋滿），改用雙人鏡頭
+{const _c=sxCam;sxCam=function(c){try{if(c&&c._auto&&c.shot=="over"&&sxActPk(c.a)&&sxActH(c.a)>1.1)arguments[0]=Object.assign({},c,{shot:"two",a:c.a,b:c.b})}catch(e){}return _c.apply(this,arguments)}}
 
 draw();
 </script></body></html>
