@@ -950,3 +950,6 @@
 ## v289（劇情鏡頭：3D 道具與山體散石讓開）
 - layer_svlive.js `dwPatch`：P3 道具材質（斷柱、灌木、仙人掌、樹樁…，`P3.mt`）與 RK3 散石材質加上「鏡頭→焦點」線段隱藏（實例中心距線段 < 2.2 m＋實例尺寸×.55，且在鏡頭與焦點之間就 discard）。自己的 uniform `DWS/DWT/DWC/DWW`（不用 W3.U.uPl：那個在平常每幀被改回玩家位置），劇情時每幀由 `SXR.cc.t` 與 W3.cam 更新；對戰背景拍攝 `svlShot` 時也套用。每 2 秒掃描補上（cache key `|dw`）。
 - `svlYaw`：前方 2–8 m 地形升高 >1.6 m 加重扣分（避免背景正對陡坡）。
+
+## v290（室內氛圍：layer_inrmood.js，接在 layer_svlive 後）
+- `inrmMood()`（inrEnter 包裝，洞穴以外）：依房間 `INRM_T[k]`（pc／shop／house／lib／lab／temple／gym）把大面積低彩度白色網格（牆、天花板，尺寸 >2.6 m、非實例）的材質複製後染成主題色（民家暖木、圖書館舊紙黃、神殿砂岩、研究所冷灰藍、道館灰藍）；牆頂與天花板交界、四個牆角加柔和接觸陰影（`dgiDecalTex("ao")`）；半球光降到主題值（神殿 .18、圖書館 .22…）、點光 ×1.25、曝光依主題；畫布 CSS 調色（contrast 1.07、saturate 1.08）＋暗角疊層 `#inrVg`。
