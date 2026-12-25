@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=298;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=299;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18328,6 +18328,9 @@ const SVR={t:0,k:"",d:null,R:null};
   if(key!==SVR.k||now-SVR.t>600){SVR.k=key;SVR.t=now;if(!SVR.R){SVR.R=new THREE.Raycaster()}SVR.R.camera=W3.cam;const objs=[typeof TW!="undefined"&&TW.g,W3.lm3,W3.bld,typeof DG!="undefined"&&DG.wg].concat(typeof VG!="undefined"&&VG.L?VG.L.filter(q=>Math.abs(q.v.x-s.t.x)<40&&Math.abs(q.v.y-s.t.z)<40).map(q=>q.g):[]).filter(o=>o&&o.visible!==false);
    const dir=s.p.clone().sub(s.t),L=dir.length();dir.normalize();SVR.d=null;if(L>1.5&&objs.length){const o=s.t.clone().addScaledVector(dir,.9);SVR.R.set(o,dir);SVR.R.far=L-.9;const h=SVR.R.intersectObjects(objs,true).find(h=>!(h.object.isSprite||h.object.isPoints||h.object.material&&(h.object.material.blending===THREE.AdditiveBlending||h.object.material.opacity<.5)));if(h)SVR.d=h.distance+.9}}
   if(SVR.d!=null){const dir=s.p.clone().sub(s.t),L=dir.length();const nd=Math.max(1.4,SVR.d-.35);if(nd<L){dir.multiplyScalar(nd/L);s.p.copy(s.t).add(dir);if(SVR.d<1.6)s.p.y+=1.2}}}catch(e){}return s}}
+// 夜晚劇情曝光提高（雨夜＋夜色時，人物與場景整片黑，看不清表演）
+const SVE={last:null,base:1};
+{const _l=w3Light;w3Light=function(){const r=_l.apply(this,arguments);try{if(W3.R){const cur=W3.R.toneMappingExposure,base=(SVE.last!=null&&Math.abs(cur-SVE.last)<1e-6)?SVE.base:cur;SVE.base=base;const nt=Math.min(1,Math.max(0,(OW.dk||0)/.55)),on=typeof SXR!="undefined"&&SXR.on;W3.R.toneMappingExposure=base*(on?1+.38*nt:1);SVE.last=W3.R.toneMappingExposure}}catch(e){}return r}}
 
 // ===== v290 室內氛圍：依房間主題的牆面色調、天花板角落陰影、光線層次、暗角與調色 =====
 // 原本所有室內都是近白色灰泥牆＋均勻半球光，畫面平、像樣品屋。
