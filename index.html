@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=319;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=320;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -10433,7 +10433,9 @@ function mfbStep(){const rd=G.ow.m||0;if(!(rd&&heroSel()&&!W3O.mountOk)){if(MFB.
 // （JumpStart/JumpAir/FallLoop/Land/LandHeavy/Ride/Victory）。chars/num12.json：每個動作的長度與實測步速（stride_speed，公尺/秒）。
 // 存檔新欄位：G.ow.pc（未設定或 1 = 主角 num12；0 = 回到舊的 8 位角色模型）。
 // v243：角色共用的邊緣光／補光強度（劇情演出時由 layer_director 調高，做出電影打光）
-const N12OL={value:.0075},N12OLK={value:1};// v318：主角描邊粗細依鏡頭距離（近拍變細）
+const N12OL={value:.0075},N12OLK={value:1};
+// v320：臉部五官貼花（由 picture3d 設定圖正面的臉切出，chars/num12_face.webp），以綁定姿勢座標正面投影到臉上
+const N12F={uFace:{value:null},uFR:{value:null},uFOn:{value:0}};// v318：主角描邊粗細依鏡頭距離（近拍變細）
 const CRIM={uRimK:{value:.12},uKeyK:{value:0},uRimC:{value:[.85,.9,1]}};
 const N12={B:"chars/",R:null,p:null,fail:0,v:0,lp:null,yaw:null,lean:0,ph:0,w:{i:1,w:0,r:0},top:null,jy:0,jv:0,js:0,air:0,idleT:0,fid:0,lt:0,ld:0};
 function n12On(){try{return G.ow&&G.ow.pc!==0}catch(e){return false}}
@@ -10449,8 +10451,8 @@ function n12Load(){if(N12.p)return N12.p;
    const U={uTint:{value:new THREE.Color(1,1,1)}};
    const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(m.map){m.map.anisotropy=8}if(o.normalScale)m.normalScale.copy(o.normalScale);
    const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:0},uWind:{value:1}};U.SW=SWU;
-   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader
-    .replace("#include <map_fragment>","#include <map_fragment>\n{vec3 c=diffuseColor.rgb;float sk=step(.42,c.r)*step(c.b+.06,c.r)*step(c.g,c.r+.02)*smoothstep(.03,.12,c.r-c.b);diffuseColor.rgb=mix(c,c*vec3(.94,.86,.82),sk*.85);}\ndiffuseColor.rgb*=uTint;")
+   m.onBeforeCompile=s=>{if(!N12F.uFR.value){N12F.uFR.value=new THREE.Vector4(-.1046,.1071,1.6098,1.7253);new THREE.TextureLoader().load(N12.B+"num12_face.webp",t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=8;N12F.uFace.value=t;N12F.uFOn.value=1})}Object.assign(s.uniforms,U,SWU,CRIM,N12F);n12SwayVS(s);s.vertexShader="varying vec3 vBP;varying vec3 vBN;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvBP=position;vBN=normal;");s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;uniform sampler2D uFace;uniform vec4 uFR;uniform float uFOn;varying vec3 vBP;varying vec3 vBN;\n"+s.fragmentShader
+    .replace("#include <map_fragment>","#include <map_fragment>\nif(uFOn>.5){vec2 fu=vec2((vBP.x-uFR.x)/(uFR.y-uFR.x),(vBP.y-uFR.z)/(uFR.w-uFR.z));if(fu.x>0.&&fu.x<1.&&fu.y>0.&&fu.y<1.&&vBN.z>.12&&vBP.z<.139&&vBP.z>.02){vec4 fd=texture2D(uFace,fu);diffuseColor.rgb=mix(diffuseColor.rgb,fd.rgb,fd.a*smoothstep(.12,.35,vBN.z));}}\n{vec3 c=diffuseColor.rgb;float sk=step(.42,c.r)*step(c.b+.06,c.r)*step(c.g,c.r+.02)*smoothstep(.03,.12,c.r-c.b);diffuseColor.rgb=mix(c,c*vec3(.94,.86,.82),sk*.85);}\ndiffuseColor.rgb*=uTint;")
     .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
    m.customProgramCacheKey=()=>"n12m";m.userData.U=U;mesh.material=m;
    // 賽璐珞描邊（反向外殼，跟著骨架動）
