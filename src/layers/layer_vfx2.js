@@ -2,7 +2,7 @@
 // 接在 layer_vfxq 後。素材依屬性做「色相旋轉」變成 18 屬性色（per-pixel，不用 ctx.filter：iOS 不支援），並疊在原本的 Blender 零件與粒子之上。
 // 另有 招式名大字卡（slide-in 斜字＋速度線）與 全螢幕放射速度線，供 3D 競技場與橫向對戰使用（魔王對決本來就有 duSplash）。
 const VXB2={ok:0,img:null};
-(function(){try{for(const k in VXB)VXA[k]=Object.assign({rgba:1,im:2},VXB[k]);const i=new Image();i.onload=()=>{VXB2.ok=1};i.src="vfx/fx2.webp";VXB2.img=i}catch(e){}})();
+(function(){try{for(const k in VXB)VXA[k]=Object.assign({rgba:1,im:2},VXB[k]);const i=new Image();i.onload=()=>{VXB2.ok=1};VXB2.src="vfx/fx2.webp";VXB2.img=i}catch(e){}})();
 function vxHue(col){const[r,g,b]=vxRGB(col).map(x=>x/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return[0,0];let h=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,d/Math.max(mx,.001)]}
 {const _t=vxTint;
  vxTint=function(p,col,mode){const a=VXA[p];if(!a||!a.rgba)return _t.apply(this,arguments);

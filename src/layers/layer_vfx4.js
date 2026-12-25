@@ -3,7 +3,7 @@
 //       Ashen Wilds 的 arcane／arrow-impact／burning-aura／dust-kick／arrow-trail／frost-lance／grave／beacon／poison-orb／restoration／shield／steel-arc／stun-stars／teleport。
 // 每個屬性有「命中層」h、「大招追加」big、「起手層」c：[零件, 大小倍率, {gnd 貼地, z 高度偏移, d 延遲秒, raw 保留原色, spin 旋轉, a 透明度}]
 const VXB3S={ok:0,img:null};
-(function(){try{for(const k in VXB3)VXA[k]=Object.assign({rgba:1,im:2,atl:3},VXB3[k]);const i=new Image();i.onload=()=>{VXB3S.ok=1};i.src="vfx/fx3.webp";VXB3S.img=i}catch(e){}})();
+(function(){try{for(const k in VXB3)VXA[k]=Object.assign({rgba:1,im:2,atl:3},VXB3[k]);const i=new Image();i.onload=()=>{VXB3S.ok=1};VXB3S.src="vfx/fx3.webp";VXB3S.img=i}catch(e){}})();
 {const _t=vxTint;vxTint=function(p){const a=VXA[p];if(a&&a.atl==3){if(!VXB3S.ok)return null;const s=VXB2.img,ok=VXB2.ok;VXB2.img=VXB3S.img;VXB2.ok=1;try{return _t.apply(this,arguments)}finally{VXB2.img=s;VXB2.ok=ok}}return _t.apply(this,arguments)}}
 Object.assign(VXADD,{vf_const:1,vf_chords:1,aw_tele:1,aw_beacon:1,aw_arcane:1});
 const VX4={

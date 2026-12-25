@@ -4,6 +4,7 @@
 // （JumpStart/JumpAir/FallLoop/Land/LandHeavy/Ride/Victory）。chars/num12.json：每個動作的長度與實測步速（stride_speed，公尺/秒）。
 // 存檔新欄位：G.ow.pc（未設定或 1 = 主角 num12；0 = 回到舊的 8 位角色模型）。
 // v243：角色共用的邊緣光／補光強度（劇情演出時由 layer_director 調高，做出電影打光）
+const N12OL={value:.0075},N12OLK={value:1};// v318：主角描邊粗細依鏡頭距離（近拍變細）
 const CRIM={uRimK:{value:.12},uKeyK:{value:0},uRimC:{value:[.85,.9,1]}};
 const N12={B:"chars/",R:null,p:null,fail:0,v:0,lp:null,yaw:null,lean:0,ph:0,w:{i:1,w:0,r:0},top:null,jy:0,jv:0,js:0,air:0,idleT:0,fid:0,lt:0,ld:0};
 function n12On(){try{return G.ow&&G.ow.pc!==0}catch(e){return false}}
@@ -20,12 +21,12 @@ function n12Load(){if(N12.p)return N12.p;
    const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(m.map){m.map.anisotropy=8}if(o.normalScale)m.normalScale.copy(o.normalScale);
    const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:0},uWind:{value:1}};U.SW=SWU;
    m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader
-    .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
+    .replace("#include <map_fragment>","#include <map_fragment>\n{vec3 c=diffuseColor.rgb;float sk=step(.42,c.r)*step(c.b+.06,c.r)*step(c.g,c.r+.02)*smoothstep(.03,.12,c.r-c.b);diffuseColor.rgb=mix(c,c*vec3(.94,.86,.82),sk*.85);}\ndiffuseColor.rgb*=uTint;")
     .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
    m.customProgramCacheKey=()=>"n12m";m.userData.U=U;mesh.material=m;
    // 賽璐珞描邊（反向外殼，跟著骨架動）
    const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});
-   om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU);s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*.0075;");n12SwayVS(s)};om.customProgramCacheKey=()=>"n12o";
+   om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU,{uOL:N12OL});s.vertexShader="uniform float uOL;\n"+s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*uOL;");n12SwayVS(s)};om.customProgramCacheKey=()=>"n12o";
    const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale)}
   try{if(mesh)n12SwayAttr(mesh)}catch(e){console.warn('sway',e)}
   const mx=new THREE.AnimationMixer(sc),act={},dur={};

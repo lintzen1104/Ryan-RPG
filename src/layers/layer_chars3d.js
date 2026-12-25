@@ -11,7 +11,7 @@ function crToon(mesh,ow){const o=mesh.material,grad=(window.H3&&H3.grad)||null,U
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);if(mesh.geometry.attributes.aSway)n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
   .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
  m.customProgramCacheKey=()=>"crm";m.userData.U=U;mesh.material=m;
- const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU);s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*"+(ow||.0075).toFixed(4)+";");if(mesh.geometry.attributes.aSway)n12SwayVS(s)};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
+ const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU,{uOLk:N12OLK});s.vertexShader="uniform float uOLk;\n"+s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*("+(ow||.0075).toFixed(4)+"*uOLk);");if(mesh.geometry.attributes.aSway)n12SwayVS(s)};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
  const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale);return U}
 // 載入一次（快取），之後每個實例用 SkeletonUtils.clone
 function crLoad(id){if(CR.C[id])return CR.C[id];

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=317;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=318;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -6256,7 +6256,7 @@ try{if("serviceWorker"in navigator&&location.protocol.startsWith("http")){let b=
 // ===== 像素精靈圖（打包在 spr/*.webp，32 欄 × 96px）：官方圖連不上時的備援、橫向對戰的像素風角色 =====
 const PX={sh:{},url:{},base:location.pathname.replace(/[^/]*$/,"")+"spr/"};
 function pxSheet(k){if(PX.sh[k])return PX.sh[k];const im=new Image();im.src=PX.base+k+".webp";im.onload=()=>{im.ok=1;if(S=="battle"&&B&&B.sv)try{draw()}catch(e){}};im.onerror=()=>{im.bad=1};PX.sh[k]=im;return im}
-setTimeout(()=>{pxSheet("front");pxSheet("back")},3000);
+// v318：不再預載像素圖表（每張解碼後約 40 MB 記憶體），用到時才載入
 // 取得像素圖 dataURL（裁到內容邊界）；圖表還沒載入就回傳 null
 function pxURL(id,back,s){id=+id;if(!(id>=1&&id<=1025))return null;const k=(s?"s":"")+(back?"back":"front"),key=k+id;if(PX.url[key])return PX.url[key];const im=pxSheet(k);if(!im.ok)return null;
   try{const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d");x.drawImage(im,((id-1)%32)*96,Math.floor((id-1)/32)*96,96,96,0,0,96,96);const d=x.getImageData(0,0,96,96).data;let x0=96,y0=96,x1=-1,y1=-1;
@@ -9200,7 +9200,7 @@ function vqTrail(E,t,f,dur,sz){const[c,c2,cs]=vxC(t),fire=t==1||t==14;vqEmit(E,d
 // 接在 layer_vfxq 後。素材依屬性做「色相旋轉」變成 18 屬性色（per-pixel，不用 ctx.filter：iOS 不支援），並疊在原本的 Blender 零件與粒子之上。
 // 另有 招式名大字卡（slide-in 斜字＋速度線）與 全螢幕放射速度線，供 3D 競技場與橫向對戰使用（魔王對決本來就有 duSplash）。
 const VXB2={ok:0,img:null};
-(function(){try{for(const k in VXB)VXA[k]=Object.assign({rgba:1,im:2},VXB[k]);const i=new Image();i.onload=()=>{VXB2.ok=1};i.src="vfx/fx2.webp";VXB2.img=i}catch(e){}})();
+(function(){try{for(const k in VXB)VXA[k]=Object.assign({rgba:1,im:2},VXB[k]);const i=new Image();i.onload=()=>{VXB2.ok=1};VXB2.src="vfx/fx2.webp";VXB2.img=i}catch(e){}})();
 function vxHue(col){const[r,g,b]=vxRGB(col).map(x=>x/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return[0,0];let h=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,d/Math.max(mx,.001)]}
 {const _t=vxTint;
  vxTint=function(p,col,mode){const a=VXA[p];if(!a||!a.rgba)return _t.apply(this,arguments);
@@ -9407,7 +9407,7 @@ const VXB3={"vf_worm":{"x":1830,"y":0,"w":140,"h":126,"n":15,"c":15,"hu":123.5},
 //       Ashen Wilds 的 arcane／arrow-impact／burning-aura／dust-kick／arrow-trail／frost-lance／grave／beacon／poison-orb／restoration／shield／steel-arc／stun-stars／teleport。
 // 每個屬性有「命中層」h、「大招追加」big、「起手層」c：[零件, 大小倍率, {gnd 貼地, z 高度偏移, d 延遲秒, raw 保留原色, spin 旋轉, a 透明度}]
 const VXB3S={ok:0,img:null};
-(function(){try{for(const k in VXB3)VXA[k]=Object.assign({rgba:1,im:2,atl:3},VXB3[k]);const i=new Image();i.onload=()=>{VXB3S.ok=1};i.src="vfx/fx3.webp";VXB3S.img=i}catch(e){}})();
+(function(){try{for(const k in VXB3)VXA[k]=Object.assign({rgba:1,im:2,atl:3},VXB3[k]);const i=new Image();i.onload=()=>{VXB3S.ok=1};VXB3S.src="vfx/fx3.webp";VXB3S.img=i}catch(e){}})();
 {const _t=vxTint;vxTint=function(p){const a=VXA[p];if(a&&a.atl==3){if(!VXB3S.ok)return null;const s=VXB2.img,ok=VXB2.ok;VXB2.img=VXB3S.img;VXB2.ok=1;try{return _t.apply(this,arguments)}finally{VXB2.img=s;VXB2.ok=ok}}return _t.apply(this,arguments)}}
 Object.assign(VXADD,{vf_const:1,vf_chords:1,aw_tele:1,aw_beacon:1,aw_arcane:1});
 const VX4={
@@ -10433,6 +10433,7 @@ function mfbStep(){const rd=G.ow.m||0;if(!(rd&&heroSel()&&!W3O.mountOk)){if(MFB.
 // （JumpStart/JumpAir/FallLoop/Land/LandHeavy/Ride/Victory）。chars/num12.json：每個動作的長度與實測步速（stride_speed，公尺/秒）。
 // 存檔新欄位：G.ow.pc（未設定或 1 = 主角 num12；0 = 回到舊的 8 位角色模型）。
 // v243：角色共用的邊緣光／補光強度（劇情演出時由 layer_director 調高，做出電影打光）
+const N12OL={value:.0075},N12OLK={value:1};// v318：主角描邊粗細依鏡頭距離（近拍變細）
 const CRIM={uRimK:{value:.12},uKeyK:{value:0},uRimC:{value:[.85,.9,1]}};
 const N12={B:"chars/",R:null,p:null,fail:0,v:0,lp:null,yaw:null,lean:0,ph:0,w:{i:1,w:0,r:0},top:null,jy:0,jv:0,js:0,air:0,idleT:0,fid:0,lt:0,ld:0};
 function n12On(){try{return G.ow&&G.ow.pc!==0}catch(e){return false}}
@@ -10449,12 +10450,12 @@ function n12Load(){if(N12.p)return N12.p;
    const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(m.map){m.map.anisotropy=8}if(o.normalScale)m.normalScale.copy(o.normalScale);
    const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:0},uWind:{value:1}};U.SW=SWU;
    m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader
-    .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
+    .replace("#include <map_fragment>","#include <map_fragment>\n{vec3 c=diffuseColor.rgb;float sk=step(.42,c.r)*step(c.b+.06,c.r)*step(c.g,c.r+.02)*smoothstep(.03,.12,c.r-c.b);diffuseColor.rgb=mix(c,c*vec3(.94,.86,.82),sk*.85);}\ndiffuseColor.rgb*=uTint;")
     .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
    m.customProgramCacheKey=()=>"n12m";m.userData.U=U;mesh.material=m;
    // 賽璐珞描邊（反向外殼，跟著骨架動）
    const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});
-   om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU);s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*.0075;");n12SwayVS(s)};om.customProgramCacheKey=()=>"n12o";
+   om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU,{uOL:N12OL});s.vertexShader="uniform float uOL;\n"+s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*uOL;");n12SwayVS(s)};om.customProgramCacheKey=()=>"n12o";
    const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale)}
   try{if(mesh)n12SwayAttr(mesh)}catch(e){console.warn('sway',e)}
   const mx=new THREE.AnimationMixer(sc),act={},dur={};
@@ -10616,7 +10617,7 @@ function crToon(mesh,ow){const o=mesh.material,grad=(window.H3&&H3.grad)||null,U
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);if(mesh.geometry.attributes.aSway)n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
   .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK;")};
  m.customProgramCacheKey=()=>"crm";m.userData.U=U;mesh.material=m;
- const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU);s.vertexShader=s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*"+(ow||.0075).toFixed(4)+";");if(mesh.geometry.attributes.aSway)n12SwayVS(s)};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
+ const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU,{uOLk:N12OLK});s.vertexShader="uniform float uOLk;\n"+s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*("+(ow||.0075).toFixed(4)+"*uOLk);");if(mesh.geometry.attributes.aSway)n12SwayVS(s)};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
  const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale);return U}
 // 載入一次（快取），之後每個實例用 SkeletonUtils.clone
 function crLoad(id){if(CR.C[id])return CR.C[id];
@@ -18387,6 +18388,22 @@ setInterval(()=>{try{if(typeof SV3=="undefined"||!SV3.cv)return;const f=document
 // 劇情鏡頭不要鑽進演員身體裡（雙人鏡頭兩人站很近時，鏡頭常常卡在某人的肩膀／胸口）
 {const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p||typeof SXR=="undefined"||!SXR.act)return s;for(let it=0;it<2;it++)for(const k in SXR.act){const A=SXR.act[k],g=A&&A.g;if(!g||!g.visible)continue;const h=A.h||1.7,dx=s.p.x-g.position.x,dz=s.p.z-g.position.z,d=Math.hypot(dx,dz),R=.55+h*.12;
   if(d<R&&s.p.y<g.position.y+h*1.05&&s.p.y>g.position.y-.2){const tdx=s.t.x-g.position.x,tdz=s.t.z-g.position.z;if(Math.hypot(tdx,tdz)<.3)continue;const u=d>.01?1/d:1;s.p.x=g.position.x+(d>.01?dx:R)*u*R;s.p.z=g.position.z+(d>.01?dz:0)*u*R}}}catch(e){}return s}}
+// ===== v318 角色模型改用 Draco 壓縮（chars/*.glb 約減半）：所有 GLTFLoader 預設掛上共用的 DRACOLoader（未壓縮的模型照常讀取）=====
+const GDP={dr:null};
+function gdpDr(){if(!GDP.dr&&THREE.DRACOLoader){GDP.dr=new THREE.DRACOLoader();GDP.dr.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");try{GDP.dr.preload()}catch(e){}}return GDP.dr}
+function gltfDracoPatch(){try{if(typeof THREE=="undefined"||!THREE.GLTFLoader||THREE.GLTFLoader._dp)return;const O=THREE.GLTFLoader;
+ class P extends O{load(u,ok,pr,no){const go=()=>{try{if(!this.dracoLoader&&gdpDr())this.setDRACOLoader(GDP.dr)}catch(e){}return O.prototype.load.call(this,u,ok,pr,no)};
+   if(THREE.DRACOLoader)return go();let n=0;const w=setInterval(()=>{if(THREE.DRACOLoader||++n>150){clearInterval(w);go()}},100)}}
+ P._dp=1;THREE.GLTFLoader=P}catch(e){console.warn("gdp",e)}}
+{const _d=d3Lib;d3Lib=function(){return _d.apply(this,arguments).then(r=>{gltfDracoPatch();return r})}}
+setInterval(gltfDracoPatch,400);
+// 盡早套用（num12 等在 d3Lib 完成的第一時間就開始載入）：DRACOLoader.js 一載完就換掉 GLTFLoader
+(function(){const hook=s=>{if(s&&s.tagName=="SCRIPT"&&/(DRACOLoader|GLTFLoader|SkeletonUtils)\.js/.test(s.src||""))s.addEventListener("load",gltfDracoPatch)};
+ document.querySelectorAll("script").forEach(hook);const ap=Node.prototype.appendChild;Node.prototype.appendChild=function(n){hook(n);return ap.call(this,n)};gltfDracoPatch()})();
+// 彩色特效貼圖集（fx2 4096×3136、fx3；解碼後共約 80 MB）改成第一次進入戰鬥類畫面、或遊玩 150 秒後才載入（原本開遊戲就載入，手機上記憶體吃緊、捲動卡頓）
+{const t0=performance.now();const iv=setInterval(()=>{try{const fight=["battle","duel","a3","colossus","abyss","ruin","raid"].includes(S)||document.querySelector(".svS");if(fight||performance.now()-t0>150000){for(const o of [typeof VXB2!="undefined"&&VXB2,typeof VXB3S!="undefined"&&VXB3S])if(o&&o.img&&o.src&&!o.img.src)o.img.src=o.src;clearInterval(iv)}}catch(e){}},1000)}
+// 描邊粗細：主角依鏡頭距離（1 m 內約 .4 倍、4 m 以上原值），劇情近景時 NPC 也一起變細
+(function olL(){try{if(typeof N12OL!="undefined"&&window.W3&&W3.cam){let d=4;if(typeof N12!="undefined"&&N12.R&&N12.R.g)d=W3.cam.position.distanceTo(N12.R.g.position);const k=Math.max(.4,Math.min(1,(d-.6)/3.4));N12OL.value=.0075*k;N12OLK.value=(typeof SXR!="undefined"&&SXR.on)?.7:1}}catch(e){}requestAnimationFrame(olL)})();
 
 // ===== v290 室內氛圍：依房間主題的牆面色調、天花板角落陰影、光線層次、暗角與調色 =====
 // 原本所有室內都是近白色灰泥牆＋均勻半球光，畫面平、像樣品屋。

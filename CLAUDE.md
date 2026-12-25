@@ -1021,3 +1021,10 @@
 - v315：對戰實景拍攝時也隱藏劇情演員（SXR.act 的群組，含影化看板與光暈；原本背景裡會多一隻漂浮的對手）；劇情鏡頭若落在非焦點演員身體範圍內（半徑 .55+身高×.12）就推到外面，雙人鏡頭不再卡在某人肩膀裡。
 - v316：svlShot 拍攝時暫時關掉景深／泛光後製（DIR.dof／DIR.bloom；後製緩衝是依螢幕大小建立的，改成 1024×640 拍攝時劇情中偶爾出現一塊灰色方塊）。
 - v317：夜晚 3D 道具自發光減半（.026,.034,.052），灌木不再在夜裡發灰藍光。
+
+## v318（載入量減半、主角臉部）
+- **角色模型 Draco 壓縮**：`chars/*.glb`（25 個）用 gltf-transform `resample`＋`draco --method edgebreaker` 重新輸出，146 MB → 79 MB（num12 6.7→3.5 MB、npcboy／npcgirl 4.4→2.5 MB）。Draco 解碼後仍是 Float32 綁定姿勢座標，n12SwayAttr／IK 等直接讀 attribute 的程式不受影響。工具：/tmp/gt（npm @gltf-transform/cli）、`sharpen.mjs`／`settex.mjs`（換底色貼圖並保留 Draco）。
+- layer_svlive.js `gltfDracoPatch()`：GLTFLoader.js 一載入就換成子類別，`load()` 時自動掛共用 DRACOLoader（gstatic 1.5.6）；若 DRACOLoader.js 還沒載完就等它（num12 預載在 GLTFLoader 出現的第一時間就開始）。用 Node.prototype.appendChild 掛勾 script 的 load 事件。
+- 不在開遊戲時載入：彩色特效圖集 fx2／fx3（解碼約 80 MB，改成第一次進戰鬥類畫面或 150 秒後）、像素精靈圖表（layer_pix 的 3 秒預載移除）。實測開遊戲下載量 27.4 MB → 15.8 MB。
+- 主角臉部：num12 底色貼圖的皮膚區域（膚色遮罩擴張 25 px）局部銳化＋加深暗線（眼睛、眉毛），不提高亮度；shader 皮膚色調稍微壓暗偏暖（原本被陽光洗成一片白）。描邊依鏡頭距離變細（1 m 內 .4 倍，`N12OL`），劇情時 NPC 描邊 ×.7（`N12OLK`）。
+- 注意：num12 的臉部貼圖是 AI 生成的原始 4K 貼圖就很模糊（眼睛是一團、沒有嘴），瀏海也蓋住大半張臉；要真正清楚需要新的模型／臉部貼圖。

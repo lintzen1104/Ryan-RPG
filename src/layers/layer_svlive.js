@@ -123,3 +123,19 @@ setInterval(()=>{try{if(typeof SV3=="undefined"||!SV3.cv)return;const f=document
 // 劇情鏡頭不要鑽進演員身體裡（雙人鏡頭兩人站很近時，鏡頭常常卡在某人的肩膀／胸口）
 {const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p||typeof SXR=="undefined"||!SXR.act)return s;for(let it=0;it<2;it++)for(const k in SXR.act){const A=SXR.act[k],g=A&&A.g;if(!g||!g.visible)continue;const h=A.h||1.7,dx=s.p.x-g.position.x,dz=s.p.z-g.position.z,d=Math.hypot(dx,dz),R=.55+h*.12;
   if(d<R&&s.p.y<g.position.y+h*1.05&&s.p.y>g.position.y-.2){const tdx=s.t.x-g.position.x,tdz=s.t.z-g.position.z;if(Math.hypot(tdx,tdz)<.3)continue;const u=d>.01?1/d:1;s.p.x=g.position.x+(d>.01?dx:R)*u*R;s.p.z=g.position.z+(d>.01?dz:0)*u*R}}}catch(e){}return s}}
+// ===== v318 角色模型改用 Draco 壓縮（chars/*.glb 約減半）：所有 GLTFLoader 預設掛上共用的 DRACOLoader（未壓縮的模型照常讀取）=====
+const GDP={dr:null};
+function gdpDr(){if(!GDP.dr&&THREE.DRACOLoader){GDP.dr=new THREE.DRACOLoader();GDP.dr.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");try{GDP.dr.preload()}catch(e){}}return GDP.dr}
+function gltfDracoPatch(){try{if(typeof THREE=="undefined"||!THREE.GLTFLoader||THREE.GLTFLoader._dp)return;const O=THREE.GLTFLoader;
+ class P extends O{load(u,ok,pr,no){const go=()=>{try{if(!this.dracoLoader&&gdpDr())this.setDRACOLoader(GDP.dr)}catch(e){}return O.prototype.load.call(this,u,ok,pr,no)};
+   if(THREE.DRACOLoader)return go();let n=0;const w=setInterval(()=>{if(THREE.DRACOLoader||++n>150){clearInterval(w);go()}},100)}}
+ P._dp=1;THREE.GLTFLoader=P}catch(e){console.warn("gdp",e)}}
+{const _d=d3Lib;d3Lib=function(){return _d.apply(this,arguments).then(r=>{gltfDracoPatch();return r})}}
+setInterval(gltfDracoPatch,400);
+// 盡早套用（num12 等在 d3Lib 完成的第一時間就開始載入）：DRACOLoader.js 一載完就換掉 GLTFLoader
+(function(){const hook=s=>{if(s&&s.tagName=="SCRIPT"&&/(DRACOLoader|GLTFLoader|SkeletonUtils)\.js/.test(s.src||""))s.addEventListener("load",gltfDracoPatch)};
+ document.querySelectorAll("script").forEach(hook);const ap=Node.prototype.appendChild;Node.prototype.appendChild=function(n){hook(n);return ap.call(this,n)};gltfDracoPatch()})();
+// 彩色特效貼圖集（fx2 4096×3136、fx3；解碼後共約 80 MB）改成第一次進入戰鬥類畫面、或遊玩 150 秒後才載入（原本開遊戲就載入，手機上記憶體吃緊、捲動卡頓）
+{const t0=performance.now();const iv=setInterval(()=>{try{const fight=["battle","duel","a3","colossus","abyss","ruin","raid"].includes(S)||document.querySelector(".svS");if(fight||performance.now()-t0>150000){for(const o of [typeof VXB2!="undefined"&&VXB2,typeof VXB3S!="undefined"&&VXB3S])if(o&&o.img&&o.src&&!o.img.src)o.img.src=o.src;clearInterval(iv)}}catch(e){}},1000)}
+// 描邊粗細：主角依鏡頭距離（1 m 內約 .4 倍、4 m 以上原值），劇情近景時 NPC 也一起變細
+(function olL(){try{if(typeof N12OL!="undefined"&&window.W3&&W3.cam){let d=4;if(typeof N12!="undefined"&&N12.R&&N12.R.g)d=W3.cam.position.distanceTo(N12.R.g.position);const k=Math.max(.4,Math.min(1,(d-.6)/3.4));N12OL.value=.0075*k;N12OLK.value=(typeof SXR!="undefined"&&SXR.on)?.7:1}}catch(e){}requestAnimationFrame(olL)})();
