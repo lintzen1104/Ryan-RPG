@@ -149,3 +149,7 @@ function plmStep(){try{if(!window.W3||!W3.sc||!W3.on||S!="world")return;
  PLM.L=PLM.L.filter(e=>!e.o.userData.dead);const px=OW.px,pz=OW.py;const near=PLM.L.map(e=>[e,Math.hypot(e.p.x-px,e.p.z-pz)]).filter(a=>a[1]<45).sort((a,b)=>a[1]-b[1]);
  PLM.S.forEach((l,i)=>{const e=near[i]&&near[i][0];if(e){l.position.copy(e.p);l.color.copy(e.o.color);l.intensity=e.o.intensity;l.distance=e.o.distance||e.d;l.decay=e.o.decay}else l.intensity=0})}catch(e){}}
 setInterval(plmStep,500);
+// 進大世界的前 25 秒每幀都收編點光（在第一次算繪前就把燈數固定，避免所有材質先用 9 盞燈編譯一次、再用 2 盞重編一次）
+{const _w=w3Frame;let t0=0;w3Frame=function(){try{if(!t0)t0=performance.now();if(performance.now()-t0<25000)plmStep()}catch(e){}return _w.apply(this,arguments)}}
+// 雙人鏡頭：兩人站得很近時鏡頭至少離中點 2.6 m（原本會貼到 1.1 m，兩個人的身體塞滿畫面）
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(s&&s.p&&s.t&&c&&c.shot=="two"){const d=s.p.clone().sub(s.t),L=d.length();const mn=2.6;if(L>.01&&L<mn){d.multiplyScalar(mn/L);const q=s.t.clone().add(d);if(!svCamBad(q))s.p.copy(q)}}}catch(e){}return s}}

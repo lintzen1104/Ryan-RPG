@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=321;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=322;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18417,6 +18417,10 @@ function plmStep(){try{if(!window.W3||!W3.sc||!W3.on||S!="world")return;
  PLM.L=PLM.L.filter(e=>!e.o.userData.dead);const px=OW.px,pz=OW.py;const near=PLM.L.map(e=>[e,Math.hypot(e.p.x-px,e.p.z-pz)]).filter(a=>a[1]<45).sort((a,b)=>a[1]-b[1]);
  PLM.S.forEach((l,i)=>{const e=near[i]&&near[i][0];if(e){l.position.copy(e.p);l.color.copy(e.o.color);l.intensity=e.o.intensity;l.distance=e.o.distance||e.d;l.decay=e.o.decay}else l.intensity=0})}catch(e){}}
 setInterval(plmStep,500);
+// 進大世界的前 25 秒每幀都收編點光（在第一次算繪前就把燈數固定，避免所有材質先用 9 盞燈編譯一次、再用 2 盞重編一次）
+{const _w=w3Frame;let t0=0;w3Frame=function(){try{if(!t0)t0=performance.now();if(performance.now()-t0<25000)plmStep()}catch(e){}return _w.apply(this,arguments)}}
+// 雙人鏡頭：兩人站得很近時鏡頭至少離中點 2.6 m（原本會貼到 1.1 m，兩個人的身體塞滿畫面）
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(s&&s.p&&s.t&&c&&c.shot=="two"){const d=s.p.clone().sub(s.t),L=d.length();const mn=2.6;if(L>.01&&L<mn){d.multiplyScalar(mn/L);const q=s.t.clone().add(d);if(!svCamBad(q))s.p.copy(q)}}}catch(e){}return s}}
 
 // ===== v290 室內氛圍：依房間主題的牆面色調、天花板角落陰影、光線層次、暗角與調色 =====
 // 原本所有室內都是近白色灰泥牆＋均勻半球光，畫面平、像樣品屋。
