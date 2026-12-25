@@ -363,4 +363,4 @@ function twXray(m){if(!m||m.userData.twx)return;m.userData.twx=1;const o=m.onBef
     vec2 g=floor(mod(gl_FragCoord.xy,4.));float bay=(mod(g.x+g.y*2.,4.)*4.+mod(g.y*3.+g.x,4.))/16.;if(bay<a*.96)discard;}}`)};
  m.customProgramCacheKey=function(){return(ok?ok.call(this):"")+"|twx"};m.needsUpdate=true}
 {const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);try{if(!TW.mats)return;if(!TWX.C.value){TWX.C.value=new THREE.Vector3();TWX.T.value=new THREE.Vector3()}for(const k in TW.mats)twXray(TW.mats[k]);
- const on=typeof SXR!="undefined"&&SXR.on&&SXR.cc&&O3.cam;if(on){TWX.C.value.set(O3.cam.x,O3.cam.y,O3.cam.z);TWX.T.value.copy(SXR.cc.t);TWX.R.value=1.5}else TWX.R.value=0}catch(e){}}}
+ const on=typeof SXR!="undefined"&&SXR.on&&SXR.cc&&O3.cam;if(on){TWX.C.value.set(O3.cam.x,O3.cam.y,O3.cam.z);TWX.T.value.copy(SXR.cc.t);TWX.R.value=1.5}else if(S=="world"&&O3.cam&&window.W3&&W3.on){TWX.C.value.set(O3.cam.x,O3.cam.y,O3.cam.z);TWX.T.value.set(OW.px,o3G(OW.px,OW.py)+1.1,OW.py);TWX.R.value=.85}else TWX.R.value=0}catch(e){}}}// v307：平常遊玩時鏡頭與主角之間的路燈、攤位、牆角也網點淡出

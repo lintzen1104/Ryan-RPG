@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=306;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=307;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -17574,7 +17574,7 @@ function twXray(m){if(!m||m.userData.twx)return;m.userData.twx=1;const o=m.onBef
     vec2 g=floor(mod(gl_FragCoord.xy,4.));float bay=(mod(g.x+g.y*2.,4.)*4.+mod(g.y*3.+g.x,4.))/16.;if(bay<a*.96)discard;}}`)};
  m.customProgramCacheKey=function(){return(ok?ok.call(this):"")+"|twx"};m.needsUpdate=true}
 {const _c=o3Cam;o3Cam=function(){_c.apply(this,arguments);try{if(!TW.mats)return;if(!TWX.C.value){TWX.C.value=new THREE.Vector3();TWX.T.value=new THREE.Vector3()}for(const k in TW.mats)twXray(TW.mats[k]);
- const on=typeof SXR!="undefined"&&SXR.on&&SXR.cc&&O3.cam;if(on){TWX.C.value.set(O3.cam.x,O3.cam.y,O3.cam.z);TWX.T.value.copy(SXR.cc.t);TWX.R.value=1.5}else TWX.R.value=0}catch(e){}}}
+ const on=typeof SXR!="undefined"&&SXR.on&&SXR.cc&&O3.cam;if(on){TWX.C.value.set(O3.cam.x,O3.cam.y,O3.cam.z);TWX.T.value.copy(SXR.cc.t);TWX.R.value=1.5}else if(S=="world"&&O3.cam&&window.W3&&W3.on){TWX.C.value.set(O3.cam.x,O3.cam.y,O3.cam.z);TWX.T.value.set(OW.px,o3G(OW.px,OW.py)+1.1,OW.py);TWX.R.value=.85}else TWX.R.value=0}catch(e){}}}// v307：平常遊玩時鏡頭與主角之間的路燈、攤位、牆角也網點淡出
 
 // ===== v258 岩壁改成層狀岩（取代 voronoi「碎石拼貼」）=====
 // 原本岩壁用 voronoi 石塊（約 5 m 一格、粗黑邊）→ 遠看像整面石板路。改成沉積岩層：2.3 m 一層（高度方向有起伏），
