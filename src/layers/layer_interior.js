@@ -290,6 +290,10 @@ function inrStep(tm){const R=INR.R,N=N12.R;if(!R||!N)return;const t=tm/1000,dt=M
  for(const n in N.act){if(n!="Idle"&&n!="Walk"&&n!="Run")N.act[n].setEffectiveWeight(0)}N.act.Walk.time=P.ph*N.dur.Walk;N.act.Run.time=P.ph*N.dur.Run;n12W(N,"Idle",W.i);n12W(N,"Walk",W.w);n12W(N,"Run",W.r);N.mx.update(dt);
  // 鏡頭：第三人稱，限制在房間內
  const tx=P.x,ty=1.3,tz=P.z,cd=INR.cd,cp=INR.cp;const dx0=Math.sin(INR.cy)*Math.cos(cp),dy0=Math.sin(cp),dz0=Math.cos(INR.cy)*Math.cos(cp);let ce=cd;{const Wq=INR.W/2-.3,Dq=INR.D/2-.3,Hq=INR.H-.3;if(dx0>1e-4)ce=Math.min(ce,(Wq-tx)/dx0);if(dx0<-1e-4)ce=Math.min(ce,(-Wq-tx)/dx0);if(dz0>1e-4)ce=Math.min(ce,(Dq-tz)/dz0);if(dz0<-1e-4)ce=Math.min(ce,(-Dq-tz)/dz0);if(dy0>1e-4)ce=Math.min(ce,(Hq-ty)/dy0);ce=Math.max(.9,ce)}
+ try{// v309：鏡頭→主角之間被室內物件（岩塊、書櫃、柱子）擋住就拉近
+  if(!INR._rc){INR._rc=new THREE.Raycaster();INR._rcO=null}if(!INR._rcO||INR._rcS!==INR.sc){INR._rcS=INR.sc;INR._rcO=[];INR.sc.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&o.material&&!o.material.transparent&&o.geometry&&!(o.parent&&o.parent.isBone)){let sk=0;let q=o;while(q){if(q===(N&&N.g))sk=1;q=q.parent}if(!sk)INR._rcO.push(o)}})}
+  if((INR._rcT=(INR._rcT||0)+1)%3==0||INR._rcD==null){INR._rc.set(new THREE.Vector3(tx,ty,tz),new THREE.Vector3(dx0,dy0,dz0));INR._rc.far=ce;const h=INR._rc.intersectObjects(INR._rcO,false)[0];INR._rcD=h?h.distance:null}
+  if(INR._rcD!=null)ce=Math.max(.9,Math.min(ce,INR._rcD-.25))}catch(e){}
  let cx=tx+dx0*ce,cy=ty+dy0*ce,cz=tz+dz0*ce;
  const Wm=INR.W/2-.25,Dm=INR.D/2-.25;cx=Math.max(-Wm,Math.min(Wm,cx));cz=Math.max(-Dm,Math.min(Dm,cz));cy=Math.max(.5,Math.min(INR.H-.35,cy));
  if(INR.tc){const ax=INR.tc.x-P.x,az=INR.tc.z-P.z,L=Math.hypot(ax,az)||1,mx2=(P.x+INR.tc.x)/2,mz2=(P.z+INR.tc.z)/2;let px=-az/L,pz=ax/L;const s1=Math.abs(mx2+px*2.8)<Wm&&Math.abs(mz2+pz*2.8)<Dm?1:-1;cx=Math.max(-Wm,Math.min(Wm,mx2+px*s1*2.8-ax/L*.6));cz=Math.max(-Dm,Math.min(Dm,mz2+pz*s1*2.8-az/L*.6));cy=1.75;INR.lk=[mx2,1.3,mz2]}else INR.lk=null;
