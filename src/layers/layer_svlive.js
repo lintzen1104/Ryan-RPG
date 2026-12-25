@@ -106,3 +106,5 @@ const MML={t:0,P:[],R:75};
   // 玩家箭頭
   c.translate(cx,cy);c.rotate(fa+Math.PI/2);c.fillStyle="#fff";c.strokeStyle="#1a2a4a";c.lineWidth=1.2;c.beginPath();c.moveTo(0,-5.5);c.lineTo(4,4);c.lineTo(0,2);c.lineTo(-4,4);c.closePath();c.fill();c.stroke();c.restore();
   c.save();c.strokeStyle="rgba(232,205,140,.9)";c.lineWidth=1.4;c.beginPath();c.roundRect(mx,my,S0,S0,7);c.stroke();c.fillStyle="#e8cd8c";c.font="bold 8px serif";c.textAlign="center";c.fillText("N",mx+S0/2,my+7);c.restore()}catch(e){}return r}}
+// 小地圖用：目前主線追蹤目標的位置（每秒算一次）
+const SXT={t:0,p:null};function sxTarget(){const n=performance.now();if(n-SXT.t<1000)return SXT.p;SXT.t=n;try{const g=typeof sxGoal=="function"?sxGoal():null;SXT.p=g&&g.at?sxAt(g.at):null}catch(e){SXT.p=null}return SXT.p}
