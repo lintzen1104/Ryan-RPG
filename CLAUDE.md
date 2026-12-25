@@ -1044,3 +1044,4 @@
 - 用正交無光照算繪檢查（/tmp/fg/ortho.py）才發現 num12 模型本身的眼睛、嘴巴其實清楚，「看不清臉」主要是遊戲裡皮膚被陽光／卡通最亮色階洗成一片白。v320–321 的設定圖貼花比例比模型原本的臉差，預設關閉（`N12F.use=0`，程式與 chars/num12_face.webp 保留）。
 - layer_num12.js 與 layer_chars3d.js（所有 NPC／劇情角色）：底色判斷為皮膚（`nSk`）的像素，最後輸出光照做柔性壓縮（o×.86/(1+.3o)）、邊緣光 ×.3，皮膚有明暗層次，眼睛眉毛嘴巴的線條對比變清楚。
 - 注意：NPC 的皮膚判斷門檻是線性色值（貼圖 sRGB 解碼後）。
+- v324：其餘 22 個角色（npcboy／npcgirl／num1–21）的底色貼圖也做皮膚區局部銳化＋加深五官暗線（/tmp/fg/sharp.py＋/tmp/gt/gettex.mjs、settex.mjs，保留 Draco）。
