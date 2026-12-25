@@ -32,3 +32,25 @@ function dgLavaTex(){if(window.DGI_T&&DGI_T.lavaF2)return DGI_T.lavaF2;window.DG
  pg.setAttribute("position",new THREE.BufferAttribute(pp,3));const pm=new THREE.PointsMaterial({color:0xff9a40,size:.09,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,map:typeof p3Dot=="function"?p3Dot():null});const pts=new THREE.Points(pg,pm);sc.add(pts);
  let lt=0;DG.anim.push(t=>{const dt=Math.min(.05,Math.max(0,t-lt));lt=t;for(let i=0;i<NP;i++){pp[i*3+1]+=dt*sd[i];pp[i*3]+=Math.sin(t*1.7+i)*dt*.15;if(pp[i*3+1]>4.2)pp[i*3+1]=0}pg.attributes.position.needsUpdate=true;fm.opacity=.82+.18*Math.sin(t*1.1)});
  if(sc.fog&&sc.fog.color)sc.fog.color.setHex(0x1e0804)}}catch(e){console.warn("dglava",e)}return r}}
+// ===== v293 霜冠古墓／沉星水道氛圍 =====
+// 古墓：壓暗偏冷、牆腳發光冰晶簇、地面霜光、飄落冰屑、冷色點光、深藍霧。水道：壓暗偏綠、水氣浮塵、綠色霧。
+{const _b=dgBuild;dgBuild=function(sc){const r=_b.apply(this,arguments);try{const th=DGD[DG.i].th;if(th=="ice"||th=="sewer"){const L=DG.L,GW=L.GW,R=twRnd((dgRun().seed|0)^5151),ice=th=="ice";
+ sc.traverse(o=>{if(!o.isMesh||!o.material||o.material.blending===THREE.AdditiveBlending||o.material.transparent)return;const m=o.material;if(m.userData.lv||!m.color||m.emissiveMap)return;m.userData.lv=1;
+  if(ice){m.color.multiplyScalar(.66);m.color.r*=.9;m.color.b*=1.06}else{m.color.multiplyScalar(.74);m.color.g*=1.04}});
+ const M=new THREE.Matrix4(),q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3();
+ const walls=[];for(let y=0;y<GW;y++)for(let x=0;x<GW;x++){if(!dgW(L,x,y))continue;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){if(dgW(L,x+dx,y+dy))continue;walls.push([x*2+1+dx*.7,y*2+1+dy*.7,Math.atan2(-dx,-dy)])}}
+ if(ice){// 牆腳冰晶簇（半透明自發光六角柱）
+  const pick=walls.filter(()=>R()<.3),n=pick.length*4,cg=new THREE.CylinderGeometry(.06,.16,1,6);cg.translate(0,.5,0);
+  const cm=new THREE.MeshStandardMaterial({color:0x9fdcff,emissive:0x2a8cd0,emissiveIntensity:.9,roughness:.15,metalness:.1,transparent:true,opacity:.82}),ci=new THREE.InstancedMesh(cg,cm,n);let j=0;
+  for(const [x,z,a] of pick)for(let k=0;k<4;k++){const ox=(R()-.5)*1.6,h=.4+R()*1.3;E.set((R()-.5)*.7,a+R(),(R()-.5)*.7);q.setFromEuler(E);M.compose(V.set(x+Math.cos(a)*ox,0,z-Math.sin(a)*ox),q,S.set(1+R(),h,1+R()));ci.setMatrixAt(j++,M)}
+  sc.add(ci);DG.anim.push(t=>{cm.emissiveIntensity=.75+.25*Math.sin(t*.9)});
+  // 地板（冰面）壓暗、帶一點反光
+  sc.traverse(o=>{const g=o.geometry,pr=g&&g.parameters;if(o.isInstancedMesh&&g.type=="BoxGeometry"&&pr&&Math.abs(pr.height-.2)<.01&&pr.width==2){const m=o.material;if(m.userData.icf)return;m.userData.icf=1;m.color.setRGB(.42,.5,.6);if(m.roughness!=null){m.roughness=.35;m.metalness=.15}}});
+  let nl=0;for(const rm of L.rooms){if(nl>3)break;if(rm.role=="start")continue;const pl=new THREE.PointLight(0x6cc4ff,1.1,8,2);pl.position.set(rm.x0*2+1.2,.6,rm.y0*2+1.2);sc.add(pl);nl++}}
+ // 浮塵／冰屑
+ const NP=420,pg=new THREE.BufferGeometry(),pp=new Float32Array(NP*3),sd=new Float32Array(NP);
+ for(let i=0;i<NP;i++){const rm=L.rooms[i%L.rooms.length];pp[i*3]=(rm.x0+R()*(rm.x1-rm.x0+1))*2;pp[i*3+1]=R()*4.2;pp[i*3+2]=(rm.y0+R()*(rm.y1-rm.y0+1))*2;sd[i]=.15+R()*.35}
+ pg.setAttribute("position",new THREE.BufferAttribute(pp,3));const pm=new THREE.PointsMaterial({color:ice?0xdff4ff:0xb8e8c8,size:ice?.07:.05,transparent:true,opacity:ice?.9:.55,depthWrite:false,blending:THREE.AdditiveBlending,map:typeof p3Dot=="function"?p3Dot():null});sc.add(new THREE.Points(pg,pm));
+ let lt=0;DG.anim.push(t=>{const dt=Math.min(.05,Math.max(0,t-lt));lt=t;for(let i=0;i<NP;i++){pp[i*3+1]-=dt*sd[i]*(ice?1:.3);pp[i*3]+=Math.sin(t*.8+i)*dt*.12;if(pp[i*3+1]<0)pp[i*3+1]=4.2}pg.attributes.position.needsUpdate=true});
+ sc.traverse(o=>{if(o.isHemisphereLight||o.isAmbientLight)o.intensity*=ice?.55:.8;if(o.isDirectionalLight)o.intensity*=ice?.6:.85});
+ if(sc.fog&&sc.fog.color)sc.fog.color.setHex(ice?0x0a1626:0x0b1612)}}catch(e){console.warn("dgis",e)}return r}}
