@@ -67,12 +67,12 @@ const SVC={c:[],t:0};
 // 鏡頭→焦點之間被城鎮／村落／遺跡／地城入口等建物網格擋住：拉近到擋住處前方（每 150 ms 量一次）
 const SVR={t:0,k:"",d:null,R:null};
 {const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p||!s.t||!window.THREE)return s;const now=performance.now(),key=[s.p.x,s.p.y,s.p.z,s.t.x,s.t.z].map(v=>Math.round(v*2)).join(",");
-  if(key!==SVR.k||now-SVR.t>600){SVR.k=key;SVR.t=now;if(!SVR.R){SVR.R=new THREE.Raycaster()}SVR.R.camera=W3.cam;const objs=[typeof TW!="undefined"&&TW.g,W3.lm3,W3.bld,typeof DG!="undefined"&&DG.wg].concat(typeof VG!="undefined"&&VG.L?VG.L.filter(q=>Math.abs(q.v.x-s.t.x)<40&&Math.abs(q.v.y-s.t.z)<40).map(q=>q.g):[]).filter(o=>o&&o.visible!==false);
+  if(key!==SVR.k||now-SVR.t>600){SVR.k=key;SVR.t=now;if(!SVR.R){SVR.R=new THREE.Raycaster()}SVR.R.camera=W3.cam;const objs=[typeof TW!="undefined"&&TW.g,W3.lm3,W3.bld,typeof DG!="undefined"&&DG.wg,typeof LMK!="undefined"&&LMK.g].concat(typeof VG!="undefined"&&VG.L?VG.L.filter(q=>Math.abs(q.v.x-s.t.x)<40&&Math.abs(q.v.y-s.t.z)<40).map(q=>q.g):[]).filter(o=>o&&o.visible!==false);
    const dir=s.p.clone().sub(s.t),L=dir.length();dir.normalize();SVR.d=null;if(L>1.5&&objs.length){const o=s.t.clone().addScaledVector(dir,.9);SVR.R.set(o,dir);SVR.R.far=L-.9;const h=SVR.R.intersectObjects(objs,true).find(h=>!(h.object.isSprite||h.object.isPoints||h.object.material&&(h.object.material.blending===THREE.AdditiveBlending||h.object.material.opacity<.5)));if(h)SVR.d=h.distance+.9}}
   if(SVR.d!=null){const dir=s.p.clone().sub(s.t),L=dir.length();const nd=Math.max(1.4,SVR.d-.35);if(nd<L){dir.multiplyScalar(nd/L);s.p.copy(s.t).add(dir);if(SVR.d<1.6)s.p.y+=1.2}}}catch(e){}return s}}
 // 夜晚劇情曝光提高（雨夜＋夜色時，人物與場景整片黑，看不清表演）
 const SVE={last:null,base:1};
-{const _l=w3Light;w3Light=function(){const r=_l.apply(this,arguments);try{if(W3.R){const cur=W3.R.toneMappingExposure,base=(SVE.last!=null&&Math.abs(cur-SVE.last)<1e-6)?SVE.base:cur;SVE.base=base;const nt=Math.min(1,Math.max(0,(OW.dk||0)/.55)),on=typeof SXR!="undefined"&&SXR.on;W3.R.toneMappingExposure=base*(on?1+.38*nt:1);SVE.last=W3.R.toneMappingExposure}}catch(e){}return r}}
+{const _l=w3Light;w3Light=function(){const r=_l.apply(this,arguments);try{if(W3.R){const cur=W3.R.toneMappingExposure,base=(SVE.last!=null&&Math.abs(cur-SVE.last)<1e-6)?SVE.base:cur;SVE.base=base;const nt=Math.min(1,Math.max(0,(OW.dk||0)/.55)),on=typeof SXR!="undefined"&&SXR.on;const cov=(typeof WX!="undefined"&&WX.c&&WX.c.cov)||0;W3.R.toneMappingExposure=base*(on?1+.55*nt+.25*nt*cov:1);SVE.last=W3.R.toneMappingExposure}}catch(e){}return r}}
 // ===== v300 山上的樹改成成群分布：45 m 以上的樹依 26 m 尺度的雜訊只留在「林塊」裡（原本每一層岩棚整排種滿，遠看像一階一階的蛋糕）=====
 function mtN(x,z){const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};const X=Math.floor(x),Z=Math.floor(z),fx=x-X,fz=z-Z,ux=fx*fx*(3-2*fx),uz=fz*fz*(3-2*fz);
  return (h(X,Z)*(1-ux)+h(X+1,Z)*ux)*(1-uz)+(h(X,Z+1)*(1-ux)+h(X+1,Z+1)*ux)*uz}

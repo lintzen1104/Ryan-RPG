@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=329;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=330;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -10937,7 +10937,7 @@ function sxReview(){sxCss();let r=document.getElementById("sxRv");if(!r){r=docum
 window.mGo2=function(){try{if(S!="world")go("world")}catch(e){}setTimeout(()=>{try{sxReview()}catch(e){}},200)};
 
 // 演出時：鏡頭與拍攝目標之間的樹整棵隱藏（範圍加寬、含鏡頭正後方），平常恢復成玩家周圍的半透明
-{const _p=w3Props;w3Props=function(){try{const U=W3.U;if(U.uDw){if(SXR.on&&SXR.cc){const t=SXR.cc.t;U.uPl.value.set(t.x,t.z);U.uDw.value=2.6;U.uDk.value=-.35;U.uDf.value=1}else{U.uDw.value=1.3;U.uDk.value=.02;U.uDf.value=0}}}catch(e){}return _p.apply(this,arguments)}}
+{const _p=w3Props;w3Props=function(){try{const U=W3.U;if(U.uDw){if(SXR.on&&SXR.cc){const t=SXR.cc.t;U.uPl.value.set(t.x,t.z);U.uDw.value=3.8;U.uDk.value=-.35;U.uDf.value=1}else{U.uDw.value=1.3;U.uDk.value=.02;U.uDf.value=0}}}catch(e){}return _p.apply(this,arguments)}}
 
 // ===== v196《星脈紀》劇本資料：序章＋第一卷「斷脈之地」=====
 // 地點（世界座標；全部在執行期依地圖算出，找不到就退回附近可走的格子）
@@ -18335,12 +18335,12 @@ const SVC={c:[],t:0};
 // 鏡頭→焦點之間被城鎮／村落／遺跡／地城入口等建物網格擋住：拉近到擋住處前方（每 150 ms 量一次）
 const SVR={t:0,k:"",d:null,R:null};
 {const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p||!s.t||!window.THREE)return s;const now=performance.now(),key=[s.p.x,s.p.y,s.p.z,s.t.x,s.t.z].map(v=>Math.round(v*2)).join(",");
-  if(key!==SVR.k||now-SVR.t>600){SVR.k=key;SVR.t=now;if(!SVR.R){SVR.R=new THREE.Raycaster()}SVR.R.camera=W3.cam;const objs=[typeof TW!="undefined"&&TW.g,W3.lm3,W3.bld,typeof DG!="undefined"&&DG.wg].concat(typeof VG!="undefined"&&VG.L?VG.L.filter(q=>Math.abs(q.v.x-s.t.x)<40&&Math.abs(q.v.y-s.t.z)<40).map(q=>q.g):[]).filter(o=>o&&o.visible!==false);
+  if(key!==SVR.k||now-SVR.t>600){SVR.k=key;SVR.t=now;if(!SVR.R){SVR.R=new THREE.Raycaster()}SVR.R.camera=W3.cam;const objs=[typeof TW!="undefined"&&TW.g,W3.lm3,W3.bld,typeof DG!="undefined"&&DG.wg,typeof LMK!="undefined"&&LMK.g].concat(typeof VG!="undefined"&&VG.L?VG.L.filter(q=>Math.abs(q.v.x-s.t.x)<40&&Math.abs(q.v.y-s.t.z)<40).map(q=>q.g):[]).filter(o=>o&&o.visible!==false);
    const dir=s.p.clone().sub(s.t),L=dir.length();dir.normalize();SVR.d=null;if(L>1.5&&objs.length){const o=s.t.clone().addScaledVector(dir,.9);SVR.R.set(o,dir);SVR.R.far=L-.9;const h=SVR.R.intersectObjects(objs,true).find(h=>!(h.object.isSprite||h.object.isPoints||h.object.material&&(h.object.material.blending===THREE.AdditiveBlending||h.object.material.opacity<.5)));if(h)SVR.d=h.distance+.9}}
   if(SVR.d!=null){const dir=s.p.clone().sub(s.t),L=dir.length();const nd=Math.max(1.4,SVR.d-.35);if(nd<L){dir.multiplyScalar(nd/L);s.p.copy(s.t).add(dir);if(SVR.d<1.6)s.p.y+=1.2}}}catch(e){}return s}}
 // 夜晚劇情曝光提高（雨夜＋夜色時，人物與場景整片黑，看不清表演）
 const SVE={last:null,base:1};
-{const _l=w3Light;w3Light=function(){const r=_l.apply(this,arguments);try{if(W3.R){const cur=W3.R.toneMappingExposure,base=(SVE.last!=null&&Math.abs(cur-SVE.last)<1e-6)?SVE.base:cur;SVE.base=base;const nt=Math.min(1,Math.max(0,(OW.dk||0)/.55)),on=typeof SXR!="undefined"&&SXR.on;W3.R.toneMappingExposure=base*(on?1+.38*nt:1);SVE.last=W3.R.toneMappingExposure}}catch(e){}return r}}
+{const _l=w3Light;w3Light=function(){const r=_l.apply(this,arguments);try{if(W3.R){const cur=W3.R.toneMappingExposure,base=(SVE.last!=null&&Math.abs(cur-SVE.last)<1e-6)?SVE.base:cur;SVE.base=base;const nt=Math.min(1,Math.max(0,(OW.dk||0)/.55)),on=typeof SXR!="undefined"&&SXR.on;const cov=(typeof WX!="undefined"&&WX.c&&WX.c.cov)||0;W3.R.toneMappingExposure=base*(on?1+.55*nt+.25*nt*cov:1);SVE.last=W3.R.toneMappingExposure}}catch(e){}return r}}
 // ===== v300 山上的樹改成成群分布：45 m 以上的樹依 26 m 尺度的雜訊只留在「林塊」裡（原本每一層岩棚整排種滿，遠看像一階一階的蛋糕）=====
 function mtN(x,z){const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};const X=Math.floor(x),Z=Math.floor(z),fx=x-X,fz=z-Z,ux=fx*fx*(3-2*fx),uz=fz*fz*(3-2*fz);
  return (h(X,Z)*(1-ux)+h(X+1,Z)*ux)*(1-uz)+(h(X,Z+1)*(1-ux)+h(X+1,Z+1)*ux)*uz}
@@ -18804,6 +18804,21 @@ function sxActPk(k){const A=k&&SXR.act&&SXR.act[k];return!!(A&&(A.pk||A.bb))}
    r.p.x=m.x+v.x*(L+(H-1.7)*.8);r.p.z=m.z+v.z*(L+(H-1.7)*.8);r.p.y+=(H-1.7)*.45;r.t.y+=(H-1.7)*.3}}}catch(e){}return r}}
 // 自動過肩：聽者是大型寶可夢／看板角色時不用過肩（鏡頭會在牠背後被擋滿），改用雙人鏡頭
 {const _c=sxCam;sxCam=function(c){try{if(c&&c._auto&&c.shot=="over"&&sxActPk(c.a)&&sxActH(c.a)>1.1)arguments[0]=Object.assign({},c,{shot:"two",a:c.a,b:c.b})}catch(e){}return _c.apply(this,arguments)}}
+// 劇情寶可夢演員（A.P.root，不是 A.g）原本不在「鏡頭推出演員身體」的檢查裡 → 大型寶可夢（洛奇亞等）近旁的鏡頭會在牠身體裡。
+// 以實際包圍盒（第一次載好時量，A._rad／A._hh）推出：水平半徑 ×.95+.35、高度到頂端 +.3。
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p||typeof SXR=="undefined"||!SXR.act)return s;
+ for(const k in SXR.act){const A=SXR.act[k],P=A&&A.P;if(!P||!P.ok||!P.root||!P.root.visible)continue;
+  if(A._rad==null||A._rs!==P.root.scale.x){A._rs=P.root.scale.x;P.root.updateMatrixWorld(true);const b=d3BBox(P.root),z=b.getSize(new THREE.Vector3());A._rad=Math.max(z.x,z.z)/2;A._hh=z.y;A._cy=b.min.y-P.root.position.y}
+  const gp=P.root.position,R=A._rad*.95+.35,dx=s.p.x-gp.x,dz=s.p.z-gp.z,d=Math.hypot(dx,dz);
+  if(d<R&&s.p.y<gp.y+A._cy+A._hh+.3&&s.p.y>gp.y-.3){const u=d>.01?1/d:0;const ex=d>.01?dx*u:Math.sin(A.yaw||0),ez=d>.01?dz*u:Math.cos(A.yaw||0);s.p.x=gp.x+ex*R;s.p.z=gp.z+ez*R}}}catch(e){}return s}}
+// 劇情中鏡頭也推出：坐騎、夥伴（W3A 各項）與 25 m 內的野生寶可夢（WD.m）——騎著飛行坐騎進劇情時鏡頭原本會在坐騎身體裡。
+function shcRad(A){const r=A.root;if(A._rad==null||A._rs!==r.scale.x){A._rs=r.scale.x;r.updateMatrixWorld(true);const b=d3BBox(r),z=b.getSize(new THREE.Vector3());A._rad=Math.max(z.x,z.z)/2;A._hh=z.y;A._cy=b.min.y-r.position.y}}
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p)return s;const L=[];if(typeof W3A!="undefined")for(const k in W3A){const A=W3A[k];if(A&&A.ok&&A.root&&A.root.visible&&A.root.parent)L.push(A)}
+ if(typeof WD!="undefined"&&WD.m)for(const A of WD.m.values())if(A&&A.ok&&A.root&&A.root.visible&&Math.hypot(A.root.position.x-s.p.x,A.root.position.z-s.p.z)<25)L.push(A);
+ for(const A of L){shcRad(A);const gp=A.root.position,R=A._rad*.95+.35,dx=s.p.x-gp.x,dz=s.p.z-gp.z,d=Math.hypot(dx,dz);
+  if(d<R&&s.p.y<gp.y+A._cy+A._hh+.3&&s.p.y>gp.y+A._cy-.3){const u=d>.01?1/d:0;const ex=d>.01?dx*u:1,ez=d>.01?dz*u:0;s.p.x=gp.x+ex*R;s.p.z=gp.z+ez*R}}}catch(e){}return s}}
+// 劇情場景開始時若在騎乘：自動下坐騎（演員站位、鏡頭都以步行高度設計；騎著飛行坐騎時整個畫面被坐騎佔滿）。重播回顧也一樣。
+{const _sc=sxScene;sxScene=function(){try{if(typeof owMo=="function"&&owMo().m&&typeof owDismount=="function"){owDismount();try{O3.alt=0}catch(e){}}}catch(e){}return _sc.apply(this,arguments)}}
 
 draw();
 </script></body></html>

@@ -24,3 +24,18 @@ function sxActPk(k){const A=k&&SXR.act&&SXR.act[k];return!!(A&&(A.pk||A.bb))}
    r.p.x=m.x+v.x*(L+(H-1.7)*.8);r.p.z=m.z+v.z*(L+(H-1.7)*.8);r.p.y+=(H-1.7)*.45;r.t.y+=(H-1.7)*.3}}}catch(e){}return r}}
 // 自動過肩：聽者是大型寶可夢／看板角色時不用過肩（鏡頭會在牠背後被擋滿），改用雙人鏡頭
 {const _c=sxCam;sxCam=function(c){try{if(c&&c._auto&&c.shot=="over"&&sxActPk(c.a)&&sxActH(c.a)>1.1)arguments[0]=Object.assign({},c,{shot:"two",a:c.a,b:c.b})}catch(e){}return _c.apply(this,arguments)}}
+// 劇情寶可夢演員（A.P.root，不是 A.g）原本不在「鏡頭推出演員身體」的檢查裡 → 大型寶可夢（洛奇亞等）近旁的鏡頭會在牠身體裡。
+// 以實際包圍盒（第一次載好時量，A._rad／A._hh）推出：水平半徑 ×.95+.35、高度到頂端 +.3。
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p||typeof SXR=="undefined"||!SXR.act)return s;
+ for(const k in SXR.act){const A=SXR.act[k],P=A&&A.P;if(!P||!P.ok||!P.root||!P.root.visible)continue;
+  if(A._rad==null||A._rs!==P.root.scale.x){A._rs=P.root.scale.x;P.root.updateMatrixWorld(true);const b=d3BBox(P.root),z=b.getSize(new THREE.Vector3());A._rad=Math.max(z.x,z.z)/2;A._hh=z.y;A._cy=b.min.y-P.root.position.y}
+  const gp=P.root.position,R=A._rad*.95+.35,dx=s.p.x-gp.x,dz=s.p.z-gp.z,d=Math.hypot(dx,dz);
+  if(d<R&&s.p.y<gp.y+A._cy+A._hh+.3&&s.p.y>gp.y-.3){const u=d>.01?1/d:0;const ex=d>.01?dx*u:Math.sin(A.yaw||0),ez=d>.01?dz*u:Math.cos(A.yaw||0);s.p.x=gp.x+ex*R;s.p.z=gp.z+ez*R}}}catch(e){}return s}}
+// 劇情中鏡頭也推出：坐騎、夥伴（W3A 各項）與 25 m 內的野生寶可夢（WD.m）——騎著飛行坐騎進劇情時鏡頭原本會在坐騎身體裡。
+function shcRad(A){const r=A.root;if(A._rad==null||A._rs!==r.scale.x){A._rs=r.scale.x;r.updateMatrixWorld(true);const b=d3BBox(r),z=b.getSize(new THREE.Vector3());A._rad=Math.max(z.x,z.z)/2;A._hh=z.y;A._cy=b.min.y-r.position.y}}
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p)return s;const L=[];if(typeof W3A!="undefined")for(const k in W3A){const A=W3A[k];if(A&&A.ok&&A.root&&A.root.visible&&A.root.parent)L.push(A)}
+ if(typeof WD!="undefined"&&WD.m)for(const A of WD.m.values())if(A&&A.ok&&A.root&&A.root.visible&&Math.hypot(A.root.position.x-s.p.x,A.root.position.z-s.p.z)<25)L.push(A);
+ for(const A of L){shcRad(A);const gp=A.root.position,R=A._rad*.95+.35,dx=s.p.x-gp.x,dz=s.p.z-gp.z,d=Math.hypot(dx,dz);
+  if(d<R&&s.p.y<gp.y+A._cy+A._hh+.3&&s.p.y>gp.y+A._cy-.3){const u=d>.01?1/d:0;const ex=d>.01?dx*u:1,ez=d>.01?dz*u:0;s.p.x=gp.x+ex*R;s.p.z=gp.z+ez*R}}}catch(e){}return s}}
+// 劇情場景開始時若在騎乘：自動下坐騎（演員站位、鏡頭都以步行高度設計；騎著飛行坐騎時整個畫面被坐騎佔滿）。重播回顧也一樣。
+{const _sc=sxScene;sxScene=function(){try{if(typeof owMo=="function"&&owMo().m&&typeof owDismount=="function"){owDismount();try{O3.alt=0}catch(e){}}}catch(e){}return _sc.apply(this,arguments)}}

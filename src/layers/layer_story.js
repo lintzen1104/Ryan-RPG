@@ -234,4 +234,4 @@ function sxReview(){sxCss();let r=document.getElementById("sxRv");if(!r){r=docum
 window.mGo2=function(){try{if(S!="world")go("world")}catch(e){}setTimeout(()=>{try{sxReview()}catch(e){}},200)};
 
 // 演出時：鏡頭與拍攝目標之間的樹整棵隱藏（範圍加寬、含鏡頭正後方），平常恢復成玩家周圍的半透明
-{const _p=w3Props;w3Props=function(){try{const U=W3.U;if(U.uDw){if(SXR.on&&SXR.cc){const t=SXR.cc.t;U.uPl.value.set(t.x,t.z);U.uDw.value=2.6;U.uDk.value=-.35;U.uDf.value=1}else{U.uDw.value=1.3;U.uDk.value=.02;U.uDf.value=0}}}catch(e){}return _p.apply(this,arguments)}}
+{const _p=w3Props;w3Props=function(){try{const U=W3.U;if(U.uDw){if(SXR.on&&SXR.cc){const t=SXR.cc.t;U.uPl.value.set(t.x,t.z);U.uDw.value=3.8;U.uDk.value=-.35;U.uDf.value=1}else{U.uDw.value=1.3;U.uDk.value=.02;U.uDf.value=0}}}catch(e){}return _p.apply(this,arguments)}}
