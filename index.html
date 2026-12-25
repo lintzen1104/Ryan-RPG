@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=301;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=302;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18339,6 +18339,8 @@ function mtFilt(){try{if(!W3.PM)return;const M=new THREE.Matrix4(),P=new THREE.V
   for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);P.setFromMatrixPosition(M);let keep=1;if(P.y>45){const k=Math.min(1,(P.y-45)/25),nz=.62*mtN(P.x/26,P.z/26)+.38*mtN(P.x/9+7,P.z/9+3),hs=(Math.sin(P.x*12.99+P.z*78.23)*43758.5)%1;keep=nz>.42+.16*k||Math.abs(hs)<.06}
    if(keep){if(w!==i)m.setMatrixAt(w,M);w++}}if(w!==m.count){m.count=w;m.instanceMatrix.needsUpdate=true}}}catch(e){}}
 if(typeof flSync=="function"){const _s=flSync;flSync=function(){mtFilt();return _s.apply(this,arguments)}}
+// 實景背景緩慢推近（26 秒來回），靜態照片多一點臨場感
+{const st=document.createElement("style");st.textContent=`@keyframes svlKB{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.07) translate(-.8%,-.5%)}100%{transform:scale(1.02) translate(0,0)}}.svS .b3d[style*="data:image"]{animation:svlKB 26s ease-in-out infinite;transform-origin:50% 60%;image-rendering:auto}`;document.head.appendChild(st)}
 
 // ===== v290 室內氛圍：依房間主題的牆面色調、天花板角落陰影、光線層次、暗角與調色 =====
 // 原本所有室內都是近白色灰泥牆＋均勻半球光，畫面平、像樣品屋。

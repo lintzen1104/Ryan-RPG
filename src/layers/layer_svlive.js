@@ -79,3 +79,5 @@ function mtFilt(){try{if(!W3.PM)return;const M=new THREE.Matrix4(),P=new THREE.V
   for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);P.setFromMatrixPosition(M);let keep=1;if(P.y>45){const k=Math.min(1,(P.y-45)/25),nz=.62*mtN(P.x/26,P.z/26)+.38*mtN(P.x/9+7,P.z/9+3),hs=(Math.sin(P.x*12.99+P.z*78.23)*43758.5)%1;keep=nz>.42+.16*k||Math.abs(hs)<.06}
    if(keep){if(w!==i)m.setMatrixAt(w,M);w++}}if(w!==m.count){m.count=w;m.instanceMatrix.needsUpdate=true}}}catch(e){}}
 if(typeof flSync=="function"){const _s=flSync;flSync=function(){mtFilt();return _s.apply(this,arguments)}}
+// 實景背景緩慢推近（26 秒來回），靜態照片多一點臨場感
+{const st=document.createElement("style");st.textContent=`@keyframes svlKB{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.07) translate(-.8%,-.5%)}100%{transform:scale(1.02) translate(0,0)}}.svS .b3d[style*="data:image"]{animation:svlKB 26s ease-in-out infinite;transform-origin:50% 60%;image-rendering:auto}`;document.head.appendChild(st)}
