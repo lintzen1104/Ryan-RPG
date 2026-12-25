@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=293;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=294;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -18381,6 +18381,19 @@ function dgLavaTex(){if(window.DGI_T&&DGI_T.lavaF2)return DGI_T.lavaF2;window.DG
  let lt=0;DG.anim.push(t=>{const dt=Math.min(.05,Math.max(0,t-lt));lt=t;for(let i=0;i<NP;i++){pp[i*3+1]-=dt*sd[i]*(ice?1:.3);pp[i*3]+=Math.sin(t*.8+i)*dt*.12;if(pp[i*3+1]<0)pp[i*3+1]=4.2}pg.attributes.position.needsUpdate=true});
  sc.traverse(o=>{if(o.isHemisphereLight||o.isAmbientLight)o.intensity*=ice?.55:.8;if(o.isDirectionalLight)o.intensity*=ice?.6:.85});
  if(sc.fog&&sc.fog.color)sc.fog.color.setHex(ice?0x0a1626:0x0b1612)}}catch(e){console.warn("dgis",e)}return r}}
+// ===== v294 守護者王座間：主題色旋轉符文法陣、四座火盆、從法陣往上的光 =====
+{const DGB_C={sewer:"#5fe0d0",lava:"#ff7a2a",ice:"#8fd4ff"};
+ const _b=dgBuild;dgBuild=function(sc){const r=_b.apply(this,arguments);try{const th=DGD[DG.i].th,col=DGB_C[th]||"#c8a0ff",rm=DG.L.rooms.find(q=>q.role=="boss");if(rm&&typeof skMagicTex=="function"){
+ const cx=rm.x0+rm.x1+1,cz=rm.y0+rm.y1+1,W=(rm.x1-rm.x0+1)*2,D=(rm.y1-rm.y0+1)*2,Rr=Math.min(W,D)*.36;
+ const mm=new THREE.MeshBasicMaterial({map:skMagicTex(col),color:new THREE.Color(col),transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-5}),mg=new THREE.Mesh(new THREE.PlaneGeometry(Rr*2,Rr*2),mm);mg.rotation.x=-Math.PI/2;mg.position.set(cx,.035,cz);sc.add(mg);
+ const m2=mm.clone();m2.opacity=.3;const mg2=new THREE.Mesh(new THREE.PlaneGeometry(Rr*1.3,Rr*1.3),m2);mg2.rotation.x=-Math.PI/2;mg2.position.set(cx,.04,cz);sc.add(mg2);
+ const pl=new THREE.PointLight(new THREE.Color(col),1.6,Rr*2.4,1.6);pl.position.set(cx,.4,cz);sc.add(pl);
+ const stone=new THREE.MeshStandardMaterial({color:0x4a4440,roughness:.9}),fireT=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,40,2,32,36,30);g.addColorStop(0,"rgba(255,250,220,1)");g.addColorStop(.3,col);g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+ const fires=[];for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const g=new THREE.Group();g.position.set(cx+sx*(W/2-1.6),0,cz+sz*(D/2-1.6));
+  const b1=new THREE.Mesh(new THREE.CylinderGeometry(.28,.38,1.1,8),stone);b1.position.y=.55;const b2=new THREE.Mesh(new THREE.CylinderGeometry(.55,.3,.35,10),stone);b2.position.y=1.25;g.add(b1,b2);
+  const f=new THREE.Sprite(new THREE.SpriteMaterial({map:fireT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));f.position.y=1.75;f.scale.set(1.1,1.5,1);g.add(f);fires.push(f);sc.add(g);
+  DG.col&&DG.col.push&&DG.col.push([g.position.x,g.position.z,.6])}
+ DG.anim.push(t=>{mg.rotation.z=t*.12;mg2.rotation.z=-t*.2;mm.opacity=.28+.08*Math.sin(t*1.3);pl.intensity=1.4+.3*Math.sin(t*1.3);fires.forEach((f,i)=>{const k=1+.12*Math.sin(t*9+i*2)+.06*Math.sin(t*23+i);f.scale.set(1.1*k,1.5*k*k,1)})})}}catch(e){console.warn("dgboss",e)}return r}}
 
 // ===== v218 流暢度與防卡死（規範 19.4 效能測試）=====
 // 1) 主迴圈防卡死：base 的 owLoop／duLoop 只要任何一層丟例外，requestAnimationFrame 就不會再排程 → 大世界／魔王對決整個停住。
