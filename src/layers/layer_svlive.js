@@ -81,3 +81,12 @@ function mtFilt(){try{if(!W3.PM)return;const M=new THREE.Matrix4(),P=new THREE.V
 if(typeof flSync=="function"){const _s=flSync;flSync=function(){mtFilt();return _s.apply(this,arguments)}}
 // 實景背景緩慢推近（26 秒來回），靜態照片多一點臨場感
 {const st=document.createElement("style");st.textContent=`@keyframes svlKB{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.07) translate(-.8%,-.5%)}100%{transform:scale(1.02) translate(0,0)}}.svS .b3d[style*="data:image"]{animation:svlKB 26s ease-in-out infinite;transform-origin:50% 60%;image-rendering:auto}`;document.head.appendChild(st)}
+// ===== v303 右上小地圖改用大地圖的水彩底圖（原本是舊的像素圖塊）：大地圖畫過一次（MAPV.cv 存在）之後才換，不另外花時間產生 =====
+const MMW={cv:null,src:null};
+function mmwGet(){try{if(typeof MAPV=="undefined"||!MAPV.cv||!MAPV.cv._pa)return null;if(MMW.src===MAPV.cv&&MMW.cv)return MMW.cv;const c=document.createElement("canvas");c.width=c.height=OWN;const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(MAPV.cv,0,0,OWN,OWN);MMW.cv=c;MMW.src=MAPV.cv;return c}catch(e){return null}}
+{const _h=owHud;owHud=function(c){const w=S=="world"?mmwGet():null;if(!w)return _h.apply(this,arguments);const o=OW.mm,oe=OW.E;OW.mm=w;if(MMW.el!==oe.length||MMW.ea!==oe||MMW.ed!==oe._dry){MMW.el=oe.length;MMW.ea=oe;MMW.ed=oe._dry;MMW.ef=oe.filter(e=>{const t=OW.T[(e.y|0)*OWN+(e.x|0)];return t!=3&&t!=4})}OW.E=MMW.ef;let r;try{r=_h.apply(this,arguments)}finally{OW.mm=o;OW.E=oe}return r}}
+// 世界重建後仍有約 1 成的訓練家／物件落在海上：移到 14 格內最近的可走陸地（每次載入做一次；位置不存檔）
+function svDry(){if(typeof OW=="undefined"||!OW.E||OW.E._dry||!O3.hv)return;OW.E._dry=1;const N=OWN,ok=(x,y)=>{if(x<2||y<2||x>N-3||y>N-3)return 0;const t=OW.T[y*N+x];return t!=3&&t!=4&&t!=7&&!OWB(t)};let n=0;
+ for(const e of OW.E){const t=OW.T[(e.y|0)*N+(e.x|0)];if(t!=3&&t!=4)continue;let done=0;for(let r=1;r<=14&&!done;r++)for(let a=0;a<24&&!done;a++){const q=a/24*6.283,X=Math.round(e.x+Math.cos(q)*r),Y=Math.round(e.y+Math.sin(q)*r);if(ok(X,Y)){e.x=X+.5;e.y=Y+.5;done=1;n++}}}
+ OW.E._dryN=n}
+{const _w=w3Frame;w3Frame=function(){try{svDry()}catch(e){}return _w.apply(this,arguments)}}
