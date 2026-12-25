@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=326;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=327;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -10615,10 +10615,10 @@ function crReg(){if(CR.p)return CR.p;return CR.p=fetch("chars/registry.json").th
 function crGet(id){return(CR.list||[]).find(c=>c.id==id)}
 // 共用：卡通材質（保留底色＋法線貼圖）＋邊緣光＋描邊。回傳材質的 uTint 供夜晚降亮
 function crToon(mesh,ow){const o=mesh.material,grad=(window.H3&&H3.grad)||null,U={uTint:{value:new THREE.Color(1,1,1)}};
- const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(o.normalScale)m.normalScale.copy(o.normalScale);if(m.map)m.map.anisotropy=8;
+ const m=new THREE.MeshToonMaterial({map:o.map,normalMap:o.normalMap,gradientMap:grad});if(m.map)m.map.anisotropy=8;if(m.normalMap)m.normalMap.anisotropy=4;if(o.normalScale)m.normalScale.copy(o.normalScale);if(m.map)m.map.anisotropy=8;
  const SWU={uSway:{value:new THREE.Vector3()},uSwT:{value:Math.random()*10},uWind:{value:1}};U.SW=SWU;try{n12SwayAttr(mesh)}catch(e){}
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,SWU,CRIM);if(mesh.geometry.attributes.aSway)n12SwayVS(s);s.fragmentShader="uniform vec3 uTint;uniform float uRimK,uKeyK;uniform vec3 uRimC;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\nfloat nSk=0.;{vec3 c=diffuseColor.rgb;nSk=step(.42,c.r)*step(c.b+.06,c.r)*step(c.g,c.r+.02)*smoothstep(.03,.12,c.r-c.b);diffuseColor.rgb=mix(c,c*vec3(.94,.86,.82),nSk*.85);}\ndiffuseColor.rgb*=uTint;")
-  .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK*(1.-nSk*.7);").replace("#include <output_fragment>","outgoingLight=mix(outgoingLight,outgoingLight*.86/(1.+outgoingLight*.3),nSk);\n#include <output_fragment>")};
+  .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\nfloat rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);totalEmissiveRadiance+=diffuseColor.rgb*(.05+uKeyK)+uRimC*rim*uRimK*(1.-nSk*.7);").replace("#include <output_fragment>","outgoingLight=mix(outgoingLight*.97/(1.+outgoingLight*.14),outgoingLight*.86/(1.+outgoingLight*.3),nSk);\n#include <output_fragment>")};
  m.customProgramCacheKey=()=>"crm";m.userData.U=U;mesh.material=m;
  const om=new THREE.MeshBasicMaterial({color:0x161423,side:THREE.BackSide});om.onBeforeCompile=s=>{Object.assign(s.uniforms,SWU,{uOLk:N12OLK});s.vertexShader="uniform float uOLk;\n"+s.vertexShader.replace("#include <begin_vertex>","vec3 transformed=position+normal*("+(ow||.0075).toFixed(4)+"*uOLk);");if(mesh.geometry.attributes.aSway)n12SwayVS(s)};om.customProgramCacheKey=()=>"cro"+(ow||.0075);
  const ol=new THREE.SkinnedMesh(mesh.geometry,om);ol.bind(mesh.skeleton,mesh.bindMatrix);ol.frustumCulled=false;mesh.parent.add(ol);ol.position.copy(mesh.position);ol.quaternion.copy(mesh.quaternion);ol.scale.copy(mesh.scale);return U}
@@ -18738,7 +18738,11 @@ function vxmStep(){const now=performance.now();if(now-VXM.t<5000)return;VXM.t=no
  for(const[k,o,b]of L){if(tot<=VXM.cap*.7)break;if(now-(o._u||0)<15000)continue;try{const T=VX.T&&VX.T[k];if(T){T.dispose();delete VX.T[k]}}catch(e){}
   delete VX.C[k];tot-=b;VXM.ev++}}
 setInterval(()=>{try{vxmStep()}catch(e){}},2500);
-try{if(typeof W3LO!="undefined"&&W3LO&&!localStorage.getItem("pfq2")){localStorage.setItem("pfq2","1");if(typeof PF!="undefined"&&PF.q.lv<1){PF.q.lv=1;localStorage.setItem("pfq","1")}}}catch(e){}
+// v327：改成手機保持原解析度（第 1 級會把解析度降到 ×0.8，人物變糊），只把泛光／光束後製留到實測順暢（連續兩次 ≥50 fps）才開。
+try{if(typeof W3LO!="undefined"&&W3LO&&!localStorage.getItem("pfq3")){localStorage.setItem("pfq3","1");if(localStorage.getItem("pfq2")&&typeof PF!="undefined"&&PF.q.lv==1){PF.q.lv=0;localStorage.setItem("pfq","0");try{pfApply()}catch(e){}}}}catch(e){}
+const MBL={g:0,ok:!(typeof W3LO!="undefined"&&W3LO)};
+setInterval(()=>{try{if(MBL.ok||typeof PF=="undefined")return;if((PF.fps||0)>=50){if(++MBL.g>=2)MBL.ok=true}else MBL.g=0}catch(e){}},2600);
+{const _b=dirBloomOk;dirBloomOk=function(){return MBL.ok&&_b.apply(this,arguments)}}
 try{if(typeof W3LO!="undefined"&&W3LO&&typeof ILD!="undefined")ILD.near=32}catch(e){}
 // 4. 寶可夢模型快取 D3MC 原本永不釋放：遊玩越久遇到的種類越多，每種的貼圖／網格一直留在 GPU（長時間遊玩後手機 GPU 記憶體不足＝畫面變黑或閃退）。
 //    超過上限（手機 30／電腦 80 種）時，3 分鐘以上沒被要求過的最舊模型：釋放網格與貼圖並移出快取。

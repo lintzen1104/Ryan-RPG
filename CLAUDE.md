@@ -1062,3 +1062,8 @@
   - 寶可夢模型快取 `D3MC` 上限（手機 30／電腦 80 種），3 分鐘未被要求的最舊模型 dispose 網格與貼圖後移出（仍在用的會由 three 重新上傳）。
   - 手機（W3LO）第一次開遊戲預設自動畫質第 1 級（無泛光／光束後製，解析度 ×0.8），順暢時自動升回（localStorage `pfq2` 標記只做一次）。
 - 未解決：開場著色器編譯（約 250 個程式，r147 無平行編譯）。
+
+## v327（NPC 清晰度、手機解析度）
+- `chars/npcboy.glb`／`npcgirl.glb`：底色貼圖原本 1024² 且壓到 72–79 KB webp（主角 2048²／381 KB）→ 從使用者原始 FBX（`pokeatomic/output/npc*.fbx` 內嵌 4096² 底色＋法線，用 PNG／JPEG 簽名掃描取出，`/tmp/npct`）重新縮成 2048²（Lanczos）＋皮膚銳化（/tmp/fg/sharp.py）＋全圖 unsharp（r2.2 90%、r6 25%），webp q90；法線 2048² q85（/tmp/gt/settex2.mjs BASE NRM 換兩張並保留 Draco）。每個 GLB 約 2.5 → 3.2–3.4 MB。
+- layer_chars3d.js crToon：底色貼圖 anisotropy 8、法線 4；非皮膚部分也做輕微亮部壓縮（o×.97/(1+.14o)），白衣服不再洗白成一片。
+- layer_mem.js：v326 的手機預設「畫質第 1 級」會把解析度降到 ×0.8（人物變糊）→ 改回第 0 級原解析度（`pfq3` 標記，只修正一次），改成泛光／光束後製在手機上要實測連續兩次 ≥50 fps（`MBL.ok`）才開（包裝 `dirBloomOk`）。
