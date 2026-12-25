@@ -139,3 +139,13 @@ setInterval(gltfDracoPatch,400);
 {const t0=performance.now();const iv=setInterval(()=>{try{const fight=["battle","duel","a3","colossus","abyss","ruin","raid"].includes(S)||document.querySelector(".svS");if(fight||performance.now()-t0>150000){for(const o of [typeof VXB2!="undefined"&&VXB2,typeof VXB3S!="undefined"&&VXB3S])if(o&&o.img&&o.src&&!o.img.src)o.img.src=o.src;clearInterval(iv)}}catch(e){}},1000)}
 // 描邊粗細：主角依鏡頭距離（1 m 內約 .4 倍、4 m 以上原值），劇情近景時 NPC 也一起變細
 (function olL(){try{if(typeof N12OL!="undefined"&&window.W3&&W3.cam){let d=4;if(typeof N12!="undefined"&&N12.R&&N12.R.g)d=W3.cam.position.distanceTo(N12.R.g.position);const k=Math.max(.4,Math.min(1,(d-.6)/3.4));N12OL.value=.0075*k;N12OLK.value=(typeof SXR!="undefined"&&SXR.on)?.7:1}}catch(e){}requestAnimationFrame(olL)})();
+// ===== v319 大世界點光源集中管理：原本 9 個洞口點光散在全地圖，每一個像素都要逐一計算 9 盞燈（手機 GPU 很吃力）。
+// 改成場景裡固定 2 盞共用點光，每 0.5 秒移到離玩家最近的兩個光源位置（其他光源只記下位置／顏色／亮度；燈數固定，不會觸發整批著色器重新編譯）。
+const PLM={L:[],S:[],t:0};
+function plmStep(){try{if(!window.W3||!W3.sc||!W3.on||S!="world")return;
+ if(PLM.S.length<2){for(let i=PLM.S.length;i<2;i++){const l=new THREE.PointLight(0xffffff,0,8,2);l.userData.plm=1;W3.sc.add(l);PLM.S.push(l)}}
+ const rm=[];W3.sc.traverse(o=>{if(o.isPointLight&&!o.userData.plm&&!o.userData.plmKeep)rm.push(o)});
+ for(const o of rm){const p=new THREE.Vector3();o.getWorldPosition(p);PLM.L.push({p,o,c:o.color.clone(),d:o.distance||8,dc:o.decay});o.parent.remove(o)}
+ PLM.L=PLM.L.filter(e=>!e.o.userData.dead);const px=OW.px,pz=OW.py;const near=PLM.L.map(e=>[e,Math.hypot(e.p.x-px,e.p.z-pz)]).filter(a=>a[1]<45).sort((a,b)=>a[1]-b[1]);
+ PLM.S.forEach((l,i)=>{const e=near[i]&&near[i][0];if(e){l.position.copy(e.p);l.color.copy(e.o.color);l.intensity=e.o.intensity;l.distance=e.o.distance||e.d;l.decay=e.o.decay}else l.intensity=0})}catch(e){}}
+setInterval(plmStep,500);
