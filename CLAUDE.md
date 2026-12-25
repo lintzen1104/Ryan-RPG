@@ -968,3 +968,7 @@
 
 ## v294（守護者王座間：layer_dgin2.js 末段）
 - 王座間（rooms role=="boss"）加主題色旋轉符文法陣（`skMagicTex(col)` 兩層反向旋轉、加法、半徑＝房間短邊 ×.36）、法陣中心往上的主題色點光（脈動）、四角石火盆＋主題色火焰 Sprite（閃動）。主題色 `DGB_C`：水道青綠、熔岩橘、古墓冰藍。火盆沒有碰撞。
+
+## v295–v296（橫向對戰實景背景修正）
+- v295：v287 開戰後為了換背景多呼叫一次 `draw()`，會讓 layer_sv3d 的 3D 模型初始化被打斷 → 大世界開戰時雙方寶可夢都看不見（v287–v294 線上版本受影響）。改成直接改 `.svS .b3d` 的 style，不重畫。
+- v296：`svlYaw` 加射線檢查（城鎮 `TW.g`、45 m 內村落 `VG.L[].g`、`W3.bld`、`W3.lm3`；五條 ±.45 rad、16 m；Raycaster 要設 `camera`，否則遇到 Sprite 會丟例外）；實景背景時雙方腳下加接地陰影（CSS `.svS:has(.b3d[style*="data:image"]) .spr::after`）。
