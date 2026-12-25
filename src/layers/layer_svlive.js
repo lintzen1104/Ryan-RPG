@@ -7,6 +7,7 @@ function svlShot(Y){try{if(!SVL.on||!window.W3||!W3.on||!W3.R||!W3.sc||!W3.cam)r
   const cam=new THREE.PerspectiveCamera(46,1.6,.3,2600);cam.position.set(cx,cg+2.3,cz);const tg=o3G(x+fx*13,z+fz*13);cam.lookAt(x+fx*13,Math.max(Math.min(tg,g+3),g-1.4)+.6,z+fz*13);cam.updateMatrixWorld();
   const hid=[];W3.sc.children.forEach(o=>{if(!o.visible)return;let sk=0;o.traverse(q=>{if(q.isSkinnedMesh)sk=1});if(sk){o.visible=false;hid.push(o)}});
   W3.sc.traverse(o=>{if(o.isSprite&&o.visible&&o.material&&o.material.depthTest===false){o.visible=false;hid.push(o)}});
+  try{if(typeof SXR!="undefined"&&SXR.act)for(const k in SXR.act){const A=SXR.act[k];const g=A&&(A.g||A.root);if(g&&g.visible){g.visible=false;hid.push(g)}}}catch(e){}// 劇情演員（含影化看板、光暈）也不入鏡
   const U=W3.U||{},sv=[];['uPl','uCm','uDw','uDk','uDf'].forEach(k=>{if(U[k])sv.push([k,U[k].value&&U[k].value.clone?U[k].value.clone():U[k].value])});try{if(U.uPl)U.uPl.value.set(x+fx*14,z+fz*14);if(U.uCm)U.uCm.value.set(cx,cz);if(U.uDw)U.uDw.value=3.2;if(U.uDk)U.uDk.value=-.05;if(U.uDf)U.uDf.value=1}catch(e){}
   SVL.shoot=1;DWS.value=1;if(DWT.value){DWT.value.set(x+fx*12,z+fz*12);DWC.value.set(cx,cz);DWW.value=3;DWK.value=1}const R=W3.R,cv=R.domElement,ow=cv.width,oh=cv.height,sz=new THREE.Vector2();R.getSize(sz);const pr=R.getPixelRatio();
   R.setPixelRatio(1);R.setSize(1024,640,false);W3.sky&&W3.sky.position.copy(cam.position);R.render(W3.sc,cam);const url=cv.toDataURL("image/jpeg",.86);
@@ -119,3 +120,6 @@ function svlShotScene(R,sc,cam0){try{const cam=cam0.clone();cam.fov=46;cam.aspec
 setInterval(()=>{try{if(typeof SV3=="undefined"||!SV3.cv)return;const f=document.querySelector(".svw.full"),z=f?String((+getComputedStyle(f).zIndex||80)+1):"45";if(SV3.cv.style.zIndex!==z)SV3.cv.style.zIndex=z}catch(e){}},200);
 // ===== v312 紫晶谷地面（圖塊 9）原本是飽和的塑膠紫：改成帶紫的灰岩苔色（晶簇本身仍是鮮豔的紫晶）=====
 {const _t=w3TileCol;w3TileCol=function(x,y){const c=_t.apply(this,arguments);try{if(OW.T[y*OWN+x]==9&&c&&c.length>=3){const t=[132,126,140];for(let i=0;i<3;i++)c[i]=c[i]*.2+t[i]*.8}}catch(e){}return c}}
+// 劇情鏡頭不要鑽進演員身體裡（雙人鏡頭兩人站很近時，鏡頭常常卡在某人的肩膀／胸口）
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(!s||!s.p||typeof SXR=="undefined"||!SXR.act)return s;for(let it=0;it<2;it++)for(const k in SXR.act){const A=SXR.act[k],g=A&&A.g;if(!g||!g.visible)continue;const h=A.h||1.7,dx=s.p.x-g.position.x,dz=s.p.z-g.position.z,d=Math.hypot(dx,dz),R=.55+h*.12;
+  if(d<R&&s.p.y<g.position.y+h*1.05&&s.p.y>g.position.y-.2){const tdx=s.t.x-g.position.x,tdz=s.t.z-g.position.z;if(Math.hypot(tdx,tdz)<.3)continue;const u=d>.01?1/d:1;s.p.x=g.position.x+(d>.01?dx:R)*u*R;s.p.z=g.position.z+(d>.01?dz:0)*u*R}}}catch(e){}return s}}
