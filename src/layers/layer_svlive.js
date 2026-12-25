@@ -72,3 +72,10 @@ const SVR={t:0,k:"",d:null,R:null};
 // 夜晚劇情曝光提高（雨夜＋夜色時，人物與場景整片黑，看不清表演）
 const SVE={last:null,base:1};
 {const _l=w3Light;w3Light=function(){const r=_l.apply(this,arguments);try{if(W3.R){const cur=W3.R.toneMappingExposure,base=(SVE.last!=null&&Math.abs(cur-SVE.last)<1e-6)?SVE.base:cur;SVE.base=base;const nt=Math.min(1,Math.max(0,(OW.dk||0)/.55)),on=typeof SXR!="undefined"&&SXR.on;W3.R.toneMappingExposure=base*(on?1+.38*nt:1);SVE.last=W3.R.toneMappingExposure}}catch(e){}return r}}
+// ===== v300 山上的樹改成成群分布：45 m 以上的樹依 26 m 尺度的雜訊只留在「林塊」裡（原本每一層岩棚整排種滿，遠看像一階一階的蛋糕）=====
+function mtN(x,z){const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};const X=Math.floor(x),Z=Math.floor(z),fx=x-X,fz=z-Z,ux=fx*fx*(3-2*fx),uz=fz*fz*(3-2*fz);
+ return (h(X,Z)*(1-ux)+h(X+1,Z)*ux)*(1-uz)+(h(X,Z+1)*(1-ux)+h(X+1,Z+1)*ux)*uz}
+function mtFilt(){try{if(!W3.PM)return;const M=new THREE.Matrix4(),P=new THREE.Vector3();for(const n in W3.PM){if(!/tree|pine|autumn|sakura|swamp|snow/.test(n))continue;const m=W3.PM[n].m;if(!m||!m.count)continue;let w=0;
+  for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);P.setFromMatrixPosition(M);let keep=1;if(P.y>45){const k=Math.min(1,(P.y-45)/25),nz=.62*mtN(P.x/26,P.z/26)+.38*mtN(P.x/9+7,P.z/9+3),hs=(Math.sin(P.x*12.99+P.z*78.23)*43758.5)%1;keep=nz>.42+.16*k||Math.abs(hs)<.06}
+   if(keep){if(w!==i)m.setMatrixAt(w,M);w++}}if(w!==m.count){m.count=w;m.instanceMatrix.needsUpdate=true}}}catch(e){}}
+if(typeof flSync=="function"){const _s=flSync;flSync=function(){mtFilt();return _s.apply(this,arguments)}}

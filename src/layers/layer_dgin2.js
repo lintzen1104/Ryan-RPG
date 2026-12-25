@@ -54,6 +54,10 @@ function dgLavaTex(){if(window.DGI_T&&DGI_T.lavaF2)return DGI_T.lavaF2;window.DG
  let lt=0;DG.anim.push(t=>{const dt=Math.min(.05,Math.max(0,t-lt));lt=t;for(let i=0;i<NP;i++){pp[i*3+1]-=dt*sd[i]*(ice?1:.3);pp[i*3]+=Math.sin(t*.8+i)*dt*.12;if(pp[i*3+1]<0)pp[i*3+1]=4.2}pg.attributes.position.needsUpdate=true});
  sc.traverse(o=>{if(o.isHemisphereLight||o.isAmbientLight)o.intensity*=ice?.55:.8;if(o.isDirectionalLight)o.intensity*=ice?.6:.85});
  if(sc.fog&&sc.fog.color)sc.fog.color.setHex(ice?0x0a1626:0x0b1612)}}catch(e){console.warn("dgis",e)}return r}}
+// 地城擺設碰撞（火盆等）
+const DGX={col:[]};
+{const _b=dgBuild;dgBuild=function(){DGX.col=[];return _b.apply(this,arguments)}}
+{const _k=dgBlocked;dgBlocked=function(x,z){for(const q of DGX.col){const dx=x-q[0],dz=z-q[1];if(dx*dx+dz*dz<q[2]*q[2])return true}return _k.apply(this,arguments)}}
 // ===== v294 守護者王座間：主題色旋轉符文法陣、四座火盆、從法陣往上的光 =====
 {const DGB_C={sewer:"#5fe0d0",lava:"#ff7a2a",ice:"#8fd4ff"};
  const _b=dgBuild;dgBuild=function(sc){const r=_b.apply(this,arguments);try{const th=DGD[DG.i].th,col=DGB_C[th]||"#c8a0ff",rm=DG.L.rooms.find(q=>q.role=="boss");if(rm&&typeof skMagicTex=="function"){
@@ -65,5 +69,5 @@ function dgLavaTex(){if(window.DGI_T&&DGI_T.lavaF2)return DGI_T.lavaF2;window.DG
  const fires=[];for(const [sx,sz] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const g=new THREE.Group();g.position.set(cx+sx*(W/2-1.6),0,cz+sz*(D/2-1.6));
   const b1=new THREE.Mesh(new THREE.CylinderGeometry(.28,.38,1.1,8),stone);b1.position.y=.55;const b2=new THREE.Mesh(new THREE.CylinderGeometry(.55,.3,.35,10),stone);b2.position.y=1.25;g.add(b1,b2);
   const f=new THREE.Sprite(new THREE.SpriteMaterial({map:fireT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));f.position.y=1.75;f.scale.set(1.1,1.5,1);g.add(f);fires.push(f);sc.add(g);
-  DG.col&&DG.col.push&&DG.col.push([g.position.x,g.position.z,.6])}
+  DGX.col.push([g.position.x,g.position.z,.62])}
  DG.anim.push(t=>{mg.rotation.z=t*.12;mg2.rotation.z=-t*.2;mm.opacity=.28+.08*Math.sin(t*1.3);pl.intensity=1.4+.3*Math.sin(t*1.3);fires.forEach((f,i)=>{const k=1+.12*Math.sin(t*9+i*2)+.06*Math.sin(t*23+i);f.scale.set(1.1*k,1.5*k*k,1)})})}}catch(e){console.warn("dgboss",e)}return r}}
