@@ -90,3 +90,19 @@ function svDry(){if(typeof OW=="undefined"||!OW.E||OW.E._dry||!O3.hv)return;OW.E
  for(const e of OW.E){const t=OW.T[(e.y|0)*N+(e.x|0)];if(t!=3&&t!=4)continue;let done=0;for(let r=1;r<=14&&!done;r++)for(let a=0;a<24&&!done;a++){const q=a/24*6.283,X=Math.round(e.x+Math.cos(q)*r),Y=Math.round(e.y+Math.sin(q)*r);if(ok(X,Y)){e.x=X+.5;e.y=Y+.5;done=1;n++}}}
  OW.E._dryN=n}
 {const _w=w3Frame;w3Frame=function(){try{svDry()}catch(e){}return _w.apply(this,arguments)}}
+// ===== v304 小地圖改成以玩家為中心的局部地圖（原神式：半徑約 75 m、北方朝上、鏡頭方向扇形、附近標記）=====
+// 只在水彩底圖可用時取代（蓋在原本整島縮圖上面，原本的其他標記也一起蓋掉，改畫 mapPOI 的附近標記）
+const MML={t:0,P:[],R:75};
+{const _h=owHud;owHud=function(c){const r=_h.apply(this,arguments);try{if(S!="world"||!window.W3||!W3.on)return r;const w=mmwGet();if(!w)return r;const now=performance.now();if(now-MML.t>2000){MML.t=now;try{MML.P=mapPOI()}catch(e){MML.P=[]}}
+  const S0=96,mx=248,my=8,px=OW.px,py=OW.py,R=MML.R,k=S0/(2*R);c.save();
+  c.fillStyle="rgba(10,16,34,.85)";c.beginPath();c.roundRect(mx-3,my-3,S0+6,S0+6,10);c.fill();c.beginPath();c.roundRect(mx,my,S0,S0,7);c.clip();
+  c.fillStyle="#2a5f86";c.fillRect(mx,my,S0,S0);c.imageSmoothingEnabled=true;c.drawImage(w,px-R,py-R,2*R,2*R,mx,my,S0,S0);
+  // 鏡頭視野扇形
+  const cx=mx+S0/2,cy=my+S0/2,yw=O3.yaw||0,fa=Math.atan2(-Math.cos(yw),-Math.sin(yw));const g=c.createRadialGradient(cx,cy,2,cx,cy,34);g.addColorStop(0,"rgba(255,255,255,.38)");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,34,fa-.55,fa+.55);c.closePath();c.fill();
+  // 附近標記
+  c.textAlign="center";c.textBaseline="middle";c.font="8px sans-serif";for(const p of MML.P){if(p.x==null)continue;const dx=(p.x-px)*k,dy=(p.y-py)*k;if(Math.abs(dx)>S0/2-4||Math.abs(dy)>S0/2-4)continue;const X=cx+dx,Y=cy+dy;c.fillStyle="rgba(10,16,34,.7)";c.beginPath();c.arc(X,Y,4.6,0,6.283);c.fill();c.fillStyle=p.c||"#fff";c.fillText(p.ic||"•",X,Y+.3)}
+  // 劇情／委託目標方向（追蹤點在範圍外時畫在邊緣）
+  try{const T=typeof sxTarget=="function"?sxTarget():null;if(T&&T.x!=null){let dx=(T.x-px)*k,dy=(T.y-py)*k;const m=Math.max(Math.abs(dx),Math.abs(dy)),lim=S0/2-5;if(m>lim){dx*=lim/m;dy*=lim/m}c.fillStyle="#ffd25a";c.beginPath();c.arc(cx+dx,cy+dy,3,0,6.283);c.fill()}}catch(e){}
+  // 玩家箭頭
+  c.translate(cx,cy);c.rotate(fa+Math.PI/2);c.fillStyle="#fff";c.strokeStyle="#1a2a4a";c.lineWidth=1.2;c.beginPath();c.moveTo(0,-5.5);c.lineTo(4,4);c.lineTo(0,2);c.lineTo(-4,4);c.closePath();c.fill();c.stroke();c.restore();
+  c.save();c.strokeStyle="rgba(232,205,140,.9)";c.lineWidth=1.4;c.beginPath();c.roundRect(mx,my,S0,S0,7);c.stroke();c.fillStyle="#e8cd8c";c.font="bold 8px serif";c.textAlign="center";c.fillText("N",mx+S0/2,my+7);c.restore()}catch(e){}return r}}
