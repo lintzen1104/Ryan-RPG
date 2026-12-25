@@ -28,7 +28,7 @@ function vxStep(E,dt){if(!E||!E.ad)return;E.t+=dt;for(let i=E.Q.length-1;i>=0;i-
 function vxClear(E){if(!E)return;for(const s of E.I)try{E.ad.rm(s)}catch(e){}E.I.length=0;E.Q.length=0}
 // ---- three.js adapter ----
 function vxThree(scene,cam,map,k,ts){
- const tex=(p,c,n)=>{const key=p+c+(n||"");let T=VX.T[key];const tn=vxTint(p,c,n);if(!tn)return null;if(!T){T=new THREE.CanvasTexture(tn.cv);VX.T[key]=T}const t=T.clone();t.needsUpdate=true;t.repeat.set(tn.a.w/tn.w,tn.a.h/tn.h);t.userData.tn=tn;return t};
+ const tex=(p,c,n)=>{const key=p+c+(n||"");let T=VX.T[key];const tn=vxTint(p,c,n);if(!tn)return null;if(!T){T=new THREE.CanvasTexture(tn.cv);VX.T[key]=T}const sv=T.source.version;const t=T.clone();t.source.version=sv;t.repeat.set(tn.a.w/tn.w,tn.a.h/tn.h);t.userData.tn=tn;return t};
  const setUV=(s)=>{const t=s.o.material.map;if(!t)return;const a=VXA[s.p],tn=t.userData.tn,fr=vxFrame(s);if(fr===s._fr)return;s._fr=fr;t.offset.set((fr%a.c)*a.w/tn.w,1-(Math.floor(fr/a.c)+1)*a.h/tn.h)};
  const v=new THREE.Vector3(),v2=new THREE.Vector3();
  const ang=(P,D)=>{v.copy(map(P[0],P[1],P[2])).project(cam);v2.copy(map(P[0]+D[0],P[1]+D[1],P[2]+D[2])).project(cam);return Math.atan2(v2.y-v.y,(v2.x-v.x)*(cam.aspect||1))};
