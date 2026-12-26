@@ -1089,3 +1089,7 @@
 - 3D：預警圈 `rtbRings`（PlaneGeometry 貼地形高度、ShaderMaterial 紅邊＋由內往外填滿）、命中 `vxImpact`（exE 世界特效；敵方打我方縮小、無招牌）、夥伴出招動作依 fbStyle → mvPlay（beam→charge、strike→leap、spin→spin、slash→swipeR、melee→dash、bomb→stomp、其他 cast）、受擊 recoil。
 - **重要**：layer_eco 的 `ecoStep` 會接管所有野生寶可夢的移動，原本會蓋掉 fbPre 的戰鬥 AI、甚至跑出 22 m 讓戰鬥莫名結束 → O3.fb 期間 ecoStep 不執行。
 - 測試：/tmp/pks.py（整頁截圖版 zone）、/tmp/pksm.py（390×844 手機直拿）、/tmp/fbt2.js（生成 Lv22 耿鬼後 fbStart、定時出招）、/tmp/fbt4.js（直接打到 1 血測勝利）。
+
+## v332（序章影化鎮守風速狗必勝）
+- 使用者：「初始那隻風速狗要設定成皮卡丘一定能打倒」。layer_rtb.js 末尾包 sxBattle：單一敵人 59 且 shadow 的那場（story_data 第 87 行）改成 foes [[59,−3,1.0]]（隊伍平均 −3 級、最低 5；原本 +2、血量 ×2.2），並開 `SXSAFE.on`；包 hit1：這場敵方打我方的傷害 ×0.45，我方血量不低於 25%（不會輸）。只影響這一場。
+- 測試 /tmp/arc90.py（Lv5 皮卡丘、固定用第一招）：兩次都打倒，皮卡丘剩 12–18/48 HP、升到 Lv7。

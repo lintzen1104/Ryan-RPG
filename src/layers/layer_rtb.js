@@ -97,3 +97,10 @@ addEventListener("keydown",e=>{if(!O3.fb||!RTB.ui)return;const n=+e.key;if(n>=1&
 // 野外即時戰鬥中，生態行為（閒晃／逃跑／睡覺，layer_eco）不再接管對手的移動（原本會蓋掉 fbPre 的戰鬥 AI，甚至跑出 22 m 讓戰鬥直接結束）
 {const _e=ecoStep;ecoStep=function(dt){if(O3.fb)return;return _e.apply(this,arguments)}}
 {const _c=camSet;camSet=function(){const r=_c.apply(this,arguments);try{const ov=document.getElementById("camSetOv"),p=ov&&ov.querySelector(".cs p");if(p){const o=G.ow.cam||{};const l=document.createElement("label");l.innerHTML=`<input type=checkbox data-k=rtb ${o.rtb!==0?"checked":""}> <b>野外即時戰鬥</b><br><small>比夥伴低 3 級以上的一般野生寶可夢，直接在原野上即時對戰（關閉＝全部進回合制）</small>`;p.parentNode.insertBefore(l,p)}}catch(e){}return r}}
+// ===== v332 序章影化鎮守風速狗：一定打得贏（使用者：皮卡丘一定能打倒）=====
+// 原本 foes:[[59,+2,2.2]]（隊伍平均 +2 級、血量 ×2.2），初始夥伴很容易輸。改成平均 −3 級（最低 5）、血量 ×1.0；
+// 這場對方的傷害 ×0.45，我方寶可夢血量不會低於 25%（不會輸）。只影響這一場（foes 第一隻是 59 且 shadow 的序章戰）。
+const SXSAFE={on:0};
+{const _b=sxBattle;sxBattle=async function(b){if(b&&b.shadow&&b.foes&&b.foes.length==1&&b.foes[0][0]==59){const b2=Object.assign({},b,{foes:[[59,-3,1.0]]});SXSAFE.on=1;try{return await _b.call(this,b2)}finally{SXSAFE.on=0}}return _b.apply(this,arguments)}}
+{const _h=hit1;hit1=function(a,d,mv){if(!SXSAFE.on||!B||!B.sxq)return _h.apply(this,arguments);const mine=G.team.some(u=>G.mons[u]===d);if(!mine)return _h.apply(this,arguments);
+ const h0=d.hp;const r=_h.apply(this,arguments);try{if(d.hp<h0){const lost=h0-d.hp;d.hp=Math.round(h0-lost*.45);d.hp=Math.max(d.hp,Math.ceil(mh(d)*.25))}}catch(e){}return r}}
