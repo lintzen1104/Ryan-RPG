@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=334;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=335;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -19003,6 +19003,17 @@ function cineTreeHit(p,h){const L=cineTrees();let hit=0;const n=10;for(const [x,
    const d=s.t.clone().sub(s.p),Ld=d.length();if(Ld<1.5)break;d.normalize();let moved=false;for(let a=.4;a<Ld-1.4;a+=.4){const q=s.p.clone().addScaledVector(d,a);if(Math.hypot(q.x-inside[0],q.z-inside[1])>inside[2]){s.p.copy(q);moved=true;break}}if(!moved)break}}catch(e){}return s}}
 // 劇情鏡頭離地太低（在草叢／蕨類裡）→ 抬到離地 1.25 m
 {const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(s&&s.p&&SXR.on&&!(c&&c.shot=="sky")){const g=o3G(s.p.x,s.p.z);if(s.p.y<g+1.25)s.p.y=g+1.25}}catch(e){}return s}}
+// ---- 對話長焦：近景／過肩／雙人鏡頭時視角收窄（×1.28，像 50–85 mm 鏡頭），鏡頭同時往後退 ×1.14，
+//      人物稍大、背景壓縮變近、透視變形變小（廣角近拍會讓臉和身體變形）。只改這一幀的投影，畫完還原。
+const CZM={z:1,tz:1};
+{const _s=sxShot;sxShot=function(c){const s=_s.apply(this,arguments);try{if(s&&s.p&&s.t&&SXR.on&&c&&(c.shot=="close"||c.shot=="over"||c.shot=="two")&&!SXR.skip){const k=c.shot=="two"?1.08:1.14;s.p.sub(s.t).multiplyScalar(k).add(s.t);const g=o3G(s.p.x,s.p.z);if(s.p.y<g+1.1)s.p.y=g+1.1}}catch(e){}return s}}
+function czWrap(){try{if(!window.W3||!W3.R||W3.R.render._cz)return;const R=W3.R,_r=R.render;const f=function(sc,cam){if(cam===W3.cam&&CZM.z>1.002&&!(typeof SVL!="undefined"&&SVL.shoot)){const e=cam.projectionMatrix.elements,a=e[0],b=e[5],c8=e[8],c9=e[9];e[0]*=CZM.z;e[5]*=CZM.z;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();try{return _r.apply(this,arguments)}finally{e[0]=a;e[5]=b;e[8]=c8;e[9]=c9;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}}return _r.apply(this,arguments)};f._cz=1;R.render=f}catch(e){}}
+setInterval(czWrap,1000);
+(function czLoop(){requestAnimationFrame(czLoop);try{const c=SXR.on&&SXR.ct;CZM.tz=c&&!SXR.skip&&(c.shot=="close"||c.shot=="over")?1.28:c&&c.shot=="two"?1.12:1;CZM.z+=(CZM.tz-CZM.z)*.08;if(Math.abs(CZM.z-CZM.tz)<.002)CZM.z=CZM.tz}catch(e){}})();
+// 直拿手機的近景：側移減半（原本 .42 m 側移在窄畫面會把人推到邊緣切掉）、距離 ×.88（胸上半身）
+{const _s=sxShot0;sxShot0=function(c,vr){const r=_s.apply(this,arguments);try{if(c&&c.shot=="close"&&r&&r.p&&r.t&&W3.cam&&W3.cam.aspect<1){const a=sxPos(c.who);const cx=a.x,cz=a.z;
+  const dx=r.p.x-cx,dz=r.p.z-cz,L=Math.hypot(dx,dz)||1,f=[Math.sin(a.yaw),Math.cos(a.yaw)];const along=dx*f[0]+dz*f[1];const lat=[dx-along*f[0],dz-along*f[1]];
+  const nx=cx+f[0]*along*.88+lat[0]*.5,nz=cz+f[1]*along*.88+lat[1]*.5;r.p.x=nx;r.p.z=nz;r.t.x=cx+(r.t.x-cx)*.4;r.t.z=cz+(r.t.z-cz)*.4}}catch(e){}return r}}
 
 draw();
 </script></body></html>
