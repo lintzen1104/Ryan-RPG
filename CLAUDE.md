@@ -1082,3 +1082,10 @@
 - layer_svlive.js：劇情鏡頭射線拉近也對地標（`LMK.g`）打；夜戲曝光加成 1+.55×夜＋.25×夜×雲量（原 .38×夜，雨夜幾乎全黑）。
 - layer_story.js：劇情時樹木視線隱藏半徑 uDw 2.6→3.8（雪山大雪松樹冠擋滿畫面）。
 - 測試：PRE 設第九章、AUTO=1 EVERY=5 story.py 跑到第十三章，無錯誤。仍待看：第九章開場夜戲背景黑、偶爾抬高後的俯視鏡頭。
+
+## v331（野外即時戰鬥：layer_rtb.js，build.sh 最後）
+- 使用者決定「野外怪獸改即時」：`rtbWeak(w)`＝一般野生（非影化 f.sh／色違 f.s／傳說 LG／擬王種／事件頭目 f.evb／機關 gm／訓練家 tr）且等級 ≤ 出戰夥伴（o3CM）−3 → fbStart 包裝暫時讓 `SV.on()` 回 false，走舊有即時野戰 `O3.fb`（layer_o3d／fb2／fb3／fb4 的招式、敵方 AI、預警、投射物、傷害、fbWin 獎勵全部沿用）。其他照舊橫向回合制。設定：🎥 鏡頭設定多一列「野外即時戰鬥」（`G.ow.cam.rtb`，0＝關；`G.ow.rtb===0` 也視為關）。
+- 舊 2D 畫布介面在 3D 世界裡又小又和地圖資訊疊在一起 → o3Hud 呼叫時暫時把 `O3.fb`／`O3.tg` 設 null（不畫舊敵方框、招式列、鎖定框），fbDraw 呼叫時暫時清空 `b.tl`（2D 預警圈）與 `b.fl`（2D 數字，先轉成 DOM `.rtbN`）。新 DOM `#rtbUi`：敵方名牌＋屬性徽章＋血條（跟著頭頂投影、平滑）、血量 <35% 顯示可收服提示、左下夥伴卡（m3 頭像、血條）、2×2 招式鈕（屬性色、威力、冷卻扇形；窄螢幕 <560 px 縮小並靠右下）、勝利字卡。數字鍵 1–4 出招。戰鬥中隱藏「跳」✋、淡化任務追蹤。
+- 3D：預警圈 `rtbRings`（PlaneGeometry 貼地形高度、ShaderMaterial 紅邊＋由內往外填滿）、命中 `vxImpact`（exE 世界特效；敵方打我方縮小、無招牌）、夥伴出招動作依 fbStyle → mvPlay（beam→charge、strike→leap、spin→spin、slash→swipeR、melee→dash、bomb→stomp、其他 cast）、受擊 recoil。
+- **重要**：layer_eco 的 `ecoStep` 會接管所有野生寶可夢的移動，原本會蓋掉 fbPre 的戰鬥 AI、甚至跑出 22 m 讓戰鬥莫名結束 → O3.fb 期間 ecoStep 不執行。
+- 測試：/tmp/pks.py（整頁截圖版 zone）、/tmp/pksm.py（390×844 手機直拿）、/tmp/fbt2.js（生成 Lv22 耿鬼後 fbStart、定時出招）、/tmp/fbt4.js（直接打到 1 血測勝利）。
