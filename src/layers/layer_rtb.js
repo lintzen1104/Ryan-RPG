@@ -104,3 +104,8 @@ const SXSAFE={on:0};
 {const _b=sxBattle;sxBattle=async function(b){if(b&&b.shadow&&b.foes&&b.foes.length==1&&b.foes[0][0]==59){const b2=Object.assign({},b,{foes:[[59,-3,1.0]]});SXSAFE.on=1;try{return await _b.call(this,b2)}finally{SXSAFE.on=0}}return _b.apply(this,arguments)}}
 {const _h=hit1;hit1=function(a,d,mv){if(!SXSAFE.on||!B||!B.sxq)return _h.apply(this,arguments);const mine=G.team.some(u=>G.mons[u]===d);if(!mine)return _h.apply(this,arguments);
  const h0=d.hp;const r=_h.apply(this,arguments);try{if(d.hp<h0){const lost=h0-d.hp;d.hp=Math.round(h0-lost*.45);d.hp=Math.max(d.hp,Math.ceil(mh(d)*.25))}}catch(e){}return r}}
+// v332：即時戰鬥時，被打的那隻不再畫舊的 2D「LvXX」字（已有新名牌），右側選單（角色／地圖／燒草）收起避免蓋住名牌
+{const _o=o3Obj;o3Obj=function(c,k,a){if(k==6&&O3.fb&&a===O3.fb.w&&document.body.classList.contains("rtbFight"))return;return _o.apply(this,arguments)}}
+try{const st=document.createElement("style");st.textContent="body.rtbFight #exUi{opacity:0!important;pointer-events:none!important;transition:opacity .25s}";document.head.appendChild(st)}catch(e){}
+// v332：即時戰鬥中丟球的預設瞄準點固定在對手身上（原本瞄準跟著 O3.tg，可能是別隻）
+{const _t=o3Throw;o3Throw=function(){try{if(O3.fb&&O3.fb.w&&OW.W.includes(O3.fb.w))O3.tg=O3.fb.w}catch(e){}return _t.apply(this,arguments)}}
