@@ -69,11 +69,11 @@ function flTreeGeo(k){if(FLR.geo[k])return FLR.geo[k];const parts=[],C=FLR.col[k
   if(sw){const pts2=[];for(let i=0;i<10;i++){const a=i/10*6.283+R()*.3,g=new THREE.CylinderGeometry(.01,.003,.3+R()*.12,4).translate(Math.cos(a)*RR*.95,cy-.24,Math.sin(a)*RR*.95).toNonIndexed();parts.push({g,c:()=>C[0],w:()=>.45})}}}
  return FLR.geo[k]=flMerge(parts)}
 function flMatPatch(m,key){const U=W3.U;m.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;sh.uniforms.uPl=U.uPl;sh.uniforms.uCm=U.uCm;sh.uniforms.uDw=U.uDw||(U.uDw={value:1.3});sh.uniforms.uDk=U.uDk||(U.uDk={value:.02});sh.uniforms.uDf=U.uDf||(U.uDf={value:0});
-  sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nattribute float aW;uniform float uT;varying vec3 vIP;varying float vW;").replace("#include <begin_vertex>",`#include <begin_vertex>
-   {vec3 ip=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float ph=ip.x*.37+ip.z*.29;transformed.x+=sin(uT*1.4+ph)*aW*.07+sin(uT*3.3+ph*2.+position.y*9.)*aW*.02;transformed.z+=cos(uT*1.1+ph)*aW*.05;vIP=ip;vW=aW;}`);
-  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec2 uPl,uCm;uniform float uDw,uDk,uDf;varying vec3 vIP;varying float vW;").replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
-   {float cd=length(vIP.xz-cameraPosition.xz);bool ck=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.;vec2 ab=uPl-uCm;float L=dot(ab,ab);float k=L>0.?dot(vIP.xz-uCm,ab)/L:0.;vec2 cp=uCm+ab*clamp(k,0.,1.);
-    if(k>uDk&&k<1.05&&length(vIP.xz-cp)<uDw+1.8&&(uDf>.5||cd<7.||ck))discard;if(cd<2.6||cd<4.2&&ck)discard;}`)
+  sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nattribute float aW;uniform float uT;varying vec3 vIP;varying float vW;varying float vIS;varying vec3 vWP;").replace("#include <begin_vertex>",`#include <begin_vertex>
+   {vec3 ip=(instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float ph=ip.x*.37+ip.z*.29;transformed.x+=sin(uT*1.4+ph)*aW*.07+sin(uT*3.3+ph*2.+position.y*9.)*aW*.02;transformed.z+=cos(uT*1.1+ph)*aW*.05;vIP=ip;vW=aW;vIS=length(instanceMatrix[0].xyz);vWP=(instanceMatrix*vec4(transformed,1.)).xyz;}`);
+  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec2 uPl,uCm;uniform float uDw,uDk,uDf;varying vec3 vIP;varying float vW;varying float vIS;varying vec3 vWP;").replace("#include <clipping_planes_fragment>",`#include <clipping_planes_fragment>
+   {if(distance(vWP,cameraPosition)<(uDf>.5?2.6:1.1))discard;float cd=length(vIP.xz-cameraPosition.xz);bool ck=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<1.;vec2 ab=uPl-uCm;float L=dot(ab,ab);float k=L>0.?dot(vIP.xz-uCm,ab)/L:0.;vec2 cp=uCm+ab*clamp(k,0.,1.);
+    if(k>uDk&&k<1.05&&length(vIP.xz-cp)<uDw+1.8+vIS*.32*uDf&&(uDf>.5||cd<7.||ck))discard;if(cd<2.6||cd<4.2&&ck)discard;}`)
    .replace("#include <output_fragment>",`{float rim=pow(1.-max(dot(normal,normalize(vViewPosition)),0.),3.);outgoingLight+=diffuseColor.rgb*rim*.3*step(.01,vW);}
    #include <output_fragment>`)};m.customProgramCacheKey=()=>key}
 function flMat(){if(FLR.mat)return FLR.mat;const a=new THREE.MeshToonMaterial({vertexColors:true,gradientMap:flGrad()});flMatPatch(a,"flTreeA");

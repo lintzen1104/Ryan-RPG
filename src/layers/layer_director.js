@@ -56,7 +56,7 @@ function dofInit(R){if(DIR.q)return true;try{const sz=R.getDrawingBufferSize(new
 function dofPatch(R){if(R._dir)return;R._dir=1;DIR.q=null;const _r=R.render.bind(R);
  R.render=function(scene,cam){const use=DIR.on&&DIR.dof&&scene===W3.sc&&typeof SXR!="undefined"&&SXR.on&&SXR.cc&&!(typeof PF!="undefined"&&PF.q&&PF.q.lv>=2)&&R.getRenderTarget()===null;
   if(!use||!dofInit(R))return _r(scene,cam);const Q=DIR.q,sz=R.getDrawingBufferSize(new THREE.Vector2());if(sz.x!=Q.w||sz.y!=Q.h){Q.rt.setSize(sz.x,sz.y);Q.U.uRes.value.set(sz.x,sz.y);Q.w=sz.x;Q.h=sz.y}
-  const U=Q.U,foc=SXR.cc.p.distanceTo(SXR.cc.t),sh=SXR.ct&&SXR.ct.shot;U.uN.value=cam.near;U.uF.value=cam.far;U.uFoc.value=foc;U.uRng.value=sh=="close"||sh=="over"?.6+foc*.12:1.2+foc*.25;U.uMax.value=(sh=="close"||sh=="over"?10:sh=="two"?7:3.5)*Math.min(1.5,sz.y/900);
+  const U=Q.U,foc=SXR.cc.p.distanceTo(SXR.cc.t),sh=SXR.ct&&SXR.ct.shot;U.uN.value=cam.near;U.uF.value=cam.far;U.uFoc.value=foc;U.uRng.value=sh=="close"||sh=="over"?.6+foc*.12:1.2+foc*.25;U.uMax.value=(sh=="close"||sh=="over"?6.5:sh=="two"?4.5:2.2)*Math.min(1.5,sz.y/900);
   U.uExp.value=R.toneMappingExposure||1;U.uT.value=(performance.now()%10000)/10;
   R.setRenderTarget(Q.rt);_r(scene,cam);R.setRenderTarget(null);const ar=R.autoClear;R.autoClear=true;_r(Q.sc,Q.cam);R.autoClear=ar}}
 {const _w=w3Frame;w3Frame=function(){try{if(window.W3&&W3.R)dofPatch(W3.R)}catch(e){}return _w.apply(this,arguments)}}
@@ -135,7 +135,7 @@ function dofPatch(R){if(R._dir2)return;R._dir2=1;R._dir=1;DIR.q=null;const _r=R.
   if(!use||!dofInit(R))return _r(scene,cam);const Q=DIR.q,sz=R.getDrawingBufferSize(new THREE.Vector2());
   if(sz.x!=Q.w||sz.y!=Q.h){Q.rt.setSize(sz.x,sz.y);const bw=Math.max(1,sz.x>>2),bh=Math.max(1,sz.y>>2);Q.rA.setSize(bw,bh);Q.rB.setSize(bw,bh);Q.U.uRes.value.set(sz.x,sz.y);Q.mB.uniforms.uTx.value.set(1/sz.x,1/sz.y);Q.mH.uniforms.uD.value.set(1.6/bw,0);Q.mV.uniforms.uD.value.set(0,1.6/bh);Q.w=sz.x;Q.h=sz.y}
   const U=Q.U,ex=R.toneMappingExposure||1;U.uN.value=cam.near;U.uF.value=cam.far;U.uExp.value=ex;U.uT.value=(performance.now()%10000)/10;
-  if(cut){const foc=SXR.cc.p.distanceTo(SXR.cc.t),sh=SXR.ct&&SXR.ct.shot;U.uFoc.value=foc;U.uRng.value=sh=="close"||sh=="over"?.6+foc*.12:1.2+foc*.25;U.uMax.value=(sh=="close"||sh=="over"?10:sh=="two"?7:3.5)*Math.min(1.5,sz.y/900);U.uVig.value=.32;U.uGr.value=1}
+  if(cut){const foc=SXR.cc.p.distanceTo(SXR.cc.t),sh=SXR.ct&&SXR.ct.shot;U.uFoc.value=foc;U.uRng.value=sh=="close"||sh=="over"?.6+foc*.12:1.2+foc*.25;U.uMax.value=(sh=="close"||sh=="over"?6.5:sh=="two"?4.5:2.2)*Math.min(1.5,sz.y/900);U.uVig.value=.32;U.uGr.value=1}
   else{U.uMax.value=0;U.uVig.value=.16;U.uGr.value=0}
   const bl=dirBloomOk();const dk=typeof OW!="undefined"?(OW.dk||0):0;U.uBl.value=bl?(.45+.45*Math.min(1,dk*1.6))*(DIR.blMul??1):0;
   R.setRenderTarget(Q.rt);_r(scene,cam);
