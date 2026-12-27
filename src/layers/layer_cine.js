@@ -36,22 +36,29 @@ function cineIsActor(who){if(!who)return false;if(who=="pc")return true;const A=
 function cineListener(st){const sp=st.say;if(st.to&&st.to!=sp&&cineIsActor(st.to))return st.to;const a=sxPos(sp);let best=null,bd=6.5;
   const cand=["pc"].concat(Object.keys(SXR.act||{}));for(const k of cand){if(k==sp)continue;const A=k=="pc"?1:SXR.act[k];if(!A||(k!="pc"&&!A.I))continue;if(k!="pc"&&A.g&&A.g.visible===false)continue;const b=sxPos(k),d=Math.hypot(b.x-a.x,b.z-a.z);if(d>.5&&d<bd){bd=d;best=k}}return best}
 // 挑鏡頭：現在的構圖不合格才換。過肩 → 近景 → 繞說話者一圈的自由機位（正面優先）。recheck：台詞開始 0.7 秒後再看一次（有人走進畫面、鏡頭被帶偏）
+const sd0=()=>CINE.side||1;
 function cinePick(st,re){if(typeof DIR!="undefined"&&DIR.on===0)return;if(SXR.skip||!st||!st.say||(st.close&&!re)||(st.cam&&(st.cam.shot=="sky"||!re&&!/close|two|over/.test(st.cam.shot||"")))||!SXR.ct||SXR.ct._est||!cineIsActor(st.say)||!W3||!W3.cam)return;
+ const em=re||st.cam||typeof FCL=="undefined"?"":((FCL.F||{})[st.say]||{}).k||"";
+ // 臉部特寫：情緒重的台詞推到肩膀以上（同一人連續兩句不重複切，中間至少隔一句）
+ CINE.ln=(CINE.ln||0)+(re?0:1);if(/[tTbJapw]/.test(em)&&CINE.ln-(CINE.tl||-9)>=2&&(st.say=="pc"||SXR.act[st.say]&&SXR.act[st.say].I)){let b=null,bk=.85;for(const c of[{side:sd0()},{side:-1},{side:1,_vr:2},{side:1,_vr:3}]){Object.assign(c,{shot:"close",who:st.say,d:1.05,_tight:1});const k=cineScore(c,st.say);if(k>bk){bk=k;b=c;break}}
+  if(b){b._auto=1;b.sp=2.6;if(typeof DIR!="undefined")DIR.auto=1;try{sxCam(b,1)}finally{if(typeof DIR!="undefined")DIR.auto=0}CINE.lastK=st.say;CINE.tl=CINE.ln;return}}
  const sc=cineScore(SXR.ct,st.say);if(sc>=(st.cam&&!st.cam.shot?.01:st.cam||re?.4:.7))return;const L=cineListener(st),cands=[];CINE.side=-CINE.side;const sd=CINE.side,w=st.say;
  const kidS=w!="pc"&&SXR.act[w]&&SXR.act[w].hs;if(L&&!kidS)cands.push({shot:"over",a:L,b:w,side:sd},{shot:"over",a:L,b:w,side:-sd});
  cands.push({shot:"close",who:w,side:sd},{shot:"close",who:w,side:-sd},{shot:"close",who:w,side:1,d:2.6},{shot:"close",who:w,side:sd,d:1.3},{shot:"close",who:w,side:-sd,d:1.3},{shot:"close",who:w,side:1,_vr:2},{shot:"close",who:w,side:1,_vr:3});
  let best=null,bs=sc;const go=C=>{for(const c of C){const k=cineScore(c,w);if(k>bs+.05){bs=k;best=c;if(k>=1)return 1}}return 0};
- if(!go(cands)&&bs<.6){const H=sxActH(w),yw=sxPos(w).yaw,F=[];for(const d of[2.7,1.9,3.8])for(const a of[.35,-.35,.8,-.8,1.25,-1.25,1.6,-1.6])F.push({at:w,yaw:yw+a*sd,dist:d*Math.max(.8,H/1.7),h:H*(d>3?1.15:.95),th:H*.8});go(F)}
+ if(!go(cands)&&bs<.6){const H=sxActH(w),yw=sxPos(w).yaw,F=[];for(const d of[2.7,1.9,3.8])for(const a of[.35,-.35,.8,-.8,1.25,-1.25,1.6,-1.6])F.push({at:w,yaw:yw+a*sd,dist:d*Math.max(.8,H/1.7)*(w!="pc"&&SXR.act[w]&&SXR.act[w].pk?1.4:1),h:H*(d>3?1.15:.95),th:H*.8});go(F)}
  if(best){best._auto=1;best.sp=3.2;if(typeof DIR!="undefined")DIR.auto=1;try{sxCam(best,1)}finally{if(typeof DIR!="undefined")DIR.auto=0}CINE.lastK=w}}
 {const _s=sxSay;sxSay=function(st){const r=_s.apply(this,arguments);try{cinePick(st);const id=CINE.sid=(CINE.sid||0)+1;setTimeout(()=>{try{if(CINE.sid==id&&SXR.on&&SXR.tap)cinePick(st,1)}catch(e){}},700)}catch(e){}
   try{CINE.spk=st&&st.say;CINE.to=st&&(st.to||null)}catch(e){}return r}}
 
 // ---- 3) 聽者反應：頭轉向說話者 ----
-{const _a=sxActStep;sxActStep=function(dt){_a.apply(this,arguments);try{if(!SXR.on||!CINE.spk)return;const sp=CINE.spk;const P=sp&&cineIsActor(sp)?sxPos(sp):null;if(!P)return;
-  for(const k in SXR.act){const A=SXR.act[k];if(!A.I||!A.I.bone||!A.I.bone.Head||!A.I.g)continue;let tx,tz;
-   if(k==sp){const tw=CINE.to&&cineIsActor(CINE.to)?CINE.to:null;if(!tw){CINE.hy[k]=(CINE.hy[k]||0)*(1-Math.min(1,dt*3));A.I.bone.Head.rotateY(CINE.hy[k]);continue}const q=sxPos(tw);tx=q.x;tz=q.z}else{tx=P.x;tz=P.z}
-   const yaw=A.I.g.rotation.y;let a=Math.atan2(tx-A.x,tz-A.y)-yaw;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>2.2)a=0;a=Math.max(-.65,Math.min(.65,a));
-   const cur=CINE.hy[k]||0;CINE.hy[k]=cur+(a-cur)*Math.min(1,dt*3.2);A.I.bone.Head.rotateY(CINE.hy[k])}}catch(e){}}}
+// v337：layer_story 的頭部轉向（A.hy，±.8）和這裡的（±.65）原本相加最多 83°，臉整個側掉 → 改成「合計」上限 ±.6；
+// 近景主角的臉再偏向鏡頭（電影的 cheat：30% 看對象、70% 看鏡頭，±.45）
+function cineHeadYaw(k,x,z,yaw){const sp=CINE.spk,wr=a=>Math.atan2(Math.sin(a),Math.cos(a));let tg=k==sp?(CINE.to&&cineIsActor(CINE.to)&&CINE.to!=k?CINE.to:null):(sp&&cineIsActor(sp)?sp:null),a=0;
+ if(tg){const q=sxPos(tg);a=wr(Math.atan2(q.x-x,q.z-z)-yaw);if(Math.abs(a)>2.2)a=0;a=Math.max(-.6,Math.min(.6,a))}
+ const c=SXR.ct;if(c&&c.shot=="close"&&c.who==k&&SXR.cc){let b=wr(Math.atan2(SXR.cc.p.x-x,SXR.cc.p.z-z)-yaw);if(Math.abs(b)<1.5)a=Math.max(-.45,Math.min(.45,a*.3+b*.7))}return a}
+{const _a=sxActStep;sxActStep=function(dt){_a.apply(this,arguments);try{if(!SXR.on)return;for(const k in SXR.act){const A=SXR.act[k];if(!A.I||!A.I.bone||!A.I.bone.Head||!A.I.g)continue;
+  const a=cineHeadYaw(k,A.x,A.y,A.I.g.rotation.y),cur=CINE.hy[k]||0;CINE.hy[k]=cur+(a-cur)*Math.min(1,dt*3.2);A.I.bone.Head.rotateY(CINE.hy[k]-(A.hy||0))}}catch(e){}}}
 
 // ---- 4) 角色打光（鏡頭主光）----
 {const _l=dirLightStep;dirLightStep=function(dt){_l.apply(this,arguments);try{if(!CRIM.uCamK)return;const k=DIR.lk||0;let nt=0;try{nt=Math.max(0,Math.min(1,1-W3.sun.intensity/1.1))}catch(e){}
@@ -81,7 +88,7 @@ const CZM={z:1,tz:1,y:0,ty:0};// y：對話時整個畫面往上移（NDC），�
 function cineLift(c){if(!c||SXR.skip||c.shot=="sky")return 0;const b=document.getElementById("sxBox");if(!b||!b.classList.contains("on"))return 0;const po=W3.cam&&W3.cam.aspect<1;return c.shot=="close"||c.shot=="over"||c.shot=="two"?(po?.16:.24):(po?.1:.14)}
 function czWrap(){try{if(!window.W3||!W3.R||W3.R.render._cz)return;const R=W3.R,_r=R.render;const f=function(sc,cam){if(cam===W3.cam&&(CZM.z>1.002||CZM.y>.002)&&!(typeof SVL!="undefined"&&SVL.shoot)){const e=cam.projectionMatrix.elements,a=e[0],b=e[5],c8=e[8],c9=e[9];e[0]*=CZM.z;e[5]*=CZM.z;e[9]=c9-CZM.y;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();try{return _r.apply(this,arguments)}finally{e[0]=a;e[5]=b;e[8]=c8;e[9]=c9;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}}return _r.apply(this,arguments)};f._cz=1;R.render=f}catch(e){}}
 setInterval(czWrap,1000);
-(function czLoop(){requestAnimationFrame(czLoop);try{const c=SXR.on&&SXR.ct;CZM.tz=c&&!SXR.skip&&(c.shot=="close"||c.shot=="over")?1.28:c&&c.shot=="two"?1.12:1;CZM.ty=cineLift(c);CZM.y+=(CZM.ty-CZM.y)*.1;if(Math.abs(CZM.y-CZM.ty)<.002)CZM.y=CZM.ty;CZM.z+=(CZM.tz-CZM.z)*.08;if(Math.abs(CZM.z-CZM.tz)<.002)CZM.z=CZM.tz}catch(e){}})();
+(function czLoop(){requestAnimationFrame(czLoop);try{const c=SXR.on&&SXR.ct;CZM.tz=c&&!SXR.skip&&(c.shot=="close"||c.shot=="over")?(W3.cam.aspect<1?(c._tight?2.35:c.shot=="close"?1.75:1.42):(c._tight?2.05:c.shot=="close"&&!c.d?1.42:1.28)):c&&c.shot=="two"?1.12:1;CZM.ty=cineLift(c);CZM.y+=(CZM.ty-CZM.y)*.1;if(Math.abs(CZM.y-CZM.ty)<.002)CZM.y=CZM.ty;if(c!==CZM.c){CZM.c=c;if(c&&c._tight)CZM.z=CZM.tz*.94}CZM.z+=(CZM.tz-CZM.z)*(c&&c._tight?.03:.08);if(Math.abs(CZM.z-CZM.tz)<.002)CZM.z=CZM.tz}catch(e){}})();
 // 直拿手機的近景：側移減半（原本 .42 m 側移在窄畫面會把人推到邊緣切掉）、距離 ×.88（胸上半身）
 {const _s=sxShot0;sxShot0=function(c,vr){const r=_s.apply(this,arguments);try{if(c&&c.shot=="close"&&r&&r.p&&r.t&&W3.cam&&W3.cam.aspect<1){const a=sxPos(c.who);const cx=a.x,cz=a.z;
   const dx=r.p.x-cx,dz=r.p.z-cz,L=Math.hypot(dx,dz)||1,f=[Math.sin(a.yaw),Math.cos(a.yaw)];const along=dx*f[0]+dz*f[1];const lat=[dx-along*f[0],dz-along*f[1]];
@@ -95,9 +102,13 @@ setInterval(czWrap,1000);
 // v336 評分再加兩項：說話者不能背對鏡頭；頭和胸口不能被其他演員（含過肩的前景人）擋住
 function cineBody(p,q,skip){let k=1;const ks=["pc"].concat(Object.keys(SXR.act));const dx=q.x-p.x,dz=q.z-p.z,L2=dx*dx+dz*dz||1;for(const n of ks){if(n==skip)continue;const A=n!="pc"&&SXR.act[n];if(A&&A.g&&A.g.visible===false)continue;const a=sxPos(n),H=sxActH(n),r=A&&A.pk?Math.max(.25,H*.35):.27;
   const u=((a.x-p.x)*dx+(a.z-p.z)*dz)/L2;if(u<.02||u>.97)continue;const d=Math.hypot(p.x+dx*u-a.x,p.z+dz*u-a.z);if(d<r&&p.y+(q.y-p.y)*u<a.y+H+.03)return .3}return k}
-{const _c=cineScore;cineScore=function(ct,who){let k=_c(ct,who);if(k<=.3)return k;try{const s=sxShot(ct),q=cineHead(who),a=q.a,vx=s.p.x-a.x,vz=s.p.z-a.z,l=Math.hypot(vx,vz)||1,A=who!="pc"&&SXR.act[who];let yw=a.yaw;if(A&&A.face){const t=sxAt(A.face);yw=Math.atan2(t.x-a.x,t.y-a.z)}
+{const _c=cineScore;cineScore=function(ct,who){let k=_c(ct,who);if(k<=.3)return k;try{const s=sxShot(ct),q=cineHead(who),a=q.a,pk0=who!="pc"&&SXR.act[who]&&SXR.act[who].pk;if(pk0&&Math.hypot(s.p.x-a.x,s.p.z-a.z)<sxActH(who)*1.5)return .3;const vx=s.p.x-a.x,vz=s.p.z-a.z,l=Math.hypot(vx,vz)||1,A=who!="pc"&&SXR.act[who];let yw=a.yaw;if(A&&A.face){const t=sxAt(A.face);yw=Math.atan2(t.x-a.x,t.y-a.z)}
   const f=(Math.sin(yw)*vx+Math.cos(yw)*vz)/l;if(f<-.15)k=Math.min(k,.35);const c=q.h.clone();k=Math.min(k,cineBody(s.p,c,who));c.y-=.35;if(k>.6&&cineBody(s.p,c,who)<1)k=.6}catch(e){}return k}}
 
 // v336 被高牆包住的場景（火山口神殿、峽谷）：四周 10 m 高出 5 m 以上的方向越多，天光補得越多（原本岩壁全黑，人浮在黑底上）；火山區地面反光偏橘
 {const _l=w3Light;let t=0,e=0,lava=0;w3Light=function(){const r=_l.apply(this,arguments);try{if(SXR.on&&SXR.cc&&W3.hemi){const n=performance.now();if(n-t>900){t=n;const f=SXR.cc.t,g=o3G(f.x,f.z);let k=0;for(let i=0;i<12;i++){const a=i*.5236;let m=0;for(const R of[7,11,16])m=Math.max(m,o3G(f.x+Math.cos(a)*R,f.z+Math.sin(a)*R)-g);k+=Math.min(1,Math.max(0,(m-3)/6))}e=k/12;lava=0;try{lava=/volc|lava/.test(WPR[WP.reg[(f.z|0)*OWN+(f.x|0)]][5])?1:0}catch(q){}}
   const b=Math.min(1,e*1.5);if(b>.1){W3.hemi.intensity*=1+(lava?2.6:1.3)*b;if(lava){W3.hemi.groundColor.lerp(CINE.lv||(CINE.lv=new THREE.Color(1,.42,.16)),.55*b)}}}}catch(q){}return r}}
+
+// v337 修正：w3Frame 每幀直接寫 projectionMatrix（F、2D 畫布延伸），W3.cam.fov／aspect 一直停在建立時的 50／1
+//   → 構圖評分、直拿判斷（aspect<1）、ILD 視錐（layer_ilod 用 fov／aspect 重算）全都用錯值。每幀由矩陣反推回寫。
+{const _f=w3Frame;w3Frame=function(){const r=_f.apply(this,arguments);try{const c=W3.cam,e=c&&c.projectionMatrix.elements;if(e&&e[5]>.1&&e[0]>.1){c.fov=2*Math.atan(1/e[5])*180/Math.PI;c.aspect=e[5]/e[0]}}catch(x){}return r}}

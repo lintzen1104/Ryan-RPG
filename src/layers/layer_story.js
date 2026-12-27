@@ -30,7 +30,7 @@ function sxSpawn(o){if(o.pk){const key=o.k||("pk"+o.pk);if(SXR.act[key]){const A
  return crLoad(model).then(R=>{if(SXR.act[key]!==A)return A;const I=crInst(R);I.g.scale.setScalar(o.s||1.7);A.I=I;W3.sc.add(I.g);crPlay(I,"Idle",0);I.act.Idle.time=Math.random()*3;return A}).catch(e=>{console.warn("sx spawn",model,e);return A})}
 function sxDespawn(key){const A=SXR.act[key];if(!A)return;if(A.P)W3.sc.remove(A.P.root);if(A.I)W3.sc.remove(A.I.g);if(A.tag)W3.sc.remove(A.tag);delete SXR.act[key]}
 function sxClearActs(keep){for(const k in SXR.act)if(!keep||!keep.includes(k))sxDespawn(k)}
-const SXAN={talk:"Talk",talk2:"Talk2",wave:"Wave",nod:"Nod",shrug:"Shrug",angry:"Angry",look:"LookAround",cast:"Cast",hit:"Hit",victory:"Victory",punch:"Punch",throw:"Throw",idle:"Idle",walk:"Walk",run:"Run",land:"HardLand",dodge:"Dodge"};
+const SXAN={talk:"Talk",talk2:"Talk2",wave:"Wave",nod:"Nod",shrug:"Shrug",angry:"Angry",look:"LookAround",cast:"Cast",hit:"Hit",victory:"Victory",think:"LookAround",punch:"Punch",throw:"Throw",idle:"Idle",walk:"Walk",run:"Run",land:"HardLand",dodge:"Dodge"};
 function sxAnim(who,a){if(!a)return;const n=SXAN[a]||a;if(who=="pc"){try{if(n!="Idle")n12One(n,1)}catch(e){}return}const A=SXR.act[who];if(!A||!A.I)return;const loop=/Talk|Idle|Walk|Run/.test(n);crPlay(A.I,n,.25,!loop);A.back=loop?0:performance.now()+((A.I.R.clip[n]||{duration:1.5}).duration*1000)}
 function sxActStep(dt){const tt=performance.now()/1000;for(const k in SXR.act){const A=SXR.act[k],I=A.I;
   if(A.P){if(!A.P.ok)continue;const gy=o3G(A.x,A.y),f=A.face?sxAt(A.face):{x:A.x+Math.sin(A.yaw),y:A.y+Math.cos(A.yaw)};try{atPose(A.P,A.x,gy,A.y,f.x,f.y,dt,tt,{hf:A.hf>0,atk:A.atk>0})}catch(e){A.P.root.position.set(A.x,gy,A.y)}if(A.hf>0)A.hf-=dt;if(A.atk>0)A.atk-=dt;
