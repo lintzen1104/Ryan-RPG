@@ -4,10 +4,15 @@
 // 支援 KHR_parallel_shader_compile 時，有程式還沒編完就先不畫這一幀（只略過 W3.R.render 主場景，畫面停在上一幀、遊戲邏輯照跑），全部完成再畫（最多連續略過 2.5 秒）。
 const SHC={done:new WeakSet(),t:0,wait:0,skip:0,n:0,ext:null,R:null,on:1};
 function shcPending(R){const ext=SHC.ext;if(!ext)return 0;const gl=R.getContext();let n=0;for(const p of R.info.programs){if(SHC.done.has(p))continue;try{if(gl.getProgramParameter(p.program,ext.COMPLETION_STATUS_KHR))SHC.done.add(p);else n++}catch(e){SHC.done.add(p)}}return n}
+// v338：compile() 會對場景裡每個物件（1,800 多個）重算一次程式鍵，每 0.4 秒固定跑＝固定小頓挫 → 先看有沒有「沒見過的物件／換過的材質／燈光數變化」，沒有就不跑
+const SHS={m:new WeakMap(),li:-1};
+// 半透明＋雙面的材質 r147 每次畫都會自己把 version +2（背面→正面兩遍），不能當成「材質變了」
+function shcV(m){return m.transparent&&m.side===THREE.DoubleSide?-1:m.version}
+function shcNew(){let nw=0,li=0;W3.sc.traverse(o=>{if(o.isLight){li=li*3+(o.castShadow?2:1);return}const m=o.material;if(!m)return;const v=Array.isArray(m)?m.reduce((a,b)=>a+shcV(b),0):shcV(m),q=SHS.m.get(o);if(!q||q[0]!==m||q[1]!==v){SHS.m.set(o,[m,v]);nw=1}});if(li!==SHS.li){SHS.li=li;nw=1}return nw}
 {const _w=w3Frame;w3Frame=function(tm){SHC.block=0;if(!SHC.on||typeof W3=="undefined"||!W3.on||!W3.R||!W3.sc||!W3.cam)return _w.apply(this,arguments);
  const R=W3.R;if(SHC.R!==R){SHC.R=R;R.debug.checkShaderErrors=false;try{SHC.ext=R.getContext().getExtension("KHR_parallel_shader_compile")}catch(e){SHC.ext=null}
   const _r=R.render;R.render=function(sc){if(SHC.block&&sc===W3.sc){SHC.skip++;return}return _r.apply(this,arguments)}}
- const now=performance.now();if(now-SHC.t>400){SHC.t=now;const n0=R.info.programs.length;try{R.compile(W3.sc,W3.cam)}catch(e){}SHC.n+=R.info.programs.length-n0}
+ const now=performance.now();if(now-SHC.t>400){SHC.t=now;if(shcNew()){const n0=R.info.programs.length;try{R.compile(W3.sc,W3.cam)}catch(e){}SHC.n+=R.info.programs.length-n0;SHC.cp=(SHC.cp||0)+1}}
  const pend=shcPending(R);if(pend){if(!SHC.wait)SHC.wait=now;if(now-SHC.wait<2500){SHC.block=1;SHC.pend=pend}}else SHC.wait=0;
  const r=_w.apply(this,arguments);SHC.block=0;return r}}
 // ===== v328 劇情鏡頭依演員實際身高取景 =====

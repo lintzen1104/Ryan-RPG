@@ -48,6 +48,7 @@ function ildStep(){if(!ILD.on||typeof W3=="undefined"||!W3.on||!W3.sc||!W3.cam)r
  if(!dirty||now-ILD.t<250)return;ILD.t=now;ILD.cx=p.x;ILD.cz=p.z;ILD.cy=p.y;ILD.pd=(ILD.pd||new THREE.Vector3()).copy(dir);
  cam.updateMatrixWorld();const F=ILD.F||(ILD.F=new THREE.Frustum()),PM=ILD.M||(ILD.M=new THREE.Matrix4());
  // 視錐稍微放寬（轉頭時不會看到樹「長出來」）
- const pc=cam.clone();pc.fov=Math.min(150,cam.fov*1.45);pc.aspect=cam.aspect*1.15;pc.near=.1;pc.updateProjectionMatrix();PM.multiplyMatrices(pc.projectionMatrix,cam.matrixWorldInverse);F.setFromProjectionMatrix(PM);
+ // v338：直接用畫面真正的投影矩陣，左右各多 13°、上下各多 8°（原本用 fov×1.45，直拿 102° 會變 148°；更早用固定 50°／1:1，橫螢幕邊緣會缺樹）
+ const pj=ILD.pj||(ILD.pj=new THREE.Matrix4());pj.copy(cam.projectionMatrix);const pe=pj.elements;pe[0]=1/Math.tan(Math.min(1.45,Math.atan(1/pe[0])+.227));pe[5]=1/Math.tan(Math.min(1.45,Math.atan(1/pe[5])+.14));PM.multiplyMatrices(pj,cam.matrixWorldInverse);F.setFromProjectionMatrix(PM);
  for(const[c,R]of ILD.L){try{ildPart(R,cam,F);R.ver=c.instanceMatrix.version;R.cnt=c.count}catch(e){console.error("ild",e)}}}
 {const _w=w3Frame;w3Frame=function(tm){try{ildStep()}catch(e){}return _w.apply(this,arguments)}}

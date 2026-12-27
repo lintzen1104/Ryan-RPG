@@ -37,7 +37,9 @@ function cineListener(st){const sp=st.say;if(st.to&&st.to!=sp&&cineIsActor(st.to
   const cand=["pc"].concat(Object.keys(SXR.act||{}));for(const k of cand){if(k==sp)continue;const A=k=="pc"?1:SXR.act[k];if(!A||(k!="pc"&&!A.I))continue;if(k!="pc"&&A.g&&A.g.visible===false)continue;const b=sxPos(k),d=Math.hypot(b.x-a.x,b.z-a.z);if(d>.5&&d<bd){bd=d;best=k}}return best}
 // 挑鏡頭：現在的構圖不合格才換。過肩 → 近景 → 繞說話者一圈的自由機位（正面優先）。recheck：台詞開始 0.7 秒後再看一次（有人走進畫面、鏡頭被帶偏）
 const sd0=()=>CINE.side||1;
-function cinePick(st,re){if(typeof DIR!="undefined"&&DIR.on===0)return;if(SXR.skip||!st||!st.say||(st.close&&!re)||(st.cam&&(st.cam.shot=="sky"||!re&&!/close|two|over/.test(st.cam.shot||"")))||!SXR.ct||SXR.ct._est||!cineIsActor(st.say)||!W3||!W3.cam)return;
+// v338：寶可夢「心聲」的說話者代號（heart 等）不是演員 → 對到場上最大的非夥伴寶可夢，鏡頭才會拍牠
+function cineAlias(st){if(!st||!st.say||cineIsActor(st.say)||!/heart/.test(st.say+(st.style||""))||/num/.test(st.say))return st;let b=null,h=0;for(const k in SXR.act){const A=SXR.act[k];if(A&&A.pk&&k!="partner"&&(A.h||1)>h&&!(A.g&&A.g.visible===false)){h=A.h||1;b=k}}return b?Object.assign({},st,{say:b}):st}
+function cinePick(st,re){st=cineAlias(st);if(typeof DIR!="undefined"&&DIR.on===0)return;if(SXR.skip||!st||!st.say||(st.close&&!re)||(st.cam&&(st.cam.shot=="sky"||!re&&!/close|two|over/.test(st.cam.shot||"")))||!SXR.ct||SXR.ct._est||!cineIsActor(st.say)||!W3||!W3.cam)return;
  const em=re||st.cam||typeof FCL=="undefined"?"":((FCL.F||{})[st.say]||{}).k||"";
  // 臉部特寫：情緒重的台詞推到肩膀以上（同一人連續兩句不重複切，中間至少隔一句）
  CINE.ln=(CINE.ln||0)+(re?0:1);if(/[tTbJapw]/.test(em)&&CINE.ln-(CINE.tl||-9)>=2&&(st.say=="pc"||SXR.act[st.say]&&SXR.act[st.say].I)){let b=null,bk=.85;for(const c of[{side:sd0()},{side:-1},{side:1,_vr:2},{side:1,_vr:3}]){Object.assign(c,{shot:"close",who:st.say,d:1.05,_tight:1});const k=cineScore(c,st.say);if(k>bk){bk=k;b=c;break}}
