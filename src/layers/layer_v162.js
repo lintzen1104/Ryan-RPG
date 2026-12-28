@@ -18,7 +18,7 @@ setInterval(()=>{try{const fly=S=="world"&&G.ow&&G.ow.m==2&&!document.querySelec
   if(!fly){if(altW){altW.remove();altW=null}return}
   if(!altW){altW=document.createElement("div");altW.id="altW";altW.innerHTML='<button id=altU>⬆</button><b id=altT></b><button id=altD>⬇</button>';document.body.appendChild(altW);
    const hold=(id,v)=>{const b=altW.querySelector(id);b.addEventListener("pointerdown",e=>{e.preventDefault();altV=v});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>altV=0))};hold("#altU",1);hold("#altD",-1)}
-  {const g=o3G(OW.px,OW.py);if(O3.fA==null||O3.alt!==O3._la)O3.fA=g+(O3.alt||0);O3.fA+=altV*.6;O3.fA=Math.max(g,Math.min(ALT_MAX,O3.fA));O3.alt=O3.fA-g;O3._la=O3.alt}const q=o3Scr(14,118);if(q){altW.style.left=q.x+"px";altW.style.top=q.y+"px"}
+  {const g=o3G(OW.px,OW.py);if(O3.fA==null||O3.alt!==O3._la)O3.fA=g+(O3.alt||0);O3.fA+=altV*.6;O3.fA=Math.max(g,Math.min(ALT_MAX,O3.fA));O3.alt=O3.fA-g;O3._la=O3.alt}const q=o3Scr(14,118);if(q){let X=q.x,Y=q.y,bt=0,rt=0;for(const id of["sxQ","sqQ","evQ"]){const e=document.getElementById(id);if(e&&e.style.display!="none"){const r=e.getBoundingClientRect();if(r.height){bt=Math.max(bt,r.bottom);rt=Math.max(rt,r.right)}}}if(bt>Y){const ab=document.getElementById("actB"),lim=ab?ab.getBoundingClientRect().top:innerHeight;if(bt+8+altW.offsetHeight<lim)Y=bt+8;else X=rt+8}altW.style.left=X+"px";altW.style.top=Y+"px"}
   altW.querySelector("#altT").textContent="海拔 "+Math.round((O3.fA||0)-O3WL)+"m"}catch(e){}},50);
 addEventListener("keydown",e=>{if(S=="world"&&G.ow&&G.ow.m==2){if(e.key=="r"||e.key=="R")altV=1;if(e.key=="f"||e.key=="F")altV=-1}});addEventListener("keyup",e=>{if("rRfF".includes(e.key))altV=0});
 // 高空雲層

@@ -33,7 +33,7 @@ with sync_playwright() as p:
     pg.on('console', lambda m: err.append('console:' + m.text) if m.type == 'error' else (print(m.text, flush=True) if 'SXD' in m.text else None))
     pg.route('**/*', route)
     pg.goto('http://127.0.0.1:%d/index.html' % srv.server_port); pg.wait_for_timeout(1500); pg.wait_for_function('typeof G!="undefined"')
-    pg.evaluate("()=>{G.mgv=1;G.ow=G.ow||{};G.tu={off:1};if(!G.team.length){const m=newMon(6,20);G.team=[m.u]};" + os.environ.get('PRE', '') + ";go('world')}")
+    pg.evaluate("()=>{G.mgv=1;G.ow=G.ow||{};G.tu={off:1};G.ow.fr={m:0,ask:1};if(!G.team.length){const m=newMon(6,20);G.team=[m.u]};" + os.environ.get('PRE', '') + ";go('world')}")
     n = 0; k = 0; idle = 0; log = []
     while n < MAXS and idle < 60:
         pg.wait_for_timeout(700)
